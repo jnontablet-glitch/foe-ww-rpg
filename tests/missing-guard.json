@@ -1,0 +1,96 @@
+{
+  "manifest": {
+    "id": "depot",
+    "version": "0.1.0",
+    "schema": 1,
+    "engine": "006-A",
+    "dependencies": [
+      {
+        "id": "synthetic-base",
+        "version": "1.0.0"
+      }
+    ],
+    "provenance": {
+      "kind": "synthetic",
+      "source": "WWTRPG-006 Phase A fixed depot"
+    }
+  },
+  "records": [
+    {
+      "id": "depot:town",
+      "name": "Rail Depot",
+      "kind": "settlement",
+      "dispatcher": "depot:dispatch"
+    },
+    {
+      "id": "depot:dispatch",
+      "name": "Switch Point",
+      "kind": "npc"
+    },
+    {
+      "id": "depot:site",
+      "name": "West Storehouse",
+      "kind": "site",
+      "profile": "walk-only",
+      "entry": "lower",
+      "rooms": [
+        {
+          "key": "lower",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "key": "upper",
+          "position": {
+            "x": 1,
+            "y": 0,
+            "z": 1
+          }
+        }
+      ],
+      "stairs": [
+        {
+          "lower": "lower",
+          "upper": "upper"
+        }
+      ]
+    },
+    {
+      "id": "depot:watch",
+      "name": "Watchpony",
+      "kind": "placement",
+      "template": "depot:guard",
+      "site": "depot:site",
+      "room": "upper"
+    },
+    {
+      "id": "depot:cargo",
+      "name": "Sealed crate",
+      "kind": "shipment",
+      "site": "depot:site",
+      "room": "upper"
+    },
+    {
+      "id": "depot:decoy",
+      "name": "Sealed crate",
+      "kind": "shipment",
+      "site": "depot:site",
+      "room": "upper"
+    },
+    {
+      "id": "depot:job",
+      "name": "Missing shipment",
+      "kind": "quest",
+      "issuer": "depot:dispatch",
+      "cargo": "depot:cargo",
+      "receiver": "depot:town",
+      "complete": "received",
+      "fail": "destroyed",
+      "credit": "player-delivery-only",
+      "reward": "one-claim"
+    }
+  ]
+}

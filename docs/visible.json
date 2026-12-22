@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "campaign": "demo",
+  "revision": 0,
+  "actor": "player",
+  "map": {
+    "entry": "lower",
+    "cells": [
+      {
+        "key": "lower",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      {
+        "key": "upper",
+        "position": {
+          "x": 1,
+          "y": 0,
+          "z": 1
+        }
+      }
+    ],
+    "stairs": [
+      {
+        "lower": "lower",
+        "upper": "upper"
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "id": "depot:dispatch",
+      "name": "Switch Point"
+    }
+  ],
+  "log": [],
+  "target": "instance/demo/depot:cargo",
+  "status": "open",
+  "playerCredit": false
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "campaign": "demo",
+  "command": "cmd-0",
+  "expectedRevision": 0,
+  "actor": "player",
+  "action": "deliver",
+  "target": "instance/demo/depot:cargo"
+}
