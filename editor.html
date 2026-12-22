@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Game Master’s Kit · Wasteland West</title>
+    <link rel="stylesheet" href="/apps/style.css" />
+  </head>
+  <body>
+    <main>
+      <header id="mast"></header>
+      <div class="bar hero">
+        <div>
+          <div class="eyebrow">Game Master’s Kit &nbsp; / &nbsp; Module Maker</div>
+          <h1>Depot workshop</h1>
+        </div>
+        <div class="row">
+          <button id="new">New project</button><button id="save">Save draft</button
+          ><button id="load">Open draft</button> <label class="button" for="import">Import</label
+          ><input type="file" id="import" hidden /><button id="export" class="primary">
+            Export module
+          </button>
+        </div>
+      </div>
+      <div class="notice" role="status" id="notice"></div>
+      <div class="layout kit">
+        <aside>
+          <div class="bar">
+            <h2>Records</h2>
+            <small id="count"></small>
+          </div>
+          <div id="records"></div>
+          <hr />
+          <button id="all">Add all missing</button>
+          <p>Select an empty slot to create its linked record.</p>
+        </aside>
+        <div>
+          <section id="inspector"></section>
+          <section>
+            <label
+              >Private design notes<textarea
+                id="notes"
+                rows="3"
+                placeholder="Saved only with the draft"
+              ></textarea>
+            </label>
+          </section>
+        </div>
+        <div>
+          <section>
+            <small>01 / References</small>
+            <h2>Validation</h2>
+            <button id="validate">Validate</button>
+            <div id="issues"></div>
+          </section>
+          <section>
+            <small>02 / Disposable</small>
+            <h2>Playtest</h2>
+            <div class="row">
+              <button id="preview">Start preview</button><button id="close">Close</button>
+            </div>
+            <div id="trial"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/apps/editor/index.ts"></script>
+  </body>
+</html>

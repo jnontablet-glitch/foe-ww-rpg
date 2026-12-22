@@ -1,0 +1,989 @@
+{
+  "type": "object",
+  "required": [
+    "format",
+    "package",
+    "review",
+    "sources",
+    "rules",
+    "blocked",
+    "rulings"
+  ],
+  "properties": {
+    "format": {
+      "const": "0.3"
+    },
+    "package": {
+      "const": "ww:depot-evidence"
+    },
+    "review": {
+      "const": "pending"
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "core",
+        "town",
+        "hex",
+        "dungeon",
+        "enemies",
+        "threads",
+        "gdd"
+      ],
+      "properties": {
+        "core": {
+          "type": "object",
+          "required": [
+            "title",
+            "url",
+            "revision",
+            "modified"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]+$"
+            },
+            "modified": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "town": {
+          "type": "object",
+          "required": [
+            "title",
+            "url",
+            "revision",
+            "modified"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]+$"
+            },
+            "modified": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "hex": {
+          "type": "object",
+          "required": [
+            "title",
+            "url",
+            "revision",
+            "modified"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]+$"
+            },
+            "modified": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "dungeon": {
+          "type": "object",
+          "required": [
+            "title",
+            "url",
+            "revision",
+            "modified"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]+$"
+            },
+            "modified": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "enemies": {
+          "type": "object",
+          "required": [
+            "title",
+            "url",
+            "revision",
+            "modified"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]+$"
+            },
+            "modified": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "threads": {
+          "type": "object",
+          "required": [
+            "title",
+            "url",
+            "revision",
+            "modified"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]+$"
+            },
+            "modified": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "gdd": {
+          "type": "object",
+          "required": [
+            "title",
+            "url",
+            "revision",
+            "modified"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9]+$"
+            },
+            "modified": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:grid"
+              },
+              "status": {
+                "const": "design"
+              },
+              "source": {
+                "const": "gdd"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "localCellFt"
+                ],
+                "properties": {
+                  "localCellFt": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:plan"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "dungeon"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "gridFt",
+                  "detailFt",
+                  "groundFloor",
+                  "measureBends"
+                ],
+                "properties": {
+                  "gridFt": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "detailFt": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "groundFloor": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "measureBends": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:scout"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "enemies"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "level",
+                  "hpMax",
+                  "dc",
+                  "dt",
+                  "speedFt",
+                  "actions",
+                  "spearBonus",
+                  "spearDamage",
+                  "strengthIncluded"
+                ],
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "hpMax": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "dc": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "dt": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "speedFt": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "actions": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "spearBonus": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "spearDamage": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "strengthIncluded": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:command"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "core"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "level",
+                  "charisma",
+                  "leadership",
+                  "actionCost",
+                  "perRound",
+                  "rangeFt",
+                  "receiveRequired",
+                  "chooser",
+                  "strideSpeedDivisor",
+                  "reactionsForStride",
+                  "alternativeNextInitiatingBonus",
+                  "expires"
+                ],
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "charisma": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "leadership": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "actionCost": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "perRound": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "rangeFt": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "receiveRequired": {
+                    "type": "boolean"
+                  },
+                  "chooser": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "strideSpeedDivisor": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "reactionsForStride": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "alternativeNextInitiatingBonus": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "expires": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:turn"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "dungeon"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "minutes",
+                  "checksPerTurn",
+                  "quiet",
+                  "ordinary",
+                  "alert",
+                  "fightingOrSearch",
+                  "requiresExistingReachable"
+                ],
+                "properties": {
+                  "minutes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "checksPerTurn": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "quiet": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "ordinary": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "alert": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "fightingOrSearch": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "requiresExistingReachable": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:security"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "dungeon"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "base",
+                  "occupied",
+                  "excludeTurrets",
+                  "unoccupiedDie",
+                  "protectedSide",
+                  "persist",
+                  "fixedDcFirst"
+                ],
+                "properties": {
+                  "base": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "occupied": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "excludeTurrets": {
+                    "type": "boolean"
+                  },
+                  "unoccupiedDie": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "protectedSide": {
+                    "type": "boolean"
+                  },
+                  "persist": {
+                    "type": "boolean"
+                  },
+                  "fixedDcFirst": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:lock"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "dungeon"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "mechanical",
+                  "protectedTerminal",
+                  "validKeyBypass",
+                  "unlockOpens",
+                  "failureTriggersTrap"
+                ],
+                "properties": {
+                  "mechanical": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "protectedTerminal": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "validKeyBypass": {
+                    "type": "boolean"
+                  },
+                  "unlockOpens": {
+                    "type": "boolean"
+                  },
+                  "failureTriggersTrap": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:pick"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "core"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "lockpickBonus"
+                ],
+                "properties": {
+                  "lockpickBonus": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "source",
+              "paragraphs",
+              "section",
+              "data"
+            ],
+            "properties": {
+              "id": {
+                "const": "ww:opening"
+              },
+              "status": {
+                "const": "verified"
+              },
+              "source": {
+                "const": "dungeon"
+              },
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "die",
+                  "trigger",
+                  "rerollOnReopen",
+                  "capDivisor"
+                ],
+                "properties": {
+                  "die": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "trigger": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "rerollOnReopen": {
+                    "type": "boolean"
+                  },
+                  "capDivisor": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "blocked": {
+      "const": [
+        "settlementSpecificCadence",
+        "explorationActivityMapping",
+        "threeDimensionalGridMapping",
+        "customProficiencyRankMapping",
+        "dtDamageOrder",
+        "pickBreakageItemMapping"
+      ]
+    },
+    "rulings": {
+      "const": {
+        "authority": "Owner, chat 03, 22 December 2026",
+        "precedence": [
+          "specific Wasteland West rules and owner rulings",
+          "PF2e fallback"
+        ],
+        "leadership": {
+          "capacity": "leadershipSkillModifier",
+          "scope": "active party including leader",
+          "exclude": [
+            "stationed",
+            "dispatched",
+            "independent"
+          ]
+        },
+        "reference": "PF2e Remaster fallback with original PF2e raw ability scores",
+        "chapter": "https://2e.aonprd.com/Rules.aspx?ID=2263",
+        "stride": {
+          "url": "https://2e.aonprd.com/Actions.aspx?ID=2305",
+          "actions": 1,
+          "maxDistance": "current land Speed",
+          "diagonalFt": [
+            5,
+            10
+          ],
+          "reset": "end of turn"
+        },
+        "encounter": {
+          "roundSeconds": 6,
+          "baseActions": 3
+        },
+        "check": {
+          "die": 20,
+          "criticalSuccessMargin": 10,
+          "successMargin": 0,
+          "criticalFailureMargin": -10,
+          "naturalMaxShift": 1,
+          "naturalMinShift": -1
+        },
+        "pick": {
+          "url": "https://2e.aonprd.com/Actions.aspx?ID=2412",
+          "actions": 2,
+          "skill": "Lockpick",
+          "successUnlocks": true,
+          "opens": false
+        },
+        "abilities": {
+          "source": "https://2e.aonprd.com/Rules.aspx?ID=77",
+          "authority": "Owner, 03, 2026-12-22 and original Core Rulebook p. 20 Table 1-1",
+          "scores": [
+            "Strength",
+            "Perception",
+            "Endurance",
+            "Charisma",
+            "Intelligence",
+            "Agility",
+            "Luck"
+          ],
+          "store": "raw integer when supplied",
+          "baseModifier": "floor((score - 10) / 2)",
+          "modifierOnlyEffectsChangeScore": false,
+          "inferScoreFromModifier": false,
+          "example": {
+            "charisma": 17,
+            "baseModifier": 3,
+            "leadershipSkillModifier": 4,
+            "capacity": 4
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WWTRPG-002 evidence records v0.3"
+}

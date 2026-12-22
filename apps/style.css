@@ -1,0 +1,255 @@
+:root {
+  color-scheme: dark;
+  --ink: #efe8ce;
+  --dim: #acb5ab;
+  --line: #394948;
+  --paper: #172529;
+  --mint: #96e1c1;
+  --gold: #f6bd6e;
+  --night: #0d171b;
+  font: 15px/1.5 system-ui;
+  background: var(--night);
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 20% 0, #1d3434, transparent 62%);
+  min-height: 100vh;
+}
+main {
+  width: min(1190px, 94%);
+  margin: auto;
+  padding-bottom: 48px;
+}
+header,
+.row,
+nav,
+.brand,
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+.bar {
+  justify-content: space-between;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand,
+h1,
+h2 {
+  font-family: Georgia, serif;
+  margin: 0;
+}
+.brand {
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 20px;
+}
+.brand svg {
+  color: var(--gold);
+}
+nav a,
+button,
+.button {
+  font: 600 14px system-ui;
+  cursor: pointer;
+  background: #213438;
+  color: var(--ink);
+  border: 1px solid #455a58;
+  border-radius: 5px;
+  text-decoration: none;
+  padding: 11px 15px;
+  display: inline-block;
+}
+nav a {
+  background: none;
+  border-color: transparent;
+}
+nav a.on,
+.selected {
+  color: var(--mint);
+  background: #22433f;
+  border-color: #498272;
+}
+button:hover,
+.button:hover,
+nav a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #241f17;
+}
+button.primary:hover {
+  background: #ffda95;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -1px;
+  line-height: 1.12;
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+.hero {
+  padding: 30px 0 22px;
+}
+small,
+.eyebrow,
+.tag,
+dt {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow {
+  margin-bottom: 6px;
+}
+.tag {
+  color: var(--mint);
+}
+p {
+  margin: 8px 0 14px;
+  color: var(--dim);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+}
+.kit {
+  grid-template-columns: 246px minmax(0, 1fr) 290px;
+}
+section,
+aside {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+section + section {
+  margin-top: 15px;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 15px;
+  padding: 10px;
+  background: #0d191b;
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid #415654;
+  border-radius: 4px;
+}
+input[hidden] {
+  display: none;
+}
+label {
+  font-size: 14px;
+  color: var(--dim);
+}
+canvas {
+  width: 100%;
+  display: block;
+  background: #0a1418;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 16px 0;
+}
+hr {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0;
+}
+#records button,
+#issues button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+  padding: 9px 11px;
+}
+#records small {
+  display: block;
+  letter-spacing: 0.6px;
+  font-size: 10px;
+}
+#issues button,
+.error {
+  color: #ffac94;
+}
+.notice {
+  padding: 10px 14px;
+  border-left: 3px solid var(--mint);
+  background: #102120;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.notice.error {
+  border-color: #ffac94;
+}
+code {
+  font: 13px monospace;
+  color: var(--mint);
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+}
+dd {
+  margin: 0;
+  font-weight: 600;
+}
+#log p {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (max-width: 950px) {
+  .kit {
+    grid-template-columns: 206px minmax(0, 1fr);
+  }
+  .kit > div:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .hero,
+  header {
+    gap: 18px;
+  }
+  section,
+  aside {
+    padding: 15px;
+  }
+}

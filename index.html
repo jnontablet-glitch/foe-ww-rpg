@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wasteland West · Rail Depot</title>
+    <link rel="stylesheet" href="/apps/style.css" />
+  </head>
+  <body>
+    <main>
+      <header id="mast"></header>
+      <div class="bar hero">
+        <div>
+          <div class="eyebrow">Western Wasteland &nbsp; / &nbsp; 299 AEW</div>
+          <h1>Rail Depot</h1>
+        </div>
+        <div class="row">
+          <button id="east">East · Brass Key</button><button id="west">West · Flint</button>
+        </div>
+      </div>
+      <div id="notice" class="notice" role="status">Opening campaign…</div>
+      <div class="layout">
+        <div>
+          <section>
+            <div class="bar">
+              <h2>Storehouse approach</h2>
+              <span class="tag">Encounter · 5 ft cells</span>
+            </div>
+            <canvas
+              id="map"
+              width="1056"
+              height="338"
+              aria-label="Seven walkable cells leading east to the storehouse door"
+            ></canvas>
+            <div class="bar">
+              <span id="hint"></span><button id="act" class="primary" disabled>Loading</button>
+            </div>
+          </section>
+          <section>
+            <h2>Field log</h2>
+            <div id="log"></div>
+          </section>
+          <section>
+            <h2>Module check</h2>
+            <p>
+              Open a depot module from the GM Kit. This disposable shipment test stays separate from
+              your campaign.
+            </p>
+            <label class="button" for="module">Import module</label
+            ><input id="module" type="file" hidden />
+            <div id="moduleState" role="status"></div>
+            <div id="trial"></div>
+          </section>
+        </div>
+        <aside>
+          <div class="eyebrow">Active character</div>
+          <h2 id="actor">…</h2>
+          <dl id="stats"></dl>
+          <hr />
+          <div class="row">
+            <button id="save" class="primary">Save</button><button id="reload">Reload</button>
+          </div>
+          <p id="head"></p>
+          <div class="row">
+            <button id="export">Export save</button
+            ><label class="button" for="restore">Restore</label
+            ><input hidden type="file" id="restore" />
+          </div>
+          <p>Restore into an empty matching slot. Reload discards unsaved actions.</p>
+          <hr />
+          <small>Local proof · 006 B</small>
+          <p>
+            One round with a known lock. The scout passes. Opening the door and resolving combat are
+            outside this exercise.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/apps/web/index.ts"></script>
+  </body>
+</html>

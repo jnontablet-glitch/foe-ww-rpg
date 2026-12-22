@@ -1,0 +1,299 @@
+{
+  "format": "0.3",
+  "package": "ww:depot-evidence",
+  "review": "pending",
+  "sources": {
+    "core": {
+      "title": "Fallout Equestia: Wasteland West - Player Core",
+      "url": "https://docs.google.com/document/d/1cfqF-pIkoBstdYRN0LAep_anQeYsQMeniOwyCWRvrm4/edit?usp=drivesdk",
+      "revision": "63694",
+      "modified": "2026-12-21T18:46:39.689Z"
+    },
+    "town": {
+      "title": "Fallout Equestria: Wasteland West - Factions and Settlement Generation",
+      "url": "https://docs.google.com/document/d/1n95wvRc0QQ0ePSAjszW4ZlDYdI_XjP5ZiIsU0vrIEPE/edit?usp=drivesdk",
+      "revision": "18",
+      "modified": "2026-12-21T18:46:38.955Z"
+    },
+    "hex": {
+      "title": "Fallout Equestria: Wasteland West - Hexcrawling",
+      "url": "https://docs.google.com/document/d/11sqO2rHuRraezhAb4WqBfitRSq_UtclwgXMERiOG6eg/edit?usp=drivesdk",
+      "revision": "14",
+      "modified": "2026-12-21T16:38:37.681Z"
+    },
+    "dungeon": {
+      "title": "FoE Wasteland West \u2014 Dungeon Generator (Map v1.16 + Population v0.4) \u2014 Playtest Draft",
+      "url": "https://docs.google.com/document/d/15jRAo0h6KDcg7uQi67yTG6io4hBBewWSzblyzUgoGIs/edit?usp=drivesdk",
+      "revision": "28",
+      "modified": "2026-12-21T16:35:16.001Z"
+    },
+    "enemies": {
+      "title": "Fallout Equestria: Wasteland West - Enemies",
+      "url": "https://docs.google.com/document/d/1dJmJCLyMKuh-mu5dmz3dpGwD6C2wrUGjchcT_j8e7bE/edit?usp=drivesdk",
+      "revision": "1523",
+      "modified": "2026-12-21T15:20:39.657Z"
+    },
+    "threads": {
+      "title": "FoE: Wasteland West Encounter Threads and Quests",
+      "url": "https://docs.google.com/document/d/1UnVWOviQm0CJxFOe6a5hAM0ILpKQPKk5llOIGQ-lwjE/edit?usp=drivesdk",
+      "revision": "14932",
+      "modified": "2026-12-14T02:55:39.997Z"
+    },
+    "gdd": {
+      "title": "FoE Wasteland West Text RPG \u2014 Game Design Document",
+      "url": "https://docs.google.com/document/d/1Hx7PtbkdvAqnRkpn6L-eLSioL5UMxmoawKEUMvh9_iw/edit?usp=drivesdk",
+      "revision": "3",
+      "modified": "2026-12-22T18:45:40.915Z"
+    }
+  },
+  "rules": [
+    {
+      "id": "ww:grid",
+      "status": "design",
+      "source": "gdd",
+      "paragraphs": [
+        29,
+        31
+      ],
+      "section": "Time and spatial scales",
+      "data": {
+        "localCellFt": 5
+      }
+    },
+    {
+      "id": "ww:plan",
+      "status": "verified",
+      "source": "dungeon",
+      "paragraphs": [
+        12,
+        12
+      ],
+      "section": "Drawing scale",
+      "data": {
+        "gridFt": 10,
+        "detailFt": 5,
+        "groundFloor": 0,
+        "measureBends": true
+      }
+    },
+    {
+      "id": "ww:scout",
+      "status": "verified",
+      "source": "enemies",
+      "paragraphs": [
+        9,
+        28
+      ],
+      "section": "Tribals / Wailers / Wailer Scout",
+      "data": {
+        "level": 1,
+        "hpMax": 12,
+        "dc": 14,
+        "dt": 3,
+        "speedFt": 30,
+        "actions": 3,
+        "spearBonus": 6,
+        "spearDamage": "1d8+3 P",
+        "strengthIncluded": true
+      }
+    },
+    {
+      "id": "ww:command",
+      "status": "verified",
+      "source": "core",
+      "paragraphs": [
+        911,
+        915
+      ],
+      "section": "Field Commander / Field Command",
+      "data": {
+        "level": 10,
+        "charisma": 16,
+        "leadership": "Skilled",
+        "actionCost": 1,
+        "perRound": 1,
+        "rangeFt": 60,
+        "receiveRequired": true,
+        "chooser": "ally",
+        "strideSpeedDivisor": 2,
+        "reactionsForStride": 1,
+        "alternativeNextInitiatingBonus": 2,
+        "expires": "start of commander next turn"
+      }
+    },
+    {
+      "id": "ww:turn",
+      "status": "verified",
+      "source": "dungeon",
+      "paragraphs": [
+        671,
+        683
+      ],
+      "section": "Step 25 / DP-6",
+      "data": {
+        "minutes": 10,
+        "checksPerTurn": 1,
+        "quiet": [
+          12,
+          1
+        ],
+        "ordinary": [
+          6,
+          1
+        ],
+        "alert": [
+          6,
+          2
+        ],
+        "fightingOrSearch": [
+          6,
+          3
+        ],
+        "requiresExistingReachable": true
+      }
+    },
+    {
+      "id": "ww:security",
+      "status": "verified",
+      "source": "dungeon",
+      "paragraphs": [
+        663,
+        670
+      ],
+      "section": "Step 24A / DP-5A",
+      "data": {
+        "base": 15,
+        "occupied": "maxActualControllingEnemyLevel",
+        "excludeTurrets": true,
+        "unoccupiedDie": 10,
+        "protectedSide": true,
+        "persist": true,
+        "fixedDcFirst": true
+      }
+    },
+    {
+      "id": "ww:lock",
+      "status": "verified",
+      "source": "dungeon",
+      "paragraphs": [
+        758,
+        768
+      ],
+      "section": "SEC-2 and SEC-3",
+      "data": {
+        "mechanical": "Lockpick",
+        "protectedTerminal": "Hacking",
+        "validKeyBypass": true,
+        "unlockOpens": false,
+        "failureTriggersTrap": false
+      }
+    },
+    {
+      "id": "ww:pick",
+      "status": "verified",
+      "source": "core",
+      "paragraphs": [
+        1286,
+        1291
+      ],
+      "section": "Lockpicks / Lockpick",
+      "data": {
+        "lockpickBonus": 5
+      }
+    },
+    {
+      "id": "ww:opening",
+      "status": "verified",
+      "source": "dungeon",
+      "paragraphs": [
+        861,
+        862
+      ],
+      "section": "Room generation / first opening",
+      "data": {
+        "die": 6,
+        "trigger": 6,
+        "rerollOnReopen": false,
+        "capDivisor": 2
+      }
+    }
+  ],
+  "blocked": [
+    "settlementSpecificCadence",
+    "explorationActivityMapping",
+    "threeDimensionalGridMapping",
+    "customProficiencyRankMapping",
+    "dtDamageOrder",
+    "pickBreakageItemMapping"
+  ],
+  "rulings": {
+    "authority": "Owner, chat 03, 22 December 2026",
+    "precedence": [
+      "specific Wasteland West rules and owner rulings",
+      "PF2e fallback"
+    ],
+    "leadership": {
+      "capacity": "leadershipSkillModifier",
+      "scope": "active party including leader",
+      "exclude": [
+        "stationed",
+        "dispatched",
+        "independent"
+      ]
+    },
+    "reference": "PF2e Remaster fallback with original PF2e raw ability scores",
+    "chapter": "https://2e.aonprd.com/Rules.aspx?ID=2263",
+    "stride": {
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=2305",
+      "actions": 1,
+      "maxDistance": "current land Speed",
+      "diagonalFt": [
+        5,
+        10
+      ],
+      "reset": "end of turn"
+    },
+    "encounter": {
+      "roundSeconds": 6,
+      "baseActions": 3
+    },
+    "check": {
+      "die": 20,
+      "criticalSuccessMargin": 10,
+      "successMargin": 0,
+      "criticalFailureMargin": -10,
+      "naturalMaxShift": 1,
+      "naturalMinShift": -1
+    },
+    "pick": {
+      "url": "https://2e.aonprd.com/Actions.aspx?ID=2412",
+      "actions": 2,
+      "skill": "Lockpick",
+      "successUnlocks": true,
+      "opens": false
+    },
+    "abilities": {
+      "source": "https://2e.aonprd.com/Rules.aspx?ID=77",
+      "authority": "Owner, 03, 2026-12-22 and original Core Rulebook p. 20 Table 1-1",
+      "scores": [
+        "Strength",
+        "Perception",
+        "Endurance",
+        "Charisma",
+        "Intelligence",
+        "Agility",
+        "Luck"
+      ],
+      "store": "raw integer when supplied",
+      "baseModifier": "floor((score - 10) / 2)",
+      "modifierOnlyEffectsChangeScore": false,
+      "inferScoreFromModifier": false,
+      "example": {
+        "charisma": 17,
+        "baseModifier": 3,
+        "leadershipSkillModifier": 4,
+        "capacity": 4
+      }
+    }
+  }
+}

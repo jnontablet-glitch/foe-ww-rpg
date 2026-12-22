@@ -92,5 +92,3 @@ export type State = {
   claims: string[]
 }
 export type Snapshot = { format: 'preview-1'; module: Module; state: State }
-// No rule adapter is installed until Phase A is accepted.
-export type RulesPort = { status: 'phase-b-pending'; movement: null; check: null }

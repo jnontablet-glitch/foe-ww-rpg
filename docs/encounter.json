@@ -1,0 +1,218 @@
+{
+  "before": {
+    "campaign": "east",
+    "revision": 1,
+    "actor": "instance/east/people:brass",
+    "name": "Brass Key",
+    "position": {
+      "x": 6,
+      "y": 0,
+      "z": 0
+    },
+    "actions": 2,
+    "clock": 0,
+    "round": 1,
+    "door": {
+      "id": "depot:store-door",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "dc": 16,
+      "locked": true,
+      "open": false,
+      "openingRolls": 0,
+      "failedAttempts": 0
+    },
+    "cells": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    ],
+    "landings": [
+      {
+        "key": "lower",
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      {
+        "key": "upper",
+        "x": 0,
+        "y": 2,
+        "z": 12
+      }
+    ],
+    "connector": {
+      "from": "lower",
+      "to": "upper",
+      "cost": null
+    },
+    "contacts": [],
+    "log": [
+      {
+        "action": "stride",
+        "cost": 1,
+        "remaining": 2
+      }
+    ],
+    "targets": [
+      "depot:store-door"
+    ]
+  },
+  "intent": {
+    "command": "act-1",
+    "expectedRevision": 1,
+    "campaign": "east",
+    "actor": "instance/east/people:brass",
+    "action": "pick",
+    "target": "depot:store-door",
+    "path": []
+  },
+  "result": {
+    "accepted": true,
+    "revision": 2
+  },
+  "after": {
+    "campaign": "east",
+    "revision": 2,
+    "actor": "instance/east/people:brass",
+    "name": "Brass Key",
+    "position": {
+      "x": 6,
+      "y": 0,
+      "z": 0
+    },
+    "actions": 0,
+    "clock": 0,
+    "round": 1,
+    "door": {
+      "id": "depot:store-door",
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "dc": 16,
+      "locked": false,
+      "open": false,
+      "openingRolls": 0,
+      "failedAttempts": 0
+    },
+    "cells": [
+      {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    ],
+    "landings": [
+      {
+        "key": "lower",
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      {
+        "key": "upper",
+        "x": 0,
+        "y": 2,
+        "z": 12
+      }
+    ],
+    "connector": {
+      "from": "lower",
+      "to": "upper",
+      "cost": null
+    },
+    "contacts": [],
+    "log": [
+      {
+        "action": "stride",
+        "cost": 1,
+        "remaining": 2
+      },
+      {
+        "action": "pick",
+        "cost": 2,
+        "check": {
+          "face": 12,
+          "base": 4,
+          "tool": 5,
+          "total": 21,
+          "dc": 16,
+          "degree": "success",
+          "mode": "seeded"
+        },
+        "remaining": 0
+      }
+    ],
+    "targets": [
+      "round"
+    ]
+  },
+  "stale": {
+    "accepted": false,
+    "reason": "stale",
+    "revision": 2
+  }
+}
