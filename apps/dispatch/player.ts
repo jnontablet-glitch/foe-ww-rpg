@@ -104,10 +104,17 @@ function pick(k:Kind,x:number,keyboard=false){
   if(keyboard)anchor?.focus({preventScroll:true})
 }
 function dismiss(focus=false){
-  const old=anchor
+  // The map can repaint between opening and dismissal. Resolve the live target.
+  const target=kind, x=selected
   clearTarget()
-  if(view)paint(view)
-  if(focus)old?.focus({preventScroll:true})
+  if(!view)return
+  paint(view)
+  if(focus){
+    const current=target==='floor'?cells[x]:target==='self'?cells[view.x]:
+      el('features').querySelector<HTMLButtonElement>('#'+target)
+    const button=current?.isConnected && !current.disabled?current:cells[view.x]
+    button?.focus({preventScroll:true})
+  }
 }
 function glyph(b:HTMLButtonElement,k:Kind,x:number,sign:string,name:string,caption=''){
   b.replaceChildren(sign)
@@ -154,10 +161,14 @@ function place(){
   menu.style.width=Math.min(286,Math.max(200,room))+'px'
   const mw=menu.offsetWidth,mh=menu.offsetHeight
   const side=mx<w/2?mx+gap:mx-gap-mw
-  // Keep the selected lane visible. At a boundary, use space over the lane.
-  const above=kind==='floor'||kind==='door'
-  const y=above && my-gap>mh?my-gap-mh:above && h-my-gap>mh?my+gap:my-mh/2
-  const x=above && my-gap>mh?mx-mw/2:side
+  // A crossing is narrower than it is tall. Reserve its caption and focus ring.
+  const lane=kind==='floor'||kind==='door'
+  const caption=anchor.querySelector('.caption')?.getBoundingClientRect()
+  const above=Math.min(box.top,caption?.top??box.top)-field.top-12-mh
+  const below=box.bottom-field.top+12
+  const vertical=lane ? (above>=4?above:below+mh<=h-7?below:null) : null
+  const y=vertical??my-mh/2
+  const x=vertical===null?side:mx-mw/2
   menu.style.left=Math.max(5,Math.min(w-mw-6,x))+'px'
   menu.style.top=Math.max(4,Math.min(h-mh-7,y))+'px'
 }
@@ -182,13 +193,18 @@ function paint(v:View){
     glyph(b,here?'self':'floor',i,mark,here?title(v,'self',i):!known?'Unknown':
       title(v,'floor',i)+(available?' · Walk':' · No move'),here?'YOU':available && (i===0||i===6||i===12)?'X'+i:'')
   })
-  el('features').replaceChildren()
+  const features=el('features')
+  // Keep an observed feature in the tab order across inspect and selection paints.
+  for(const node of features.querySelectorAll('button')){
+    if(!(node.id==='clerk'&&v.contact || node.id==='door'&&v.door ||
+         node.id==='shelf'&&v.objects.length))node.remove()
+  }
   function add(k:Kind,sign:string,label:string){
-    const b=document.createElement('button')
+    const b=features.querySelector<HTMLButtonElement>('#'+k)??document.createElement('button')
     b.id=k
     b.className=v.x===0?'west':v.x===12?'east':''
     glyph(b,k,v.x,sign,title(v,k,v.x),label)
-    el('features').append(b)
+    if(!b.isConnected)features.append(b)
   }
   if(v.contact)add('clerk','C',v.contact.name)
   if(v.door)add('door',v.door.open?'/':'+',v.door.open?'OPEN':'DOOR')
