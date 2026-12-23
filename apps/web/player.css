@@ -1,0 +1,52 @@
+:root { --night:#09151b; --paper:#10232a; --line:#30474b; --mint:#89f3cb; --gold:#ffca74; --ink:#f4efdd; --dim:#b7c9c8; font:15px/1.45 'Liberation Mono',monospace }
+body {background:linear-gradient(145deg,#122b31,transparent 48%),var(--night)}
+header {padding:12px 0}
+h1,h2,.brand {font-family:inherit}
+h1 {font-size:38px}
+h2 {font-size:20px;margin:0}
+.hero {padding:18px 0}
+button,.button,nav a {font-family:inherit;padding:10px 13px;border-radius:3px}
+button[aria-pressed=true],.selected {background:#1a433e;color:var(--mint);border-color:var(--mint)}
+section,aside {border-radius:4px;padding:18px 20px}
+aside {align-self:start}
+[hidden] {display:none}
+#notice {padding:7px 12px;margin-bottom:14px}
+#phase,#round,.legend,kbd {font-size:13px;color:var(--mint)}
+#phase {text-transform:uppercase;letter-spacing:1.6px}
+#phase:before {content:'◆  '}
+.combat #phase {color:#ff997f}
+.combat {border-color:#ff997f}
+.tools {margin:13px 0 10px}
+.tools small {color:var(--dim)}
+#layers {gap:5px}
+#layers button {padding:6px 12px}
+canvas {cursor:crosshair;margin:0;border:none;border-radius:0;background:repeating-linear-gradient(0deg,#09161b,#09161b 2px,#0b1a20 3px)}
+.legend {display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 15px;color:var(--dim)}
+.legend span:first-child,#actor {color:var(--mint)}
+.legend span:nth-child(3),.legend span:nth-child(4) {color:var(--gold)}
+.inspect {border-top:1px solid var(--line);padding-top:10px}
+#coords {white-space:pre}
+#selection {font-size:18px;margin:2px 0}
+.action {margin-top:8px;justify-content:flex-end}
+#hint {flex:1;color:var(--dim);font-size:14px}
+kbd {border:1px solid var(--line);padding:3px 6px}
+#act {min-width:150px}
+#actor {font-size:26px}
+#round {color:var(--dim);margin:2px 0 14px}
+#mode {width:100%}
+dl {border-block:1px solid var(--line);padding:15px 0;gap:9px;align-items:center}
+dl+hr {display:none}
+dd {font-size:17px}
+#head {color:var(--mint)}
+#log p {margin:0;font-size:14px}
+#log p:before {content:'> ';color:var(--mint)}
+aside p, section p {font-size:14px}
+@media(max-width:1000px){.layout {grid-template-columns:1fr} aside{grid-row:2}}
+@media(min-width:1001px) and (max-height:820px) {
+  header,.hero {padding:7px 0}
+  h1 {font-size:30px}
+  #notice {margin-bottom:8px}
+  .tools {margin:6px 0}
+  .legend {margin:7px 0}
+  section,aside {padding:12px 16px}
+}
