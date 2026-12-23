@@ -1,0 +1,93 @@
+{
+  "generator": "siltbell-v1",
+  "base": "1b30c38134d9c36c81683b26ded018feb0381841",
+  "selector": "seed % 3",
+  "normalization": "UTF-8 JSON.stringify(publish(draft))",
+  "variants": [
+    {
+      "seed": 42,
+      "tag": "siltbell-0.1.0",
+      "guard": "gauge",
+      "stairs": [
+        {
+          "lower": "intake",
+          "upper": "gauge"
+        },
+        {
+          "lower": "sump",
+          "upper": "winch"
+        },
+        {
+          "lower": "sump",
+          "upper": "gauge"
+        }
+      ],
+      "reachable": [
+        "gauge",
+        "intake",
+        "sump",
+        "winch"
+      ],
+      "links": 8,
+      "sha256": "7f9f1953c9888c52078265d7b992a990e86d91743fd7145473d96fe3e363155a"
+    },
+    {
+      "seed": 43,
+      "tag": "siltbell-0.1.1",
+      "guard": "sump",
+      "stairs": [
+        {
+          "lower": "intake",
+          "upper": "winch"
+        },
+        {
+          "lower": "sump",
+          "upper": "winch"
+        },
+        {
+          "lower": "sump",
+          "upper": "gauge"
+        }
+      ],
+      "reachable": [
+        "gauge",
+        "intake",
+        "sump",
+        "winch"
+      ],
+      "links": 8,
+      "sha256": "49812ee317467b3d42c08bbc0315ad0076406d2e8313cfd1cf5cf70e2d68c50a"
+    },
+    {
+      "seed": 44,
+      "tag": "siltbell-0.1.2",
+      "guard": "winch",
+      "stairs": [
+        {
+          "lower": "intake",
+          "upper": "gauge"
+        },
+        {
+          "lower": "sump",
+          "upper": "winch"
+        },
+        {
+          "lower": "sump",
+          "upper": "gauge"
+        },
+        {
+          "lower": "intake",
+          "upper": "winch"
+        }
+      ],
+      "reachable": [
+        "gauge",
+        "intake",
+        "sump",
+        "winch"
+      ],
+      "links": 8,
+      "sha256": "685687e86e8049f187704b701e46194bc5c58b120a51c2b3f7205a1d6030d27b"
+    }
+  ]
+}
