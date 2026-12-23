@@ -3,7 +3,38 @@ import { trial } from '../trial.ts'
 import { Catalog } from '../../packages/content/index.ts'
 import { Preview } from '../../packages/core/index.ts'
 import type { PlayerView } from '../../packages/runtime/index.ts'
+import { depot } from './depot.ts'
+import './player.css'
 masthead()
+const section = el('map').closest('section')!
+section.querySelector('.tag')!.outerHTML = '<span id="phase"></span>'
+el('map').insertAdjacentHTML('beforebegin', `
+  <div class="bar tools">
+    <div class="row"><small>Layer</small><div id="layers" class="row"></div></div>
+    <small>5 ft / cell &nbsp; · &nbsp; East →</small>
+  </div>`)
+el('map').insertAdjacentHTML('afterend', `
+  <div class="legend"><span>@ You</span><span>· Corridor</span><span># Locked</span><span>= Unlocked</span><span>% Landing</span><span>+ No data</span></div>
+  <div class="bar inspect"><div aria-live="polite"><small id="coords"></small><h2 id="selection"></h2></div>
+  <button id="focus">Select target</button></div>`)
+el('act').insertAdjacentHTML('beforebegin','<kbd>Enter</kbd>')
+el('act').parentElement!.classList.add('action')
+el('log').setAttribute('role','log')
+el('actor').insertAdjacentHTML('afterend','<div id="round"></div><button id="mode" aria-pressed="false">Combat preview</button>')
+document.querySelector('aside small')!.parentElement!.lastElementChild!.textContent =
+  'Combat preview changes the display only. Select tiles with the mouse or focus the map and use arrow keys.'
+document.querySelector('aside small')!.textContent = 'Depot trial / 004'
+for (const label of document.querySelectorAll('label.button')) {
+  label.setAttribute('role','button')
+  label.setAttribute('tabindex','0')
+  label.addEventListener('keydown', e => {
+    if (e instanceof KeyboardEvent && ['Enter',' '].includes(e.key)) {
+      e.preventDefault()
+      ;(label as HTMLElement).click()
+    }
+  })
+}
+
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
 const catalog = new Catalog()
 let slot = 'east',
@@ -50,44 +81,20 @@ pickFile(
   },
   (msg) => (el('moduleState').textContent = 'Import rejected · ' + msg),
 )
-function map(v: PlayerView) {
-  const ctx = (el('map') as HTMLCanvasElement).getContext('2d')!
-  ctx.clearRect(0, 0, 1056, 338)
-  ctx.font = '18px monospace'
-  ctx.textAlign = 'center'
-  for (let x = 0; x < 8; x++) {
-    const left = 40 + x * 122
-    for (const top of [50, 213]) {
-      ctx.fillStyle = '#19292e'
-      ctx.fillRect(left, top, 120, 70)
-      ctx.fillStyle = '#344649'
-      ctx.fillText('░░░░░░', left + 60, top + 41)
-    }
-    ctx.fillStyle = x === v.position.x ? '#205044' : '#27393b'
-    ctx.fillRect(left, 122, 120, 89)
-    ctx.fillStyle = x === 7 ? '#f6bd6e' : x === v.position.x ? '#a5f4cf' : '#869995'
-    ctx.font = 'bold 42px monospace'
-    ctx.fillText(
-      x === v.position.x ? '@' : x === 7 ? (v.door.locked ? '▣' : '□') : '·',
-      left + 60,
-      179,
-    )
-    ctx.font = '18px monospace'
-    ctx.fillText(x === 7 ? 'DOOR' : x * 5 + ' ft', left + 60, 313)
-  }
-  ctx.fillStyle = '#96e1c1'
-  ctx.fillText('YOU', 100 + v.position.x * 122, 34)
-  ctx.fillStyle = '#f6bd6e'
-  ctx.fillText(v.door.locked ? 'LOCKED' : 'UNLOCKED', 954, 34)
-  el('map').setAttribute(
-    'aria-label',
-    v.name +
-      ' at ' +
-      v.position.x * 5 +
-      ' feet, door closed and ' +
-      (v.door.locked ? 'locked' : 'unlocked'),
-  )
+function phase(preview: boolean) {
+  el('mode').setAttribute('aria-pressed',String(preview))
+  el('mode').textContent = preview ? 'Exit combat preview' : 'Combat preview'
+  el('phase').textContent = preview ? 'Combat · display only' : v.targets.length ? 'Encounter' : 'Round complete'
+  section.classList.toggle('combat',preview)
 }
+el('mode').onclick = () => { if (v) phase(el('mode').getAttribute('aria-pressed') !== 'true') }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey &&
+    (e.target === document.body || e.target === el('map'))) {
+    e.preventDefault()
+    act.click()
+  }
+})
 worker.onerror = (e) => {
   busy = false
   status(e.message, true)
@@ -95,39 +102,32 @@ worker.onerror = (e) => {
 worker.onmessage = ({ data }) => {
   busy = false
   if (data.error) {
-    status('Not saved · ' + data.error, true)
+    if (v) slot = v.campaign
+    status('Not saved · ' + data.error + (data.error === 'Refresh required' ? ' · Reload the current save.' : ''), true)
     return
   }
   if (data.download) {
     download(slot + '.json', data.download)
     return
   }
+  const changed = v?.campaign !== data.view.campaign
+  const reset = changed || v?.revision !== data.view.revision
   v = data.view
+  phase(!changed && el('mode').getAttribute('aria-pressed') === 'true')
+  el('round').textContent = (v.targets.length ? 'Round ' + v.round : 'Round complete') + ' · Revision ' + v.revision
   for (const id of ['east', 'west']) el(id).classList.toggle('selected', id === slot)
   el('actor').textContent = v.name
+  const check = v.log.at(-1)?.check
   const saved = data.head === v.revision
   el('head').textContent = 'Revision ' + v.revision + ' · ' + (saved ? 'Saved' : 'Unsaved')
   status(
     saved
       ? 'Saved · ' + v.name + ' · revision ' + v.revision
-      : 'Unsaved · ' + v.name + ' · revision ' + v.revision,
+      : 'Unsaved · ' + v.name + ' · revision ' + v.revision + (check ? ' · Lockpick ' + check.total + ' vs DC ' + check.dc + ' · ' + check.degree : ''),
   )
   el('stats').innerHTML =
     `<dt>Actions left</dt><dd>${v.actions}</dd><dt>Distance</dt><dd>${v.position.x * 5} ft</dd><dt>Elapsed</dt><dd>${v.clock} s</dd><dt>Lock DC</dt><dd>${v.door.dc}</dd>`
-  map(v)
-  const target = v.targets[0]
-  const [label, op, hint] =
-    target === 'corridor'
-      ? ['Stride 30 ft', 'stride', 'Approach the door · 1 action']
-      : target === v.door.id
-        ? ['Pick lock', 'pick', 'Lockpick +4 · Tool +5 · 2 actions']
-        : target
-          ? ['Finish round', 'finish', 'The door remains closed.']
-          : ['Round complete', '', 'Encounter proof complete.']
-  act.disabled = !op
-  act.textContent = label!
-  act.onclick = () => send(op!)
-  el('hint').textContent = hint!
+  depot(v, reset, act, send)
   el('log').innerHTML =
     v.log
       .map(
