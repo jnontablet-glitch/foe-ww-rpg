@@ -156,7 +156,7 @@ function place(){
   const side=mx<w/2?mx+gap:mx-gap-mw
   // Keep the selected lane visible. At a boundary, use space over the lane.
   const above=kind==='floor'||kind==='door'
-  const y=above && my-gap>mh?my-gap-mh:my-mh/2
+  const y=above && my-gap>mh?my-gap-mh:above && h-my-gap>mh?my+gap:my-mh/2
   const x=above && my-gap>mh?mx-mw/2:side
   menu.style.left=Math.max(5,Math.min(w-mw-6,x))+'px'
   menu.style.top=Math.max(4,Math.min(h-mh-7,y))+'px'
@@ -202,7 +202,10 @@ function paint(v:View){
     v.actions.some(x=>x.verb==='open')?'Select + to open the cleared door.':
     v.actions.some(x=>x.verb==='take')?'Select % to compare the two pouches.':
     v.inventory.length?'Choose a floor dot west toward the counter at X0.':'Choose a floor dot east to walk toward the annex.'
-  put('hint',uncertain?'Reply missing. Retry the same command or inspect.':clue)
+  const help=a?.verb==='walk'?'Preview · '+path.length*5+' ft on the marked route. Confirm Walk to move.':
+    a?.verb==='open'?'Open the door to reach the sorting annex.':
+    a?.verb==='take'?'Selected the dispatch pouch with the red wax seal.':clue
+  put('hint',uncertain?'Reply missing. Retry the same command or inspect.':help)
   if(menu.hidden){el('scene').replaceChildren();place();return}
   put('target',current)
   el('scene').replaceChildren()
@@ -211,7 +214,7 @@ function paint(v:View){
     el('objective').closest('details')!.open=true
   })
   if(kind==='shelf')v.objects.forEach((o,i)=>{
-    const b=option('scene','! '+(i+1)+'  '+o.mark,()=>{
+    const b=option('scene',(observed===o.handle?'[x] ':'[ ] ')+(i+1)+'  ! '+o.mark,()=>{
       observed=o.handle
       paint(v)
       el('scene').querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({preventScroll:true})
@@ -436,8 +439,8 @@ document.addEventListener('keydown',e=>{
     if(walk(view,x)||x===view.x)pick(x===view.x?'self':'floor',x,true)
     return
   }
-  if(k==='ENTER'&&kind==='floor'&&!menu.hidden&&
-    (el('map').contains(e.target as Node)||e.target===document.body)){
+  if(k==='ENTER'&&!menu.hidden&&choice(view)&&
+    (e.target===anchor||e.target===document.body)){
     e.preventDefault()
     btn('act').click()
     return
