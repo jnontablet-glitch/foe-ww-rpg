@@ -25,7 +25,7 @@ kbd{font:12px monospace;opacity:.85;padding-left:4px}
 #notice.error,#filemsg:not(:empty){border-color:#ff947e;color:#ffb4a1}
 section,dialog,.metrics{border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:20px}
 .metrics,.layout,#setup{display:grid;gap:16px;margin-top:16px}
-.metrics{grid-template-columns:repeat(6,1fr);padding:14px 20px}
+.metrics{grid-template-columns:1fr .72fr 1fr 1.35fr 1fr .86fr;padding:14px 20px}
 .metrics div+div{border-left:1px solid var(--line);padding-left:20px}
 strong{display:block;font-size:18px}
 #leader,b,#contract,#scene strong{color:var(--mint)}
@@ -38,7 +38,7 @@ strong{display:block;font-size:18px}
 #map button:nth-child(8){box-shadow:-3px 0 #ac8652}
 #map .reach{background:#214840;color:var(--mint)}
 #map .here{background:var(--mint);color:#102725}
-#map button[aria-pressed=true],#map button:hover{outline:2px solid var(--gold);outline-offset:-2px}
+#map button[aria-pressed=true],#map button:enabled:hover{outline:2px solid var(--gold);outline-offset:-2px}
 #map button:focus-visible{outline:2px solid white;outline-offset:1px}
 #map i{display:block;font:bold 27px/1.4 monospace}
 .legend,footer,#head,#distance,#hint,p,#current{color:var(--dim);font-size:14px}
