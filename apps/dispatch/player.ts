@@ -1,7 +1,7 @@
 import { command } from '../../packages/local/engine.ts'
 import { request, response, id, type Action, type Intent, type View, type Request, type Response } from '../../packages/local/contracts.ts'
-import standard from '../../tests/b1/fixtures/standard.json?raw'
-import exact from '../../tests/b1/fixtures/exact.json?raw'
+import standard from '../../content/modules/last-dispatch/standard.json?raw'
+import exact from '../../content/modules/last-dispatch/exact.json?raw'
 import { download } from '../shared.ts'
 
 const el = (key:string) => document.getElementById(key)!
@@ -171,7 +171,10 @@ async function run(body:Request['body']) {
         r.status==='storage'?'Storage unavailable. Retry or export live progress.':
         op==='load' && body.previous?'Previous save unavailable or invalid. Current session unchanged.':
         'Request rejected. Check the campaign ID or file.'
-      message(problem,true)
+      const guidance = r.status==='invalid' && (op==='load'||op==='import')
+        ? ' Check the save version. For B1 test saves use the original B1 reader or start a new campaign.'
+        : ''
+      message(problem+guidance,true)
       return
     }
     if (op==='export' && r.data) {

@@ -5,7 +5,7 @@ import {preview} from 'vite'
 import assert from 'node:assert/strict'
 import {mkdirSync,cpSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {restore,project} from '../../packages/local/engine.ts'
-import pins from '../b1/catalog.json' with {type:'json'}
+import pins from '../../content/modules/last-dispatch/catalog.json' with {type:'json'}
 import oracle from '../b1/oracle.json' with {type:'json'}
 const out=process.argv[2] || 'dist/check-ui'
 mkdirSync(out,{recursive:true})
