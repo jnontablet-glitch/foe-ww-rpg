@@ -68,8 +68,13 @@ export async function persist(input: unknown, expected: string | null, fromPrevi
     if (!old || expected !== old.generation)
       throw new Conflict();
     const previous = save.parse(fromPrevious ? old.previous : old.current);
-    if (!fromPrevious && canonical(previous) === canonical(current))
+    if (canonical(previous) === canonical(current)) {
+      // Immediate recovery consumes the only valid snapshot. Never rotate
+      // the discarded head back in or present the recovered save twice.
+      if (fromPrevious)
+        return { generation, current, previous: null };
       return { ...old, generation };
+    }
     return { generation, current, previous };
   });
   return generation;

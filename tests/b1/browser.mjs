@@ -11,6 +11,29 @@ import catalog from './catalog.json' with { type: 'json' };
 const out = process.argv[2] || 'dist/observed-b1';
 mkdirSync(out, { recursive: true });
 const bytes = name => readFileSync('tests/b1/fixtures/' + name + '.json', 'utf8');
+async function abortNextWrite(p) {
+  // External test interception, disposable worker only. Restore the method immediately.
+  await p.workers()[0].evaluate(() => {
+    const proto = IDBObjectStore.prototype, put = proto.put;
+    proto.put = function (...args) {
+      proto.put = put;
+      const request = put.apply(this, args);
+      this.transaction.abort();
+      return request;
+    };
+  });
+}
+async function damageCurrent(p, campaign) {
+  await p.evaluate(async (key) => {
+    const q = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const db = await q(indexedDB.open('west-local-1'));
+    const tx = db.transaction('campaigns', 'readwrite'), store = tx.objectStore('campaigns');
+    const row = await q(store.get(key));
+    row.current.snapshot.paidCaps++;
+    await q(store.put(row, key));
+    db.close();
+  }, campaign);
+}
 const server = createServer((req, res) => {
   const path = req.url === '/' ? '/index.html' : req.url;
   if (!/^\/(?:assets\/[\w.-]+|(?:index|editor|b1)\.html)$/.test(path)) {
@@ -140,16 +163,7 @@ try {
       trace.push(res.result.view);
       assert.deepEqual(await exported(), snapshot(session));
       if (i === 7 || i === 8) {
-        // External test interception, disposable worker only. Restore the method immediately.
-        await p.workers()[0].evaluate(() => {
-          const proto = IDBObjectStore.prototype, put = proto.put;
-          proto.put = function (...args) {
-            proto.put = put;
-            const request = put.apply(this, args);
-            this.transaction.abort();
-            return request;
-          };
-        });
+        await abortNextWrite(p);
         await send(p, req('save'), 'storage');
         assert.deepEqual(await dump(p), before);
         assert.deepEqual(await exported(), snapshot(session));
@@ -187,34 +201,58 @@ try {
     }
     await negatives(8)
     const row = (await dump(p)).campaigns[campaign];
-    if (!first)
-      first = [campaign, row];
-    else
-      assert.deepEqual((await dump(p)).campaigns[first[0]], first[1]);
+    // R9 and R8 are authentic, independently verified snapshots. Repeat both recovery paths.
+    const delivery = row.current.commands.at(-1);
+    const readRow = async () => (await dump(p)).campaigns[campaign];
+    const prior = req('load', { previous: true });
+    for (const actFirst of [false, true]) {
+      await send(p, req('save'));
+      assert.deepEqual((await readRow()).previous, row.previous);
+      await damageCurrent(p, campaign);
+      const damaged = await readRow();
+      await p.reload();
+      await send(p, req('load'), 'invalid');
+      const recovered = await send(p, prior);
+      assert.equal(recovered.head, 8);
+      assert.deepEqual(recovered.view, trace[8]);
+      assert.deepEqual((await send(other, prior)).view, recovered.view);
+      if (actFirst) await send(p, { op: 'act', intent: delivery });
+      await abortNextWrite(p);
+      await send(p, req('save'), 'storage');
+      assert.deepEqual(await readRow(), damaged);
+      assert.deepEqual(await exported(), actFirst ? row.current : row.previous);
+      await send(p, req('save'));
+      const promoted = await readRow();
+      assert.notEqual(promoted.generation, damaged.generation);
+      assert.deepEqual(promoted.current, actFirst ? row.current : row.previous);
+      assert.deepEqual(promoted.previous, actFirst ? row.previous : null);
+      await send(other, req('save'), 'conflict');
+      assert.deepEqual(await readRow(), promoted);
+      await p.reload();
+      assert.deepEqual((await send(p, req('load'))).view, trace[actFirst ? 9 : 8]);
+      if (!actFirst) {
+        await send(p, prior, 'invalid');
+        assert.deepEqual(await readRow(), promoted);
+        await send(p, req('save'));
+        assert.equal((await readRow()).previous, null);
+        const clean = await browser.newContext(), target = await page(clean);
+        await send(target, { op: 'import', data: await exported() });
+        await send(target, prior, 'invalid');
+        for (const tab of [target, p]) {
+          await send(tab, { op: 'act', intent: delivery });
+          await send(tab, req('save'));
+          const pair = (await dump(tab)).campaigns[campaign];
+          assert.deepEqual(pair.current, row.current);
+          assert.deepEqual(pair.previous, row.previous);
+        }
+        await clean.close();
+      }
+      pass(key + (actFirst ? ' recovery after action' : ' immediate promotion, unavailable prior and portable continuation') + ', abort and stale recovery');
+    }
+    if (!first) first = [campaign, await readRow()];
+    else assert.deepEqual((await dump(p)).campaigns[first[0]], first[1]);
     pass(key + ' 10 views and full replay, retries, CAS, previous, IDB abort twice, portable restore, 21 route guard cases');
   }
-  // Preserve the previous distinct revision on a redundant save. Damage only a disposable IDB row.
-  const campaign = first[0];
-  await send(p, { op: 'load', campaign });
-  await send(p, { op: 'save', campaign });
-  assert.deepEqual((await dump(p)).campaigns[campaign].previous, first[1].previous);
-  await p.evaluate(async (key) => {
-    const q = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
-    const db = await q(indexedDB.open('west-local-1'));
-    const tx = db.transaction('campaigns', 'readwrite'), store = tx.objectStore('campaigns');
-    const row = await q(store.get(key));
-    row.current.snapshot.issuerCaps++;
-    await q(store.put(row, key));
-    db.close();
-  }, campaign);
-  await p.reload();
-  await send(p, { op: 'load', campaign }, 'invalid');
-  const recovered = await send(p, { op: 'load', campaign, previous: true });
-  assert.equal(recovered.view.elapsedSeconds, 1200);
-  await send(p, { op: 'save', campaign });
-  const loaded = await send(other, { op: 'load', campaign });
-  assert.deepEqual(loaded.view, recovered.view);
-  pass('Corrupt current rejected, previous distinct generation recovered explicitly');
   assert.deepEqual(await dump(p, 'west-006-b'), legacy);
   assert.deepEqual(errors, []);
   pass('Two campaigns, both legacy slots and GMK draft isolated');
