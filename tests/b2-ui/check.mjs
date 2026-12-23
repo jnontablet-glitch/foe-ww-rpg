@@ -126,6 +126,7 @@ async function route(variant,keys) {
     checkpoints.push([expected.label,await text('zone'),await text('clock'),await text('policy'),await text('caps')])
   }
   async function action(k,n){
+    if(n===8||n===9){if(keys)await press('p');else await click('clerk')}
     if(keys)await press(k);else await click('act')
     await check(n)
   }
@@ -142,16 +143,17 @@ async function route(variant,keys) {
     await action('Enter',n)
   }
   await check(0)
-  if(keys)await press('p');else await p.click('#scene button')
+  if(keys)await press('p');else {await p.click('#clerk');await p.click('#scene button')}
   await wait(p,'#notice','Carbon Copy')
   await action('a',1)
   await walk(6,2)
   await save(2)
   if(!keys)await files(p,'reload')
+  if(keys)await press('o');else await click('door')
   await wait(p,'#act','Open door')
   await action('o',3)
   await walk(12,4)
-  if(keys)await press('2');else await p.locator('#scene button').nth(1).click()
+  if(keys)await press('2');else {await click('shelf');await p.locator('#scene button').nth(1).click()}
   assert(await p.isDisabled('#act'))
   if(keys)await press('1');else await p.locator('#scene button').nth(0).click()
   await shot(p,keys?'pouches-compact':'pouches')
@@ -168,9 +170,11 @@ async function route(variant,keys) {
     const isolated=await browser.newContext()
     const resumed=await page(isolated)
     await upload(resumed,before)
+    await resumed.click('#clerk')
     await wait(resumed,'#act','Close retrieval')
     await resumed.click('#act')
     await wait(resumed,'#clock','1200 s')
+    await resumed.click('#clerk')
     await resumed.click('#act')
     await wait(resumed,'#clock','1800 s')
     assert.equal((await exportLive(resumed)).snapshot.paidCaps,20)
@@ -236,6 +240,7 @@ async function faults(){
   const p=await page(ctx)
   await p.click('#start')
   await wait(p,'#head','R0 · Saved')
+  await p.click('#clerk')
   await p.dblclick('#act')
   await wait(p,'#head','R1 · Unsaved')
   assert.equal(await p.evaluate(()=>window.commands.length),1)

@@ -2,59 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Last Dispatch · Wasteland West</title>
+<title>Last Dispatch | Wasteland West</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <main>
-<header><div class="brand"><svg viewBox="0 0 64 52" width="52" fill="currentColor" aria-hidden="true"><path d="M0 8h9l8 21 6-12 9 18 9-18 6 12 8-21h9L48 46l-7-14-9 19-9-19-7 14z"/><path d="M32 0l3 8 9 1-7 6 2 8-7-5-7 5 2-8-7-6 9-1z"/></svg>WASTELAND WEST</div>
-<div class="row"><button id="new">New campaign</button><button id="files">Campaign files</button></div></header>
-<div class="title"><div><small>Western Wasteland &nbsp; / &nbsp; 299 AEW</small><h1>Last Dispatch</h1></div>
-<div class="row" id="quick" hidden><span id="head"></span><button id="inspect">Inspect <kbd>I</kbd></button><button id="save">Save <kbd>S</kbd></button></div></div>
-<div id="notice" role="status">Choose a campaign to begin.</div>
+<header><strong>WASTELAND WEST <span>// LAST DISPATCH</span></strong>
+<nav><button id="new">New campaign</button><button id="files">Files [F]</button><div id="quick" hidden><button id="save">Save</button></div></nav></header>
 <section id="setup">
-<div class="letter" aria-hidden="true"><svg viewBox="0 0 320 200" width="290" fill="none" stroke="currentColor" stroke-width="4">
-<path d="M12 80h60M30 98h42M48 116h24M248 80h60M248 98h42M248 116h24"/>
-<rect x="72" y="39" width="176" height="121" rx="5"/><path d="M74 43l86 70 86-70M74 157l64-62m44 0 64 62"/>
-<circle cx="160" cy="107" r="24" fill="#12272c"/><path d="M160 91l4 11 12 1-9 7 3 12-10-7-10 7 3-12-9-7 12-1z" fill="currentColor" stroke="none"/></svg>
-<small>Relay service &nbsp; • &nbsp; Local assignment</small></div>
-<div><small>New campaign &nbsp; / &nbsp; Fixed leader</small><h2>Brass Key</h2>
-<p>Visit the relay counter and collect a dispatch from the sorting annex. Your leader stays with this campaign.</p>
+<div class="line">WESTERN WASTELAND &nbsp; / &nbsp; 299 AEW</div>
+<h1>Last Dispatch</h1>
+<p>A message is waiting at the relay counter.</p>
+<p>Leader &nbsp; <b>@ Brass Key</b> &nbsp; [fixed]</p>
 <label for="variant">Funding scenario</label>
 <select id="variant"><option value="standard">Standard</option><option value="exact">Exact funds</option></select>
-<div class="row"><button id="start" class="primary">Start as Brass Key</button><button id="cancel" hidden>Cancel</button></div></div>
+<div class="row"><button id="start" class="primary">Start as Brass Key &gt;</button><button id="cancel" hidden>Cancel</button></div>
+<p>Returning? Open Files to load a saved campaign.</p>
 </section>
 <div id="game" hidden>
-<div class="metrics">
-<div><small>Leader</small><strong id="leader"></strong></div>
-<div><small>Round</small><strong id="round"></strong></div>
-<div><small>Primary slot</small><strong id="primary"></strong></div>
-<div><small>Round policy</small><strong id="policy"></strong></div>
-<div><small>Elapsed</small><strong id="clock"></strong></div>
-<div><small>Wallet</small><strong id="caps"></strong></div>
-</div>
+<div class="bar status"><b id="zone"></b><span>Round <b id="round"></b> &nbsp; / &nbsp; <b id="clock"></b></span><span id="head"></span></div>
 <div class="layout">
-<section>
-<div class="bar"><h2 id="zone"></h2><small>5 ft / cell &nbsp; · &nbsp; Z 0 ft</small></div>
-<div class="axis"><span>01 &nbsp; Relay yard</span><span>02 &nbsp; Sorting annex</span></div>
-<div id="map" role="group" aria-label="Route east, five feet per cell"></div>
-<div class="bar legend"><span><b>@</b> You &nbsp; <b>·</b> Reachable &nbsp; <b>–</b> Unavailable</span><span>East →</span></div>
-<div class="bar focus"><div><small>Selected cell</small><h3 id="selected"></h3></div><span id="distance"></span></div>
-<div id="scene"></div>
-<div class="bar controls"><div id="hint"></div><button id="act" class="primary"></button></div>
-</section>
-<section class="job">
-<div class="bar"><h2>Dispatch order</h2><small id="contract"></small></div>
-<p id="objective"></p>
-<div class="bar"><span>Reward</span><b id="reward"></b></div>
-<hr>
-<small>In your custody</small><p id="cargo"></p>
-<div id="receipt"></div>
-</section>
+<section class="field">
+<div class="bar"><small>LOCAL MAP &nbsp; / &nbsp; 5 FT PER CELL</small><button id="center">Recenter [R]</button></div>
+<div id="viewport" aria-label="Local map">
+<div id="ruler"><span>W <div id="ruler"></div>lt;</span><span id="cursor"></span><span><div id="ruler"></div>gt; E</span></div>
+<div id="map" role="group" aria-label="Travel lane"></div>
+<div id="features"></div>
+<div id="menu" role="group" aria-label="Target actions" hidden>
+<div class="bar"><b id="target"></b><button id="dismiss" aria-label="Close target menu">[x]</button></div>
+<div id="scene"></div><div id="cost"></div><button id="act" class="primary"></button>
 </div>
-<footer><span>← → Select cell &nbsp; / &nbsp; Enter Confirm &nbsp; / &nbsp; F Files</span><button id="retry" disabled>Retry last command</button></footer>
 </div>
+<div class="legend">@ You &nbsp; . Floor &nbsp; C Clerk &nbsp; + / Door &nbsp; % Shelf &nbsp; ! Pouch &nbsp; ? Unknown</div>
+<div id="selected" aria-live="polite"></div>
+<div id="hint"></div>
+</section>
+<aside>
+<h2>@ <span id="leader"></span></h2>
+<div class="bar"><span>Wallet</span><b id="caps"></b></div>
+<div class="bar"><span>Primary</span><b id="primary"></b></div>
+<div class="bar"><span>Policy</span><b id="policy"></b></div>
+<div id="distance"></div>
+<details open><summary>Inventory</summary><div id="cargo"></div></details>
+<details open><summary>Notebook <span id="contract"></span></summary><div id="objective"></div><p>Fee &nbsp; <b id="reward"></b></p><b id="receipt"></b></details>
+</aside>
+</div>
+<div class="bar lower"><small>FIELD LOG</small><nav><button id="general">Commands [G]</button><button id="inspect">Inspect [I]</button><button id="retry" disabled>Retry last command</button></nav></div>
+<div id="log"></div></div>
+<div role="status" id="notice">Ready.</div>
 </main>
+<dialog id="commands"><div class="bar"><h2>Commands</h2><button id="done">Back</button></div><p>Choose a target below or click a symbol on the map. Only confirmation commits a game action.</p><div id="options"></div><p>Left / Right selects a route. Enter confirms it. Escape dismisses the target. I refreshes your view. S saves and F opens files.</p></dialog>
 <dialog id="drawer" aria-labelledby="filetitle">
 <div class="bar"><h2 id="filetitle">Campaign files</h2><button id="back">Back</button></div>
 <p id="current"></p>

@@ -20,6 +20,13 @@ const allowSwitch = () => !dirty() || confirm('Discard unsaved progress and swit
 const verbs = {accept:'Accept job',open:'Open door',take:'Take pouch',close:'Close retrieval',deliver:'Deliver pouch',walk:'Walk'}
 const hot = {accept:'A',open:'O',take:'T',close:'C',deliver:'D',walk:'W'}
 function message(text:string, error=false) {
+  if(view && el('notice').textContent && !el('game').hidden){
+    const row=document.createElement('div')
+    row.textContent=el('notice').textContent
+    el('log').append(row)
+    if(el('log').childElementCount>40)el('log').firstChild?.remove()
+    el('log').scrollTop=el('log').scrollHeight
+  }
   put('notice',text)
   el('notice').classList.toggle('error',error)
   put('filemsg',drawer.open && error ? text : '')
@@ -54,22 +61,188 @@ function setup(active:boolean) {
   el('cancel').hidden = !view
 }
 
-function walk(v:View, x:number) {
+type Kind='floor'|'self'|'door'|'clerk'|'shelf'
+const viewport=el('viewport'), menu=el('menu'), general=el('commands') as HTMLDialogElement
+const cells:HTMLButtonElement[]=[]
+const seen=new Set<number>()
+let kind:Kind='self', anchor:HTMLButtonElement|undefined, camera:number|undefined
+function walk(v:View,x:number){
   return v.actions.find(a=>a.verb==='walk' && a.path.at(-1)===x)
 }
-function choice(v:View) {
-  if (selected !== v.x) return walk(v,selected)
-  return v.actions.find(a=>a.verb!=='walk' && (a.verb!=='take' || a.target===observed))
+function choice(v:View){
+  if (kind==='floor') return walk(v,selected)
+  return v.actions.find(a=>{
+    if(kind==='door')return a.verb==='open' && a.target===v.door?.handle
+    if(kind==='clerk' && v.contact)return (a.verb==='accept'||a.verb==='deliver') ?
+      a.target===v.contact.handle : a.verb==='close' && v.closeEligible
+    return kind==='shelf' && a.verb==='take' && a.target===observed
+  })
 }
-function render(v:View) {
-  if (selected!==v.x && !walk(v,selected)) selected=v.x
-  if (!v.objects.some(o=>o.handle===observed)) observed=''
+function title(v:View,k:Kind,x:number){
+  switch(k){
+    case 'self':return '@ '+v.leader+' · X'+v.x
+    case 'floor':return 'X'+x+' · '+x*5+' ft east of counter'
+    case 'clerk':return 'C '+v.contact?.name+' · Counter X0'
+    case 'shelf':return '% Shelf · X12'+(observed?' / '+v.objects.find(o=>o.handle===observed)?.mark:'')
+    case 'door':return (v.door?.open?'/ Open':'+ Closed')+' door · X6 / X7'
+  }
+}
+function clearTarget(){
+  menu.hidden=true
+  anchor=undefined
+  observed=''
+  kind='self'
+  selected=view?.x??0
+}
+function pick(k:Kind,x:number,keyboard=false){
+  if(!view || busy)return
+  if(k!=='shelf')observed=''
+  selected=x
+  kind=k
+  menu.hidden=false
+  paint(view)
+  if(keyboard)anchor?.focus({preventScroll:true})
+}
+function dismiss(focus=false){
+  const old=anchor
+  clearTarget()
+  if(view)paint(view)
+  if(focus)old?.focus({preventScroll:true})
+}
+function glyph(b:HTMLButtonElement,k:Kind,x:number,sign:string,name:string,caption=''){
+  b.replaceChildren(sign)
+  if(caption){
+    const t=document.createElement('span')
+    t.className='caption'
+    t.textContent=caption
+    b.append(t)
+  }
+  b.setAttribute('aria-label',name)
+  const active=!menu.hidden && k===kind && (k!=='floor'||x===selected)
+  b.setAttribute('aria-pressed',String(active))
+  if(active)anchor=b
+  b.onclick=()=>pick(k,x)
+  const show=()=>put('cursor',name)
+  const reset=()=>put('cursor','')
+  b.onpointerenter=show
+  b.onfocus=show
+  b.onpointerleave=reset
+  b.onblur=reset
+}
+for(let i=0;i<13;i++){
+  const b=document.createElement('button')
+  el('map').append(b)
+  cells.push(b)
+}
+function place(){
+  if(!view || el('game').hidden)return
+  const w=viewport.clientWidth, h=viewport.clientHeight
+  const pitch=Math.min(80,w/15)
+  viewport.style.setProperty('--pitch',pitch+'px')
+  const left=Math.min(...seen),right=Math.max(...seen)
+  const center=camera??(left+right)/2
+  const pan=Math.max(right-6.4,Math.min(left+6.4,center))
+  const px=(x:number)=>w/2+(x-pan)*pitch
+  cells.forEach((b,i)=>b.style.left=px(i)+'px')
+  for(const b of el('features').children)
+    (b as HTMLElement).style.left=px(b.id==='door'?6.5:view.x)+'px'
+  if(!anchor||menu.hidden)return
+  const box=anchor.getBoundingClientRect(), field=viewport.getBoundingClientRect()
+  const mx=box.left-field.left+box.width/2, my=box.top-field.top+box.height/2
+  const gap=box.width/2+12
+  const room=Math.max(mx,w-mx)-gap-8
+  menu.style.width=Math.min(286,Math.max(200,room))+'px'
+  const mw=menu.offsetWidth,mh=menu.offsetHeight
+  const side=mx<w/2?mx+gap:mx-gap-mw
+  // Keep the selected lane visible. At a boundary, use space over the lane.
+  const above=kind==='floor'||kind==='door'
+  const y=above && my-gap>mh?my-gap-mh:my-mh/2
+  const x=above && my-gap>mh?mx-mw/2:side
+  menu.style.left=Math.max(5,Math.min(w-mw-6,x))+'px'
+  menu.style.top=Math.max(4,Math.min(h-mh-7,y))+'px'
+}
+new ResizeObserver(place).observe(viewport)
+function option(parent:string,name:string,fn:()=>void){
+  const b=document.createElement('button')
+  b.textContent=name
+  b.onclick=fn
+  el(parent).append(b)
+  return b
+}
+function paint(v:View){
+  const a=choice(v)
+  const path=a?.verb==='walk'?a.path:[]
+  anchor=undefined
+  put('cursor','')
+  cells.forEach((b,i)=>{
+    const here=i===v.x, available=!!walk(v,i), known=seen.has(i)
+    const mark=here?'@':!known?'?':path.includes(i)?(selected>v.x?'>':'<'):'.'
+    b.disabled=!here&&!available
+    b.className=here?'here':!known?'void':path.includes(i)?'path':''
+    glyph(b,here?'self':'floor',i,mark,here?title(v,'self',i):!known?'Unknown':
+      title(v,'floor',i)+(available?' · Walk':' · No move'),here?'YOU':available && (i===0||i===6||i===12)?'X'+i:'')
+  })
+  el('features').replaceChildren()
+  function add(k:Kind,sign:string,label:string){
+    const b=document.createElement('button')
+    b.id=k
+    b.className=v.x===0?'west':v.x===12?'east':''
+    glyph(b,k,v.x,sign,title(v,k,v.x),label)
+    el('features').append(b)
+  }
+  if(v.contact)add('clerk','C',v.contact.name)
+  if(v.door)add('door',v.door.open?'/':'+',v.door.open?'OPEN':'DOOR')
+  if(v.objects.length)add('shelf','%',v.objects.length+' POUCH'+(v.objects.length===1?'':'ES'))
+  const current=title(v,kind,selected)
+  put('selected',menu.hidden?'@ '+v.leader+' · X'+v.x+' · '+v.x*5+' ft east of counter':current)
+  const clue=v.receipt?'Payment received. Open Files to export your campaign.':
+    v.closeEligible?'Select C at the counter to close the annex retrieval.':
+    v.actions.some(x=>x.verb==='deliver')?'Select C to hand over the pouch.':
+    v.contract==='offered'?'Select C to speak to Carbon Copy.':
+    v.actions.some(x=>x.verb==='open')?'Select + to open the cleared door.':
+    v.actions.some(x=>x.verb==='take')?'Select % to compare the two pouches.':
+    v.inventory.length?'Choose a floor dot west toward the counter at X0.':'Choose a floor dot east to walk toward the annex.'
+  put('hint',uncertain?'Reply missing. Retry the same command or inspect.':clue)
+  if(menu.hidden){el('scene').replaceChildren();place();return}
+  put('target',current)
+  el('scene').replaceChildren()
+  if(kind==='clerk' && v.contact)option('scene','Inspect clerk [P]',()=>{
+    message(v.contact!.name+' · '+(v.receipt??'Request shown in Notebook.'))
+    el('objective').closest('details')!.open=true
+  })
+  if(kind==='shelf')v.objects.forEach((o,i)=>{
+    const b=option('scene','! '+(i+1)+'  '+o.mark,()=>{
+      observed=o.handle
+      paint(v)
+      el('scene').querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({preventScroll:true})
+      message(o.name+' · '+(choice(v)?'Pickup available.':'No pickup available.'))
+    })
+    b.setAttribute('aria-pressed',String(observed===o.handle))
+  })
+  if(kind==='self')option('scene','Inspect player [I]',()=>btn('inspect').click())
+  const note=!a?(kind==='shelf'?observed?'No pickup offered for this mark.':'Inspect a mark to choose a pouch.':
+    kind==='door'?'The door is open.':kind==='clerk'?'No exchange available.':'You are here.'):
+    a.verb==='walk'?path.length+' cells · '+(selected>v.x?'east':'west')+' · no round close':
+    a.verb==='open'?'Cleared crossing · no round close':
+    a.verb==='take'?'1 primary · annex round stays open':
+    a.verb==='close'?'Finish annex round · 600 s':'Settlement · 1 primary · 600 s'
+  put('cost',note)
+  btn('act').disabled=!a||uncertain
+  btn('act').hidden=!a
+  put('act',a?(a.verb==='walk'?'Walk '+path.length*5+' ft':verbs[a.verb])+' ['+hot[a.verb]+']':'')
+  place()
+}
+function render(v:View){
+  seen.add(v.x)
+  for(const a of v.actions)if(a.verb==='walk')a.path.forEach(x=>seen.add(x))
+  if(kind==='floor'&&!walk(v,selected)||kind==='clerk'&&!v.contact||kind==='door'&&!v.door||
+    kind==='shelf'&&(!v.objects.length||observed&&!v.objects.some(o=>o.handle===observed)))clearTarget()
   put('head','R'+v.revision+' · '+(recovered?'Recovery pending':dirty()?'Unsaved':'Saved'))
   put('save',recovered?'Promote save':'Save [S]')
   btn('retry').disabled=!last
   put('leader',v.leader)
   put('round',String(v.roundOrdinal))
-  put('primary',v.primaryRemaining?'1 / 1 free':'0 / 1 free')
+  put('primary',v.primaryRemaining+' / 1 free')
   put('policy',v.policy==='dungeon'?'Annex · dungeon':'Unbound')
   put('clock',v.elapsedSeconds+' s')
   put('caps',v.caps+' caps')
@@ -77,66 +250,19 @@ function render(v:View) {
   put('contract',v.contract)
   put('objective',v.objective)
   put('reward',v.reward+' caps')
-  put('cargo',v.inventory.map(o=>o.name+' · '+o.mark).join(', ') || 'No parcel held')
-  put('receipt',v.receipt ?? '')
+  put('cargo',v.inventory.map(o=>'! '+o.name+' · '+o.mark).join(', ')||'No parcel held')
+  put('receipt',v.receipt??'')
   put('distance',v.distanceUsedFt+' ft this round')
-  put('selected','X'+selected+' · '+selected*5+' ft east of counter')
-  const map = el('map')
-  for (let i=0;i<=12;i++) {
-    const b=map.children[i] as HTMLButtonElement
-    const here=i===v.x, reachable=!!walk(v,i)
-    b.disabled=!here && !reachable
-    b.className=here?'here':reachable?'reach':''
-    b.setAttribute('aria-pressed',String(i===selected))
-    b.setAttribute('aria-label','X'+i+' · '+(here?'Brass Key':reachable?'Reachable':'Unavailable'))
-    b.firstElementChild!.textContent=here?'@':reachable?'·':'–'
-  }
-  const scene=el('scene')
-  const focused=scene.contains(document.activeElement)
-  scene.replaceChildren()
-  if (v.contact) {
-    const b=document.createElement('button')
-    b.textContent='Inspect '+v.contact.name+' [P]'
-    b.onclick=()=>message(v.contact!.name+' · '+(v.receipt ?? v.objective))
-    scene.append(b)
-  }
-  if (v.door) scene.append('Annex door · '+(v.door.open?'Open':'Closed · cleared'))
-  if (v.objects.length) {
-    for (const [index,item] of v.objects.entries()) {
-      const b=document.createElement('button')
-      b.textContent=(index+1)+' · '+item.name+' / '+item.mark
-      b.setAttribute('aria-pressed',String(observed===item.handle))
-      b.onclick=()=>{
-        selected=v.x
-        observed=item.handle
-        render(v)
-        message(item.name+' · '+item.mark+(choice(v)?.verb==='take'?' · Available for pickup':' · No pickup available'))
-      }
-      scene.append(b)
-    }
-  }
-  if (!scene.childNodes.length) scene.append('Route marker · '+v.x*5+' ft east of counter')
-  if (focused) scene.querySelector<HTMLButtonElement>('[aria-pressed=true],button:only-child')?.focus()
-  const a=choice(v)
-  btn('act').disabled=!a || uncertain
-  const name = a?.verb==='walk'?'Walk '+a.path.length*5+' ft':a?verbs[a.verb]:''
-  put('act',a?name+' ['+hot[a.verb]+']':v.receipt?'Paid':'Select target')
-  const hint = a?.verb==='walk'?'Move to X'+selected+' · '+(selected>v.x?'east':'west'):
-    a?.verb==='accept' || a?.verb==='deliver'?'Settlement exchange · 1 primary':
-    a?.verb==='close'?'At counter · Finish the annex round':
-    a?.verb==='open'?'Open the cleared crossing to continue.':
-    a?.verb==='take'?'Annex retrieval · 1 primary':
-    v.receipt?'Delivery complete.':
-    v.actions.some(a=>a.verb==='take')?'Inspect a pouch and match the mark.':
-    v.inventory.length?'Select a reachable cell toward X0.':'Select a reachable cell to the east.'
-  put('hint',uncertain?'Response missing. Retry the same command or inspect.':hint)
+  paint(v)
 }
-
-for(let i=0;i<=12;i++){
-  const b=document.createElement('button')
-  b.append(document.createElement('i'),String(i).padStart(2,'0'))
-  b.onclick=()=>{if(view && !busy){selected=i;render(view)}}
-  el('map').append(b)
+function outcome(a:Action,old:View,v:View){
+  const delta=v.elapsedSeconds-old.elapsedSeconds
+  const what=a.verb==='walk'?'Walked X'+old.x+' to X'+v.x+' · '+Math.abs(old.x-v.x)*5+' ft':
+    a.verb==='open'&&v.door?.open?'The annex door opens.':
+    a.verb==='take'?'Holding '+v.inventory.map(o=>o.mark.toLowerCase()+' pouch').join(', ')+'.':
+    a.verb==='close'?'Retrieval closed at the counter.':
+    a.verb==='deliver'?v.receipt:'Accepted the dispatch from Carbon Copy.'
+  return what+(delta?'  +'+delta+' s':'')
 }
 
 // One request outstanding. Drop late or unrelated replies, never repeat changed input.
@@ -192,6 +318,9 @@ async function run(body:Request['body']) {
         last=body.intent
         note=(result.status==='retry'?'Already applied':'Confirmed · '+verbs[body.intent.action.verb])+
           ' at R'+result.committedRevision+' · Current R'+next.revision
+        if(result.status==='ok'&&view)note=outcome(body.intent.action,view,next)
+        camera=undefined
+        clearTarget()
       } else {
         error=true
         last=undefined
@@ -204,6 +333,11 @@ async function run(body:Request['body']) {
     } else if (op==='inspect') {
       note='Inspected R'+next.revision+' · '+next.leader+' at X'+next.x+' · '+next.elapsedSeconds+' s'
     } else {
+      clearTarget()
+      seen.clear()
+      camera=undefined
+      el('log').replaceChildren()
+      put('notice','')
       selected=next.x
       observed=''
       last=undefined
@@ -234,7 +368,7 @@ async function run(body:Request['body']) {
 
 function play(a?:Action) {
   if (!view || !a || busy || uncertain) return
-  if (a.verb==='walk') selected=a.path.at(-1)!
+  if(a!==choice(view))return
   void run({op:'act',intent:command(view,a)})
 }
 btn('act').onclick=()=>{if(view)play(choice(view))}
@@ -267,31 +401,55 @@ window.addEventListener('beforeunload',e=>{if(dirty() || busy)e.preventDefault()
 document.addEventListener('click',e=>{
   if (busy || e.detail>1) {e.preventDefault(); e.stopImmediatePropagation()}
 },true)
+btn('dismiss').onclick=()=>dismiss(true)
+btn('center').onclick=()=>{if(view){camera=view.x;place();message('Camera centered on '+view.leader+'.')}}
+btn('general').onclick=()=>{
+  if(!view)return
+  const v=view
+  el('options').replaceChildren()
+  const offer=(name:string,k:Kind,x=v.x)=>option('options',name,()=>{general.close();pick(k,x,true)})
+  offer('@ '+v.leader,'self')
+  if(v.contact)offer('C '+v.contact.name+' [P]','clerk')
+  if(v.door)offer('Annex door [O]','door')
+  if(v.objects.length)offer('% Shelf [B]','shelf')
+  const stops=v.actions.flatMap(a=>a.verb==='walk'?[a.path.at(-1)!]:[])
+  if(stops.length)offer('Preview route to X'+stops.at(-1),'floor',stops.at(-1))
+  general.showModal()
+}
+btn('done').onclick=()=>general.close()
+document.addEventListener('click',e=>{
+  if(menu.hidden || !(e.target instanceof Element))return
+  if(!e.composedPath().some(x=>x instanceof Element&&x.matches('#menu,#features,#map button,nav,dialog')))dismiss()
+})
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey || e.altKey || e.metaKey || drawer.open) return
-  if (busy || e.repeat) {e.preventDefault(); return}
+  if(e.ctrlKey||e.metaKey||e.altKey||drawer.open||general.open)return
+  if(busy||e.repeat){e.preventDefault();return}
   const k=e.key.toUpperCase()
-  if(k==='F') return showFiles()
-  if(!view || el('game').hidden) return
-  if(k==='S') return btn('save').click()
-  if(k==='I') return btn('inspect').click()
-  if(k==='P' || k==='1' || k==='2') {
-    if((k==='P' && view.contact) || (k!=='P' && view.objects.length))
-      el('scene').querySelectorAll('button')[k==='2'?1:0]?.click()
-    return
-  }
+  if(k==='F')return showFiles()
+  if(!view||el('game').hidden)return
+  if(k==='ESCAPE')return dismiss(true)
+  const cmd=({G:'general',S:'save',I:'inspect',R:'center'} as Record<string,string>)[k]
+  if(cmd)return btn(cmd).click()
   if(k==='ARROWRIGHT'||k==='ARROWLEFT'){
     e.preventDefault()
-    const x=selected+(k==='ARROWRIGHT'?1:-1)
-    const b=el('map').children[x] as HTMLButtonElement|undefined
-    if(b && !b.disabled){b.click();b.focus()}
+    const x=(kind==='floor'?selected:view.x)+(k==='ARROWRIGHT'?1:-1)
+    if(walk(view,x)||x===view.x)pick(x===view.x?'self':'floor',x,true)
     return
   }
-  if(k==='ENTER' && (el('map').contains(e.target as Node) || e.target===document.body)){
+  if(k==='ENTER'&&kind==='floor'&&!menu.hidden&&
+    (el('map').contains(e.target as Node)||e.target===document.body)){
     e.preventDefault()
     btn('act').click()
     return
   }
+  if(k==='P'&&view.contact){pick('clerk',view.x,true);el('scene').querySelector('button')?.click();return}
+  if((k==='B'||k==='1'||k==='2')&&view.objects.length){
+    pick('shelf',view.x,true)
+    if(k!=='B')el('scene').querySelectorAll('button')[Number(k)-1]?.click()
+    return
+  }
   const a=choice(view)
-  if(a && k===hot[a.verb]) play(a)
+  if(!menu.hidden&&a&&hot[a.verb]===k){play(a);return}
+  if(k==='O'&&view.door)pick('door',view.x,true)
+  if(['A','C','D'].includes(k)&&view.contact)pick('clerk',view.x,true)
 })
