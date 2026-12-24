@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>012 B1 internal test</title>
+<style>body{font:16px monospace;max-width:66em;margin:2em auto}textarea,pre{width:100%;overflow:auto}pre{height:52vh}button{margin:.3em}</style>
+<h1>Paperweight · worker inspector</h1>
+<p>Local test sessions only. Create a session, then submit JSON requests. Copy the session ID to reload. Recovery copies a verified prefix into a new session.</p>
+<button id="create">Create</button><input id="sid" size="34" placeholder="session ID"><button id="load">Load</button>
+<input id="through" type="number" min="0" placeholder="prefix revision"><button id="recover">Recover copy</button><button id="download">Export verified records</button>
+<textarea rows="6" id="q"></textarea><button id="send">Send request</button><button id="view">View</button>
+<pre id="out"></pre>
+<script type="module">
+import {Client} from './client.mjs'
+const c=new Client()
+function show(r){if(r)out.textContent=JSON.stringify(r,null,2)}
+for(const control of ['create','load','recover'])document.getElementById(control).onclick=async()=>{
+ try{
+ const r=await c.open({control,...(control==='create'?{}:{session:sid.value}),...(control==='recover'?{through:Number(through.value)}:{})})
+ if(!r)return
+ sid.value=c.session
+ q.value=JSON.stringify({version:'ww12.wire.1',session:c.session,op:'View'})
+ show(r)
+ }catch(e){show(String(e))}
+}
+send.onclick=async()=>{try{show(await c.send(JSON.parse(q.value)))}catch{show('Invalid JSON')}}
+view.onclick=async()=>show(await c.send({version:'ww12.wire.1',session:c.session,op:'View'}))
+download.onclick=async()=>{
+ const r=await c.call({control:'export'})
+ if(!r.records)return show(r)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r)]));a.download='verified-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script>

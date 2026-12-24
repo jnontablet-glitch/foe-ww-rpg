@@ -1,0 +1,1839 @@
+{
+  "version": "0.3",
+  "status": "Static planning. Never import as live data.",
+  "legacy": {
+    "packet": "WWTRPG-012-A-RULES",
+    "version": "0.2",
+    "status": "Static planning. Never import as live data.",
+    "fixture": {
+      "name": "abstract graph, independent of 05 content",
+      "cellFt": 5,
+      "cells": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          1,
+          0
+        ],
+        "C": [
+          2,
+          0
+        ],
+        "D": [
+          3,
+          0
+        ],
+        "E": [
+          4,
+          0
+        ],
+        "F": [
+          1,
+          1
+        ],
+        "G": [
+          2,
+          1
+        ],
+        "H": [
+          0,
+          1
+        ],
+        "J": [
+          3,
+          -1
+        ],
+        "K": [
+          2,
+          -1
+        ]
+      },
+      "settlement": "ABCFGHJK",
+      "dungeon": "DE",
+      "edges": [
+        "AB",
+        "BC",
+        "CD",
+        "DE",
+        "BF",
+        "FG",
+        "AH",
+        "CK",
+        "KJ"
+      ],
+      "door": "CD",
+      "blocked": "G",
+      "occupied": "H",
+      "sign": "F",
+      "visibleFrom": "B",
+      "signText": "Freight scales",
+      "blockedEdge": "DJ",
+      "doorState": "cleared closed unlocked",
+      "speedFt": 30,
+      "costProbe": "P cases start from prior travel within settlement, independent of M1. Origin B permits 599 alternating steps ending at A."
+    },
+    "defaults": {
+      "at": "A",
+      "usedFt": 0,
+      "elapsed": 0,
+      "primary": 1,
+      "doorOpen": false,
+      "quest": "ignored",
+      "draws": 0
+    },
+    "cases": [
+      {
+        "id": "M1",
+        "ref": "M",
+        "setup": {},
+        "action": "walk ABC",
+        "result": "commit",
+        "delta": {
+          "at": "C",
+          "usedFt": 10
+        },
+        "note": "",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M2",
+        "ref": "M",
+        "setup": {
+          "at": "C",
+          "usedFt": 10
+        },
+        "action": "walk CBA",
+        "result": "commit",
+        "delta": {
+          "at": "A",
+          "usedFt": 20
+        },
+        "note": "return without accepting any task",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M3",
+        "ref": "M",
+        "setup": {
+          "usedFt": 20
+        },
+        "action": "walk ABFB",
+        "result": "commit",
+        "delta": {
+          "at": "B",
+          "usedFt": 35
+        },
+        "note": "revisit B, cumulative distance",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M4",
+        "ref": "M",
+        "setup": {
+          "at": "B",
+          "usedFt": 5
+        },
+        "action": "walk BFG",
+        "result": "reject",
+        "delta": {},
+        "note": "known solid destination, no partial debit",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M5",
+        "ref": "M",
+        "setup": {
+          "at": "D",
+          "doorOpen": true,
+          "usedFt": 15
+        },
+        "action": "walk DJ",
+        "result": "reject",
+        "delta": {},
+        "note": "solid wall between adjacent clear cells",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "M6",
+        "ref": "M",
+        "setup": {},
+        "action": "walk AH",
+        "result": "reject",
+        "delta": {},
+        "note": "occupied endpoint",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M7",
+        "ref": "M",
+        "setup": {},
+        "action": "walk AC",
+        "result": "reject",
+        "delta": {},
+        "note": "missing edge in explicit path",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M8",
+        "ref": "M",
+        "setup": {},
+        "action": "walk A",
+        "result": "reject",
+        "delta": {},
+        "note": "no movement",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M9",
+        "ref": "M",
+        "setup": {},
+        "action": "walk AF",
+        "result": "gate",
+        "delta": {},
+        "note": "diagonal outside candidate scope",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M10",
+        "ref": "M",
+        "setup": {
+          "at": "G"
+        },
+        "action": "walk GC",
+        "result": "invalid setup",
+        "delta": {},
+        "note": "solid cell cannot be an origin",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M11",
+        "ref": "M",
+        "setup": {},
+        "action": "walk ABF",
+        "result": "commit",
+        "delta": {
+          "at": "F",
+          "usedFt": 10
+        },
+        "note": "floor sign is nonblocking",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "D1",
+        "ref": "D",
+        "setup": {
+          "at": "C",
+          "usedFt": 10
+        },
+        "action": "walk CD",
+        "result": "reject",
+        "delta": {},
+        "note": "closed",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "D2",
+        "ref": "D",
+        "setup": {
+          "at": "C",
+          "usedFt": 10
+        },
+        "action": "open CD",
+        "result": "commit",
+        "delta": {
+          "doorOpen": true
+        },
+        "note": "adjacent cleared door incidental under proposal",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "D3",
+        "ref": "D",
+        "setup": {
+          "at": "C",
+          "usedFt": 10,
+          "doorOpen": true
+        },
+        "action": "walk CD",
+        "result": "commit",
+        "delta": {
+          "at": "D",
+          "usedFt": 15,
+          "doorOpen": true
+        },
+        "note": "no bonus slot on crossing",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "D4",
+        "ref": "D",
+        "setup": {
+          "at": "D",
+          "usedFt": 15,
+          "doorOpen": true
+        },
+        "action": "walk DC",
+        "result": "commit",
+        "delta": {
+          "at": "C",
+          "usedFt": 20
+        },
+        "note": "same door, no trap reroll",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "D5",
+        "ref": "D",
+        "setup": {
+          "at": "C",
+          "usedFt": 10,
+          "locked": true
+        },
+        "action": "open CD",
+        "result": "reject",
+        "delta": {},
+        "note": "locked",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "D6",
+        "ref": "D",
+        "setup": {
+          "at": "C",
+          "usedFt": 10,
+          "cleared": false
+        },
+        "action": "open CD",
+        "result": "gate",
+        "delta": {},
+        "note": "unknown first opening and trap chain",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "D7",
+        "ref": "D",
+        "setup": {
+          "at": "B",
+          "usedFt": 5
+        },
+        "action": "open CD",
+        "result": "reject",
+        "delta": {},
+        "note": "out of reach",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "D8",
+        "ref": "D",
+        "setup": {},
+        "action": "walk ABCD",
+        "result": "reject",
+        "delta": {},
+        "note": "invalid known edge late in path",
+        "scope": "isolated-geometry",
+        "live": false
+      },
+      {
+        "id": "I1",
+        "ref": "I",
+        "setup": {
+          "at": "B",
+          "usedFt": 5
+        },
+        "action": "select sign",
+        "result": "query",
+        "delta": {},
+        "note": "offer authored inspect, no quest required",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "I2",
+        "ref": "I",
+        "setup": {
+          "at": "B",
+          "usedFt": 5
+        },
+        "action": "inspect sign",
+        "result": "no effect",
+        "delta": {},
+        "note": "return already visible Freight scales text only",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "I3",
+        "ref": "I",
+        "setup": {
+          "at": "B",
+          "usedFt": 5
+        },
+        "action": "take sign",
+        "result": "reject",
+        "delta": {},
+        "note": "fixed object, no transfer",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "I4",
+        "ref": "I",
+        "setup": {},
+        "action": "inspect hidden target",
+        "result": "reject",
+        "delta": {},
+        "note": "public unavailable response, no ID or location leak",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "I5",
+        "ref": "I",
+        "setup": {
+          "at": "B",
+          "usedFt": 5
+        },
+        "action": "execute arbitrary text",
+        "result": "reject",
+        "delta": {},
+        "note": "no script or unregistered verb",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "I6",
+        "ref": "I",
+        "setup": {
+          "at": "B",
+          "usedFt": 5,
+          "stale": true
+        },
+        "action": "inspect sign",
+        "result": "reject",
+        "delta": {},
+        "note": "old handle invalid",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "R1",
+        "ref": "R",
+        "setup": {
+          "primary": 0,
+          "bound": "settlement"
+        },
+        "action": "close",
+        "result": "commit",
+        "delta": {
+          "elapsed": 600,
+          "primary": 1,
+          "bound": null
+        },
+        "note": "one full round",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "R2",
+        "ref": "R",
+        "setup": {
+          "primary": 0,
+          "bound": "settlement"
+        },
+        "action": "second primary",
+        "result": "reject",
+        "delta": {},
+        "note": "",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "R3",
+        "ref": "R",
+        "setup": {},
+        "action": "empty close",
+        "result": "gate",
+        "delta": {},
+        "note": "no implicit wait",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "R4",
+        "ref": "R",
+        "setup": {},
+        "action": "wait",
+        "result": "gate",
+        "delta": {},
+        "note": "separate owner decision",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "R5",
+        "ref": "R",
+        "setup": {
+          "at": "D",
+          "usedFt": 15,
+          "doorOpen": true,
+          "primary": 0,
+          "bound": "dungeon",
+          "face": 1
+        },
+        "action": "close",
+        "result": "commit",
+        "delta": {
+          "elapsed": 600,
+          "primary": 1,
+          "usedFt": 0,
+          "draws": 1,
+          "bound": null
+        },
+        "note": "quiet, empty eligible roster, scan once, spawn none",
+        "scope": "isolated-quiet-dungeon",
+        "live": false
+      },
+      {
+        "id": "R6",
+        "ref": "R",
+        "setup": {
+          "at": "D",
+          "usedFt": 15,
+          "doorOpen": true,
+          "primary": 0,
+          "bound": "dungeon",
+          "face": 12
+        },
+        "action": "close",
+        "result": "commit",
+        "delta": {
+          "elapsed": 600,
+          "primary": 1,
+          "usedFt": 0,
+          "draws": 1,
+          "bound": null
+        },
+        "note": "quiet, skip scan",
+        "scope": "isolated-quiet-dungeon",
+        "live": false
+      },
+      {
+        "id": "R7",
+        "ref": "R",
+        "setup": {
+          "at": "C",
+          "usedFt": 10,
+          "primary": 0,
+          "bound": "dungeon",
+          "doorOpen": true
+        },
+        "action": "mixed close",
+        "result": "gate",
+        "delta": {},
+        "note": "policy unresolved outside Last Dispatch",
+        "scope": "mixed-gated",
+        "live": false
+      },
+      {
+        "id": "R8",
+        "ref": "R",
+        "setup": {
+          "at": "D",
+          "usedFt": 15,
+          "doorOpen": true,
+          "primary": 0,
+          "bound": "settlement"
+        },
+        "action": "mixed close",
+        "result": "gate",
+        "delta": {},
+        "note": "opposite direction",
+        "scope": "mixed-gated",
+        "live": false
+      },
+      {
+        "id": "P1",
+        "ref": "P",
+        "setup": {
+          "usedFt": 2995
+        },
+        "action": "walk ABC",
+        "result": "pause",
+        "delta": {
+          "at": "B",
+          "usedFt": 3000,
+          "pending": "BC"
+        },
+        "note": "candidate prefix only after full path validated",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "P2",
+        "ref": "P",
+        "setup": {
+          "at": "B",
+          "usedFt": 3000,
+          "pending": "BC"
+        },
+        "action": "save and reload",
+        "result": "query",
+        "delta": {},
+        "note": "same prefix, cursor and pending path",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "P3",
+        "ref": "P",
+        "setup": {
+          "at": "B",
+          "usedFt": 3000,
+          "pending": "BC"
+        },
+        "action": "end movement round",
+        "result": "commit",
+        "delta": {
+          "elapsed": 600,
+          "usedFt": 0
+        },
+        "note": "conditional movement-only closure, pending path retained",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "P4",
+        "ref": "P",
+        "setup": {
+          "at": "B",
+          "pending": "BC",
+          "elapsed": 600
+        },
+        "action": "confirm BC",
+        "result": "commit",
+        "delta": {
+          "at": "C",
+          "usedFt": 5,
+          "pending": null
+        },
+        "note": "validate again",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "P5",
+        "ref": "P",
+        "setup": {
+          "at": "B",
+          "pending": "BC",
+          "elapsed": 600,
+          "newBlock": "C"
+        },
+        "action": "confirm BC",
+        "result": "reject",
+        "delta": {},
+        "note": "offer explicit cancellation",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "P6",
+        "ref": "P",
+        "setup": {
+          "at": "B",
+          "usedFt": 3000,
+          "pending": "BC"
+        },
+        "action": "walk BC",
+        "result": "reject",
+        "delta": {},
+        "note": "no movement left",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "P7",
+        "ref": "P",
+        "setup": {
+          "usedFt": 2995
+        },
+        "action": "walk AB",
+        "result": "commit",
+        "delta": {
+          "at": "B",
+          "usedFt": 3000
+        },
+        "note": "exact fit, no free reset",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "P8",
+        "ref": "P",
+        "setup": {
+          "usedFt": 2995
+        },
+        "action": "walk ABFG",
+        "result": "reject",
+        "delta": {},
+        "note": "known invalid destination takes precedence over prefix",
+        "scope": "abstract",
+        "live": false
+      },
+      {
+        "id": "M12",
+        "ref": "M",
+        "setup": {},
+        "action": "walk ABCKJ",
+        "result": "commit",
+        "delta": {
+          "at": "J",
+          "usedFt": 20
+        },
+        "note": "branch around wall",
+        "scope": "abstract",
+        "live": false
+      }
+    ]
+  },
+  "fixture": {
+    "scaleFt": 5,
+    "cells": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        1,
+        0
+      ],
+      "C": [
+        2,
+        0
+      ],
+      "F": [
+        1,
+        1
+      ],
+      "G": [
+        2,
+        1
+      ],
+      "H": [
+        0,
+        1
+      ],
+      "J": [
+        3,
+        -1
+      ],
+      "K": [
+        2,
+        -1
+      ],
+      "N": [
+        0,
+        -1
+      ],
+      "L": [
+        1,
+        -1
+      ],
+      "M": [
+        3,
+        -2
+      ],
+      "O": [
+        2,
+        -2
+      ]
+    },
+    "edges": [
+      "AB",
+      "BC",
+      "BF",
+      "FG",
+      "AH",
+      "CK",
+      "KJ",
+      "AN",
+      "NL",
+      "LB",
+      "LK",
+      "JM",
+      "HF",
+      "CG",
+      "KO"
+    ],
+    "walls": [
+      "HF",
+      "CG"
+    ],
+    "door": "LK",
+    "solid": "G",
+    "actors": {
+      "w": [
+        "Fair Weight",
+        "H",
+        "A"
+      ],
+      "p": [
+        "Blue Carbon",
+        "M",
+        "J"
+      ],
+      "s": [
+        "Line Feed",
+        "O",
+        "K"
+      ]
+    },
+    "extension": "O, KO and s are illustrative only. All talk topics synthetic. Original draft contacts are not live.",
+    "context": "settlement",
+    "year": 299,
+    "day": 1,
+    "start": "23:50:00",
+    "originStatus": "rollover test only"
+  },
+  "tests": [
+    {
+      "id": "D9",
+      "ref": "D",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "L"
+      },
+      "action": "open LK",
+      "result": "commit",
+      "delta": {
+        "open": true,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "D10",
+      "ref": "D",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "L",
+        "open": true
+      },
+      "action": "walk LK",
+      "result": "commit",
+      "delta": {
+        "at": "K",
+        "used": 5,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "D11",
+      "ref": "D",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "K",
+        "open": true,
+        "used": 5
+      },
+      "action": "walk KL",
+      "result": "commit",
+      "delta": {
+        "at": "L",
+        "used": 10,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "D12",
+      "ref": "D",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "L"
+      },
+      "action": "walk LK",
+      "result": "reject",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "D13",
+      "ref": "D",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "L"
+      },
+      "action": "walk LBCK",
+      "result": "commit",
+      "delta": {
+        "at": "K",
+        "used": 15,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "D14",
+      "ref": "D",
+      "scope": "mixed-gated",
+      "setup": {
+        "at": "C"
+      },
+      "action": "preview CD",
+      "result": "gate",
+      "delta": {},
+      "feedback": "boundary only"
+    },
+    {
+      "id": "D15",
+      "ref": "D",
+      "scope": "mixed-gated",
+      "setup": {
+        "at": "C"
+      },
+      "action": "open CD",
+      "result": "gate",
+      "delta": {},
+      "feedback": "boundary only"
+    },
+    {
+      "id": "D16",
+      "ref": "D",
+      "scope": "mixed-gated",
+      "setup": {
+        "at": "C"
+      },
+      "action": "walk CD",
+      "result": "gate",
+      "delta": {},
+      "feedback": "boundary only"
+    },
+    {
+      "id": "D17",
+      "ref": "D",
+      "scope": "mixed-gated",
+      "setup": {
+        "at": "C"
+      },
+      "action": "walk CDC",
+      "result": "gate",
+      "delta": {},
+      "feedback": "boundary only"
+    },
+    {
+      "id": "A1",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "walk ABCKJ",
+      "result": "commit",
+      "delta": {
+        "at": "J",
+        "used": 20,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "A2",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "J"
+      },
+      "action": "walk JKCBA",
+      "result": "commit",
+      "delta": {
+        "at": "A",
+        "used": 20,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "A3",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "walk ABCK",
+      "result": "commit",
+      "delta": {
+        "at": "K",
+        "used": 15,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "A4",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "walk AH",
+      "result": "reject",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "A5",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "J"
+      },
+      "action": "walk JM",
+      "result": "reject",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "A6",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "K"
+      },
+      "action": "walk KO",
+      "result": "reject",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "A7",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B"
+      },
+      "action": "walk BFG",
+      "result": "reject",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "A8",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B"
+      },
+      "action": "walk BFH",
+      "result": "reject",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "A9",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "walk ABCB",
+      "result": "commit",
+      "delta": {
+        "at": "B",
+        "used": 15,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "A10",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "walk ANLK",
+      "result": "reject",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "A11",
+      "ref": "A",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B"
+      },
+      "action": "transit A through H",
+      "result": "gate",
+      "delta": {},
+      "feedback": "creature transit deferred"
+    },
+    {
+      "id": "T1",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "talk w",
+      "result": "commit",
+      "delta": {
+        "primary": 0,
+        "topics": [
+          "w.intro"
+        ],
+        "revision": 1
+      },
+      "feedback": "authored reply w"
+    },
+    {
+      "id": "T2",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "J"
+      },
+      "action": "talk p",
+      "result": "commit",
+      "delta": {
+        "primary": 0,
+        "topics": [
+          "p.intro"
+        ],
+        "revision": 1
+      },
+      "feedback": "authored reply p"
+    },
+    {
+      "id": "T3",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "K"
+      },
+      "action": "talk s",
+      "result": "commit",
+      "delta": {
+        "primary": 0,
+        "topics": [
+          "s.intro"
+        ],
+        "revision": 1
+      },
+      "feedback": "authored reply s"
+    },
+    {
+      "id": "T4",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "C",
+        "visible": true
+      },
+      "action": "talk w",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T5",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "F",
+        "remembered": true
+      },
+      "action": "talk w",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T6",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "unknown": true,
+        "privateActor": "p"
+      },
+      "action": "talk opaque",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T7",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "unknown": true,
+        "privateActor": null
+      },
+      "action": "talk opaque",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T8",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "stale": true
+      },
+      "action": "talk w",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T9",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "primary": 0
+      },
+      "action": "talk w",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T10",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "movedSincePreview": true
+      },
+      "action": "talk w",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T11",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "foreign": true
+      },
+      "action": "talk w",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "T12",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "topics": [
+          "w.intro"
+        ],
+        "primary": 0
+      },
+      "action": "reread w",
+      "result": "query",
+      "delta": {},
+      "feedback": "known reply w"
+    },
+    {
+      "id": "T13",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "persuade w",
+      "result": "gate",
+      "delta": {},
+      "feedback": ""
+    },
+    {
+      "id": "T14",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "topics": [
+          "w.intro"
+        ],
+        "primary": 0,
+        "revision": 1
+      },
+      "action": "restore",
+      "result": "query",
+      "delta": {},
+      "feedback": "same w, p and s unaffected"
+    },
+    {
+      "id": "T15",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "topics": [
+          "w.intro"
+        ],
+        "primary": 0,
+        "revision": 1
+      },
+      "action": "walk ABA",
+      "result": "commit",
+      "delta": {
+        "used": 10,
+        "at": "A",
+        "revision": 2
+      },
+      "feedback": ""
+    },
+    {
+      "id": "T16",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "topics": [
+          "w.intro"
+        ],
+        "primary": 0,
+        "revision": 1
+      },
+      "action": "continue w",
+      "result": "query",
+      "delta": {},
+      "feedback": "same committed exchange, no new effect"
+    },
+    {
+      "id": "T17",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "topics": [
+          "w.intro"
+        ],
+        "primary": 0,
+        "revision": 1
+      },
+      "action": "retry w",
+      "result": "retry",
+      "delta": {},
+      "feedback": "original result, no second write"
+    },
+    {
+      "id": "T18",
+      "ref": "T",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "J",
+        "topics": [
+          "w.intro"
+        ],
+        "elapsed": 600,
+        "used": 20,
+        "revision": 4
+      },
+      "action": "talk p",
+      "result": "commit",
+      "delta": {
+        "primary": 0,
+        "topics": [
+          "w.intro",
+          "p.intro"
+        ],
+        "revision": 5
+      },
+      "feedback": "authored reply p"
+    },
+    {
+      "id": "I7",
+      "ref": "I",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B"
+      },
+      "action": "read sign",
+      "result": "query",
+      "delta": {},
+      "feedback": "Freight scales"
+    },
+    {
+      "id": "I8",
+      "ref": "I",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B"
+      },
+      "action": "inspect sign",
+      "result": "no effect",
+      "delta": {},
+      "feedback": "No moving parts."
+    },
+    {
+      "id": "I9",
+      "ref": "I",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B"
+      },
+      "action": "take sign",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "I10",
+      "ref": "I",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "privateTargetExists": false
+      },
+      "action": "inspect opaque",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "I11",
+      "ref": "I",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "privateTargetExists": true
+      },
+      "action": "inspect opaque",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "R9",
+      "ref": "R",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "primary": 0,
+        "used": 10,
+        "topics": [
+          "w.intro"
+        ],
+        "revision": 2
+      },
+      "action": "close",
+      "result": "commit",
+      "delta": {
+        "primary": 1,
+        "used": 0,
+        "elapsed": 600,
+        "revision": 3
+      },
+      "feedback": ""
+    },
+    {
+      "id": "R10",
+      "ref": "R",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "L",
+        "open": true
+      },
+      "action": "close",
+      "result": "gate",
+      "delta": {},
+      "feedback": "incidental only"
+    },
+    {
+      "id": "R11",
+      "ref": "R",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B",
+        "used": 3000
+      },
+      "action": "close",
+      "result": "commit",
+      "delta": {
+        "used": 0,
+        "elapsed": 600,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "R12",
+      "ref": "R",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B",
+        "used": 5
+      },
+      "action": "close",
+      "result": "commit",
+      "delta": {
+        "used": 0,
+        "elapsed": 600,
+        "revision": 1
+      },
+      "feedback": ""
+    },
+    {
+      "id": "P9",
+      "ref": "P",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B",
+        "pending": "BC",
+        "used": 3000,
+        "revision": 1
+      },
+      "action": "cancel",
+      "result": "commit",
+      "delta": {
+        "pending": null,
+        "revision": 2
+      },
+      "feedback": ""
+    },
+    {
+      "id": "P10",
+      "ref": "P",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B",
+        "used": 3000,
+        "revision": 2
+      },
+      "action": "retry cancel",
+      "result": "retry",
+      "delta": {},
+      "feedback": "same receipt"
+    },
+    {
+      "id": "P11",
+      "ref": "P",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B",
+        "pending": "BC",
+        "used": 3000
+      },
+      "action": "confirm BC",
+      "result": "reject",
+      "delta": {},
+      "feedback": "close required"
+    },
+    {
+      "id": "P12",
+      "ref": "P",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "B",
+        "pending": "BC",
+        "elapsed": 600,
+        "blocked": "C"
+      },
+      "action": "confirm BC",
+      "result": "reject",
+      "delta": {},
+      "feedback": "unavailable"
+    },
+    {
+      "id": "P13",
+      "ref": "P",
+      "scope": "abstract",
+      "setup": {
+        "at": "A",
+        "used": 2995,
+        "edges": 602
+      },
+      "action": "walk repeated AB",
+      "result": "conditional",
+      "delta": {},
+      "feedback": "if within protocol bounds: B after 1 edge, close, confirm 600 more to B, close, confirm last edge to A. 1200s, 5ft used."
+    },
+    {
+      "id": "C1",
+      "ref": "C",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "primary": 0
+      },
+      "action": "close",
+      "result": "commit",
+      "delta": {
+        "elapsed": 600,
+        "primary": 1,
+        "revision": 1
+      },
+      "feedback": "day 2 00:00:00"
+    },
+    {
+      "id": "C2",
+      "ref": "C",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A",
+        "elapsed": 600,
+        "revision": 1
+      },
+      "action": "retry close",
+      "result": "retry",
+      "delta": {},
+      "feedback": "day 2 00:00:00"
+    },
+    {
+      "id": "C3",
+      "ref": "C",
+      "scope": "settlement-candidate",
+      "setup": {
+        "at": "A"
+      },
+      "action": "preview idle reload",
+      "result": "query",
+      "delta": {},
+      "feedback": "day 1 23:50:00"
+    },
+    {
+      "id": "C4",
+      "ref": "C",
+      "scope": "isolated-encounter",
+      "setup": {
+        "at": "A"
+      },
+      "action": "encounter close",
+      "result": "commit",
+      "delta": {
+        "elapsed": 6,
+        "revision": 1
+      },
+      "feedback": "day 1 23:50:06"
+    }
+  ],
+  "defaults": {
+    "at": "A",
+    "used": 0,
+    "primary": 1,
+    "elapsed": 0,
+    "revision": 0,
+    "open": false,
+    "pending": null,
+    "topics": [],
+    "draws": 0,
+    "job": false
+  },
+  "S04": {
+    "scope": "isolated planning chain, zero-based ordinal",
+    "steps": [
+      {
+        "action": "start",
+        "revision": 0,
+        "at": "A",
+        "used": 0,
+        "primary": 1,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": null,
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "talk w",
+        "revision": 1,
+        "at": "A",
+        "used": 0,
+        "primary": 0,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "continue w",
+        "revision": 1,
+        "at": "A",
+        "used": 0,
+        "primary": 0,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "walk ABA",
+        "revision": 2,
+        "at": "A",
+        "used": 10,
+        "primary": 0,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "restore",
+        "revision": 2,
+        "at": "A",
+        "used": 10,
+        "primary": 0,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "reread w",
+        "revision": 2,
+        "at": "A",
+        "used": 10,
+        "primary": 0,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "retry original w",
+        "revision": 2,
+        "at": "A",
+        "used": 10,
+        "primary": 0,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "fresh spent w",
+        "revision": 2,
+        "at": "A",
+        "used": 10,
+        "primary": 0,
+        "ordinal": 0,
+        "elapsed": 0,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "close",
+        "revision": 3,
+        "at": "A",
+        "used": 0,
+        "primary": 1,
+        "ordinal": 1,
+        "elapsed": 600,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "walk ABCKJ",
+        "revision": 4,
+        "at": "J",
+        "used": 20,
+        "primary": 1,
+        "ordinal": 1,
+        "elapsed": 600,
+        "replies": {
+          "w": "w.intro",
+          "p": null,
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      },
+      {
+        "action": "talk p",
+        "revision": 5,
+        "at": "J",
+        "used": 20,
+        "primary": 0,
+        "ordinal": 1,
+        "elapsed": 600,
+        "replies": {
+          "w": "w.intro",
+          "p": "p.intro",
+          "s": null
+        },
+        "draws": 0,
+        "job": false
+      }
+    ],
+    "receiptRevisionOnExactRetry": 1,
+    "freshSpentResult": "reject"
+  }
+}
