@@ -1,0 +1,443 @@
+// Only the B1 worker reads world data. The player owns camera, focus and resume labels.
+const $=id=>document.getElementById(id)
+const map=$('map'), layer=$('layer'), menu=$('menu'), panel=$('panel'), body=$('body')
+const main=document.querySelector('main')
+const version='ww12.wire.1', shelf='ww12.player.campaigns.1'
+const worker=new Worker('./entry.mjs',{type:'module'})
+let session,epoch=0,generation=0,frame,cells,hero,origin,focus,selection,preview
+let zoom=36,cam={x:0,y:0},busy=false,unresolved,drag
+const node=(tag,text,style)=>{
+ const e=document.createElement(tag)
+ e.textContent=text
+ if(style)e.className=style
+ return e
+}
+function button(label,fn,style){
+ const b=node('button',label,style)
+ b.onclick=fn
+ return b
+}
+const pos=c=>c.x+', '+c.y
+const time=f=>f.clock.yearAEW+' AEW · DAY '+f.clock.day+' · '+f.clock.time.slice(0,5)
+function log(text){
+ $('log').prepend(node('div',text))
+ $('log').scrollTop=0
+ if($('log').childElementCount>80)$('log').lastChild.remove()
+}
+function modal(title,...content){
+ $('title').textContent=title
+ body.replaceChildren(...content.map(x=>typeof x==='string'?node('p',x):x))
+ if(frame&&!busy)body.append(button('Return to map',()=>panel.close()))
+ if(!panel.open)panel.showModal()
+ body.querySelector('button,select')?.focus()
+}
+panel.oncancel=e=>{if(!frame||busy)e.preventDefault()}
+panel.onclose=()=>{if(frame&&!panel.open)map.focus({preventScroll:true})}
+function list(){
+ try{return JSON.parse(localStorage.getItem(shelf)||'[]').filter(a=>/^[0-9a-f]{32}$/.test(a.id))}catch{return []}
+}
+function remember(){
+ const row={id:session,stamp:time(frame),revision:frame.revision}
+ try{localStorage.setItem(shelf,JSON.stringify([row,...list().filter(a=>a.id!==session)]))}
+ catch{log('Local resume list unavailable. Copy your campaign key in Status.')}
+}
+function campaign(message=''){
+ if(busy)return
+ dismiss()
+ const rows=list(), pick=node('select','')
+ pick.setAttribute('aria-label','Local campaign')
+ for(const r of rows)pick.add(new Option(r.stamp+' · '+r.id.slice(0,6),r.id))
+ const key=node('input','')
+ key.placeholder='Local campaign key'
+ key.setAttribute('aria-label',key.placeholder)
+ key.value=pick.value
+ pick.onchange=()=>key.value=pick.value
+ const through=node('input','')
+ through.type='number';through.min=0;through.max=4096
+ through.placeholder='Verified saves through change number'
+ through.setAttribute('aria-label',through.placeholder)
+ const details=node('details','')
+ details.append(node('summary','Local key & recovery'),key,button('Resume by key',()=>start('load',key.value.trim())),
+ node('p','Copy a verified sequence of changes into a new campaign. Enter 0 for the start. The original stays intact.'),through,
+ button('Recover a separate copy',()=>{if(through.value&&through.checkValidity())start('recover',key.value.trim(),Number(through.value))}))
+ const legacy=node('a','Last Dispatch ↗  ·  separate manual saves')
+ legacy.href='./last-dispatch/index.html'
+ modal('Paperweight  /  Freight Office',...(message?[message]:[]),
+ 'Explore the yard and speak with its workers. Select ground to plan a walk. Actions save automatically in this browser.',
+ ...(rows.length?[pick,button('Resume campaign',()=>start('load',pick.value),'primary')]:[]),
+ button('New campaign',()=>start('create'),rows.length?'':'primary'),
+ ...(frame?[button('Export verified records',download)]:[]),details,legacy,
+ node('small','Campaigns stay separate. Export is a private archive. Import and migration are unavailable.'))
+}
+function call(data){
+ const channel=new MessageChannel()
+ return new Promise(resolve=>{
+  function done(v){clearTimeout(timer);channel.port1.close();resolve(v)}
+  const timer=setTimeout(()=>done(null),12000)
+  channel.port1.onmessage=e=>done(e.data)
+  channel.port1.onmessageerror=()=>done(null)
+  worker.postMessage(data,[channel.port2])
+ })
+}
+async function download(){
+ const id=session,load=epoch
+ const r=await call({control:'export'})
+ if(id!==session||load!==epoch)return
+ if(!r?.records){campaign('Export could not be verified. Original records kept.');return}
+ const a=node('a','')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(r.records)],{type:'application/json'}))
+ a.download='Paperweight-'+id+'.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function start(control,id,through){
+ if(busy)return
+ ++epoch;++generation
+ busy=true;frame=null;session=null;unresolved=null;main.hidden=true
+ $('clock').textContent='';$('log').replaceChildren()
+ modal('Paperweight','Checking campaign records…')
+ const r=await call(control==='create'?{control}:control==='load'?{control,session:id}:{control,session:id,through})
+ if(!r?.session){busy=false;campaign('Unable to open. Check the local key, browser storage or recover a separate copy.');return}
+ session=r.session
+ await refresh(0,'Campaign ready. Select ground or a person.')
+}
+function reset(){
+ selection=preview=null
+ menu.hidden=true;menu.replaceChildren()
+}
+function dismiss(){
+ if(busy)return
+ generation++;reset()
+ if(frame){paint();map.focus({preventScroll:true})}
+}
+function adopt(f){
+ frame=f;cells=new Map(f.terrain.map(c=>[c.handle,c]))
+ hero=f.actors.find(a=>a.handle===f.actor)
+ origin=cells.get(hero.cell);focus=origin;cam={x:origin.x,y:origin.y}
+ busy=false;unresolved=null;reset()
+ $('retry').hidden=true
+ if(panel.open)panel.close()
+ main.hidden=false
+ remember();render();map.focus({preventScroll:true})
+}
+async function refresh(minimum,message){
+ const g=++generation,id=session,load=epoch
+ const r=await call(JSON.stringify({version,session:id,op:'View'}))
+ if(g!==generation||id!==session||load!==epoch)return
+ if(r?.frame?.session!==session||r.frame.revision<minimum||r.revision!==r.frame.revision){
+  busy=false;frame=null;main.hidden=true
+  campaign('Could not verify current state. Resume the campaign or recover a verified copy.');return
+ }
+ adopt(r.frame);log(message)
+}
+const ticket=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+function request(op,args={},write=false){
+ return JSON.stringify({version,session,actor:frame.actor,expectedRevision:frame.revision,op,...args,...(write?{requestId:ticket()}:{})})
+}
+function retryable(raw,text){
+ busy=false;unresolved=raw;log(text)
+ $('retry').hidden=false
+ $('retry').onclick=()=>send(raw)
+ $('retry').focus()
+}
+async function send(raw,accept){
+ if(busy||!frame)return
+ const q=JSON.parse(raw),write=!!q.requestId
+ if(q.session!==session)return
+ if(unresolved&&unresolved!==raw){$('retry').focus();return}
+ const g=++generation,load=epoch,base=frame.revision
+ if(write){busy=true;reset();paint();$('retry').hidden=true;$('caption').textContent='Saving action…'}
+ const r=await call(raw)
+ if(load!==epoch||session!==q.session||g!==generation)return
+ if(!r||r.requestId!==q.requestId||r.version!==version||!Number.isInteger(r.revision)||r.revision<base){
+  if(write)retryable(raw,'No matching confirmation. Retry this exact action to check its result.')
+  else log('No current response. Try again.')
+  return
+ }
+ if(r.outcome==='storageFailure'){
+  const message=r.reason==='capacity'?'Campaign capacity reached. Export records or end an eligible round.':
+   r.reason==='quarantine'?'Storage verification failed. Use Campaign to recover a separate copy.':'Save failed. Free browser space and retry.'
+  busy=false;unresolved=null;paint()
+  if(write&&r.reason==='storage')retryable(raw,message)
+  else log(message)
+  return
+ }
+ if(r.outcome==='rejected'||(!write&&r.revision!==base)){
+  busy=true;reset();paint()
+  await refresh(Math.max(base,r.revision),q.op==='Preview'?'Route unavailable. Select another destination.':'Unavailable. Select again.')
+  return
+ }
+ if(!write){if(r.result)accept(r.result);return}
+ if(!r.frame||r.frame.session!==session||r.frame.revision!==r.revision){
+  retryable(raw,'Action unconfirmed. Retry to check the saved result.');return
+ }
+ adopt(r.frame)
+ if(r.outcome==='retry'){log('Already saved. Current campaign restored.');return}
+ for(const fact of r.facts){
+  if(fact.kind==='Moved')log('Walked '+fact.feet+' ft to '+pos(origin)+'.')
+  if(fact.kind==='Paused')log('Route paused. Review the remaining walk.')
+  if(fact.kind==='PendingCancelled')log('Remaining walk cancelled.')
+  if(fact.kind==='DoorOpened')log(frame.edges.find(e=>e.handle===fact.edge).label+' opened. You stayed in place.')
+  if(fact.kind==='RoundClosed')log('Round ended. '+time(frame))
+  if(fact.kind==='Answered'){
+   const n=frame.notebook.find(a=>a.handle===fact.fact)
+   log(n.speaker+' · Answer saved to notebook.')
+   modal(n.speaker,n.text,button('Leave',()=>panel.close(),'primary'))
+  }
+ }
+}
+function write(op,args){
+ if(busy||unresolved)return
+ if(panel.open)panel.close()
+ send(request(op,args,true))
+}
+const query=(op,args,fn)=>send(request(op,args),fn)
+
+const delta={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]}
+function anchor(t){
+ if(!t.near)return cells.get(t.cell)||t
+ const c=cells.get(t.near),[dx,dy]=delta[t.direction]
+ return {x:c.x+dx/2,y:c.y+dy/2}
+}
+const screen=c=>[map.clientWidth/2+(c.x-cam.x)*zoom,map.clientHeight/2+(c.y-cam.y)*zoom]
+const targets=()=>[...frame.actors.filter(a=>!a.controlled),...frame.objects,...frame.edges.filter(e=>e.kind==='door')]
+const name=t=>t.name||t.label||t.surface||t.kind
+const glyph=t=>t.controlled?'@':t.name?t.name[0]:t.near?(t.passable?'/':'+'):'!'
+function describe(t){
+ if(t.controlled)return 'You'
+ if(t.name)return t.inReach?'In reach':'Out of reach'
+ if(t.near)return t.direction+' · '+(t.state||t.kind)
+ if(t.cell)return t.actions.includes('Inspect')?'In reach':'Visible'
+ return t.surface+(t.occupied?' · occupied':t.walkable?'':' · blocked')
+}
+function render(){
+ $('clock').textContent=time(frame)
+ $('character').textContent='@  '+hero.name
+ $('stats').replaceChildren(...[
+  ['Context',frame.context],['Position',pos(origin)],['Primary',frame.primary?'Available':'Used'],
+  ['Move left',frame.remainingFeet.toLocaleString('en-US')+' ft']
+ ].map(([k,v])=>{const d=node('div',k);d.append(node('b',v));return d}))
+ const p=frame.pending
+ $('pending').replaceChildren()
+ if(p){
+  $('pending').append(node('div',p.feetRequested+' ft pending · '+(p.needsClose?'End round first':p.canConfirm?'Ready':'Unavailable')))
+  if(p.canConfirm)$('pending').append(button('Confirm remaining walk',()=>write('ConfirmRemaining',{pending:p.handle}),'primary'))
+  if(p.canCancel)$('pending').append(button('Cancel route',()=>write('CancelRemaining',{pending:p.handle})))
+ }
+ $('closeRound').disabled=!frame.canClose
+ $('closeRound').textContent=frame.canClose?'End round · +10 min':'Move or talk to end round'
+ $('targets').replaceChildren(...targets().map(t=>button(glyph(t)+'  '+name(t)+' · '+describe(t),()=>choose(t,true))))
+ if(!$('targets').childElementCount)$('targets').textContent='No targets in sight'
+ $('notes').textContent='Notebook '+frame.notebook.length
+ paint()
+}
+function paint(){
+ if(!frame)return
+ const s=selection||focus, path=preview?.path||frame.pending?.path||[]
+ const occupants=new Map([...frame.objects,...frame.actors].map(a=>[a.cell,a]))
+ const fragment=document.createDocumentFragment()
+ layer.style.setProperty('--s',zoom+'px')
+ function mark(c,txt,style,t,label){
+  const [x,y]=screen(c)
+  const b=node(t?'button':'span',txt,style)
+  b.style.left=x+'px';b.style.top=y+'px'
+  if(t){
+   b.tabIndex=-1;b.title=label;b.setAttribute('aria-label',label)
+   b.onclick=()=>choose(t)
+   if(selection?.handle===t.handle||selection?.handle===c.handle)b.classList.add('selected')
+   if(!selection&&focus.handle===c.handle)b.classList.add('cursor')
+  }else b.setAttribute('aria-hidden','true')
+  fragment.append(b)
+ }
+ for(const c of frame.remembered)mark(c,',','tile memory')
+ for(const c of frame.terrain){
+  const t=occupants.get(c.handle),i=path.indexOf(c.handle,1)
+  let style='tile '+(c.walkable?c.surface:'solid')
+  let txt=c.walkable?(c.surface==='brick'?':':'.'):'#'
+  if(t){style+=' '+(t.controlled?'me':t.name?'person':'item');txt=glyph(t)}
+  if(i>0&&!t){
+   style+=preview&&i*5<=preview.payableFeet?' route':' later'
+   const next=cells.get(path[i+1])
+   txt=!next?'*':next.x>c.x?'>':next.x<c.x?'<':next.y>c.y?'v':'^'
+  }
+  mark(c,txt,style,t||c,(t?name(t):c.surface)+' at '+pos(c))
+ }
+ for(const e of frame.edges){
+  if(!['door','wall','counter'].includes(e.kind))continue
+  const door=e.kind==='door'
+  mark(anchor(e),door?glyph(e):'','edge '+('EW'.includes(e.direction)?'vertical ':'')+(door?'door':''),door?e:null,name(e)+' · '+e.state)
+ }
+ layer.replaceChildren(fragment)
+ const c=s.near?cells.get(s.near):anchor(s)
+ const subject=s.cell||s.near?s:occupants.get(c.handle)||s
+ const barriers=frame.edges.filter(e=>!e.passable&&(e.near===c.handle||e.far===c.handle)&&e.kind!=='solid')
+ const side=barriers.filter(e=>e.handle!==s.handle).map(e=>(e.near===c.handle?e.direction:({N:'S',E:'W',S:'N',W:'E'})[e.direction])+' '+name(e)).join(' · ')
+ $('caption').textContent=preview?'Route · '+preview.totalFeet+' ft · stop at '+pos(cells.get(preview.stop)):
+  pos(c)+' / '+(subject.cell||subject.near?name(subject)+' · ':'')+describe(subject)+(side?' · '+side:'')
+ if(!menu.hidden)positionMenu()
+}
+function positionMenu(){
+ const [x,y]=screen(anchor(selection)),[hx,hy]=screen(origin),w=map.clientWidth,h=map.clientHeight
+ menu.style.maxHeight=(h-12)+'px'
+ const a=menu.offsetWidth,b=menu.offsetHeight,r=zoom/2+8
+ const clamp=(n,m)=>Math.max(5,Math.min(m-5,n))
+ const choices=[[x+r,y-b/2],[x-a-r,y-b/2],[x-a/2,y+r],[x-a/2,y-b-r],[6,6],[w-a-6,h-b-6]]
+ const scored=choices.map(([l,t],i)=>{
+  l=clamp(l,w-a);t=clamp(t,h-b)
+  function covers(u,v){return u>l-r&&u<l+a+r&&v>t-r&&v<t+b+r}
+  return [100*covers(x,y)+80*covers(hx,hy)+20*frame.actors.slice(1).filter(a=>covers(...screen(anchor(a)))).length+i+(preview?.path||[]).reduce((s,k)=>s+8*Number(covers(...screen(cells.get(k)))),0),l,t]
+ }).sort((a,b)=>a[0]-b[0])
+ const [,l,t]=scored[0]
+ menu.style.left=l+'px';menu.style.top=t+'px'
+}
+function popup(title,description,actions){
+ const h=node('h2','')
+ const exit=button('×',dismiss);exit.setAttribute('aria-label','Dismiss')
+ h.append(node('span',title),exit)
+ menu.replaceChildren(h,node('p',description),...actions)
+ menu.hidden=false
+ paint();(actions[0]||exit).focus({preventScroll:true})
+}
+function plan(args){
+ query('Preview',args,r=>{
+  preview=r;selection=cells.get(r.path.at(-1))
+  const desc=r.payableFeet+' ft now · '+(frame.remainingFeet-r.payableFeet)+' ft left this round.'+
+   (r.remainingFeet?' Pause at '+pos(cells.get(r.stop))+'. '+r.remainingFeet+' ft pending.':'')
+  popup('Route · '+r.totalFeet+' ft',desc,r.payableFeet?[button('Walk '+r.payableFeet+' ft',()=>write('Walk',{path:r.path}),'primary')]:[])
+ })
+}
+function choose(t,center=false){
+ if(busy||unresolved||!frame)return
+ ++generation;reset();selection=t
+ focus=cells.get(t.near||t.cell)||t
+ const [sx,sy]=screen(anchor(t))
+ if(center||sx<zoom||sy<zoom||sx>map.clientWidth-zoom||sy>map.clientHeight-zoom)cam={...focus}
+ paint()
+ const actions=[]
+ const add=(label,fn)=>actions.push(button(label,fn,actions.length?'':'primary'))
+ const walkable=!frame.pending&&frame.remainingFeet>0
+ if(t.controlled){
+  const object=frame.objects.find(o=>o.cell===t.cell)
+  if(object)add(object.label,()=>choose(object))
+  add('Status',statusPanel)
+  return popup(hero.name,'You are here.',actions)
+ }
+ if(t.name){
+  let desc=t.description+' '
+  if(!t.inReach){
+   const counter=frame.edges.some(e=>e.kind==='counter'&&[e.near,e.far].includes(t.cell)&&[e.near,e.far].includes(hero.cell))
+   desc+=counter?'Counter blocks conversation.':'Out of reach.'
+   if(walkable)add('Preview approach',()=>plan({approach:t.handle}))
+  }else if(t.topics){
+   desc+='Ask one question · 1 primary.'
+   for(const q of t.topics)add(q.question,()=>write('Talk',{target:t.handle,topic:q.handle}))
+  }else desc+=frame.pending?'Resolve the pending route.':frame.primary?'No new questions.':'Primary used this round.'
+  return popup(t.name,desc,actions)
+ }
+ if(t.near){
+  if(t.actions.includes('Open'))add('Open door',()=>write('Open',{edge:t.handle}))
+  return popup(t.label,t.passable?'Open. Choose a destination to cross.':actions.length?'Closed. Opening leaves you here.':'Closed. Open unavailable here.',actions)
+ }
+ if(t.cell){
+  add('Read',()=>read(t))
+  if(t.actions.includes('Inspect'))add('Inspect',()=>query('Inspect',{target:t.handle},r=>{dismiss();modal(t.label,r.text)}))
+  if(cells.get(t.cell).enterable&&walkable)add('Preview walk here',()=>plan({destination:t.cell}))
+  return popup(t.label,describe(t),actions)
+ }
+ if(!t.enterable||!walkable)return popup(t.surface,frame.pending?'Resolve your pending route.':!t.enterable?'Blocked.':'No movement left. End this round to continue.',[])
+ plan({destination:t.handle})
+}
+function read(t){query('Read',{fact:t.handle},r=>{dismiss();modal(t.speaker||t.label,r.text)})}
+function statusPanel(){
+ dismiss()
+ modal(hero.name,time(frame),frame.context+' · '+frame.clock.time+' · '+frame.usedFeet+' ft walked this round.',
+ 'Saved through change '+frame.revision+'. Local campaign key',session,'Changes save automatically. Keep the key to reopen this campaign in the same browser profile.')
+}
+$('status').onclick=statusPanel
+$('files').onclick=()=>campaign()
+$('notes').onclick=()=>{
+ dismiss()
+ modal('Notebook',...(frame.notebook.length?frame.notebook.map((n,i)=>button((i+1)+' · '+n.speaker+' — '+n.text.slice(0,34)+'…',()=>read(n))):['No replies recorded.']))
+}
+$('closeRound').onclick=()=>{
+ dismiss()
+ modal('End round?', 'Advance 10 minutes. Unused movement and primary expire. A paused route will still need confirmation.',button('End round +10 min',()=>write('CloseRound',{}),'primary'))
+}
+$('help').onclick=()=>{
+ dismiss()
+ modal('Field keys','Click the map or a name in view. Arrows move focus, Enter selects, Escape dismisses. Tab reaches doors and campaign controls. R centers. Use + / − or wheel to zoom. Drag to pan.',
+ '@ you   ! object   # solid   . gravel   : brick\n+ closed door   / open door   , remembered\nBars mark walls or counters. Blank is unknown.\nArrows trace a preview. * marks its end. Amber steps remain for later.')
+}
+function center(){
+ if(busy)return
+ cam={...origin};focus=origin;dismiss()
+}
+$('center').onclick=center
+function scale(step,x=map.clientWidth/2,y=map.clientHeight/2){
+ if(busy)return
+ const next=Math.max(24,Math.min(56,zoom+step))
+ cam.x+=(x-map.clientWidth/2)*(1/zoom-1/next)
+ cam.y+=(y-map.clientHeight/2)*(1/zoom-1/next)
+ zoom=next;paint()
+}
+$('plus').onclick=()=>scale(4)
+$('minus').onclick=()=>scale(-4)
+map.onwheel=e=>{
+ if(menu.contains(e.target)||e.ctrlKey)return
+ e.preventDefault()
+ const r=map.getBoundingClientRect()
+ scale(-Math.sign(e.deltaY)*4,e.clientX-r.left,e.clientY-r.top)
+}
+map.onpointerdown=e=>{
+ if(menu.contains(e.target)||busy||e.button)return
+ drag={x:e.clientX,y:e.clientY,start:{...cam}}
+}
+map.onpointermove=e=>{
+ if(!drag||!e.buttons||busy)return
+ const dx=drag.x-e.clientX,dy=drag.y-e.clientY
+ if(!drag.moved&&Math.hypot(dx,dy)<6)return
+ if(!drag.moved){
+  drag.moved=true;generation++;reset();map.setPointerCapture(e.pointerId)
+ }
+ cam={x:drag.start.x+dx/zoom,y:drag.start.y+dy/zoom};paint()
+}
+map.onpointercancel=()=>drag=null
+map.onpointerup=()=>{if(drag?.moved)map.focus();drag=null}
+document.addEventListener('click',e=>{
+ if(panel.open)return
+ if(unresolved&&e.target!==$('retry')&&e.target!==$('files')){e.preventDefault();e.stopPropagation();$('retry').focus();return}
+ if(busy){e.stopPropagation();e.preventDefault();return}
+ if(!menu.hidden&&!menu.contains(e.target)&&(!layer.contains(e.target)||e.target===layer)){
+  e.stopPropagation();e.preventDefault();dismiss()
+ }
+},true)
+document.addEventListener('keydown',e=>{
+ if(e.repeat&&['Enter',' '].includes(e.key)){e.preventDefault();return}
+ if(!frame||busy||panel.open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='Escape'){dismiss();return}
+ if(!menu.hidden){
+  if(['Tab','ArrowDown','ArrowUp'].includes(e.key)){
+   e.preventDefault()
+   const b=[...menu.querySelectorAll('button')]
+   b[(b.indexOf(document.activeElement)+(e.shiftKey||e.key==='ArrowUp'?-1:1)+b.length)%b.length].focus()
+  }
+  return
+ }
+ if(e.key.toLowerCase()==='r')return center()
+ if(['+','=','-'].includes(e.key))return scale(e.key==='-'?-4:4)
+ if(e.target!==map)return
+ if(e.key==='Enter'||e.key===' '){
+  e.preventDefault();choose([...frame.actors,...frame.objects].find(a=>a.cell===focus.handle)||focus);return
+ }
+ const dir={ArrowUp:'N',ArrowRight:'E',ArrowDown:'S',ArrowLeft:'W'}[e.key]
+ if(!dir)return
+ e.preventDefault()
+ const [dx,dy]=delta[dir]
+ const c=frame.terrain.find(t=>t.x===focus.x+dx&&t.y===focus.y+dy)
+ if(!c)return
+ generation++;reset();focus=c
+ const [x,y]=screen(c)
+ if(x<zoom||x>map.clientWidth-zoom||y<zoom||y>map.clientHeight-zoom)cam={...c}
+ paint()
+})
+new ResizeObserver(()=>paint()).observe(map)
+campaign()
