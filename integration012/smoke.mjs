@@ -12,6 +12,7 @@ const misses=[]
 const server=createServer((req,res)=>{
   const name=new URL(req.url,'http://localhost').pathname.replace(/^\/nested\/ww\//,'/').slice(1)
   if(name==='transport.html')return res.writeHead(200,{'content-type':'text/html'}).end('<!doctype html><title>Transport test</title>')
+  if(name==='client.mjs')return res.writeHead(200,{'content-type':'text/javascript'}).end(readFileSync('sandbox012/dist/client.mjs'))
   const file=resolve(root,name)
   try {
     assert(file.startsWith(root+sep)&&statSync(file).isFile())

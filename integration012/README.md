@@ -1,23 +1,19 @@
-# WWTRPG-012-B2 · 02 build preparation
+# 012-B2 · Integrated Paperweight player
 
-24 December 2026 · Pre-integration only. This branch contains the accepted B1 plus 02 packaging and testing files. It has no Paperweight player and is ineligible for deployment or B2 acceptance.
-
-## Clean verification
-
-Use Python 3.11+, Linux x64, Git, Node 24.24.0, npm 11.21.3 and the locked dependencies. In a fresh clone of task/012-b2 run the following from the repository root. Keep output outside the checkout.
+Use Node 24.24.0, npm 11.21.3, Python 3.11+, Bash and Git on Linux x64. Use a fresh clone on task/012-b2 and a fresh sibling destination. The UI is the three reviewed files from 04. No transpilation or game content edits. COORDINATION.md records the earlier packaging proposal. The integrated player does not need client.mjs.
 
 ~~~sh
 npm ci --prefer-offline --no-audit --no-fund
-python3 integration012/package.py ../stage --preflight
-(cd ../stage/site && sha256sum --quiet -c ../ASSETS.sha256)
-node integration012/smoke.mjs ../stage/site
+python3 integration012/package.py ../candidate --ui player012 --tip 7947de8a7201b4c84549d063288ac6b8ff353fa5 --allow player012 --allow tests/012-ui
+(cd ../candidate/extracted && sha256sum --quiet -c ../ASSETS.sha256)
+node integration012/standalone.mjs ../candidate/extracted
+node integration012/smoke.mjs ../candidate/extracted
+bash integration012/extracted.sh ../candidate/extracted ../screens
+python3 -m http.server 8120 --bind 127.0.0.1 --directory ../candidate/extracted
 ~~~
 
-The script checks the baseline commit, tree and ancestry, all nine source pins, all nine B1 build files and all four legacy files. It stages the frozen transport and legacy entry without copying the inspector or test interface. Preflight deliberately omits root index.html and cannot produce a player archive. The smoke test supplies a blank document in its temporary server and uses the real B1 worker and the accepted Last Dispatch interface. The document is absent from stage. Tested mount paths are / and /nested/ww/. These checks do not exercise the specialist UI.
+Open http://127.0.0.1:8120/ in a local test profile. Paperweight saves committed actions automatically. Last Dispatch is linked from Campaign and retains its own manual save and recovery. Keep the same host, protocol, port and profile to test persistence. The static package is for private QA on a local HTTP server. No live deployment or public hosting authorization.
 
-## On receipt of 04
+The package builder verifies branch ancestry, source scope, all nine frozen source inputs, all nine B1 build hashes, three UI hashes and four legacy assets. It emits deterministic player.zip plus sibling manifest and extraction. Only the worker retrieves locale.json. The inspector and raw test data are excluded.
 
-1. Verify 04 archive and manifest hashes, bundle integrity, branch task/012-b2-ui, commit and tree. Inspect changed paths relative to exact B1. Confirm player-only scope and frozen paths, no unapproved engine edits, test data, external dependencies, raw locale access or generated mechanical state. Reproduce the UI build and compare its assets to the specialist submission.
-2. Fetch only the confirmed branch from that local bundle. Merge the exact reviewed tip into task/012-b2 with ancestry retained. Review any discrepancy before proceeding. Player paths and build command depend on the actual handoff.
-3. From a fresh checkout, rebuild 04 output, then invoke package.py with a fresh destination, --ui pointing to the compiled player-only directory, --tip with the full 04 commit and repeated --allow arguments for the reviewed source directories. The assembled archive always derives B1 worker and legacy assets from the frozen builds. Require a matching UI entry, correct relative paths and a clearly labeled legacy choice.
-4. Rerun smoke.mjs against the extracted directory and perform player-specific pointer, keyboard, clock, route, focus, reload, retry, fault and compatibility checks. Rebuild independently and compare asset bytes. Freeze the combined bundle, player archive, hashes, evidence, commands and handoff for 06 and 01. Only 01 may authorize staging.
+standalone.mjs uses only extracted assets on a temporary loopback server. It exercises actual player navigation, stale refresh, two tabs, retries and legacy coexistence. smoke.mjs serves a blank test transport page and accepted B1 client helper in memory, testing the actual worker and legacy reader. Neither test helper ships. extracted.sh maps the unmodified 04 test server to the six extracted Paperweight files. Test-only setup uses frozen evidence and actual worker operations. See tests/012-ui/README.md for the manual walkthrough. Test servers use separate ephemeral ports. No user profile is required.

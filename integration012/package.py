@@ -42,7 +42,11 @@ def assemble():
     return data
 
 def reviewed(ui,tip,allow):
-    require(git('rev-parse',tip)==tip and tip!=BASE,'exact UI commit required')
+    require(tip=='7947de8a7201b4c84549d063288ac6b8ff353fa5','04 tip mismatch')
+    require(git('rev-parse',tip+'^{tree}')=='eafba32960ee4051c645490a09002632f3e4e4ba','04 tree mismatch')
+    require(git('rev-parse',tip+'^')==BASE,'04 parent mismatch')
+    require(set(allow)=={'player012','tests/012-ui'},'unreviewed scope')
+    verify(ROOT,HERE/'ui.sha256')
     git('merge-base','--is-ancestor',BASE,tip)
     git('merge-base','--is-ancestor',tip,'HEAD')
     require(git('merge-base',BASE,tip)==BASE,'unrelated UI')
@@ -64,6 +68,7 @@ def reviewed(ui,tip,allow):
             for marker in [b'worker inspector',b'ww12.locale.1',b'locale.json',b'ww12.save.1',b'fault.mjs']:
                 require(marker not in data,'private or test reference in '+name)
         result[name]=data
+    require(result=={Path(k).name:v for k,v in verify(ROOT,HERE/'ui.sha256').items()},'wrong presentation bytes')
     return result
 
 def main():
@@ -78,6 +83,7 @@ def main():
     require((args.preflight and not any([args.ui,args.tip,args.allow])) or (not args.preflight and all([args.ui,args.tip,args.allow])),'choose preflight or complete candidate')
     files=assemble()
     if not args.preflight:
+        del files["client.mjs"]
         ui=reviewed(args.ui,args.tip,args.allow)
         for name,data in ui.items():
             require(name not in files or files[name]==data,'asset collision '+name)
