@@ -1,0 +1,111 @@
+{
+  "bindings": [
+    {
+      "actor": "visitor",
+      "cell": "c05.16",
+      "definition": [
+        "ww.c.visitor",
+        1
+      ],
+      "main": true
+    },
+    {
+      "actor": "weigher",
+      "cell": "c09.16",
+      "definition": [
+        "ww.c.weigher",
+        1
+      ],
+      "main": false
+    },
+    {
+      "actor": "printer",
+      "cell": "c15.05",
+      "definition": [
+        "ww.c.printer",
+        1
+      ],
+      "main": false
+    },
+    {
+      "actor": "binder",
+      "cell": "c25.05",
+      "definition": [
+        "ww.c.binder",
+        1
+      ],
+      "main": false
+    }
+  ],
+  "slots": [
+    [
+      "qa.rules.pc",
+      1,
+      "sample.pc"
+    ],
+    [
+      "qa.rules.scout",
+      1,
+      "sample.one"
+    ],
+    [
+      "qa.rules.scout",
+      1,
+      "sample.two"
+    ],
+    [
+      "qa.rules.bot",
+      1,
+      "sample.air"
+    ],
+    [
+      "qa.user.second",
+      1,
+      "sample.second"
+    ]
+  ],
+  "gates": [
+    {
+      "id": "T01",
+      "phase": "013-B",
+      "status": "not-run",
+      "target": "mechanics"
+    },
+    {
+      "id": "T02",
+      "phase": "013-B",
+      "status": "not-run",
+      "target": "identity"
+    },
+    {
+      "id": "T03",
+      "phase": "013-B",
+      "status": "not-run",
+      "target": "isolation"
+    },
+    {
+      "id": "T04",
+      "phase": "013-B",
+      "status": "not-run",
+      "target": "storage"
+    },
+    {
+      "id": "T05",
+      "phase": "013-B",
+      "status": "not-run",
+      "target": "bounded exchange"
+    },
+    {
+      "id": "T06",
+      "phase": "013-B",
+      "status": "not-run",
+      "target": "visibility"
+    },
+    {
+      "id": "T07",
+      "phase": "013-B",
+      "status": "not-run",
+      "target": "C regression"
+    }
+  ]
+}
