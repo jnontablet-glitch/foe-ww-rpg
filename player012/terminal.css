@@ -1,6 +1,7 @@
 :root{color-scheme:dark;--ink:#aff4b4;--hot:#e3ff91;--soft:#88be93;--edge:#366a4a;--panel:#0a2218;--black:#051510;font:16px/1.4 'Liberation Mono',monospace;color:var(--ink);background:#040f0b}
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:auto;padding:12px 18px;max-width:1700px;height:100dvh;display:flex;flex-direction:column;gap:10px}
+html{height:100%}
+body{margin:auto;padding:12px 18px;max-width:1700px;height:100%;display:flex;flex-direction:column;gap:10px}
 header,.strip,footer,.tools,#menu h2{display:flex;align-items:center;gap:10px}
 header{letter-spacing:1px;font-size:20px;color:var(--hot)}
 header b,.strip strong,#menu h2 span{margin-right:auto}

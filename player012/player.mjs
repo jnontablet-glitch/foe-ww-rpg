@@ -5,6 +5,7 @@ const main=document.querySelector('main')
 const version='ww12.wire.1', shelf='ww12.player.campaigns.1'
 const worker=new Worker('./entry.mjs',{type:'module'})
 let session,epoch=0,generation=0,frame,cells,hero,origin,focus,selection,preview
+let opener
 let zoom=36,cam={x:0,y:0},busy=false,unresolved,drag
 const node=(tag,text,style)=>{
  const e=document.createElement(tag)
@@ -101,13 +102,21 @@ async function start(control,id,through){
  await refresh(0,'Campaign ready. Select ground or a person.')
 }
 function reset(){
+ opener=null
  selection=preview=null
  menu.hidden=true;menu.replaceChildren()
 }
 function dismiss(){
  if(busy)return
+ const trigger=opener
  generation++;reset()
- if(frame){paint();map.focus({preventScroll:true})}
+ if(!frame)return
+ // The map has one keyboard cursor. Rail buttons keep their exact DOM identity.
+ const live=trigger?.isConnected&&!trigger.disabled&&trigger.getClientRects().length
+ if(trigger&&!live)focus=origin
+ paint()
+ if(live)trigger.focus()
+ else map.focus({preventScroll:true})
 }
 function adopt(f){
  frame=f;cells=new Map(f.terrain.map(c=>[c.handle,c]))
@@ -225,7 +234,7 @@ function render(){
  }
  $('closeRound').disabled=!frame.canClose
  $('closeRound').textContent=frame.canClose?'End round · +10 min':'Move or talk to end round'
- $('targets').replaceChildren(...targets().map(t=>button(glyph(t)+'  '+name(t)+' · '+describe(t),()=>choose(t,true))))
+ $('targets').replaceChildren(...targets().map(t=>button(glyph(t)+'  '+name(t)+' · '+describe(t),event=>choose(t,event.currentTarget))))
  if(!$('targets').childElementCount)$('targets').textContent='No targets in sight'
  $('notes').textContent='Notebook '+frame.notebook.length
  paint()
@@ -277,6 +286,7 @@ function paint(){
 }
 function positionMenu(){
  const [x,y]=screen(anchor(selection)),[hx,hy]=screen(origin),w=map.clientWidth,h=map.clientHeight
+ menu.style.maxWidth=''
  menu.style.maxHeight=(h-12)+'px'
  const a=menu.offsetWidth,b=menu.offsetHeight,r=zoom/2+8
  const clamp=(n,m)=>Math.max(5,Math.min(m-5,n))
@@ -284,9 +294,23 @@ function positionMenu(){
  const scored=choices.map(([l,t],i)=>{
   l=clamp(l,w-a);t=clamp(t,h-b)
   function covers(u,v){return u>l-r&&u<l+a+r&&v>t-r&&v<t+b+r}
-  return [100*covers(x,y)+80*covers(hx,hy)+20*frame.actors.slice(1).filter(a=>covers(...screen(anchor(a)))).length+i+(preview?.path||[]).reduce((s,k)=>s+8*Number(covers(...screen(cells.get(k)))),0),l,t]
- }).sort((a,b)=>a[0]-b[0])
- const [,l,t]=scored[0]
+  return [Number(covers(x,y)||covers(hx,hy)),20*frame.actors.slice(1).filter(a=>covers(...screen(anchor(a)))).length+i+(preview?.path||[]).reduce((s,k)=>s+8*Number(covers(...screen(cells.get(k)))),0),l,t]
+ }).sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+ let [blocked,,l,t]=scored[0]
+ if(blocked){
+  // Dock within a clear strip instead of clamping a full-size menu across a glyph.
+  const left=Math.min(x,hx)-r-6,right=w-Math.max(x,hx)-r-6
+  const top=Math.min(y,hy)-r-6,bottom=h-Math.max(y,hy)-r-6
+  if(Math.max(left,right)>=190){
+   menu.style.maxWidth=Math.floor(Math.max(left,right))+'px'
+   l=left>=right?6:w-menu.offsetWidth-6
+   t=clamp(y-menu.offsetHeight/2,h-menu.offsetHeight)
+  }else{
+   menu.style.maxHeight=Math.floor(Math.max(top,bottom))+'px'
+   l=clamp(x-a/2,w-a)
+   t=top>=bottom?6:h-menu.offsetHeight-6
+  }
+ }
  menu.style.left=l+'px';menu.style.top=t+'px'
 }
 function popup(title,description,actions){
@@ -305,12 +329,12 @@ function plan(args){
   popup('Route · '+r.totalFeet+' ft',desc,r.payableFeet?[button('Walk '+r.payableFeet+' ft',()=>write('Walk',{path:r.path}),'primary')]:[])
  })
 }
-function choose(t,center=false){
+function choose(t,trigger=null){
  if(busy||unresolved||!frame)return
- ++generation;reset();selection=t
+ ++generation;reset();selection=t;opener=trigger
  focus=cells.get(t.near||t.cell)||t
  const [sx,sy]=screen(anchor(t))
- if(center||sx<zoom||sy<zoom||sx>map.clientWidth-zoom||sy>map.clientHeight-zoom)cam={...focus}
+ if(trigger||sx<zoom||sy<zoom||sx>map.clientWidth-zoom||sy>map.clientHeight-zoom)cam={...focus}
  paint()
  const actions=[]
  const add=(label,fn)=>actions.push(button(label,fn,actions.length?'':'primary'))
@@ -406,7 +430,7 @@ document.addEventListener('click',e=>{
  if(panel.open)return
  if(unresolved&&e.target!==$('retry')&&e.target!==$('files')){e.preventDefault();e.stopPropagation();$('retry').focus();return}
  if(busy){e.stopPropagation();e.preventDefault();return}
- if(!menu.hidden&&!menu.contains(e.target)&&(!layer.contains(e.target)||e.target===layer)){
+ if(!menu.hidden&&!menu.contains(e.target)){
   e.stopPropagation();e.preventDefault();dismiss()
  }
 },true)
