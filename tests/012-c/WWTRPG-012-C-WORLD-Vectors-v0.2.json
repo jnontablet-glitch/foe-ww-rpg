@@ -1,0 +1,6491 @@
+{
+  "scope": "Historical B2 memory traces unchanged. Static D7 timing expectations only. Talk and cadence per 03 v0.2 pending acceptance.",
+  "commit": "a3bca01ab96cd450ff3db9fae43d242fb3f549d6",
+  "locale": "e69ea550a8ab6dabc6033f68eff47009884d71eefda5b426a62ccad3c6ccfc51",
+  "rules": "ab3d5f1b9ea65fadc24a41dd22df8225c91f470fc80a6351613ae0af466103a5",
+  "fixtureSpeedFt": 25,
+  "traces": [
+    {
+      "name": "loadingClosed",
+      "commands": [
+        [
+          5,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          15,
+          10
+        ]
+      ],
+      "focus": [
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "rows": [
+        {
+          "revision": 0,
+          "action": "start",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 0,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 0,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "action": "Walk",
+          "at": [
+            5,
+            10
+          ],
+          "feet": 30,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 66,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "action": "Walk",
+          "at": [
+            13,
+            10
+          ],
+          "feet": 70,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 117,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 3,
+          "action": "Walk",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 80,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 129,
+          "expectedC": "live-closed",
+          "lastObservation": {
+            "near": [
+              15,
+              10
+            ],
+            "direction": "N",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 4,
+          "action": "Walk",
+          "at": [
+            7,
+            10
+          ],
+          "feet": 120,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 125,
+          "expectedC": "remembered-closed",
+          "lastObservation": {
+            "near": [
+              15,
+              10
+            ],
+            "direction": "N",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 5,
+          "action": "Walk",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 160,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 129,
+          "expectedC": "live-closed",
+          "lastObservation": {
+            "near": [
+              15,
+              10
+            ],
+            "direction": "N",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loadingOpened",
+      "commands": [
+        [
+          5,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        "door.loading",
+        [
+          7,
+          10
+        ],
+        [
+          15,
+          10
+        ]
+      ],
+      "focus": [
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "rows": [
+        {
+          "revision": 0,
+          "action": "start",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 0,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 0,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "action": "Walk",
+          "at": [
+            5,
+            10
+          ],
+          "feet": 30,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 66,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "action": "Walk",
+          "at": [
+            13,
+            10
+          ],
+          "feet": 70,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 117,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 3,
+          "action": "Walk",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 80,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 129,
+          "expectedC": "live-closed",
+          "lastObservation": {
+            "near": [
+              15,
+              10
+            ],
+            "direction": "N",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 4,
+          "action": "Open",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 80,
+          "visiblePeople": [
+            "Blue Carbon"
+          ],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 129,
+          "expectedC": "live-open",
+          "lastObservation": {
+            "near": [
+              15,
+              9
+            ],
+            "direction": "S",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 5,
+          "action": "Walk",
+          "at": [
+            7,
+            10
+          ],
+          "feet": 120,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 149,
+          "expectedC": "remembered-open",
+          "lastObservation": {
+            "near": [
+              15,
+              9
+            ],
+            "direction": "S",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 6,
+          "action": "Walk",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 160,
+          "visiblePeople": [
+            "Blue Carbon"
+          ],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 133,
+          "expectedC": "live-open",
+          "lastObservation": {
+            "near": [
+              15,
+              9
+            ],
+            "direction": "S",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "swing",
+      "commands": [
+        [
+          5,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        "door.swing",
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "focus": [
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      "rows": [
+        {
+          "revision": 0,
+          "action": "start",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 0,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 0,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "action": "Walk",
+          "at": [
+            5,
+            8
+          ],
+          "feet": 40,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 101,
+          "expectedC": "live-closed",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "action": "Walk",
+          "at": [
+            10,
+            8
+          ],
+          "feet": 65,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 145,
+          "expectedC": "live-closed",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 3,
+          "action": "Open",
+          "at": [
+            10,
+            8
+          ],
+          "feet": 65,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 145,
+          "expectedC": "live-open",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 4,
+          "action": "Walk",
+          "at": [
+            5,
+            8
+          ],
+          "feet": 90,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 134,
+          "expectedC": "live-open",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 5,
+          "action": "Walk",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 130,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 121,
+          "expectedC": "remembered-open",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 6,
+          "action": "Walk",
+          "at": [
+            5,
+            8
+          ],
+          "feet": 170,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 134,
+          "expectedC": "live-open",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 7,
+          "action": "Walk",
+          "at": [
+            10,
+            8
+          ],
+          "feet": 195,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 145,
+          "expectedC": "live-open",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "open",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "counter",
+      "commands": [
+        [
+          5,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        "door.loading",
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          6
+        ]
+      ],
+      "focus": [
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "rows": [
+        {
+          "revision": 0,
+          "action": "start",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 0,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 0,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "action": "Walk",
+          "at": [
+            5,
+            10
+          ],
+          "feet": 30,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 66,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "action": "Walk",
+          "at": [
+            13,
+            10
+          ],
+          "feet": 70,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 117,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 3,
+          "action": "Walk",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 80,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 129,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 4,
+          "action": "Open",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 80,
+          "visiblePeople": [
+            "Blue Carbon"
+          ],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 129,
+          "expectedC": "live-counter",
+          "lastObservation": {
+            "near": [
+              15,
+              5
+            ],
+            "direction": "S",
+            "kind": "counter",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 5,
+          "action": "Walk",
+          "at": [
+            15,
+            6
+          ],
+          "feet": 100,
+          "visiblePeople": [
+            "Blue Carbon"
+          ],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 181,
+          "expectedC": "live-counter",
+          "lastObservation": {
+            "near": [
+              15,
+              5
+            ],
+            "direction": "S",
+            "kind": "counter",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 6,
+          "action": "Walk",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 120,
+          "visiblePeople": [
+            "Blue Carbon"
+          ],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 173,
+          "expectedC": "live-counter",
+          "lastObservation": {
+            "near": [
+              15,
+              5
+            ],
+            "direction": "S",
+            "kind": "counter",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 7,
+          "action": "Walk",
+          "at": [
+            7,
+            10
+          ],
+          "feet": 160,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 189,
+          "expectedC": "remembered-counter",
+          "lastObservation": {
+            "near": [
+              15,
+              5
+            ],
+            "direction": "S",
+            "kind": "counter",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 8,
+          "action": "Walk",
+          "at": [
+            15,
+            10
+          ],
+          "feet": 200,
+          "visiblePeople": [
+            "Blue Carbon"
+          ],
+          "visibleObjects": [
+            "Ballast drum"
+          ],
+          "B2RememberedTerrain": 173,
+          "expectedC": "live-counter",
+          "lastObservation": {
+            "near": [
+              15,
+              5
+            ],
+            "direction": "S",
+            "kind": "counter",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 9,
+          "action": "Walk",
+          "at": [
+            15,
+            6
+          ],
+          "feet": 220,
+          "visiblePeople": [
+            "Blue Carbon"
+          ],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 181,
+          "expectedC": "live-counter",
+          "lastObservation": {
+            "near": [
+              15,
+              5
+            ],
+            "direction": "S",
+            "kind": "counter",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 6,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "partition",
+      "commands": [
+        [
+          5,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          26,
+          5
+        ]
+      ],
+      "focus": [
+        [
+          26,
+          5
+        ],
+        [
+          25,
+          5
+        ]
+      ],
+      "rows": [
+        {
+          "revision": 0,
+          "action": "start",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 0,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 0,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "action": "Walk",
+          "at": [
+            5,
+            10
+          ],
+          "feet": 30,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 66,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "action": "Walk",
+          "at": [
+            13,
+            10
+          ],
+          "feet": 70,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 117,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 3,
+          "action": "Walk",
+          "at": [
+            21,
+            10
+          ],
+          "feet": 110,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 166,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 4,
+          "action": "Walk",
+          "at": [
+            26,
+            10
+          ],
+          "feet": 135,
+          "visiblePeople": [
+            "Line Feed"
+          ],
+          "visibleObjects": [
+            "Thread sample"
+          ],
+          "B2RememberedTerrain": 205,
+          "expectedC": "live-wall",
+          "lastObservation": {
+            "near": [
+              25,
+              5
+            ],
+            "direction": "E",
+            "kind": "wall",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 5,
+          "action": "Walk",
+          "at": [
+            26,
+            5
+          ],
+          "feet": 160,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Thread sample"
+          ],
+          "B2RememberedTerrain": 274,
+          "expectedC": "live-wall",
+          "lastObservation": {
+            "near": [
+              26,
+              5
+            ],
+            "direction": "W",
+            "kind": "wall",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 6,
+          "action": "Walk",
+          "at": [
+            26,
+            10
+          ],
+          "feet": 185,
+          "visiblePeople": [
+            "Line Feed"
+          ],
+          "visibleObjects": [
+            "Thread sample"
+          ],
+          "B2RememberedTerrain": 250,
+          "expectedC": "live-wall",
+          "lastObservation": {
+            "near": [
+              25,
+              5
+            ],
+            "direction": "E",
+            "kind": "wall",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 7,
+          "action": "Walk",
+          "at": [
+            20,
+            10
+          ],
+          "feet": 215,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 268,
+          "expectedC": "remembered-wall",
+          "lastObservation": {
+            "near": [
+              25,
+              5
+            ],
+            "direction": "E",
+            "kind": "wall",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 8,
+          "action": "Walk",
+          "at": [
+            26,
+            10
+          ],
+          "feet": 245,
+          "visiblePeople": [
+            "Line Feed"
+          ],
+          "visibleObjects": [
+            "Thread sample"
+          ],
+          "B2RememberedTerrain": 250,
+          "expectedC": "live-wall",
+          "lastObservation": {
+            "near": [
+              25,
+              5
+            ],
+            "direction": "E",
+            "kind": "wall",
+            "farDisclosed": true
+          },
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 9,
+          "action": "Walk",
+          "at": [
+            26,
+            5
+          ],
+          "feet": 270,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Thread sample"
+          ],
+          "B2RememberedTerrain": 274,
+          "expectedC": "live-wall",
+          "lastObservation": {
+            "near": [
+              26,
+              5
+            ],
+            "direction": "W",
+            "kind": "wall",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 26,
+              "y": 5,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 25,
+              "y": 5,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "midWalk",
+      "commands": [
+        [
+          5,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          21,
+          10
+        ]
+      ],
+      "focus": [
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          9
+        ]
+      ],
+      "rows": [
+        {
+          "revision": 0,
+          "action": "start",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 0,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 0,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "action": "Walk",
+          "at": [
+            5,
+            10
+          ],
+          "feet": 30,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 66,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "unknown"
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "action": "Walk",
+          "at": [
+            13,
+            10
+          ],
+          "feet": 70,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 117,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 3,
+          "action": "Walk",
+          "at": [
+            21,
+            10
+          ],
+          "feet": 110,
+          "visiblePeople": [],
+          "visibleObjects": [],
+          "B2RememberedTerrain": 166,
+          "expectedC": "remembered-closed",
+          "lastObservation": {
+            "near": [
+              15,
+              10
+            ],
+            "direction": "N",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 15,
+              "y": 10,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leaveAndReturn",
+      "commands": [
+        [
+          8,
+          16
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          16
+        ]
+      ],
+      "focus": [
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      "rows": [
+        {
+          "revision": 0,
+          "action": "start",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 0,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 0,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 1,
+          "action": "Walk",
+          "at": [
+            8,
+            16
+          ],
+          "feet": 15,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 29,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 2,
+          "action": "Walk",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 30,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 34,
+          "expectedC": "unknown",
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 3,
+          "action": "Walk",
+          "at": [
+            5,
+            8
+          ],
+          "feet": 70,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 120,
+          "expectedC": "live-closed",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "unknown"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 4,
+          "action": "Walk",
+          "at": [
+            5,
+            6
+          ],
+          "feet": 80,
+          "visiblePeople": [],
+          "visibleObjects": [
+            "Chipped enamel cup"
+          ],
+          "B2RememberedTerrain": 137,
+          "expectedC": "remembered-closed",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "remembered",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "live",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 5,
+          "action": "Walk",
+          "at": [
+            5,
+            14
+          ],
+          "feet": 120,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 112,
+          "expectedC": "remembered-closed",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "live",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        },
+        {
+          "revision": 6,
+          "action": "Walk",
+          "at": [
+            5,
+            16
+          ],
+          "feet": 130,
+          "visiblePeople": [
+            "Fair Weight"
+          ],
+          "visibleObjects": [
+            "Scale plate"
+          ],
+          "B2RememberedTerrain": 111,
+          "expectedC": "remembered-closed",
+          "lastObservation": {
+            "near": [
+              10,
+              8
+            ],
+            "direction": "E",
+            "kind": "door",
+            "state": "closed",
+            "farDisclosed": false
+          },
+          "terrainChecks": [
+            {
+              "x": 10,
+              "y": 8,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 11,
+              "y": 8,
+              "access": "unknown"
+            },
+            {
+              "x": 9,
+              "y": 16,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "access": "live",
+              "surface": "gravel",
+              "terrainGlyph": "."
+            },
+            {
+              "x": 15,
+              "y": 15,
+              "access": "unknown"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "access": "remembered",
+              "surface": "brick",
+              "terrainGlyph": ":"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "access": "remembered",
+              "surface": "sacks",
+              "terrainGlyph": "#"
+            },
+            {
+              "x": 26,
+              "y": 7,
+              "access": "unknown"
+            },
+            {
+              "x": 29,
+              "y": 21,
+              "access": "unknown"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rulesCrosscheck": {
+    "five clicks with reversals": 5,
+    "clear 25": 1,
+    "clear 30": 1,
+    "clear 95": 1,
+    "clear 100": 1,
+    "clear 250": 1,
+    "clear 480": 1,
+    "clear 2495": 1,
+    "clear 2500": 1,
+    "clear 2510": 1,
+    "clear 5010": 1,
+    "clear 20480": 1,
+    "Talk after approach": 7,
+    "primary straddles midnight": 5,
+    "midnight lost ACK": 7,
+    "preflight and free operations": 20,
+    "same route without event": 1,
+    "two distinct charges": 2
+  },
+  "memoryTiming": [
+    {
+      "name": "loadingClosed",
+      "steps": [
+        {
+          "revision": 0,
+          "seconds": 0,
+          "carry": "0",
+          "due": 0,
+          "edges": 0,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 1,
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        {
+          "revision": 2,
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 3,
+          "seconds": 18,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 16,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        {
+          "revision": 4,
+          "seconds": 24,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 24,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        },
+        {
+          "revision": 5,
+          "seconds": 36,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 32,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "name": "loadingOpened",
+      "steps": [
+        {
+          "revision": 0,
+          "seconds": 0,
+          "carry": "0",
+          "due": 0,
+          "edges": 0,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 1,
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        {
+          "revision": 2,
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 3,
+          "seconds": 18,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 16,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        {
+          "revision": 4,
+          "seconds": 18,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 16,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        {
+          "revision": 5,
+          "seconds": 24,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 24,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        },
+        {
+          "revision": 6,
+          "seconds": 36,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 32,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "name": "swing",
+      "steps": [
+        {
+          "revision": 0,
+          "seconds": 0,
+          "carry": "0",
+          "due": 0,
+          "edges": 0,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 1,
+          "seconds": 6,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 8,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        {
+          "revision": 2,
+          "seconds": 12,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 13,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 3,
+          "seconds": 12,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 13,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 4,
+          "seconds": 18,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 18,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        {
+          "revision": 5,
+          "seconds": 30,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 26,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        },
+        {
+          "revision": 6,
+          "seconds": 36,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 34,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        },
+        {
+          "revision": 7,
+          "seconds": 42,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 39,
+          "clock": "D1 08:00:42",
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "name": "counter",
+      "steps": [
+        {
+          "revision": 0,
+          "seconds": 0,
+          "carry": "0",
+          "due": 0,
+          "edges": 0,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 1,
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        {
+          "revision": 2,
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 3,
+          "seconds": 18,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 16,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        {
+          "revision": 4,
+          "seconds": 18,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 16,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        {
+          "revision": 5,
+          "seconds": 24,
+          "carry": "0",
+          "due": 0,
+          "edges": 20,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        },
+        {
+          "revision": 6,
+          "seconds": 24,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 24,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        },
+        {
+          "revision": 7,
+          "seconds": 36,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 32,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        },
+        {
+          "revision": 8,
+          "seconds": 48,
+          "carry": "0",
+          "due": 0,
+          "edges": 40,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        },
+        {
+          "revision": 9,
+          "seconds": 48,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 44,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "name": "partition",
+      "steps": [
+        {
+          "revision": 0,
+          "seconds": 0,
+          "carry": "0",
+          "due": 0,
+          "edges": 0,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 1,
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        {
+          "revision": 2,
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 3,
+          "seconds": 24,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 22,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        },
+        {
+          "revision": 4,
+          "seconds": 30,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 27,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        },
+        {
+          "revision": 5,
+          "seconds": 36,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 32,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        },
+        {
+          "revision": 6,
+          "seconds": 42,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 37,
+          "clock": "D1 08:00:42",
+          "pending": 0
+        },
+        {
+          "revision": 7,
+          "seconds": 48,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 43,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        },
+        {
+          "revision": 8,
+          "seconds": 54,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 49,
+          "clock": "D1 08:00:54",
+          "pending": 0
+        },
+        {
+          "revision": 9,
+          "seconds": 60,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 54,
+          "clock": "D1 08:01:00",
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "name": "midWalk",
+      "steps": [
+        {
+          "revision": 0,
+          "seconds": 0,
+          "carry": "0",
+          "due": 0,
+          "edges": 0,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 1,
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        {
+          "revision": 2,
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 3,
+          "seconds": 24,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 22,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "name": "leaveAndReturn",
+      "steps": [
+        {
+          "revision": 0,
+          "seconds": 0,
+          "carry": "0",
+          "due": 0,
+          "edges": 0,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 1,
+          "seconds": 0,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 3,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        {
+          "revision": 2,
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        {
+          "revision": 3,
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        {
+          "revision": 4,
+          "seconds": 18,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 16,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        {
+          "revision": 5,
+          "seconds": 24,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 24,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        },
+        {
+          "revision": 6,
+          "seconds": 30,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 26,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        }
+      ]
+    }
+  ],
+  "clearPaths": {
+    "pattern": "Alternate between the two disclosed cells starting at the first. One literal Walk per case.",
+    "alternatingPair": [
+      [
+        5,
+        16
+      ],
+      [
+        6,
+        16
+      ]
+    ],
+    "cases": [
+      {
+        "feet": 20,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 0,
+        "carry": "4/5",
+        "due": 0,
+        "edges": 4,
+        "clock": "D1 08:00:00",
+        "pending": 0
+      },
+      {
+        "feet": 25,
+        "at": [
+          6,
+          16
+        ],
+        "seconds": 6,
+        "carry": "0",
+        "due": 0,
+        "edges": 5,
+        "clock": "D1 08:00:06",
+        "pending": 0
+      },
+      {
+        "feet": 30,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 6,
+        "carry": "1/5",
+        "due": 0,
+        "edges": 6,
+        "clock": "D1 08:00:06",
+        "pending": 0
+      },
+      {
+        "feet": 95,
+        "at": [
+          6,
+          16
+        ],
+        "seconds": 18,
+        "carry": "4/5",
+        "due": 0,
+        "edges": 19,
+        "clock": "D1 08:00:18",
+        "pending": 0
+      },
+      {
+        "feet": 100,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 24,
+        "carry": "0",
+        "due": 0,
+        "edges": 20,
+        "clock": "D1 08:00:24",
+        "pending": 0
+      },
+      {
+        "feet": 250,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 60,
+        "carry": "0",
+        "due": 0,
+        "edges": 50,
+        "clock": "D1 08:01:00",
+        "pending": 0
+      },
+      {
+        "feet": 480,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 114,
+        "carry": "1/5",
+        "due": 0,
+        "edges": 96,
+        "clock": "D1 08:01:54",
+        "pending": 0
+      },
+      {
+        "feet": 2495,
+        "at": [
+          6,
+          16
+        ],
+        "seconds": 594,
+        "carry": "4/5",
+        "due": 0,
+        "edges": 499,
+        "clock": "D1 08:09:54",
+        "pending": 0
+      },
+      {
+        "feet": 2500,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 600,
+        "carry": "0",
+        "due": 1,
+        "edges": 500,
+        "clock": "D1 08:10:00",
+        "pending": 0
+      },
+      {
+        "feet": 2510,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 600,
+        "carry": "2/5",
+        "due": 1,
+        "edges": 502,
+        "clock": "D1 08:10:00",
+        "pending": 0
+      },
+      {
+        "feet": 5010,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 1200,
+        "carry": "2/5",
+        "due": 2,
+        "edges": 1002,
+        "clock": "D1 08:20:00",
+        "pending": 0
+      },
+      {
+        "feet": 20480,
+        "at": [
+          5,
+          16
+        ],
+        "seconds": 4914,
+        "carry": "1/5",
+        "due": 8,
+        "edges": 4096,
+        "clock": "D1 09:21:54",
+        "pending": 0
+      }
+    ],
+    "refused": {
+      "edgesSubmitted": 4097,
+      "reason": "command length",
+      "after": {
+        "seconds": 0,
+        "carry": "0",
+        "due": 0,
+        "edges": 0,
+        "clock": "D1 08:00:00",
+        "pending": 0
+      }
+    }
+  },
+  "blockedTail": {
+    "alternateEdges": 498,
+    "thenEast": 4,
+    "blockedAt": [
+      9,
+      16
+    ],
+    "committedFeet": 0,
+    "after": {
+      "seconds": 0,
+      "carry": "0",
+      "due": 0,
+      "edges": 0,
+      "clock": "D1 08:00:00",
+      "pending": 0
+    }
+  },
+  "exchange": [
+    {
+      "op": "Walk",
+      "path": [
+        [
+          5,
+          16
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          8,
+          16
+        ]
+      ],
+      "seconds": 0,
+      "carry": "3/5",
+      "due": 0,
+      "edges": 3,
+      "clock": "D1 08:00:00",
+      "pending": 0
+    },
+    {
+      "op": "Talk",
+      "target": "weigher",
+      "topic": "weigher.q0",
+      "fact": "weigher.r0",
+      "seconds": 600,
+      "carry": "3/5",
+      "due": 1,
+      "edges": 3,
+      "clock": "D1 08:10:00",
+      "pending": 0
+    },
+    {
+      "op": "Read / reload / repeat refusal",
+      "seconds": 600,
+      "carry": "3/5",
+      "due": 1,
+      "edges": 3,
+      "clock": "D1 08:10:00",
+      "pending": 0
+    },
+    {
+      "op": "Walk",
+      "path": [
+        [
+          8,
+          16
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          6,
+          16
+        ]
+      ],
+      "seconds": 606,
+      "carry": "0",
+      "due": 1,
+      "edges": 5,
+      "clock": "D1 08:10:06",
+      "pending": 0
+    },
+    {
+      "op": "Exact Talk retry",
+      "seconds": 606,
+      "carry": "0",
+      "due": 1,
+      "edges": 5,
+      "clock": "D1 08:10:06",
+      "pending": 0
+    }
+  ],
+  "circuits": {
+    "tour": [
+      {
+        "leg": 1,
+        "at": [
+          8,
+          16
+        ],
+        "walkOnly": {
+          "seconds": 0,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 3,
+          "clock": "D1 08:00:00",
+          "pending": 0
+        },
+        "optionalTopic": "weigher.q0",
+        "ifEachStopAnswered": {
+          "seconds": 600,
+          "carry": "3/5",
+          "due": 1,
+          "edges": 3,
+          "clock": "D1 08:10:00",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 2,
+        "at": [
+          8,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 6,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 9,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 606,
+          "carry": "4/5",
+          "due": 1,
+          "edges": 9,
+          "clock": "D1 08:10:06",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 3,
+        "at": [
+          16,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 18,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 17,
+          "clock": "D1 08:00:18",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 618,
+          "carry": "2/5",
+          "due": 1,
+          "edges": 17,
+          "clock": "D1 08:10:18",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 4,
+        "at": [
+          24,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 30,
+          "carry": "0",
+          "due": 0,
+          "edges": 25,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 630,
+          "carry": "0",
+          "due": 1,
+          "edges": 25,
+          "clock": "D1 08:10:30",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 5,
+        "at": [
+          26,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 30,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 27,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 630,
+          "carry": "2/5",
+          "due": 1,
+          "edges": 27,
+          "clock": "D1 08:10:30",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 6,
+        "at": [
+          26,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 30,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 29,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 630,
+          "carry": "4/5",
+          "due": 1,
+          "edges": 29,
+          "clock": "D1 08:10:30",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 7,
+        "at": [
+          20,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 42,
+          "carry": "0",
+          "due": 0,
+          "edges": 35,
+          "clock": "D1 08:00:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 642,
+          "carry": "0",
+          "due": 1,
+          "edges": 35,
+          "clock": "D1 08:10:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 8,
+        "at": [
+          20,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 42,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 36,
+          "clock": "D1 08:00:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 642,
+          "carry": "1/5",
+          "due": 1,
+          "edges": 36,
+          "clock": "D1 08:10:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 9,
+        "at": [
+          17,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 42,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 39,
+          "clock": "D1 08:00:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 642,
+          "carry": "4/5",
+          "due": 1,
+          "edges": 39,
+          "clock": "D1 08:10:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 10,
+        "at": [
+          17,
+          6
+        ],
+        "walkOnly": {
+          "seconds": 48,
+          "carry": "0",
+          "due": 0,
+          "edges": 40,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 648,
+          "carry": "0",
+          "due": 1,
+          "edges": 40,
+          "clock": "D1 08:10:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 11,
+        "at": [
+          14,
+          6
+        ],
+        "walkOnly": {
+          "seconds": 48,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 43,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 648,
+          "carry": "3/5",
+          "due": 1,
+          "edges": 43,
+          "clock": "D1 08:10:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 12,
+        "at": [
+          14,
+          5
+        ],
+        "walkOnly": {
+          "seconds": 48,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 44,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        },
+        "optionalTopic": "printer.q0",
+        "ifEachStopAnswered": {
+          "seconds": 1248,
+          "carry": "4/5",
+          "due": 2,
+          "edges": 44,
+          "clock": "D1 08:20:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 13,
+        "at": [
+          17,
+          6
+        ],
+        "walkOnly": {
+          "seconds": 54,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 48,
+          "clock": "D1 08:00:54",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1254,
+          "carry": "3/5",
+          "due": 2,
+          "edges": 48,
+          "clock": "D1 08:20:54",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 14,
+        "at": [
+          17,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 54,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 49,
+          "clock": "D1 08:00:54",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1254,
+          "carry": "4/5",
+          "due": 2,
+          "edges": 49,
+          "clock": "D1 08:20:54",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 15,
+        "at": [
+          20,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 60,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 52,
+          "clock": "D1 08:01:00",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1260,
+          "carry": "2/5",
+          "due": 2,
+          "edges": 52,
+          "clock": "D1 08:21:00",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 16,
+        "at": [
+          20,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 60,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 53,
+          "clock": "D1 08:01:00",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1260,
+          "carry": "3/5",
+          "due": 2,
+          "edges": 53,
+          "clock": "D1 08:21:00",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 17,
+        "at": [
+          21,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 60,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 54,
+          "clock": "D1 08:01:00",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1260,
+          "carry": "4/5",
+          "due": 2,
+          "edges": 54,
+          "clock": "D1 08:21:00",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 18,
+        "at": [
+          21,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 66,
+          "carry": "0",
+          "due": 0,
+          "edges": 55,
+          "clock": "D1 08:01:06",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1266,
+          "carry": "0",
+          "due": 2,
+          "edges": 55,
+          "clock": "D1 08:21:06",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 19,
+        "at": [
+          23,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 66,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 57,
+          "clock": "D1 08:01:06",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1266,
+          "carry": "2/5",
+          "due": 2,
+          "edges": 57,
+          "clock": "D1 08:21:06",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 20,
+        "at": [
+          23,
+          4
+        ],
+        "walkOnly": {
+          "seconds": 72,
+          "carry": "0",
+          "due": 0,
+          "edges": 60,
+          "clock": "D1 08:01:12",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1272,
+          "carry": "0",
+          "due": 2,
+          "edges": 60,
+          "clock": "D1 08:21:12",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 21,
+        "at": [
+          25,
+          4
+        ],
+        "walkOnly": {
+          "seconds": 72,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 62,
+          "clock": "D1 08:01:12",
+          "pending": 0
+        },
+        "optionalTopic": "binder.q0",
+        "ifEachStopAnswered": {
+          "seconds": 1872,
+          "carry": "2/5",
+          "due": 3,
+          "edges": 62,
+          "clock": "D1 08:31:12",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 22,
+        "at": [
+          26,
+          4
+        ],
+        "walkOnly": {
+          "seconds": 72,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 63,
+          "clock": "D1 08:01:12",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1872,
+          "carry": "3/5",
+          "due": 3,
+          "edges": 63,
+          "clock": "D1 08:31:12",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 23,
+        "at": [
+          26,
+          12
+        ],
+        "walkOnly": {
+          "seconds": 84,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 71,
+          "clock": "D1 08:01:24",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1884,
+          "carry": "1/5",
+          "due": 3,
+          "edges": 71,
+          "clock": "D1 08:31:24",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 24,
+        "at": [
+          18,
+          12
+        ],
+        "walkOnly": {
+          "seconds": 90,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 79,
+          "clock": "D1 08:01:30",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1890,
+          "carry": "4/5",
+          "due": 3,
+          "edges": 79,
+          "clock": "D1 08:31:30",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 25,
+        "at": [
+          16,
+          12
+        ],
+        "walkOnly": {
+          "seconds": 96,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 81,
+          "clock": "D1 08:01:36",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1896,
+          "carry": "1/5",
+          "due": 3,
+          "edges": 81,
+          "clock": "D1 08:31:36",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 26,
+        "at": [
+          16,
+          14
+        ],
+        "walkOnly": {
+          "seconds": 96,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 83,
+          "clock": "D1 08:01:36",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1896,
+          "carry": "3/5",
+          "due": 3,
+          "edges": 83,
+          "clock": "D1 08:31:36",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 27,
+        "at": [
+          14,
+          14
+        ],
+        "walkOnly": {
+          "seconds": 102,
+          "carry": "0",
+          "due": 0,
+          "edges": 85,
+          "clock": "D1 08:01:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1902,
+          "carry": "0",
+          "due": 3,
+          "edges": 85,
+          "clock": "D1 08:31:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 28,
+        "at": [
+          14,
+          15
+        ],
+        "walkOnly": {
+          "seconds": 102,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 86,
+          "clock": "D1 08:01:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1902,
+          "carry": "1/5",
+          "due": 3,
+          "edges": 86,
+          "clock": "D1 08:31:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 29,
+        "at": [
+          8,
+          15
+        ],
+        "walkOnly": {
+          "seconds": 108,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 92,
+          "clock": "D1 08:01:48",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1908,
+          "carry": "2/5",
+          "due": 3,
+          "edges": 92,
+          "clock": "D1 08:31:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 30,
+        "at": [
+          8,
+          16
+        ],
+        "walkOnly": {
+          "seconds": 108,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 93,
+          "clock": "D1 08:01:48",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1908,
+          "carry": "3/5",
+          "due": 3,
+          "edges": 93,
+          "clock": "D1 08:31:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 31,
+        "at": [
+          5,
+          16
+        ],
+        "walkOnly": {
+          "seconds": 114,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 96,
+          "clock": "D1 08:01:54",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1914,
+          "carry": "1/5",
+          "due": 3,
+          "edges": 96,
+          "clock": "D1 08:31:54",
+          "pending": 0
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "leg": 1,
+        "at": [
+          5,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 6,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 6,
+          "clock": "D1 08:00:06",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 2,
+        "at": [
+          13,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 12,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 14,
+          "clock": "D1 08:00:12",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 3,
+        "at": [
+          21,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 24,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 22,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 24,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 22,
+          "clock": "D1 08:00:24",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 4,
+        "at": [
+          26,
+          10
+        ],
+        "walkOnly": {
+          "seconds": 30,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 27,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 30,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 27,
+          "clock": "D1 08:00:30",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 5,
+        "at": [
+          26,
+          4
+        ],
+        "walkOnly": {
+          "seconds": 36,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 33,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 36,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 33,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 6,
+        "at": [
+          25,
+          4
+        ],
+        "walkOnly": {
+          "seconds": 36,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 34,
+          "clock": "D1 08:00:36",
+          "pending": 0
+        },
+        "optionalTopic": "binder.q0",
+        "ifEachStopAnswered": {
+          "seconds": 636,
+          "carry": "4/5",
+          "due": 1,
+          "edges": 34,
+          "clock": "D1 08:10:36",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 7,
+        "at": [
+          24,
+          4
+        ],
+        "walkOnly": {
+          "seconds": 42,
+          "carry": "0",
+          "due": 0,
+          "edges": 35,
+          "clock": "D1 08:00:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 642,
+          "carry": "0",
+          "due": 1,
+          "edges": 35,
+          "clock": "D1 08:10:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 8,
+        "at": [
+          24,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 42,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 39,
+          "clock": "D1 08:00:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 642,
+          "carry": "4/5",
+          "due": 1,
+          "edges": 39,
+          "clock": "D1 08:10:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 9,
+        "at": [
+          20,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 48,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 43,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 648,
+          "carry": "3/5",
+          "due": 1,
+          "edges": 43,
+          "clock": "D1 08:10:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 10,
+        "at": [
+          20,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 48,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 44,
+          "clock": "D1 08:00:48",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 648,
+          "carry": "4/5",
+          "due": 1,
+          "edges": 44,
+          "clock": "D1 08:10:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 11,
+        "at": [
+          17,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 54,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 47,
+          "clock": "D1 08:00:54",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 654,
+          "carry": "2/5",
+          "due": 1,
+          "edges": 47,
+          "clock": "D1 08:10:54",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 12,
+        "at": [
+          17,
+          6
+        ],
+        "walkOnly": {
+          "seconds": 54,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 48,
+          "clock": "D1 08:00:54",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 654,
+          "carry": "3/5",
+          "due": 1,
+          "edges": 48,
+          "clock": "D1 08:10:54",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 13,
+        "at": [
+          14,
+          6
+        ],
+        "walkOnly": {
+          "seconds": 60,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 51,
+          "clock": "D1 08:01:00",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 660,
+          "carry": "1/5",
+          "due": 1,
+          "edges": 51,
+          "clock": "D1 08:11:00",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 14,
+        "at": [
+          14,
+          5
+        ],
+        "walkOnly": {
+          "seconds": 60,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 52,
+          "clock": "D1 08:01:00",
+          "pending": 0
+        },
+        "optionalTopic": "printer.q0",
+        "ifEachStopAnswered": {
+          "seconds": 1260,
+          "carry": "2/5",
+          "due": 2,
+          "edges": 52,
+          "clock": "D1 08:21:00",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 15,
+        "at": [
+          17,
+          6
+        ],
+        "walkOnly": {
+          "seconds": 66,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 56,
+          "clock": "D1 08:01:06",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1266,
+          "carry": "1/5",
+          "due": 2,
+          "edges": 56,
+          "clock": "D1 08:21:06",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 16,
+        "at": [
+          17,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 66,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 57,
+          "clock": "D1 08:01:06",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1266,
+          "carry": "2/5",
+          "due": 2,
+          "edges": 57,
+          "clock": "D1 08:21:06",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 17,
+        "at": [
+          20,
+          7
+        ],
+        "walkOnly": {
+          "seconds": 72,
+          "carry": "0",
+          "due": 0,
+          "edges": 60,
+          "clock": "D1 08:01:12",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1272,
+          "carry": "0",
+          "due": 2,
+          "edges": 60,
+          "clock": "D1 08:21:12",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 18,
+        "at": [
+          20,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 72,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 61,
+          "clock": "D1 08:01:12",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1272,
+          "carry": "1/5",
+          "due": 2,
+          "edges": 61,
+          "clock": "D1 08:21:12",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 19,
+        "at": [
+          26,
+          8
+        ],
+        "walkOnly": {
+          "seconds": 78,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 67,
+          "clock": "D1 08:01:18",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1278,
+          "carry": "2/5",
+          "due": 2,
+          "edges": 67,
+          "clock": "D1 08:21:18",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 20,
+        "at": [
+          26,
+          12
+        ],
+        "walkOnly": {
+          "seconds": 84,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 71,
+          "clock": "D1 08:01:24",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1284,
+          "carry": "1/5",
+          "due": 2,
+          "edges": 71,
+          "clock": "D1 08:21:24",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 21,
+        "at": [
+          18,
+          12
+        ],
+        "walkOnly": {
+          "seconds": 90,
+          "carry": "4/5",
+          "due": 0,
+          "edges": 79,
+          "clock": "D1 08:01:30",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1290,
+          "carry": "4/5",
+          "due": 2,
+          "edges": 79,
+          "clock": "D1 08:21:30",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 22,
+        "at": [
+          16,
+          12
+        ],
+        "walkOnly": {
+          "seconds": 96,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 81,
+          "clock": "D1 08:01:36",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1296,
+          "carry": "1/5",
+          "due": 2,
+          "edges": 81,
+          "clock": "D1 08:21:36",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 23,
+        "at": [
+          16,
+          14
+        ],
+        "walkOnly": {
+          "seconds": 96,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 83,
+          "clock": "D1 08:01:36",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1296,
+          "carry": "3/5",
+          "due": 2,
+          "edges": 83,
+          "clock": "D1 08:21:36",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 24,
+        "at": [
+          14,
+          14
+        ],
+        "walkOnly": {
+          "seconds": 102,
+          "carry": "0",
+          "due": 0,
+          "edges": 85,
+          "clock": "D1 08:01:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1302,
+          "carry": "0",
+          "due": 2,
+          "edges": 85,
+          "clock": "D1 08:21:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 25,
+        "at": [
+          14,
+          15
+        ],
+        "walkOnly": {
+          "seconds": 102,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 86,
+          "clock": "D1 08:01:42",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1302,
+          "carry": "1/5",
+          "due": 2,
+          "edges": 86,
+          "clock": "D1 08:21:42",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 26,
+        "at": [
+          8,
+          15
+        ],
+        "walkOnly": {
+          "seconds": 108,
+          "carry": "2/5",
+          "due": 0,
+          "edges": 92,
+          "clock": "D1 08:01:48",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1308,
+          "carry": "2/5",
+          "due": 2,
+          "edges": 92,
+          "clock": "D1 08:21:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 27,
+        "at": [
+          8,
+          16
+        ],
+        "walkOnly": {
+          "seconds": 108,
+          "carry": "3/5",
+          "due": 0,
+          "edges": 93,
+          "clock": "D1 08:01:48",
+          "pending": 0
+        },
+        "optionalTopic": "weigher.q0",
+        "ifEachStopAnswered": {
+          "seconds": 1908,
+          "carry": "3/5",
+          "due": 3,
+          "edges": 93,
+          "clock": "D1 08:31:48",
+          "pending": 0
+        }
+      },
+      {
+        "leg": 28,
+        "at": [
+          5,
+          16
+        ],
+        "walkOnly": {
+          "seconds": 114,
+          "carry": "1/5",
+          "due": 0,
+          "edges": 96,
+          "clock": "D1 08:01:54",
+          "pending": 0
+        },
+        "ifEachStopAnswered": {
+          "seconds": 1914,
+          "carry": "1/5",
+          "due": 3,
+          "edges": 96,
+          "clock": "D1 08:31:54",
+          "pending": 0
+        }
+      }
+    ]
+  }
+}
