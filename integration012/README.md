@@ -4,7 +4,7 @@ Use Node 24.24.0, npm 11.21.3, Python 3.11+, Bash and Git on Linux x64. Use a fr
 
 ~~~sh
 npm ci --prefer-offline --no-audit --no-fund
-python3 integration012/package.py ../candidate --ui player012 --tip 7947de8a7201b4c84549d063288ac6b8ff353fa5 --allow player012 --allow tests/012-ui
+python3 integration012/package.py ../candidate --ui player012 --tip 2b083527c9bfbe8f41f530e369d44252c038cd77 --allow player012 --allow tests/012-ui
 (cd ../candidate/extracted && sha256sum --quiet -c ../ASSETS.sha256)
 node integration012/standalone.mjs ../candidate/extracted
 node integration012/smoke.mjs ../candidate/extracted

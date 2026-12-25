@@ -42,9 +42,9 @@ def assemble():
     return data
 
 def reviewed(ui,tip,allow):
-    require(tip=='7947de8a7201b4c84549d063288ac6b8ff353fa5','04 tip mismatch')
-    require(git('rev-parse',tip+'^{tree}')=='eafba32960ee4051c645490a09002632f3e4e4ba','04 tree mismatch')
-    require(git('rev-parse',tip+'^')==BASE,'04 parent mismatch')
+    require(tip=='2b083527c9bfbe8f41f530e369d44252c038cd77','04 tip mismatch')
+    require(git('rev-parse',tip+'^{tree}')=='bef246c5ef88e7873a6f5ddc393b33b8a44e8277','04 tree mismatch')
+    require(git('rev-parse',tip+'^')=='7947de8a7201b4c84549d063288ac6b8ff353fa5' and git('rev-parse',tip+'^^')==BASE,'04 parent mismatch')
     require(set(allow)=={'player012','tests/012-ui'},'unreviewed scope')
     verify(ROOT,HERE/'ui.sha256')
     git('merge-base','--is-ancestor',BASE,tip)
