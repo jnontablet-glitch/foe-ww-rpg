@@ -20,6 +20,8 @@ const browser=await chromium.launch({executablePath:await chrome.executablePath(
 const p=await browser.newPage()
 p.setDefaultTimeout(4000)
 const errors=[]
+const {track,dismissal,floor}=await import('./dismissal.mjs')
+await track(p)
 p.on('pageerror',e=>errors.push(e.message))
 const key=k=>p.keyboard.press(k), get=s=>p.locator(s).first()
 const click=s=>get(s).click(), text=s=>get(s).innerText()
@@ -28,6 +30,10 @@ const btn=s=>p.getByRole('button',{name:s}).first().click()
 const ready=()=>p.waitForFunction(()=>!document.querySelector('main').hidden&&document.querySelector('.me'))
 async function start(){
  await p.goto(url);await btn('New campaign');await ready()
+}
+async function walk(x,y){
+ await click('.tile[title$="at '+x+', '+y+'"]')
+ await click('#menu .primary');await at(x,y)
 }
 async function at(x,y){
  await p.waitForFunction(v=>document.querySelector('.me')?.title.endsWith('at '+v),x+', '+y)
@@ -58,6 +64,13 @@ if(!process.env.VISITS)for(const [width,height] of [[1024,700],[1360,960],[1280,
  await p.setViewportSize({width,height})
  await start();await at(5,16)
  await shot('spawn-'+width)
+ await dismissal(p,'Fair Weight')
+ await dismissal(p,'Scale plate')
+ await floor(p)
+ for(let i=0;i<3;i++)await click('#minus')
+ await walk(5,10);await walk(13,10);await walk(15,10)
+ await dismissal(p,'Loading door')
+ await start();await at(5,16)
  await click('.person');await clear();await btn('Preview approach')
  await get('#menu .primary').waitFor()
  await p.waitForFunction(()=>document.querySelector('#menu').textContent.includes('Walk 15'))
@@ -135,10 +148,7 @@ if(!process.env.VISITS){
 // Check a one-ended barrier via ordinary clicks.
 await start()
 for(let i=0;i<3;i++)await click('#minus')
-async function walk(x,y){
- await click('.tile[title$="at '+x+', '+y+'"]')
- await click('#menu .primary');await at(x,y)
-}
+
 await walk(5,10);await walk(13,10);await walk(15,10)
 assert.equal(await p.locator('[title$="at 15, 9"]').count(),0)
 await click('.door');await shot('door')
@@ -190,6 +200,7 @@ await at(7,16);await shot('paused')
 assert.match(await text('#pending'),/5 ft pending/)
 await p.reload();await btn('Resume campaign');await at(7,16)
 await shot('reload')
+await dismissal(p,'Fair Weight')
 assert.match(await text('time'),/08:00/)
 await close(false);await at(7,16);await shot('pending')
 await btn('Confirm remaining');await at(8,16)
