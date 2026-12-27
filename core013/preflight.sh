@@ -14,14 +14,21 @@ node tests/013/domain.mjs "$ev" >"$ev/domain.log"
 node tests/013/policy.mjs >"$ev/policy.log"
 node tests/013/limits.mjs >"$ev/limits.log"
 node tests/013/ui/frames.mjs >"$ev/reader.log"
-pids=()
-for t in storage-limits circuits layout worker storage readers memory lost exchange private ui;do
- file="$t"
- if [[ $t == ui ]];then file=ui/browser;fi
- (time node "tests/013/$file.mjs" "$site" "$ev/$t") >"$ev/$t.log" 2>&1 &
- pids+=("$!")
-done
+# Avoid simultaneous browser startups during the reader's six-second readiness window.
+(time node tests/013/ui/browser.mjs "$site" "$ev/ui") >"$ev/ui.log" 2>&1
 status=0
+pids=()
+for t in circuits storage-limits readers worker layout exchange branches storage private memory lost;do
+ (time node "tests/013/$t.mjs" "$site" "$ev/$t") >"$ev/$t.log" 2>&1 &
+ pids+=("$!")
+ sleep 1
+ if (( ${#pids[@]} >= 6 ));then
+  wait -n -p finished || status=1
+  remaining=()
+  for pid in "${pids[@]}";do if [[ "$pid" != "$finished" ]];then remaining+=("$pid");fi;done
+  pids=("${remaining[@]}")
+ fi
+done
 for pid in "${pids[@]}";do wait "$pid" || status=1;done
 for f in "$ev"/*.log;do echo "$f";head -2 "$f";done
 python3 tests/013/compare.py "$ev/worker" | tee "$ev/comparison.log"
