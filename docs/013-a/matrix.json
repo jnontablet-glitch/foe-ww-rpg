@@ -81,10 +81,11 @@
     },
     {
       "id": "T03",
-      "phase": "013-B",
+      "layer": "verified disposable storage",
+      "fixture": "A and B, nine instances each, sample.pc unplaced",
       "status": "not-run",
-      "target": "isolation",
-      "proof": "Worker and IDB disposable A/B. Visitor main. Unplaced sample.pc. Private serializer only from trusted fixture with exact subject = viewer. Four comparisons before/after spend, A reload, B unchanged. Reject live inspection and any other subject."
+      "phase": "013-B",
+      "proof": "Worker and IDB only. Verify two independent ledgers and four named states. Atomic debit, cold reopen, recovery, owner and seed isolation. Never authorize inspection through storage."
     },
     {
       "id": "T04",
@@ -101,11 +102,20 @@
       "proof": "Independent scanner and aggregate probes. See limit table. Keep any stricter earlier bound. All errors leave durable bytes unchanged."
     },
     {
-      "id": "T06",
-      "phase": "013-B",
+      "id": "T06-private",
+      "layer": "pure isolated projection",
+      "fixture": "read-only copies from T03, symbolic test cells only",
       "status": "not-run",
-      "target": "visibility",
-      "proof": "Real C-derived browser only. Visitor main and visible residents, seven historical examples, 55 frame checks. No Copper Gauge UI. Stale, hidden, forged and off-map fail. Verify DOM and accessibility parity."
+      "phase": "013-B",
+      "proof": "Invoke the pure production projector on two detached rows per snapshot. Compare four exact cards, two observed-only selections and denial vectors. Check branch, visibility, refreshed handles and read-only inputs."
+    },
+    {
+      "id": "T06-browser",
+      "layer": "real integrated worker and browser",
+      "fixture": "visitor only main, three residents, no test slots",
+      "status": "not-run",
+      "phase": "013-B",
+      "proof": "Only four mapped actors. No synthetic slots. No request on open or dismiss. Check wire, Select parity, visibility, stale handles, focus, zero cost, DOM and accessibility privacy."
     },
     {
       "id": "T07",
@@ -114,5 +124,97 @@
       "target": "C regression",
       "proof": "Unchanged settlement timing, legacy assets and readers including six window sizes."
     }
+  ],
+  "snapshotInputs": {
+    "worldAInitial": [
+      "A",
+      "initial",
+      "untouched"
+    ],
+    "worldAAfterSpend": [
+      "A",
+      "committed",
+      "afterSpend"
+    ],
+    "worldAReload": [
+      "A",
+      "reopened",
+      "afterSpend"
+    ],
+    "worldBUnchanged": [
+      "B",
+      "reopened",
+      "untouched"
+    ]
+  },
+  "paperweight": {
+    "slots": [
+      "map.visitor",
+      "map.weigher",
+      "map.printer",
+      "map.binder"
+    ],
+    "main": "map.visitor",
+    "allowedSyntheticSlots": []
+  },
+  "links": {
+    "relation.descriptor": "relation",
+    "obligation.descriptor": "obligation-terms",
+    "goal.to": "goal",
+    "knowledge.to": "knowledge-fact",
+    "personality.to": "personality",
+    "faction.to": "faction",
+    "link.status": "status"
+  },
+  "browserExclusions": [
+    "synthetic actor placement",
+    "self stats",
+    "role switching",
+    "private projection inputs",
+    "test-only controls"
+  ],
+  "privateContext": {
+    "scope": "test-only",
+    "viewer": "pc",
+    "main": "pc",
+    "controlled": [
+      "pc"
+    ],
+    "placements": {
+      "pc": "fixture-left",
+      "other": "fixture-right"
+    },
+    "visible": [
+      "fixture-left",
+      "fixture-right"
+    ],
+    "links": {
+      "pc": "sample.pc",
+      "other": "sample.second"
+    },
+    "session": "A.initial",
+    "generation": 1,
+    "revision": 0
+  },
+  "selfDenials": [
+    "foreignWorld",
+    "staleSession",
+    "foreignBranch",
+    "staleRevision",
+    "oldView",
+    "wrongViewer",
+    "wrongMain",
+    "wrongControl",
+    "notVisible",
+    "unplaced",
+    "wrongCell",
+    "dead",
+    "sameName",
+    "paperweight",
+    "invalidPin",
+    "otherEdition",
+    "collision",
+    "duplicateMain",
+    "wrongType"
   ]
 }

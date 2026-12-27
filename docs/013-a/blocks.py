@@ -7,7 +7,7 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def normalize(r,w,hashes):
     def input_hash(t):return hashes['WWTRPG-013-A-'+t+'-v0.3.'+('md' if t.endswith('Authority') else 'json')]
     pins=dict(rules=input_hash('RULES-Authority'),sources=input_hash('RULES-Sources'),
-              world=hashes['WWTRPG-013-A-WORLD-Vectors-v0.1.json'],locale=w['pins']['locale'],profile=w['pins']['profile'],
+              world=hashes['WWTRPG-013-A-WORLD-Vectors-v0.2.json'],locale=w['pins']['locale'],profile=w['pins']['profile'],
               policy=sha((here/'character.d.ts').read_bytes()+next(here.glob('*Contract*.md')).read_bytes()))
     catalog={'schema':'ww13.catalog.1','entries':[]}
     defs=[]

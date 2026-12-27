@@ -111,4 +111,4 @@ export type Catalog = {schema:'ww13.catalog.1',entries:readonly CatalogEntry[]}
 export type CatalogKind = 'species'|'body'|'background'|'culture'|'occupation'|'skill'|'gear'|'ammo'|
  'trait'|'perk'|'spell'|'program'|'species-feature'|'background-grant'|'restriction'|'effect'|'stacking'|
  'injury'|'addiction'|'exposure'|'attack'|'weapon-trait'|'damage'|'defense'|'package'|'generator'|
- 'relation'|'terms'|'goal'|'knowledge'|'faction'|'personality'|'status'
+ 'relation'|'obligation-terms'|'goal'|'knowledge-fact'|'faction'|'personality'|'status'

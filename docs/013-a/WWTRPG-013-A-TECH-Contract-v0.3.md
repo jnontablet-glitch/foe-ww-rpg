@@ -1,4 +1,4 @@
-# Unified character data • WWTRPG-013-A-TECH v0.2
+# Unified character data • WWTRPG-013-A-TECH v0.3
 
 27 December 2026 · 02 Technical Lead → 01 Production, 03 Rules, 04 Interface, 05 World and 06 QA
 
@@ -9,7 +9,7 @@
 1. Approve unique identities once per campaign across all versions, including after death. Only repeatable templates may occupy multiple reserved slots. Same key and version with different content fails. Names and roles do not determine identity.
 2. Approve the immutable definition plus mutable instance split. Reuse the approved starting snapshot only. Defer promotion of campaign progress, edition upgrades in live campaigns, save merging, untrusted author packages and migration. Allow controlled round trips of approved definition closures and verified whole-world backups.
 3. Approve per-operation readiness. Retain the four incomplete C actors, their authored conversations and the visitor's explicit unmodified Speed 25. Keep their individual balances unknown. Demonstrate numerical wallet, injury and SP isolation with the pinned synthetic Copper Gauge in two disposable worlds. No starter funds for Paperweight without separate authority.
-4. Approve 03 v0.3 final-score snapshots and owner rulings, 05 v0.1 slots and 04 v0.1 restricted inspection. Keep the test-only Copper Gauge grant and snapshots noncanonical. Do not enable a creator, progression, commerce, party, AI, combat, generator or effect dispatcher.
+4. Approve 03 v0.3 final-score snapshots and owner rulings, 05 v0.2 slots and 04 v0.2 restricted inspection. Keep the test-only Copper Gauge grant and snapshots noncanonical. Do not enable a creator, progression, commerce, party, AI, combat, generator or effect dispatcher.
 
 ## Baseline and adapter boundary
 
@@ -23,7 +23,7 @@ The accepted runtime ancestor is fb76b105c0fcddfeedbdef116e9c3038b62ac9d6, tree 
 | core012c/engine.mjs, records.mjs, store.mjs and worker.mjs | MessageChannel controls create, load, recover and export. Save ww12.save.2, database ww12-sandbox-v2, keys [session,kind,index]. Head CAS, journal with receipts, canonical snapshot hash, last two snapshots and verified prefix replay. Recovery copies a prefix under a fresh key. New family separates stable world identity from storage branch. |
 | player012c/player.mjs, settlement.mjs | Shelf ww12.player.campaigns.2 stores display hints only. Preserve map, secondary panels, pinned status, dismissal and focus behavior. No client registry, attribute calculations or direct database reads. |
 
-The C locale SHA-256 is e69ea550a8ab6dabc6033f68eff47009884d71eefda5b426a62ccad3c6ccfc51. The visitor profile SHA-256 is ea6edb3670bc9c6342b0aa999d9ebb9675fdb886978625c624e74fd8d2dd8bd9. Use the exact RULES Authority and Sources v0.3 and WORLD Vectors v0.1 digests in inputs.json for Pins.rules, sources and world. Pins.policy is the SHA-256 of the exact distributed character.d.ts concatenated with this contract as UTF-8 bytes in that order. Pins.catalog hashes the canonical Catalog. Freeze the catalog and its source selectors during B preflight. Installation requires an exact trusted build manifest including all seven pins, the C contract, selected fixture hashes and logic digest. No dependency on the latest live file.
+The C locale SHA-256 is e69ea550a8ab6dabc6033f68eff47009884d71eefda5b426a62ccad3c6ccfc51. The visitor profile SHA-256 is ea6edb3670bc9c6342b0aa999d9ebb9675fdb886978625c624e74fd8d2dd8bd9. Use the exact RULES Authority and Sources v0.3 and WORLD Vectors v0.2 digests in inputs.json for Pins.rules, sources and world. Pins.policy is the SHA-256 of the exact distributed character.d.ts concatenated with this contract as UTF-8 bytes in that order. Pins.catalog hashes the canonical Catalog. Freeze the catalog and its source selectors during B preflight. Installation requires an exact trusted build manifest including all seven pins, the C contract, selected fixture hashes and logic digest. No dependency on the latest live file.
 
 ## Data boundaries and reference rules
 
@@ -91,10 +91,11 @@ The campaign row layout follows C records.mjs with head.version replaced by ww13
 |---|---|
 | T01 | Validate all eight definition seeds, three mechanical records and two disposable worlds against one model. Execute 03 RAW, pool, rank, skill, perk, gear and modifier cases at the supported layer. Reject 57 mutated rule vectors. Verify no raw reconstruction, no zero defaults and blocked missing inputs. |
 | T02 | Replay 05's 22 rejections plus edition conflict, duplicate imported wrapper, missing dependency, same-name identity, death, role change and repeated discovery. Hold one unique per world and two distinct scout slots. No equipment duplication. |
-| T03 | Exercise two disposable worker/IndexedDB worlds with nine instances each. No Copper Gauge control or cell. In A spend 1 HP, 1 SP and 1 cap in a test transaction. Expect 6/9, 1/2, 24 after reload. B and original retain 7/9, 2/2, 25. Change durability, XP, position, relation and death in disposable A only. Verify serial and key isolation through reload and recovery. |
+| T03 | Verify nine instances each in disposable worker/IndexedDB A and B. Four named snapshots, independent wallets and owners, slot isolation, recovery and divergent branches. No synthetic control or placement. |
 | T04 | Round-trip exact definitions and backup in separate real browser profiles. Retry lost ACK, race tabs, abort after last put, replay stale/foreign handles, corrupt every pin and root. Assert identical durable bytes on rejection. Verify older slots and matching readers. |
 | T05 | Test every limit at maximum and one over, single 8 MiB string, excessive escaping, malformed UTF-8, duplicate escaped field, deeply nested unknown data, overflow, cyclic containers and duplicate magazines. Measure peak bytes, latency and transaction counts. Require bounded rejection without mutation, crash or partial publication. |
-| T06 | Resolve four map actors. Check 55 historical observations, seven 04 card examples in the real browser. Check four synthetic self outputs privately under T03 only. Mutate hidden stats, relations and wallet behind identical visible facts. Compare public projection, controls, accessibility tree, logs and DOM. No private IDs or stale off-screen inspection. |
+| T06-private | Compare four detached snapshots through the production projector in a private harness. Exercise both same-name targets, loss of control, revoked handles, invalid placement, visibility and foreign branches. No browser or durable write. |
+| T06-browser | Playable descendant with only the four existing actors. Compare 55 historical frames and seven C card sets. Test real visibility, read-only interaction, focus and private-data exclusion across wire, DOM, accessibility and logs. |
 | T07 | Run real mouse and keyboard on both 480 ft circuits, corrected clock/partial carry, Talk, cadence, all 45 memory recoveries, six compact sizes, CSS magnification and text probes, focus dismissal, cross-reader checks and real IDB fault cases. Verify player ZIP and all baseline bytes from a clean clone. |
 
 Proposed additions only. packages/characters013 contains the closed schema validators, registry, derivation, provenance and transfer codec. core013 contains the worker, locale adapter, binding resolver, reducer, projection, transactional store and packaging entry. content/013 holds pinned catalog and disposable test fixtures segregated from the player. player013 contains 04's approved read-only card adapter if authorized. tests/013 covers the matrix above. Reuse pure C helpers only where contracts remain identical. No edits to accepted core012c, sandbox012, player012c, player012, Last Dispatch, previous saves or deployment. Return the B manifest, timings, source, test results, limitations and exact standalone for independent review.
@@ -103,7 +104,7 @@ Proposed additions only. packages/characters013 contains the closed schema valid
 
 ## Decisions and refinements for the 06 retest
 
-These limits and field mappings are normative for the proposed freeze. The four decisions above and the private-only scope below need 01 acceptance. The previous design commit is e985deb559ddfe4cc3d15579429ce9abe15e1a19. RULES v0.3 supersedes v0.2. Its Register ¶233 identifies 012-C v0.1. WORLD v0.1 remains the slot and placement authority. Its older embedded mechanical projections serve only as historical controls. Join by exact record ID to v0.3, never by array order or name. Reject any mismatch outside the added printed evidence and updated NPC selectors. Preserve the original WORLD bytes for Pins.world. The current mechanics and their selectors always come from Pins.rules and Pins.sources.
+Review basis for 01 and 06. This revision supersedes TECH v0.2 at 96807416b337f2d7d43edb12910c20dd07ead203. Use RULES v0.3, WORLD v0.2 and UI v0.2 exactly as listed in inputs.json. All 13 current inputs are required. WORLD supplies the bindings, trusted review identities, private cases and semantic kinds. Join each WORLD mechanical projection to its exact RULES record by ID. Require byte-equivalent canonical values and matching authority, source, UI example and vector hashes. No generated WORLD patch. Its comparisonMatrix and the UI checker's original TECH archive are historical witnesses only. The active contract, matrix, schema and regenerated normalized definitions are those in this revision. RULES Register ¶233 identifies 012-C v0.1.
 
 ### QA-013-A-01 • Printed evidence
 
@@ -115,9 +116,20 @@ Definition.block is mandatory when the pinned source contains a printed block. I
 
 ### QA-013-A-02 • Viewer and proof layers
 
-T03 uses two private disposable worlds. Each visitor remains main at c05.16, with the other three authored map bindings. The five extra slots stay unplaced. Persist and reload both worlds through the real B worker and IDB in a test-only build. For the four expected Copper Gauge self objects use a pure, private mapper on immutable verified snapshots. The harness supplies the trusted tuple (test scope, world, branch, revision, viewer, subject). Require qa fixture scope, exact loaded branch and revision, and viewer = subject = [that world,sample.pc] pinned to qa.rules.pc edition 1. Reject stale, foreign, wrong-slot, dead or ambiguous inputs. Compare A initial, A after spending, A reload and B unchanged before any later death mutation. This mapper tests formatting and field selection only. It assigns no control, placement, live handle, visibility or game permission. Exclude the harness from the distributed build and from all message handlers.
+**T03 · storage.** In disposable qa.a and qa.b the visitor is the sole main. Each has four placed map actors and five unplaced test rows from matrix.json. Neither sample.pc nor sample.second receives a live handle. Verify each world's own ledger, exact edition pins, branch, session, revision, state digest, item serials and owners. Capture the following before separate durability, XP, relation, recovery, death or divergent-branch controls. Use a placed actor for legal movement. Verify the seed and B are unchanged. A storage read alone grants no authority to project private data.
 
-T06 requires actual browser selection on the four C-derived bindings. Only the visitor qualifies as live self. Test visible observed actors, loss of sight, refresh, stale handles and current-main checks. A forged selection for sample.pc always fails. Check DOM, accessibility, logs and action parity with changed private data. No browser claim for the four Copper Gauge self examples. A future visible synthetic main requires separate placement and approval.
+| Snapshot | Verified private input | HP | SP | Personal caps |
+|---|---|---|---|---|
+| worldAInitial | A before spend | 7/9 | 2/2 | 25 |
+| worldAAfterSpend | A after one atomic HP, SP and cap debit | 6/9 | 1/2 | 24 |
+| worldAReload | A closed and reopened from verified storage | 6/9 | 1/2 | 24 |
+| worldBUnchanged | B closed and reopened after A's debit | 7/9 | 2/2 | 25 |
+
+**T06-private · isolated projection.** In B the private harness alone invokes the same pure projector as the worker, on detached read-only copies from T03. The harness has no player endpoint, registry write, browser route or saved control change. Build a new context for each snapshot. Copy only sample.pc pinned to qa.rules.pc edition 1 and sample.second pinned to qa.user.second edition 1. Bind the first to fixture-left and second to fixture-right, footprint one each. Both cells start live, distinct and visible. These cells and aliases pc and other exist only in the test. Never modify the source placements. Both individuals are named Copper Gauge. Never select by name.
+
+Require test-only scope, verified campaign, branch, head, session, revision, view generation, current actor handle and exact definition pin. Resolve each target from the fresh local table. Require one live main matching viewer, controlled singleton and frame.actor. Reject hidden or invalid cells, duplicate or dead main, collision, foreign scope, stale references and wrong type without a card or identifying reason. Only pc as authorized self may receive the exact UI v0.2 sample values. Verify each complete payload against both specialist files and prove no changes to the source state. A valid other target receives observed only. In a separate generation bind other alone as viewer, controlled and main. Replace all handles. The old pc handle fails and its fresh visible handle returns observed only. Never request a detailed other self card. Loss of visibility clears inspection. A denial in WORLD's privileged self path can coexist with a valid observed result in UI's general path. Exercise both suites separately. No public switch of control.
+
+**T06-browser · integrated player.** Only map.visitor, map.weigher, map.printer and map.binder exist. No test slots. Visitor remains sole main. For ww13.wire.1 require exactly {"audience":"self"} on visitor and {"audience":"observed"} on visible residents. Keep travel on the base frame. Valid actor Select matches its current frame. Opening, reading and dismissing the card use that frame and send zero requests, including Select. No writes, time, movement, handle refresh or knowledge gain. Keep 04's focus and outside-click protections. Clear the card on view/session replacement, sight loss and recovery. Verify fresh targeting on return, spent topics, pending movement, reload and divergent branches at the same revision. Compare identical public observations while changing hidden facts, allowing only transient handle differences. Check controls, DOM including detached nodes, accessibility names and logs. No ability, wallet, relationship, loot or hidden-field flag may leak. No same-name synthetic browser test, resource display claim or actor reassignment.
 
 ### OBS-013-A-02 • Branch identity, references and quantities
 
@@ -136,8 +148,8 @@ Recovery is a distinct operation. Allocate a fresh random 128-bit session, retur
 | injuries, addictions, exposures | injury, addiction, exposure |
 | attack.ref, damageType, traits, ammo, defense.type | attack, damage, weapon-trait, ammo, defense |
 | gear.catalog, ammunition.ammo | gear, ammo |
-| relation.descriptor, obligation.descriptor | relation, terms |
-| faction, goal, knowledge, personality destinations | same-name kind |
+| relation.descriptor, obligation.descriptor | relation, obligation-terms |
+| faction.to, goal.to, knowledge.to, personality.to | faction, goal, knowledge-fact, personality |
 | link.status | status allowed for that specific link kind |
 
 Previous and ledger references resolve to definitions only. Instance and item IDs resolve in the selected branch only. At genesis verify exact immutable seed dependency closure. Later acquired local references require the same pinned campaign catalog and a permitted acquisition event with a valid source. They may extend the local reference set without changing definition dependencies. Validate and retain the local closure on campaign replay and backup. Never export it as seed data. Unrecognized event, dangling target, selector substitution and wrong-kind references fail atomically.
