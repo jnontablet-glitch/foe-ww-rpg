@@ -1,0 +1,20 @@
+// @ts-expect-error No client-provided dice.
+const injected:Command={op:'Roll',draft:'d',rev:1,requestId:'r',faces:[]}
+// @ts-expect-error No submitted totals.
+const totals:Command={op:'Propose',draft:'d',rev:1,choices:{name:'X',picks:[],hp:10}}
+// @ts-expect-error Never resolve an entry by display name.
+const ambiguous:Command={op:'Select',name:'Juniper',libraryRev:1}
+// @ts-expect-error No inferred edition.
+const latest:Command={op:'ReadStarter',entry:'x'}
+// @ts-expect-error No implicit confirmation.
+const missing:Command={op:'Finalize',draft:'d',rev:1,libraryRev:0,requestId:'r'}
+// @ts-expect-error Draft cannot start a session.
+const boot:Command={op:'Start',draft:'d',libraryRev:0,requestId:'r'}
+// @ts-expect-error No caller-supplied manifest.
+const untrusted:Command={op:'Import',manifest:{}}
+// @ts-expect-error Observers cannot receive a character sheet.
+const leak:Inspection={audience:'observed',sheet:cases.doctor.response.result.sheet}
+// @ts-expect-error A blocked review cannot have a confirmation capability.
+const blocked:Replies['Preview']={...cases.doctor.response.result,review:'grant'}
+// @ts-expect-error No proposed correction may be applied without the revision.
+const stale:Command={op:'Replace',proposal:'x',draft:'d',requestId:'r'}
