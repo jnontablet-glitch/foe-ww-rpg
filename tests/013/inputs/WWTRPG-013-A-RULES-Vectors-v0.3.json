@@ -1,0 +1,1107 @@
+{
+  "version": "013-A-RULES/0.3",
+  "order": [
+    "STR",
+    "PER",
+    "END",
+    "CHA",
+    "INT",
+    "AGI",
+    "LCK"
+  ],
+  "records": [
+    {
+      "id": "demo:pc",
+      "origin": "player-created",
+      "source": "synthetic snapshot / core 275–284,484–493,2695–2698 / owner rulings 25 Dec 2026",
+      "name": "Copper Gauge",
+      "species": "Kirin",
+      "background": 484,
+      "age": "unknown",
+      "level": 1,
+      "xp": 0,
+      "raw": [
+        12,
+        9,
+        12,
+        14,
+        14,
+        15,
+        12
+      ],
+      "printedMods": "na",
+      "points": {
+        "Repair": 3,
+        "Hacking": 1,
+        "Leadership": 1,
+        "Light Armor": 1
+      },
+      "printedSkills": "na",
+      "specialty": "Mechanical Expertise",
+      "traits": [],
+      "perks": [],
+      "spells": [
+        "Telekinesis"
+      ],
+      "hp": [
+        7,
+        9
+      ],
+      "sp": [
+        2,
+        2
+      ],
+      "ground": 25,
+      "flight": "unknown",
+      "actions": 4,
+      "dc": 15,
+      "dt": 2,
+      "caps": 25,
+      "items": [
+        {
+          "id": "demo:coat",
+          "owner": "demo:pc",
+          "entry": 2695,
+          "durability": [
+            20,
+            20
+          ],
+          "equipped": true
+        }
+      ],
+      "conditions": [],
+      "expect": {
+        "mods": [
+          1,
+          -1,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "skills": {
+          "Repair": 7,
+          "Hacking": 5,
+          "Leadership": 5,
+          "Light Armor": 5
+        },
+        "capacity": 5
+      }
+    },
+    {
+      "id": "demo:scout",
+      "origin": "authored",
+      "source": "npc 9–35",
+      "name": "Wailer Scout",
+      "species": "Earth Pony",
+      "background": "unknown",
+      "age": "unknown",
+      "level": 1,
+      "xp": "unknown",
+      "raw": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "printedMods": [
+        1,
+        1,
+        1,
+        0,
+        -1,
+        1,
+        0
+      ],
+      "points": "unknown",
+      "printedSkills": {
+        "Melee Weapons": 6,
+        "Small Guns": 4,
+        "Survival": 4,
+        "Perception": 4,
+        "Sneak": 4
+      },
+      "specialty": "unknown",
+      "traits": "unknown",
+      "perks": "unknown",
+      "spells": "unknown",
+      "hp": [
+        12,
+        12
+      ],
+      "sp": "unknown",
+      "ground": 30,
+      "flight": "unknown",
+      "actions": 3,
+      "dc": 14,
+      "dt": 3,
+      "caps": "unknown",
+      "items": "unknown",
+      "conditions": "unknown",
+      "expect": {
+        "capacity": "unknown"
+      },
+      "size": "Medium",
+      "resistances": [],
+      "abilities": [
+        {
+          "paragraph": 26,
+          "name": "Earth Pony Strength",
+          "text": "Earth Pony Strength — +2 to Strength checks and melee damage. (Included in attack statistics.)",
+          "actionCost": "unstated",
+          "limit": "unstated",
+          "rangeFt": {},
+          "includedInAttackStatistics": true
+        },
+        {
+          "paragraph": 27,
+          "name": "Strength Surge",
+          "text": "Strength Surge >> (1/day) — Gain an additional +4 to Strength checks and melee damage.",
+          "actionCost": 2,
+          "limit": "1/day",
+          "rangeFt": {},
+          "includedInAttackStatistics": false
+        },
+        {
+          "paragraph": 28,
+          "name": "Watchful Scout",
+          "text": "Watchful Scout (1/round) — The first initiating attack made against one visible enemy within 60ft each turn gains +2 to hit and ignores 1 point of DT on a hit.",
+          "actionCost": "unstated",
+          "limit": "1/round",
+          "rangeFt": {
+            "enemy": 60
+          },
+          "includedInAttackStatistics": false
+        }
+      ],
+      "attacks": [
+        {
+          "paragraphs": [
+            18,
+            19,
+            20
+          ],
+          "name": "Tribal Hunting Spear",
+          "hit": 6,
+          "damage": "1d8+3 P",
+          "hands": 1,
+          "melee": true,
+          "thrownFt": 20
+        },
+        {
+          "paragraphs": [
+            21,
+            22,
+            23,
+            24
+          ],
+          "name": ".22 Colt Foal Pistol",
+          "hit": 4,
+          "damage": "1d4+1",
+          "hands": 1,
+          "rangeFt": 40,
+          "reliability": 2,
+          "reloadActions": 2,
+          "traits": [
+            "Agile",
+            "Concealable",
+            "Silent"
+          ],
+          "feedEvidence": {
+            "magazineLine": 33,
+            "loaded": 10,
+            "capacity": 10,
+            "caliber": ".22LR"
+          }
+        }
+      ],
+      "lootEvidence": [
+        {
+          "paragraph": 30,
+          "printed": "Tribal Hunting Spear (30/30)"
+        },
+        {
+          "paragraph": 31,
+          "printed": ".22 Colt Foal Pistol (30/30)"
+        },
+        {
+          "paragraph": 32,
+          "printed": "Road Leathers (20/20)"
+        },
+        {
+          "paragraph": 33,
+          "printed": "Colt Foal Magazine (10 rounds)"
+        },
+        {
+          "paragraph": 34,
+          "printed": ".22LR Ammunition (2d6 rounds)"
+        },
+        {
+          "paragraph": 35,
+          "printed": "Caps (1d8)"
+        }
+      ],
+      "abilityExecution": "deferred",
+      "lootResolution": "deferred"
+    },
+    {
+      "id": "demo:bot",
+      "origin": "authored",
+      "source": "npc 5062–5077",
+      "name": "Sprite-Bot",
+      "species": "unknown",
+      "background": "na",
+      "age": "unknown",
+      "level": 1,
+      "xp": "unknown",
+      "raw": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "printedMods": [
+        -3,
+        2,
+        -2,
+        0,
+        0,
+        3,
+        0
+      ],
+      "points": "unknown",
+      "printedSkills": {
+        "Perception": 5,
+        "Sneak": 6,
+        "Hacking": 3,
+        "Society": 3
+      },
+      "specialty": "unknown",
+      "traits": "unknown",
+      "perks": "unknown",
+      "spells": "unknown",
+      "hp": [
+        6,
+        6
+      ],
+      "sp": "unknown",
+      "ground": "unknown",
+      "flight": 20,
+      "actions": 3,
+      "dc": 16,
+      "dt": 1,
+      "caps": "unknown",
+      "items": "unknown",
+      "conditions": "unknown",
+      "expect": {
+        "capacity": "unknown"
+      },
+      "size": "Tiny",
+      "resistances": [
+        {
+          "type": "Elec",
+          "magnitude": "unknown"
+        }
+      ],
+      "abilities": [
+        {
+          "paragraph": 5071,
+          "name": "Communications Relay",
+          "text": "Communications Relay — Can transmit and receive radio signals within 1 mile. Transmission range may be increased through external broadcasting equipment.",
+          "actionCost": "unstated",
+          "limit": "unstated",
+          "rangeFt": {
+            "radio": 5280
+          },
+          "includedInAttackStatistics": false
+        },
+        {
+          "paragraph": 5072,
+          "name": "Observation Feed",
+          "text": "Observation Feed — Gain +2 to Perception checks made to observe a designated location or identify visible movement.",
+          "actionCost": "unstated",
+          "limit": "unstated",
+          "rangeFt": {},
+          "includedInAttackStatistics": false
+        },
+        {
+          "paragraph": 5073,
+          "name": "Relay Designation",
+          "text": "Relay Designation > (1/round) — Designate one visible enemy within 80ft. One allied creature within 60ft that can receive the Sprite-Bot's transmission gains +2 to its next initiating ranged attack roll against the designated enemy before the beginning of the Sprite-Bot's next turn.",
+          "actionCost": 1,
+          "limit": "1/round",
+          "rangeFt": {
+            "enemy": 80,
+            "ally": 60
+          },
+          "includedInAttackStatistics": false
+        },
+        {
+          "paragraph": 5074,
+          "name": "Threat Warning",
+          "text": "Threat Warning (Reaction, 1/round) — When an ally within 30ft is targeted by a visible ranged attack, grant that ally +1 DC against the triggering attack. Declare before the attack roll.",
+          "actionCost": "reaction",
+          "limit": "1/round",
+          "rangeFt": {
+            "ally": 30
+          },
+          "includedInAttackStatistics": false
+        }
+      ],
+      "lootEvidence": [
+        {
+          "paragraph": 5076,
+          "printed": "Scrap Materials (1d2) [R:1–3]"
+        },
+        {
+          "paragraph": 5077,
+          "printed": "Electronic Components (1d2) [R:1–3]"
+        }
+      ],
+      "abilityExecution": "deferred",
+      "lootResolution": "deferred"
+    }
+  ],
+  "reject": [
+    [
+      0,
+      "raw.1",
+      null,
+      "raw"
+    ],
+    [
+      0,
+      "raw.2",
+      true,
+      "raw"
+    ],
+    [
+      0,
+      "raw.5",
+      14,
+      "actions"
+    ],
+    [
+      0,
+      "raw.0",
+      0,
+      "raw"
+    ],
+    [
+      0,
+      "raw.0",
+      "unknown",
+      "raw"
+    ],
+    [
+      0,
+      "ground",
+      30,
+      "speed"
+    ],
+    [
+      0,
+      "background",
+      332,
+      "ancestry"
+    ],
+    [
+      0,
+      "background",
+      425,
+      "ancestry"
+    ],
+    [
+      0,
+      "traits",
+      [
+        511,
+        514,
+        517,
+        520,
+        523
+      ],
+      "traits"
+    ],
+    [
+      0,
+      "points.Repair",
+      -1,
+      "points"
+    ],
+    [
+      0,
+      "points.Hacking",
+      0,
+      "grant"
+    ],
+    [
+      0,
+      "hp.0",
+      10,
+      "pool"
+    ],
+    [
+      0,
+      "sp",
+      [
+        3,
+        2
+      ],
+      "pool"
+    ],
+    [
+      0,
+      "caps",
+      -1,
+      "wallet"
+    ],
+    [
+      0,
+      "items.0.owner",
+      "demo:scout",
+      "ownership"
+    ],
+    [
+      0,
+      "items.0.durability.0",
+      21,
+      "pool"
+    ],
+    [
+      0,
+      "dc",
+      17,
+      "defense"
+    ],
+    [
+      0,
+      "expect.capacity",
+      6,
+      "leadership"
+    ],
+    [
+      1,
+      "raw.3",
+      10,
+      "inversion"
+    ],
+    [
+      1,
+      "caps",
+      0,
+      "loot"
+    ],
+    [
+      1,
+      "printedSkills.Sneak",
+      6,
+      "block"
+    ],
+    [
+      2,
+      "ground",
+      25,
+      "speed"
+    ],
+    [
+      0,
+      "xp",
+      -1,
+      "progress"
+    ],
+    [
+      0,
+      "level",
+      0,
+      "progress"
+    ],
+    [
+      0,
+      "points.Invented",
+      1,
+      "points"
+    ],
+    [
+      0,
+      "expect.mods.1",
+      0,
+      "modifier"
+    ],
+    [
+      0,
+      "expect.skills.Repair",
+      9,
+      "check"
+    ],
+    [
+      0,
+      "raw.0",
+      12.5,
+      "raw"
+    ],
+    [
+      0,
+      "hp.1",
+      8,
+      "starting HP"
+    ],
+    [
+      0,
+      "hp.1",
+      10,
+      "starting HP"
+    ],
+    [
+      0,
+      "sp.1",
+      14,
+      "SP capacity"
+    ],
+    [
+      0,
+      "sp.1",
+      4,
+      "SP capacity"
+    ],
+    [
+      0,
+      "sp",
+      "unknown",
+      "SP capacity"
+    ],
+    [
+      0,
+      "hp",
+      "unknown",
+      "starting HP"
+    ],
+    [
+      2,
+      "abilities",
+      [
+        {
+          "paragraph": 5071,
+          "name": "Communications Relay",
+          "text": "Communications Relay — Can transmit and receive radio signals within 1 mile. Transmission range may be increased through external broadcasting equipment.",
+          "actionCost": "unstated",
+          "limit": "unstated",
+          "rangeFt": {
+            "radio": 5280
+          },
+          "includedInAttackStatistics": false
+        },
+        {
+          "paragraph": 5072,
+          "name": "Observation Feed",
+          "text": "Observation Feed — Gain +2 to Perception checks made to observe a designated location or identify visible movement.",
+          "actionCost": "unstated",
+          "limit": "unstated",
+          "rangeFt": {},
+          "includedInAttackStatistics": false
+        },
+        {
+          "paragraph": 5073,
+          "name": "Relay Designation",
+          "text": "Relay Designation > (1/round) — Designate one visible enemy within 80ft. One allied creature within 60ft that can receive the Sprite-Bot's transmission gains +2 to its next initiating ranged attack roll against the designated enemy before the beginning of the Sprite-Bot's next turn.",
+          "actionCost": 1,
+          "limit": "1/round",
+          "rangeFt": {
+            "enemy": 80,
+            "ally": 60
+          },
+          "includedInAttackStatistics": false
+        }
+      ],
+      "ability"
+    ],
+    [
+      2,
+      "abilities.0.rangeFt.radio",
+      1,
+      "ability"
+    ],
+    [
+      2,
+      "abilities.1.text",
+      "Perception +2",
+      "ability"
+    ],
+    [
+      2,
+      "abilities.2.actionCost",
+      2,
+      "ability"
+    ],
+    [
+      2,
+      "abilities.2.rangeFt.ally",
+      80,
+      "ability"
+    ],
+    [
+      2,
+      "abilities.3.actionCost",
+      1,
+      "ability"
+    ],
+    [
+      2,
+      "abilities.3.limit",
+      "1/day",
+      "ability"
+    ],
+    [
+      2,
+      "abilities.3.paragraph",
+      5073,
+      "ability"
+    ],
+    [
+      2,
+      "size",
+      "Medium",
+      "size"
+    ],
+    [
+      2,
+      "resistances.0.magnitude",
+      0,
+      "resistance"
+    ],
+    [
+      2,
+      "resistances",
+      [],
+      "resistance"
+    ],
+    [
+      2,
+      "printedSkills.Perception",
+      7,
+      "block"
+    ],
+    [
+      1,
+      "abilities.0.includedInAttackStatistics",
+      false,
+      "ability"
+    ],
+    [
+      1,
+      "abilities.1.actionCost",
+      1,
+      "ability"
+    ],
+    [
+      1,
+      "abilities.2.limit",
+      "1/day",
+      "ability"
+    ],
+    [
+      1,
+      "attacks.0.damage",
+      "1d8+5 P",
+      "attack"
+    ],
+    [
+      1,
+      "attacks.1.feedEvidence.loaded",
+      20,
+      "attack"
+    ],
+    [
+      1,
+      "lootEvidence.4.printed",
+      "12 rounds",
+      "evidence"
+    ],
+    [
+      2,
+      "lootEvidence",
+      [],
+      "evidence"
+    ],
+    [
+      1,
+      "items",
+      [
+        "pistol"
+      ],
+      "loot"
+    ],
+    [
+      2,
+      "abilityExecution",
+      "active",
+      "deferred"
+    ],
+    [
+      1,
+      "lootResolution",
+      "granted",
+      "deferred"
+    ],
+    [
+      1,
+      "attacks.1.feedEvidence.loaded",
+      true,
+      "attack"
+    ]
+  ],
+  "controls": {
+    "rawActions": [
+      [
+        9,
+        3
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        19,
+        4
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        25,
+        6
+      ]
+    ],
+    "spellCostDC": [
+      [
+        0,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        2,
+        16
+      ]
+    ],
+    "magazine": {
+      "weapon": 1480,
+      "magCapacity": 10,
+      "loaded": 8,
+      "loose": 16,
+      "total": 24
+    },
+    "lucidity": {
+      "delta": [
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "effective": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        2,
+        1
+      ],
+      "unchangedSp": [
+        1,
+        2
+      ]
+    },
+    "fieldCommander": [
+      [
+        10,
+        16,
+        10,
+        true
+      ],
+      [
+        9,
+        16,
+        10,
+        false
+      ],
+      [
+        10,
+        15,
+        10,
+        false
+      ],
+      [
+        10,
+        16,
+        9,
+        false
+      ]
+    ],
+    "startingPools": [
+      [
+        "Kirin",
+        12,
+        14,
+        false,
+        9,
+        2
+      ],
+      [
+        "Unicorn",
+        12,
+        14,
+        false,
+        7,
+        4
+      ],
+      [
+        "Kirin",
+        12,
+        14,
+        true,
+        9,
+        4
+      ],
+      [
+        "Unicorn",
+        12,
+        14,
+        true,
+        7,
+        8
+      ],
+      [
+        "Unicorn",
+        9,
+        10,
+        true,
+        5,
+        0
+      ],
+      [
+        "Donkey",
+        14,
+        12,
+        false,
+        12,
+        1
+      ],
+      [
+        "Kirin",
+        11,
+        13,
+        false,
+        8,
+        1
+      ],
+      [
+        "Kirin",
+        10,
+        9,
+        false,
+        8,
+        -1
+      ]
+    ],
+    "rawAdjustments": [
+      [
+        "race",
+        11,
+        1,
+        12,
+        1
+      ],
+      [
+        "race",
+        14,
+        -1,
+        13,
+        1
+      ],
+      [
+        "background",
+        13,
+        1,
+        14,
+        2
+      ],
+      [
+        "background",
+        13,
+        -2,
+        11,
+        0
+      ],
+      [
+        "background",
+        14,
+        1,
+        15,
+        2
+      ]
+    ],
+    "feedRows": [
+      [
+        "magazine",
+        "A",
+        "A",
+        8,
+        null,
+        null,
+        16,
+        24,
+        true
+      ],
+      [
+        "magazine",
+        "A",
+        "A",
+        8,
+        8,
+        null,
+        16,
+        24,
+        false
+      ],
+      [
+        "magazine",
+        "A",
+        "B",
+        8,
+        null,
+        null,
+        16,
+        24,
+        false
+      ],
+      [
+        "internal",
+        "A",
+        null,
+        null,
+        8,
+        null,
+        16,
+        24,
+        true
+      ],
+      [
+        "internal",
+        "A",
+        "A",
+        8,
+        8,
+        null,
+        16,
+        24,
+        false
+      ],
+      [
+        "energy",
+        "A",
+        null,
+        null,
+        null,
+        8,
+        0,
+        0,
+        true
+      ],
+      [
+        "energy",
+        "A",
+        null,
+        null,
+        null,
+        8,
+        0,
+        8,
+        false
+      ]
+    ],
+    "integerRows": [
+      [
+        "scoreModifier",
+        26,
+        0,
+        8
+      ],
+      [
+        "scoreModifier",
+        0,
+        0,
+        -5
+      ],
+      [
+        "scoreModifier",
+        -2147483647,
+        0,
+        -1073741829
+      ],
+      [
+        "multiply",
+        536870911,
+        4,
+        2147483644
+      ],
+      [
+        "multiply",
+        536870912,
+        4,
+        "overflow"
+      ],
+      [
+        "caps",
+        2147483647,
+        1,
+        "overflow"
+      ],
+      [
+        "clock",
+        2147483641,
+        6,
+        2147483647
+      ],
+      [
+        "clock",
+        2147483642,
+        6,
+        "overflow"
+      ],
+      [
+        "caps",
+        0,
+        -1,
+        "negative"
+      ],
+      [
+        "multiply",
+        -1,
+        2,
+        "unsupported"
+      ]
+    ]
+  }
+}

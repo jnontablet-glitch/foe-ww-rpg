@@ -1,0 +1,1168 @@
+{
+  "format": "ww13.world.review.2",
+  "noncanonical": true,
+  "pins": {
+    "commit": "fb76b105c0fcddfeedbdef116e9c3038b62ac9d6",
+    "locale": "e69ea550a8ab6dabc6033f68eff47009884d71eefda5b426a62ccad3c6ccfc51",
+    "profile": "ea6edb3670bc9c6342b0aa999d9ebb9675fdb886978625c624e74fd8d2dd8bd9",
+    "authority": "ae047c15fa8d378dd28412bcf857438d2acc348d6c37719f5b7c83af43030740",
+    "rules": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+    "sources": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+    "comparisonUI": "55505e2eb9efc5cefe74d32133c0798789f38d4d649a2d2418e6ad4952888cad",
+    "comparisonMatrix": "f810240e804c665dfafb260aa61dc00f4e5707cc997489926a30e98ec8a857e0"
+  },
+  "rulesVersion": "013-A-RULES/0.3",
+  "order": [
+    "STR",
+    "PER",
+    "END",
+    "CHA",
+    "INT",
+    "AGI",
+    "LCK"
+  ],
+  "definitions": [
+    {
+      "key": "ww.c.visitor",
+      "version": 1,
+      "origin": "authored",
+      "kind": "unique",
+      "source": "locale",
+      "record": "visitor",
+      "name": "Brass Key",
+      "description": "A traveller with a patched canvas satchel."
+    },
+    {
+      "key": "ww.c.weigher",
+      "version": 1,
+      "origin": "authored",
+      "kind": "unique",
+      "source": "locale",
+      "record": "weigher",
+      "name": "Fair Weight",
+      "description": "A broad mare with a chalk smudge across her nose. Two brass weights hang from her apron."
+    },
+    {
+      "key": "ww.c.printer",
+      "version": 1,
+      "origin": "authored",
+      "kind": "unique",
+      "source": "locale",
+      "record": "printer",
+      "name": "Blue Carbon",
+      "description": "A narrow blue stallion holds a proof against the light. His left cuff is black with ink."
+    },
+    {
+      "key": "ww.c.binder",
+      "version": 1,
+      "origin": "authored",
+      "kind": "unique",
+      "source": "locale",
+      "record": "binder",
+      "name": "Line Feed",
+      "description": "A grey donkey in green spectacles has a strand of blue thread tucked behind one ear."
+    },
+    {
+      "key": "qa.rules.pc",
+      "version": 1,
+      "origin": "player-created",
+      "kind": "unique",
+      "source": "rules",
+      "record": "demo:pc",
+      "name": "Copper Gauge",
+      "projection": {
+        "id": "demo:pc",
+        "origin": "player-created",
+        "source": "synthetic snapshot / core 275–284,484–493,2695–2698 / owner rulings 25 Dec 2026",
+        "name": "Copper Gauge",
+        "species": "Kirin",
+        "background": 484,
+        "age": "unknown",
+        "level": 1,
+        "xp": 0,
+        "raw": [
+          12,
+          9,
+          12,
+          14,
+          14,
+          15,
+          12
+        ],
+        "printedMods": "na",
+        "points": {
+          "Repair": 3,
+          "Hacking": 1,
+          "Leadership": 1,
+          "Light Armor": 1
+        },
+        "printedSkills": "na",
+        "specialty": "Mechanical Expertise",
+        "traits": [],
+        "perks": [],
+        "spells": [
+          "Telekinesis"
+        ],
+        "hp": [
+          7,
+          9
+        ],
+        "sp": [
+          2,
+          2
+        ],
+        "ground": 25,
+        "flight": "unknown",
+        "actions": 4,
+        "dc": 15,
+        "dt": 2,
+        "caps": 25,
+        "items": [
+          {
+            "id": "demo:coat",
+            "owner": "demo:pc",
+            "entry": 2695,
+            "durability": [
+              20,
+              20
+            ],
+            "equipped": true
+          }
+        ],
+        "conditions": [],
+        "expect": {
+          "mods": [
+            1,
+            -1,
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          "skills": {
+            "Repair": 7,
+            "Hacking": 5,
+            "Leadership": 5,
+            "Light Armor": 5
+          },
+          "capacity": 5
+        }
+      }
+    },
+    {
+      "key": "qa.rules.scout",
+      "version": 1,
+      "origin": "authored",
+      "kind": "template",
+      "source": "rules",
+      "record": "demo:scout",
+      "name": "Wailer Scout",
+      "projection": {
+        "id": "demo:scout",
+        "origin": "authored",
+        "source": "npc 9–35",
+        "name": "Wailer Scout",
+        "species": "Earth Pony",
+        "background": "unknown",
+        "age": "unknown",
+        "level": 1,
+        "xp": "unknown",
+        "raw": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "printedMods": [
+          1,
+          1,
+          1,
+          0,
+          -1,
+          1,
+          0
+        ],
+        "points": "unknown",
+        "printedSkills": {
+          "Melee Weapons": 6,
+          "Small Guns": 4,
+          "Survival": 4,
+          "Perception": 4,
+          "Sneak": 4
+        },
+        "specialty": "unknown",
+        "traits": "unknown",
+        "perks": "unknown",
+        "spells": "unknown",
+        "hp": [
+          12,
+          12
+        ],
+        "sp": "unknown",
+        "ground": 30,
+        "flight": "unknown",
+        "actions": 3,
+        "dc": 14,
+        "dt": 3,
+        "caps": "unknown",
+        "items": "unknown",
+        "conditions": "unknown",
+        "expect": {
+          "capacity": "unknown"
+        },
+        "size": "Medium",
+        "resistances": [],
+        "abilities": [
+          {
+            "paragraph": 26,
+            "name": "Earth Pony Strength",
+            "text": "Earth Pony Strength — +2 to Strength checks and melee damage. (Included in attack statistics.)",
+            "actionCost": "unstated",
+            "limit": "unstated",
+            "rangeFt": {},
+            "includedInAttackStatistics": true
+          },
+          {
+            "paragraph": 27,
+            "name": "Strength Surge",
+            "text": "Strength Surge >> (1/day) — Gain an additional +4 to Strength checks and melee damage.",
+            "actionCost": 2,
+            "limit": "1/day",
+            "rangeFt": {},
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 28,
+            "name": "Watchful Scout",
+            "text": "Watchful Scout (1/round) — The first initiating attack made against one visible enemy within 60ft each turn gains +2 to hit and ignores 1 point of DT on a hit.",
+            "actionCost": "unstated",
+            "limit": "1/round",
+            "rangeFt": {
+              "enemy": 60
+            },
+            "includedInAttackStatistics": false
+          }
+        ],
+        "attacks": [
+          {
+            "paragraphs": [
+              18,
+              19,
+              20
+            ],
+            "name": "Tribal Hunting Spear",
+            "hit": 6,
+            "damage": "1d8+3 P",
+            "hands": 1,
+            "melee": true,
+            "thrownFt": 20
+          },
+          {
+            "paragraphs": [
+              21,
+              22,
+              23,
+              24
+            ],
+            "name": ".22 Colt Foal Pistol",
+            "hit": 4,
+            "damage": "1d4+1",
+            "hands": 1,
+            "rangeFt": 40,
+            "reliability": 2,
+            "reloadActions": 2,
+            "traits": [
+              "Agile",
+              "Concealable",
+              "Silent"
+            ],
+            "feedEvidence": {
+              "magazineLine": 33,
+              "loaded": 10,
+              "capacity": 10,
+              "caliber": ".22LR"
+            }
+          }
+        ],
+        "lootEvidence": [
+          {
+            "paragraph": 30,
+            "printed": "Tribal Hunting Spear (30/30)"
+          },
+          {
+            "paragraph": 31,
+            "printed": ".22 Colt Foal Pistol (30/30)"
+          },
+          {
+            "paragraph": 32,
+            "printed": "Road Leathers (20/20)"
+          },
+          {
+            "paragraph": 33,
+            "printed": "Colt Foal Magazine (10 rounds)"
+          },
+          {
+            "paragraph": 34,
+            "printed": ".22LR Ammunition (2d6 rounds)"
+          },
+          {
+            "paragraph": 35,
+            "printed": "Caps (1d8)"
+          }
+        ],
+        "abilityExecution": "deferred",
+        "lootResolution": "deferred"
+      }
+    },
+    {
+      "key": "qa.rules.bot",
+      "version": 1,
+      "origin": "authored",
+      "kind": "template",
+      "source": "rules",
+      "record": "demo:bot",
+      "name": "Sprite-Bot",
+      "projection": {
+        "id": "demo:bot",
+        "origin": "authored",
+        "source": "npc 5062–5077",
+        "name": "Sprite-Bot",
+        "species": "unknown",
+        "background": "na",
+        "age": "unknown",
+        "level": 1,
+        "xp": "unknown",
+        "raw": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "printedMods": [
+          -3,
+          2,
+          -2,
+          0,
+          0,
+          3,
+          0
+        ],
+        "points": "unknown",
+        "printedSkills": {
+          "Perception": 5,
+          "Sneak": 6,
+          "Hacking": 3,
+          "Society": 3
+        },
+        "specialty": "unknown",
+        "traits": "unknown",
+        "perks": "unknown",
+        "spells": "unknown",
+        "hp": [
+          6,
+          6
+        ],
+        "sp": "unknown",
+        "ground": "unknown",
+        "flight": 20,
+        "actions": 3,
+        "dc": 16,
+        "dt": 1,
+        "caps": "unknown",
+        "items": "unknown",
+        "conditions": "unknown",
+        "expect": {
+          "capacity": "unknown"
+        },
+        "size": "Tiny",
+        "resistances": [
+          {
+            "type": "Elec",
+            "magnitude": "unknown"
+          }
+        ],
+        "abilities": [
+          {
+            "paragraph": 5071,
+            "name": "Communications Relay",
+            "text": "Communications Relay — Can transmit and receive radio signals within 1 mile. Transmission range may be increased through external broadcasting equipment.",
+            "actionCost": "unstated",
+            "limit": "unstated",
+            "rangeFt": {
+              "radio": 5280
+            },
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 5072,
+            "name": "Observation Feed",
+            "text": "Observation Feed — Gain +2 to Perception checks made to observe a designated location or identify visible movement.",
+            "actionCost": "unstated",
+            "limit": "unstated",
+            "rangeFt": {},
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 5073,
+            "name": "Relay Designation",
+            "text": "Relay Designation > (1/round) — Designate one visible enemy within 80ft. One allied creature within 60ft that can receive the Sprite-Bot's transmission gains +2 to its next initiating ranged attack roll against the designated enemy before the beginning of the Sprite-Bot's next turn.",
+            "actionCost": 1,
+            "limit": "1/round",
+            "rangeFt": {
+              "enemy": 80,
+              "ally": 60
+            },
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 5074,
+            "name": "Threat Warning",
+            "text": "Threat Warning (Reaction, 1/round) — When an ally within 30ft is targeted by a visible ranged attack, grant that ally +1 DC against the triggering attack. Declare before the attack roll.",
+            "actionCost": "reaction",
+            "limit": "1/round",
+            "rangeFt": {
+              "ally": 30
+            },
+            "includedInAttackStatistics": false
+          }
+        ],
+        "lootEvidence": [
+          {
+            "paragraph": 5076,
+            "printed": "Scrap Materials (1d2) [R:1–3]"
+          },
+          {
+            "paragraph": 5077,
+            "printed": "Electronic Components (1d2) [R:1–3]"
+          }
+        ],
+        "abilityExecution": "deferred",
+        "lootResolution": "deferred"
+      }
+    },
+    {
+      "key": "qa.user.second",
+      "version": 1,
+      "origin": "player-created",
+      "kind": "unique",
+      "source": "fixture",
+      "record": "second",
+      "name": "Copper Gauge",
+      "purpose": "distinct identity with identical display name, inspection only"
+    }
+  ],
+  "bindings": [
+    {
+      "actor": "visitor",
+      "cell": "c05.16",
+      "definition": [
+        "ww.c.visitor",
+        1
+      ],
+      "main": true
+    },
+    {
+      "actor": "weigher",
+      "cell": "c09.16",
+      "definition": [
+        "ww.c.weigher",
+        1
+      ],
+      "main": false
+    },
+    {
+      "actor": "printer",
+      "cell": "c15.05",
+      "definition": [
+        "ww.c.printer",
+        1
+      ],
+      "main": false
+    },
+    {
+      "actor": "binder",
+      "cell": "c25.05",
+      "definition": [
+        "ww.c.binder",
+        1
+      ],
+      "main": false
+    }
+  ],
+  "cases": [
+    {
+      "test": "duplicateUnique",
+      "reject": "unique"
+    },
+    {
+      "test": "revisionDuplicate",
+      "reject": "unique"
+    },
+    {
+      "test": "duplicateSlot",
+      "reject": "slot"
+    },
+    {
+      "test": "unknownKey",
+      "reject": "missing"
+    },
+    {
+      "test": "unknownVersion",
+      "reject": "missing"
+    },
+    {
+      "test": "unsafeKey",
+      "reject": "grammar"
+    },
+    {
+      "test": "foreignOwner",
+      "reject": "owner"
+    },
+    {
+      "test": "doubleItem",
+      "reject": "item"
+    },
+    {
+      "test": "foreignRelation",
+      "reject": "link"
+    },
+    {
+      "test": "missingGoal",
+      "reject": "link"
+    },
+    {
+      "test": "wrongCell",
+      "reject": "placement"
+    },
+    {
+      "test": "unknownAsZero",
+      "reject": "facts"
+    },
+    {
+      "test": "badPin",
+      "reject": "pin"
+    },
+    {
+      "test": "negativeWallet",
+      "reject": "wallet"
+    },
+    {
+      "test": "secondMain",
+      "reject": "control"
+    },
+    {
+      "test": "duplicateInstance",
+      "reject": "identity"
+    },
+    {
+      "test": "deadRespawn",
+      "reject": "unique"
+    },
+    {
+      "test": "unknownGround",
+      "reject": "unavailable"
+    },
+    {
+      "test": "staleSelection",
+      "reject": "stale"
+    },
+    {
+      "test": "hiddenSelection",
+      "reject": "hidden"
+    },
+    {
+      "test": "collision",
+      "reject": "conflict"
+    },
+    {
+      "test": "misboundActor",
+      "reject": "binding"
+    }
+  ],
+  "profile": {
+    "actor": "visitor",
+    "cellFeet": 5,
+    "context": "settlement",
+    "incrementSeconds": 6,
+    "localeSha256": "e69ea550a8ab6dabc6033f68eff47009884d71eefda5b426a62ccad3c6ccfc51",
+    "noncanonical": true,
+    "speedFeet": 25,
+    "version": "ww12.profile.c1"
+  },
+  "disposable": [
+    [
+      "qa.rules.pc",
+      1,
+      "sample.pc"
+    ],
+    [
+      "qa.rules.scout",
+      1,
+      "sample.one"
+    ],
+    [
+      "qa.rules.scout",
+      1,
+      "sample.two"
+    ],
+    [
+      "qa.rules.bot",
+      1,
+      "sample.air"
+    ],
+    [
+      "qa.user.second",
+      1,
+      "sample.second"
+    ]
+  ],
+  "expected": {
+    "initialVisible": [
+      "visitor",
+      "weigher"
+    ],
+    "afterSpend": [
+      24,
+      6,
+      1
+    ],
+    "untouched": [
+      25,
+      7,
+      2
+    ],
+    "afterTalk": [
+      600,
+      "3",
+      "5"
+    ]
+  },
+  "paperweight": {
+    "slots": [
+      "map.visitor",
+      "map.weigher",
+      "map.printer",
+      "map.binder"
+    ],
+    "main": "map.visitor",
+    "allowedSyntheticSlots": []
+  },
+  "privateReview": {
+    "scope": "test-only",
+    "campaigns": [
+      "qa.a",
+      "qa.b"
+    ],
+    "cells": [
+      "fixture-left",
+      "fixture-right"
+    ],
+    "placements": [
+      [
+        "sample.pc",
+        "fixture-left"
+      ],
+      [
+        "sample.second",
+        "fixture-right"
+      ]
+    ],
+    "main": "sample.pc",
+    "footprint": 1,
+    "cards": {
+      "worldAInitial": {
+        "audience": "self",
+        "species": {
+          "state": "known",
+          "value": "Kirin"
+        },
+        "background": {
+          "state": "known",
+          "value": "Roboticist"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "age": {
+          "state": "unknown"
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 7
+          },
+          "capacity": {
+            "state": "known",
+            "value": 9
+          }
+        },
+        "sp": {
+          "current": {
+            "state": "known",
+            "value": 2
+          },
+          "capacity": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "caps": {
+          "state": "known",
+          "value": 25
+        },
+        "special": {
+          "STR": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "PER": {
+            "raw": {
+              "state": "known",
+              "value": 9
+            },
+            "baseMod": {
+              "state": "known",
+              "value": -1
+            }
+          },
+          "END": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "CHA": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "INT": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "AGI": {
+            "raw": {
+              "state": "known",
+              "value": 15
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "LCK": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          }
+        }
+      },
+      "worldAAfterSpend": {
+        "audience": "self",
+        "species": {
+          "state": "known",
+          "value": "Kirin"
+        },
+        "background": {
+          "state": "known",
+          "value": "Roboticist"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "age": {
+          "state": "unknown"
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 6
+          },
+          "capacity": {
+            "state": "known",
+            "value": 9
+          }
+        },
+        "sp": {
+          "current": {
+            "state": "known",
+            "value": 1
+          },
+          "capacity": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "caps": {
+          "state": "known",
+          "value": 24
+        },
+        "special": {
+          "STR": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "PER": {
+            "raw": {
+              "state": "known",
+              "value": 9
+            },
+            "baseMod": {
+              "state": "known",
+              "value": -1
+            }
+          },
+          "END": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "CHA": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "INT": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "AGI": {
+            "raw": {
+              "state": "known",
+              "value": 15
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "LCK": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          }
+        }
+      },
+      "worldAReload": {
+        "audience": "self",
+        "species": {
+          "state": "known",
+          "value": "Kirin"
+        },
+        "background": {
+          "state": "known",
+          "value": "Roboticist"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "age": {
+          "state": "unknown"
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 6
+          },
+          "capacity": {
+            "state": "known",
+            "value": 9
+          }
+        },
+        "sp": {
+          "current": {
+            "state": "known",
+            "value": 1
+          },
+          "capacity": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "caps": {
+          "state": "known",
+          "value": 24
+        },
+        "special": {
+          "STR": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "PER": {
+            "raw": {
+              "state": "known",
+              "value": 9
+            },
+            "baseMod": {
+              "state": "known",
+              "value": -1
+            }
+          },
+          "END": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "CHA": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "INT": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "AGI": {
+            "raw": {
+              "state": "known",
+              "value": 15
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "LCK": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          }
+        }
+      },
+      "worldBUnchanged": {
+        "audience": "self",
+        "species": {
+          "state": "known",
+          "value": "Kirin"
+        },
+        "background": {
+          "state": "known",
+          "value": "Roboticist"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "age": {
+          "state": "unknown"
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 7
+          },
+          "capacity": {
+            "state": "known",
+            "value": 9
+          }
+        },
+        "sp": {
+          "current": {
+            "state": "known",
+            "value": 2
+          },
+          "capacity": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "caps": {
+          "state": "known",
+          "value": 25
+        },
+        "special": {
+          "STR": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "PER": {
+            "raw": {
+              "state": "known",
+              "value": 9
+            },
+            "baseMod": {
+              "state": "known",
+              "value": -1
+            }
+          },
+          "END": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          },
+          "CHA": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "INT": {
+            "raw": {
+              "state": "known",
+              "value": 14
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "AGI": {
+            "raw": {
+              "state": "known",
+              "value": 15
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 2
+            }
+          },
+          "LCK": {
+            "raw": {
+              "state": "known",
+              "value": 12
+            },
+            "baseMod": {
+              "state": "known",
+              "value": 1
+            }
+          }
+        }
+      }
+    },
+    "reject": [
+      "foreignWorld",
+      "staleSession",
+      "foreignBranch",
+      "staleRevision",
+      "oldView",
+      "wrongViewer",
+      "wrongMain",
+      "wrongControl",
+      "notVisible",
+      "unplaced",
+      "wrongCell",
+      "dead",
+      "sameName",
+      "paperweight",
+      "invalidPin",
+      "otherEdition",
+      "collision",
+      "duplicateMain",
+      "wrongType"
+    ]
+  },
+  "links": {
+    "relation.descriptor": "relation",
+    "obligation.descriptor": "obligation-terms",
+    "goal.to": "goal",
+    "knowledge.to": "knowledge-fact",
+    "personality.to": "personality",
+    "faction.to": "faction",
+    "link.status": "status"
+  }
+}

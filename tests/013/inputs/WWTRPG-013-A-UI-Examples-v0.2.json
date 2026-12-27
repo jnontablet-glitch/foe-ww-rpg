@@ -1,0 +1,1035 @@
+{
+  "purpose": "013-A UI v0.2 · offline expectations only. Do not load in the player. T03 stored states, T06 private projections and T06 browser tests are distinct.",
+  "inputs": {
+    "WWTRPG-012-C-Checkpoint-v0.1.zip": "96ebcdb6841e3207fefd9e030535435a24bb97b7a300233b45cc37a8b3c020a6",
+    "WWTRPG-012-C-Public-Frames-v0.1.zip": "149cbcbd03bc4117e316bb4474e33d45306cf00b9046df0e3b4f7528726725c7",
+    "WWTRPG-013-A-RULES-Vectors-v0.3.json": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+    "WWTRPG-013-A-TECH-Review-v0.1.zip": "956789a1c535e7fc6e9f27c9704bf4457c9efa5f3706f8794cdf56ce9b22f089",
+    "WWTRPG-013-A-TECH-Contract-v0.1.md": "4d92f46424b4059cc45a530b6839e63e01be8b5a59ed58e5a518c8929a8f00b6",
+    "WWTRPG-013-A-Independent-QA-Report-v0.1.md": "17a8b5623765d32725c9973e4906270c54c40b769fdb6610155585cb5c536be9",
+    "WWTRPG-013-A-RULES-Authority-v0.3.md": "ae047c15fa8d378dd28412bcf857438d2acc348d6c37719f5b7c83af43030740"
+  },
+  "frameAudit": {
+    "samples": 55,
+    "main": 55,
+    "visibleOutOfReach": 22,
+    "visibleInReach": 3
+  },
+  "currentC": [
+    {
+      "sample": "counter/0",
+      "revision": 0,
+      "time": "08:00:00",
+      "carry": {
+        "p": "0",
+        "q": "1"
+      },
+      "cards": [
+        {
+          "name": "Brass Key",
+          "inspection": {
+            "audience": "self"
+          },
+          "speedFeet": 25
+        },
+        {
+          "name": "Fair Weight",
+          "inspection": {
+            "audience": "observed"
+          },
+          "description": "A broad mare with a chalk smudge across her nose. Two brass weights hang from her apron.",
+          "inReach": false,
+          "canTalk": false
+        }
+      ]
+    },
+    {
+      "sample": "exchange/prefix",
+      "revision": 1,
+      "time": "08:00:00",
+      "carry": {
+        "p": "3",
+        "q": "5"
+      },
+      "cards": [
+        {
+          "name": "Brass Key",
+          "inspection": {
+            "audience": "self"
+          },
+          "speedFeet": 25
+        },
+        {
+          "name": "Fair Weight",
+          "inspection": {
+            "audience": "observed"
+          },
+          "description": "A broad mare with a chalk smudge across her nose. Two brass weights hang from her apron.",
+          "inReach": true,
+          "canTalk": true
+        }
+      ]
+    },
+    {
+      "sample": "exchange/answered",
+      "revision": 2,
+      "time": "08:10:00",
+      "carry": {
+        "p": "3",
+        "q": "5"
+      },
+      "cards": [
+        {
+          "name": "Brass Key",
+          "inspection": {
+            "audience": "self"
+          },
+          "speedFeet": 25
+        },
+        {
+          "name": "Fair Weight",
+          "inspection": {
+            "audience": "observed"
+          },
+          "description": "A broad mare with a chalk smudge across her nose. Two brass weights hang from her apron.",
+          "inReach": true,
+          "canTalk": true
+        }
+      ]
+    },
+    {
+      "sample": "exchange/retry",
+      "revision": 3,
+      "time": "08:10:06",
+      "carry": {
+        "p": "0",
+        "q": "1"
+      },
+      "cards": [
+        {
+          "name": "Brass Key",
+          "inspection": {
+            "audience": "self"
+          },
+          "speedFeet": 25
+        },
+        {
+          "name": "Fair Weight",
+          "inspection": {
+            "audience": "observed"
+          },
+          "description": "A broad mare with a chalk smudge across her nose. Two brass weights hang from her apron.",
+          "inReach": false,
+          "canTalk": false
+        }
+      ]
+    },
+    {
+      "sample": "counter/6",
+      "revision": 6,
+      "time": "08:00:24",
+      "carry": {
+        "p": "4",
+        "q": "5"
+      },
+      "cards": [
+        {
+          "name": "Brass Key",
+          "inspection": {
+            "audience": "self"
+          },
+          "speedFeet": 25
+        },
+        {
+          "name": "Blue Carbon",
+          "inspection": {
+            "audience": "observed"
+          },
+          "description": "A narrow blue stallion holds a proof against the light. His left cuff is black with ink.",
+          "inReach": false,
+          "canTalk": false
+        }
+      ]
+    },
+    {
+      "sample": "counter/7",
+      "revision": 7,
+      "time": "08:00:36",
+      "carry": {
+        "p": "2",
+        "q": "5"
+      },
+      "cards": [
+        {
+          "name": "Brass Key",
+          "inspection": {
+            "audience": "self"
+          },
+          "speedFeet": 25
+        }
+      ]
+    },
+    {
+      "sample": "counter/8",
+      "revision": 8,
+      "time": "08:00:48",
+      "carry": {
+        "p": "0",
+        "q": "1"
+      },
+      "cards": [
+        {
+          "name": "Brass Key",
+          "inspection": {
+            "audience": "self"
+          },
+          "speedFeet": 25
+        },
+        {
+          "name": "Blue Carbon",
+          "inspection": {
+            "audience": "observed"
+          },
+          "description": "A narrow blue stallion holds a proof against the light. His left cuff is black with ink.",
+          "inReach": false,
+          "canTalk": false
+        }
+      ]
+    }
+  ],
+  "proposedSelfExamples": {
+    "fixture": "Copper Gauge · T06-private only · four immutable input snapshots, no wire or DOM",
+    "worldAInitial": {
+      "audience": "self",
+      "species": {
+        "state": "known",
+        "value": "Kirin"
+      },
+      "background": {
+        "state": "known",
+        "value": "Roboticist"
+      },
+      "level": {
+        "state": "known",
+        "value": 1
+      },
+      "age": {
+        "state": "unknown"
+      },
+      "hp": {
+        "current": {
+          "state": "known",
+          "value": 7
+        },
+        "capacity": {
+          "state": "known",
+          "value": 9
+        }
+      },
+      "sp": {
+        "current": {
+          "state": "known",
+          "value": 2
+        },
+        "capacity": {
+          "state": "known",
+          "value": 2
+        }
+      },
+      "caps": {
+        "state": "known",
+        "value": 25
+      },
+      "special": {
+        "STR": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "PER": {
+          "raw": {
+            "state": "known",
+            "value": 9
+          },
+          "baseMod": {
+            "state": "known",
+            "value": -1
+          }
+        },
+        "END": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "CHA": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "INT": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "AGI": {
+          "raw": {
+            "state": "known",
+            "value": 15
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "LCK": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        }
+      }
+    },
+    "worldAAfterSpend": {
+      "audience": "self",
+      "species": {
+        "state": "known",
+        "value": "Kirin"
+      },
+      "background": {
+        "state": "known",
+        "value": "Roboticist"
+      },
+      "level": {
+        "state": "known",
+        "value": 1
+      },
+      "age": {
+        "state": "unknown"
+      },
+      "hp": {
+        "current": {
+          "state": "known",
+          "value": 6
+        },
+        "capacity": {
+          "state": "known",
+          "value": 9
+        }
+      },
+      "sp": {
+        "current": {
+          "state": "known",
+          "value": 1
+        },
+        "capacity": {
+          "state": "known",
+          "value": 2
+        }
+      },
+      "caps": {
+        "state": "known",
+        "value": 24
+      },
+      "special": {
+        "STR": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "PER": {
+          "raw": {
+            "state": "known",
+            "value": 9
+          },
+          "baseMod": {
+            "state": "known",
+            "value": -1
+          }
+        },
+        "END": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "CHA": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "INT": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "AGI": {
+          "raw": {
+            "state": "known",
+            "value": 15
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "LCK": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        }
+      }
+    },
+    "worldAReload": {
+      "audience": "self",
+      "species": {
+        "state": "known",
+        "value": "Kirin"
+      },
+      "background": {
+        "state": "known",
+        "value": "Roboticist"
+      },
+      "level": {
+        "state": "known",
+        "value": 1
+      },
+      "age": {
+        "state": "unknown"
+      },
+      "hp": {
+        "current": {
+          "state": "known",
+          "value": 6
+        },
+        "capacity": {
+          "state": "known",
+          "value": 9
+        }
+      },
+      "sp": {
+        "current": {
+          "state": "known",
+          "value": 1
+        },
+        "capacity": {
+          "state": "known",
+          "value": 2
+        }
+      },
+      "caps": {
+        "state": "known",
+        "value": 24
+      },
+      "special": {
+        "STR": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "PER": {
+          "raw": {
+            "state": "known",
+            "value": 9
+          },
+          "baseMod": {
+            "state": "known",
+            "value": -1
+          }
+        },
+        "END": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "CHA": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "INT": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "AGI": {
+          "raw": {
+            "state": "known",
+            "value": 15
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "LCK": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        }
+      }
+    },
+    "worldBUnchanged": {
+      "audience": "self",
+      "species": {
+        "state": "known",
+        "value": "Kirin"
+      },
+      "background": {
+        "state": "known",
+        "value": "Roboticist"
+      },
+      "level": {
+        "state": "known",
+        "value": 1
+      },
+      "age": {
+        "state": "unknown"
+      },
+      "hp": {
+        "current": {
+          "state": "known",
+          "value": 7
+        },
+        "capacity": {
+          "state": "known",
+          "value": 9
+        }
+      },
+      "sp": {
+        "current": {
+          "state": "known",
+          "value": 2
+        },
+        "capacity": {
+          "state": "known",
+          "value": 2
+        }
+      },
+      "caps": {
+        "state": "known",
+        "value": 25
+      },
+      "special": {
+        "STR": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "PER": {
+          "raw": {
+            "state": "known",
+            "value": 9
+          },
+          "baseMod": {
+            "state": "known",
+            "value": -1
+          }
+        },
+        "END": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        },
+        "CHA": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "INT": {
+          "raw": {
+            "state": "known",
+            "value": 14
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "AGI": {
+          "raw": {
+            "state": "known",
+            "value": 15
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 2
+          }
+        },
+        "LCK": {
+          "raw": {
+            "state": "known",
+            "value": 12
+          },
+          "baseMod": {
+            "state": "known",
+            "value": 1
+          }
+        }
+      }
+    }
+  },
+  "privateControlsNeverSendToObserver": {
+    "Wailer Scout": {
+      "rawCHA": "unknown",
+      "printedCHAMod": 0,
+      "leadership": "unknown",
+      "expectedObservedInspection": {
+        "audience": "observed"
+      }
+    },
+    "agilityRawAndActions": [
+      [
+        14,
+        3
+      ],
+      [
+        15,
+        4
+      ]
+    ],
+    "baseAgilityModBoth": 2,
+    "startingPools_END_INT_trait_HP_signedSP": [
+      [
+        "Kirin",
+        12,
+        14,
+        false,
+        9,
+        2
+      ],
+      [
+        "Unicorn",
+        12,
+        14,
+        false,
+        7,
+        4
+      ],
+      [
+        "Kirin",
+        12,
+        14,
+        true,
+        9,
+        4
+      ],
+      [
+        "Unicorn",
+        12,
+        14,
+        true,
+        7,
+        8
+      ],
+      [
+        "Unicorn",
+        9,
+        10,
+        true,
+        5,
+        0
+      ],
+      [
+        "Donkey",
+        14,
+        12,
+        false,
+        12,
+        1
+      ],
+      [
+        "Kirin",
+        11,
+        13,
+        false,
+        8,
+        1
+      ],
+      [
+        "Kirin",
+        10,
+        9,
+        false,
+        8,
+        -1
+      ]
+    ],
+    "oneTimeAdjustments": [
+      [
+        "race",
+        11,
+        1,
+        12,
+        1
+      ],
+      [
+        "race",
+        14,
+        -1,
+        13,
+        1
+      ],
+      [
+        "background",
+        13,
+        1,
+        14,
+        2
+      ],
+      [
+        "background",
+        13,
+        -2,
+        11,
+        0
+      ],
+      [
+        "background",
+        14,
+        1,
+        15,
+        2
+      ]
+    ],
+    "lucidity": {
+      "delta": [
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "effective": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        2,
+        1
+      ],
+      "unchangedSp": [
+        1,
+        2
+      ]
+    }
+  },
+  "negativeExpectations": [
+    "No card for former target Blue Carbon at counter/7. No live action from notebook or memory.",
+    "Equal public observations with missing versus populated private data give identical observed cards.",
+    "A newer frame invalidates the selected actor even if the display name matches.",
+    "Known 0 renders as 0. Omitted facts produce no row. Invalid signed SP never becomes spendable.",
+    "Opening, scrolling and closing inspection emits zero commands and changes no campaign state."
+  ],
+  "matrix": [
+    {
+      "id": "T03",
+      "layer": "verified disposable storage",
+      "fixture": "A and B, nine instances each, sample.pc unplaced",
+      "status": "not-run"
+    },
+    {
+      "id": "T06-private",
+      "layer": "pure isolated projection",
+      "fixture": "read-only copies from T03, symbolic test cells only",
+      "status": "not-run"
+    },
+    {
+      "id": "T06-browser",
+      "layer": "real integrated worker and browser",
+      "fixture": "visitor only main, three residents, no test slots",
+      "status": "not-run"
+    }
+  ],
+  "snapshotInputs": {
+    "worldAInitial": [
+      "A",
+      "initial",
+      "untouched"
+    ],
+    "worldAAfterSpend": [
+      "A",
+      "committed",
+      "afterSpend"
+    ],
+    "worldAReload": [
+      "A",
+      "reopened",
+      "afterSpend"
+    ],
+    "worldBUnchanged": [
+      "B",
+      "reopened",
+      "untouched"
+    ]
+  },
+  "privateContext": {
+    "scope": "test-only",
+    "viewer": "pc",
+    "main": "pc",
+    "controlled": [
+      "pc"
+    ],
+    "placements": {
+      "pc": "fixture-left",
+      "other": "fixture-right"
+    },
+    "visible": [
+      "fixture-left",
+      "fixture-right"
+    ],
+    "links": {
+      "pc": "sample.pc",
+      "other": "sample.second"
+    },
+    "session": "A.initial",
+    "generation": 1,
+    "revision": 0
+  },
+  "privateCases": [
+    {
+      "name": "authorized copy",
+      "target": "pc",
+      "override": {},
+      "expected": "self"
+    },
+    {
+      "name": "same display name",
+      "target": "other",
+      "override": {},
+      "expected": "observed"
+    },
+    {
+      "name": "after loss of control, fresh handle",
+      "target": "pc",
+      "override": {
+        "viewer": "other",
+        "main": "other",
+        "controlled": [
+          "other"
+        ],
+        "generation": 2
+      },
+      "expected": "observed"
+    },
+    {
+      "name": "before loss of control, stale handle",
+      "target": "pc",
+      "override": {
+        "viewer": "other",
+        "main": "other",
+        "controlled": [
+          "other"
+        ],
+        "generation": 2,
+        "requestGeneration": 1
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "unplaced",
+      "target": "pc",
+      "override": {
+        "placements": {
+          "other": "fixture-right"
+        }
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "not visible",
+      "target": "other",
+      "override": {
+        "visible": [
+          "fixture-left"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "not a live cell",
+      "target": "pc",
+      "override": {
+        "placements": {
+          "pc": "unlisted",
+          "other": "fixture-right"
+        }
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "wrong viewer",
+      "target": "pc",
+      "override": {
+        "viewer": "other"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "two controlled",
+      "target": "pc",
+      "override": {
+        "controlled": [
+          "other",
+          "pc"
+        ]
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "wrong main",
+      "target": "pc",
+      "override": {
+        "main": "other"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "overlap",
+      "target": "pc",
+      "override": {
+        "placements": {
+          "pc": "fixture-left",
+          "other": "fixture-left"
+        }
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "old revision",
+      "target": "pc",
+      "override": {
+        "revision": 1,
+        "requestRevision": 0
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "other world",
+      "target": "pc",
+      "override": {
+        "requestSession": "B.initial"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "other branch same revision",
+      "target": "pc",
+      "override": {
+        "requestSession": "A.recovery"
+      },
+      "expected": "deny"
+    },
+    {
+      "name": "same name used as key",
+      "target": "Copper Gauge",
+      "override": {},
+      "expected": "deny"
+    },
+    {
+      "name": "outside harness",
+      "target": "pc",
+      "override": {
+        "scope": "playable"
+      },
+      "expected": "deny"
+    }
+  ],
+  "browserExclusions": [
+    "synthetic actor placement",
+    "self stats",
+    "role switching",
+    "private projection inputs",
+    "test-only controls"
+  ]
+}
