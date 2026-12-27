@@ -82,12 +82,51 @@ export function parse(s,cap,coords=false,budget={left:262144},exchange=false){
  ws();check(i===s.length)
  return result
 }
+// Above the smaller envelope ceiling, grant the larger budget only for
+// a single literal top-level campaign discriminator. The canonical key may
+// follow a large entries array. Scan bytes in place, without decoding values,
+// allocating substrings or honoring nested/escaped lookalikes.
+const campaignTag=bytes('"kind":"campaign"')
+function campaignEnvelope(data){
+ const end=data.length-1
+ if(data[0]!==123||data[end]!==125)return false
+ let depth=1,key=true,seen=false
+ for(let i=1;i<end;i++){
+  const c=data[i]
+  if(key&&c!==34)return false
+  if(c===34){
+   const start=i
+   while(++i<end&&data[i]!==34){
+    if(data[i]===92){
+     if(key)return false
+     i++
+    }
+   }
+   if(i>=end)return false
+   if(key){
+    if(data[i+1]!==58)return false
+    if(i-start===5&&data[start+1]===107&&data[start+2]===105&&data[start+3]===110&&data[start+4]===100){
+     if(seen)return false
+     for(let j=0;j<campaignTag.length;j++)if(data[start+j]!==campaignTag[j])return false
+     const next=start+campaignTag.length
+     if(next!==end&&data[next]!==44)return false
+     seen=true
+    }
+    key=false
+   }
+  }else if(c===123||c===91){if(++depth>24)return false}
+  else if(c===125||c===93){if(--depth<1)return false}
+  else if(depth===1&&c===44)key=true
+ }
+ return seen&&depth===1&&!key
+}
 export function exchangeBytes(data){
  check(data instanceof Uint8Array&&data.buffer instanceof ArrayBuffer)
  limit(data.byteLength<=8*Mi)
+ if(data.byteLength>2*Mi)limit(campaignEnvelope(data))
  const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(data)
  const obj=parse(raw,8*Mi,false,{left:262144},true)
- if(obj.kind==='definitions')limit(data.byteLength<=2*Mi)
+ if(data.byteLength>2*Mi)check(obj.kind==='campaign')
  check(canon(obj)===raw)
  return obj
 }

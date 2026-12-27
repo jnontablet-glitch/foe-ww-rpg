@@ -1,6 +1,20 @@
 import {canon,digest,check,keys,limit,max} from '../../core013/codec.mjs'
 const key=k=>check(typeof k==='string'&&k.length<=64&&/^[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)*$/.test(k))
-export const equal=(a,b)=>canon(a)===canon(b)
+// Strict comparison against a closed exemplar. JSON.stringify alone drops
+// extra undefined properties and converts invalid numeric values to null.
+export function equal(a,b){
+ if(Object.is(a,b))return true
+ if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false
+ if(Array.isArray(b)&&a.length!==b.length)return false
+ const names=Object.keys(b)
+ return Object.keys(a).length===names.length&&names.every(k=>Object.hasOwn(a,k)&&equal(a[k],b[k]))
+}
+// SHA-256 of the two full canonical compiler outputs from the reviewed tip.
+// Neither the incoming definitions nor their own pins may confer authority.
+const approved=new Set([
+ 'ed9c853623029e180fdd53cb18c1c4673f9b0d24f3d5e92730d0876038f00fce',
+ 'a4ae8b3e0f8e41cd8486c44e43eb3bc05bd21f6136b3b10f960402baa16405a0'
+])
 export const known=(value,source)=>({state:'known',value,source})
 export const value=f=>f?.state==='known'?f.value:undefined
 export function bounded(n,min=0){
@@ -59,7 +73,13 @@ function freeze(x){
 }
 export async function registry(trusted){
  const data=freeze(structuredClone(trusted)),{catalog,pins,bindings,slots}=data
+ const serialized=canon(data)
+ check(approved.has(await digest(serialized))&&equal(data,JSON.parse(serialized)))
  check(await digest(canon(catalog))===pins.catalog)
+ const events={}
+ if(slots.length)for(const op of ['spend','wear','progress','relation','death']){
+  events[op]={artifact:await digest(canon({op})),selector:op}
+ }
  const cat=new Map(catalog.entries.map(x=>[canon(x.ref),x])),byKey=new Map()
  check(cat.size===catalog.entries.length)
  function lookup(ref,kind){
@@ -109,7 +129,11 @@ export async function registry(trusted){
   const out={mods,ground,actions:value(s.actions),dodge:value(s.dodge),dt:value(s.dt),skills:skillTotals}
   for(const t of value(s.skills)?.entries??[]){
    const name=lookup(t.skill,'skill').label,points=value(t.points)
-   skillTotals[name]=points===undefined?value(t.printedTotal):bounded(mods[data.skillKeys[name]]+tier(data.tiers,points)[1]+mods.LCK,-max)
+   if(points===undefined)skillTotals[name]=value(t.printedTotal)
+   else{
+    const [,bonus]=tier(data.tiers,points)
+    skillTotals[name]=bounded(mods[data.skillKeys[name]]+(bonus?bonus+mods.LCK:0),-max)
+   }
   }
   out.leadership=skillTotals.Leadership
   if(def.key==='qa.rules.pc'){
@@ -146,43 +170,55 @@ export async function registry(trusted){
   d.actors.sort((a,b)=>a.id[1]<b.id[1]?-1:1);d.ledger.sort((a,b)=>a.slot<b.slot?-1:1)
   return d
  }
+ // Only the five closed disposable operations can vary private values.
+ // Rebuild the entire permitted change from its command digest. Full journal
+ // replay additionally proves that the cited command occurred on this branch.
+ function expectedPrivate(base,d){
+  const id=[d.campaign,'sample.pc'],pc=row(base,id).values,actual=row(d,id).values
+  if(!equal(pc.caps,actual.caps)){
+   pc.caps=debit(pc.caps,1,events.spend)
+   for(const p of [pc.hp,pc.sp])p.current=debit(p.current,1,events.spend)
+  }
+  if(!equal(actual.dead,pc.dead))pc.dead=known(true,events.death)
+  if(!equal(actual.xp,pc.xp))pc.xp=known({amount:1,basis:'lifetime'},events.progress)
+  const coat=base.items[0].durability
+  if(!equal(coat.current,d.items[0].durability.current))coat.current=debit(coat.current,1,events.wear)
+  const relation=base.links[0]
+  if(!equal(relation.status,d.links[0].status)){
+   relation.status=known(catalog.entries.find(e=>e.kind==='status').ref,events.relation)
+  }
+ }
+ // One internal baseline per active campaign. Never retain caller-owned rows.
+ let baseline
  function validate(d,w){
   graphLimits(d);key(d.campaign)
-  check(equal(d.pins,pins)&&d.schema==='ww13.domain.1'&&d.actors.length===specs.length&&d.ledger.length===specs.length)
+  if(baseline?.campaign!==d.campaign)baseline=freeze(stage(d.campaign))
+  const template=slots.length?structuredClone(baseline):baseline
+  if(slots.length)expectedPrivate(template,d)
+  const visitor=row(d,template.main)
+  const actors=template.actors.map(a=>equal(a.id,template.main)?
+    {...a,placement:{...a.placement,cell:visitor.placement.cell}}:a)
+  // Closed equality checks every tag, reason, citation, immutable field,
+  // ordered binding, ledger slot, item, local reference and nested member.
+  check(equal(d,{...template,actors}))
   const owners=new Set(),unique=new Set(),cells=new Set()
-  keys(d,['schema','campaign','pins','main','ledger','bindings','actors','items','links'])
-  check(d.bindings.length===4&&equal(d.main,[d.campaign,'map.visitor']))
-  for(const [k,v,slot,cell] of specs){
-   const id=[d.campaign,slot],a=row(d,id),def=resolve(a.definition)
-   keys(a,['id','definition','values','placement','inventoryCoverage'])
-   check(equal(a.inventoryCoverage,value(def.items)?known(value(def.items).coverage,def.source):def.items))
-   check(def.key===k&&def.version===v&&d.ledger.some(x=>x.slot===slot&&equal(x.definition,a.definition)))
-   if(def.kind==='unique'){check(!unique.has(k));unique.add(k)}
-   owners.add(canon(id))
-   if(cell){
-    const p=a.placement;keys(p,['cell','locale','footprint'])
-    check(bind(d,slot.slice(4))===a&&p.footprint===1&&p.locale===pins.locale&&w.C.get(p.cell)?.walkable&&!cells.has(p.cell))
-    check(slot==='map.visitor'||cell===p.cell);cells.add(p.cell)
-   }else check(a.placement===null)
-   const s=a.values
-   if(k!=='qa.rules.pc')check(equal(s,def.seed))
-   else{
-    const {hp,sp:mana,caps,xp,dead,...rest}=s
-    check(equal({...rest,hp:def.seed.hp,sp:def.seed.sp,caps:def.seed.caps,xp:def.seed.xp,dead:def.seed.dead},def.seed))
-    bounded(value(caps));bounded(value(xp).amount);check(value(dead)===undefined||typeof value(dead)==='boolean')
+  for(const a of d.actors){
+   const def=resolve(a.definition)
+   if(def.kind==='unique'){check(!unique.has(def.key));unique.add(def.key)}
+   owners.add(canon(a.id))
+   if(a.placement){
+    const {cell}=a.placement
+    check(w.C.get(cell)?.walkable&&!cells.has(cell));cells.add(cell)
    }
-   pool(s.hp);pool(s.sp);calculate(a)
+   pool(a.values.hp);pool(a.values.sp);calculate(a)
   }
-  check(d.items.length===(slots.length?1:0)&&d.links.length===(slots.length?2:0))
   gear(d.items,owners,()=>false)
-  for(const i of d.items){lookup(i.catalog,'gear');check(equal(i.owner,[d.campaign,'sample.pc'])&&equal(i.id,[d.campaign,'sample.pc',1]))}
-  const links=new Set()
+  for(const i of d.items)lookup(i.catalog,'gear')
   for(const l of d.links){
-   key(l.id);check(!links.has(l.id));links.add(l.id);row(d,l.from)
+   row(d,l.from)
    if(value(l.status))lookup(value(l.status),'status')
-   if(['relation','obligation'].includes(l.kind)){row(d,l.to);lookup(l.descriptor,l.kind==='relation'?'relation':'obligation-terms')}
-   else if(l.kind!=='rumor'){check(['faction','goal','personality','knowledge'].includes(l.kind));lookup(l.to,l.kind==='knowledge'?'knowledge-fact':l.kind)}
-   if(value(l.target))row(d,value(l.target))
+   if(l.kind==='relation'){row(d,l.to);lookup(l.descriptor,'relation')}
+   else{lookup(l.to,'goal');row(d,value(l.target))}
   }
  }
  function derive(d,id){

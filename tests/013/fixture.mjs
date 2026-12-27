@@ -5,12 +5,16 @@ import {replay,advance} from '../../core013/records.mjs'
 import {token,digest,canon,check} from '../../core013/codec.mjs'
 import {known,debit} from '../../packages/characters013/service.mjs'
 import trusted from './private.json' with {type:'json'}
+const citations={}
+for(const op of ['spend','wear','progress','relation','death']){
+ citations[op]={artifact:await digest(canon({op})),selector:op}
+}
 start(trusted,{
  family:'disposable-13',
  accept:c=>['spend','wear','progress','relation','death'].includes(c.op),
  apply(d,c){
   const pc=d.actors.find(a=>a.id[1]==='sample.pc').values
-  const src=pc.caps.source
+  const src=citations[c.op]
   switch(c.op){
    case 'spend':
     for(const p of [pc.hp,pc.sp])p.current=debit(p.current,1,src)
@@ -20,7 +24,7 @@ start(trusted,{
    }
    case 'progress':pc.xp=known({amount:1,basis:'lifetime'},src);break
    case 'death':pc.dead=known(true,src);break
-   case 'relation':d.links[0].status=known(trusted.catalog.entries.find(e=>e.kind==='status').ref,d.links[0].source)
+   case 'relation':d.links[0].status=known(trusted.catalog.entries.find(e=>e.kind==='status').ref,src)
   }
  },
  async run(w,db,id,{action,campaign}){
