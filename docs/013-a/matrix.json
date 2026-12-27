@@ -69,43 +69,50 @@
       "id": "T01",
       "phase": "013-B",
       "status": "not-run",
-      "target": "mechanics"
+      "target": "mechanics",
+      "proof": "Normalize eight editions with both printed blocks. Reject 57 mutations. Check raw 26, Lucidity and SP current and capacity, seven abilities, included strength, exclusive feed and overflow."
     },
     {
       "id": "T02",
       "phase": "013-B",
       "status": "not-run",
-      "target": "identity"
+      "target": "identity",
+      "proof": "22 WORLD negatives plus wrong semantic kind, selector substitution, missing seed dependency and unpinned local acquisition."
     },
     {
       "id": "T03",
       "phase": "013-B",
       "status": "not-run",
-      "target": "isolation"
+      "target": "isolation",
+      "proof": "Worker and IDB disposable A/B. Visitor main. Unplaced sample.pc. Private serializer only from trusted fixture with exact subject = viewer. Four comparisons before/after spend, A reload, B unchanged. Reject live inspection and any other subject."
     },
     {
       "id": "T04",
       "phase": "013-B",
       "status": "not-run",
-      "target": "storage"
+      "target": "storage",
+      "proof": "Fork X/Y same world, same revision, different journals. Export selected head only. Restore to clean store. Test inherited, sibling and stale-key refusal. Compare canonical bytes and ownership."
     },
     {
       "id": "T05",
       "phase": "013-B",
       "status": "not-run",
-      "target": "bounded exchange"
+      "target": "bounded exchange",
+      "proof": "Independent scanner and aggregate probes. See limit table. Keep any stricter earlier bound. All errors leave durable bytes unchanged."
     },
     {
       "id": "T06",
       "phase": "013-B",
       "status": "not-run",
-      "target": "visibility"
+      "target": "visibility",
+      "proof": "Real C-derived browser only. Visitor main and visible residents, seven historical examples, 55 frame checks. No Copper Gauge UI. Stale, hidden, forged and off-map fail. Verify DOM and accessibility parity."
     },
     {
       "id": "T07",
       "phase": "013-B",
       "status": "not-run",
-      "target": "C regression"
+      "target": "C regression",
+      "proof": "Unchanged settlement timing, legacy assets and readers including six window sizes."
     }
   ]
 }

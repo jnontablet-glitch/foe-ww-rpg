@@ -1,0 +1,1675 @@
+{
+  "catalog": {
+    "schema": "ww13.catalog.1",
+    "entries": [
+      {
+        "kind": "defense",
+        "label": "Elec",
+        "ref": [
+          "qa.rules.bot.defense.elec",
+          1,
+          "6eea66ed6019d4998634c7e8cd1d2121a4f6a9c3a97703f49fa3d1673232cf47"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/2/resistances/0/type"
+        }
+      },
+      {
+        "kind": "package",
+        "label": "npc",
+        "ref": [
+          "qa.rules.bot.package.npc",
+          1,
+          "8e66888406afbd0d15cccdde17a213fced2b0b03660b3b75a9a7d3a5a7b68f37"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/2/source"
+        }
+      },
+      {
+        "kind": "skill",
+        "label": "Hacking",
+        "ref": [
+          "qa.rules.bot.skill.hacking",
+          1,
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/2/printedSkills/Hacking"
+        }
+      },
+      {
+        "kind": "skill",
+        "label": "Sneak",
+        "ref": [
+          "qa.rules.bot.skill.sneak",
+          1,
+          "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/2/printedSkills/Sneak"
+        }
+      },
+      {
+        "kind": "skill",
+        "label": "Society",
+        "ref": [
+          "qa.rules.bot.skill.society",
+          1,
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/2/printedSkills/Society"
+        }
+      },
+      {
+        "kind": "package",
+        "label": "npc",
+        "ref": [
+          "qa.rules.scout.package.npc",
+          1,
+          "606c44279755f5c7c4779f532595ef62f6794c0ee9202e5d2ee5d4c25c8eadc8"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/1/source"
+        }
+      },
+      {
+        "kind": "skill",
+        "label": "Melee Weapons",
+        "ref": [
+          "qa.rules.scout.skill.melee-weapons",
+          1,
+          "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/1/printedSkills/Melee Weapons"
+        }
+      },
+      {
+        "kind": "skill",
+        "label": "Small Guns",
+        "ref": [
+          "qa.rules.scout.skill.small-guns",
+          1,
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/1/printedSkills/Small Guns"
+        }
+      },
+      {
+        "kind": "skill",
+        "label": "Sneak",
+        "ref": [
+          "qa.rules.scout.skill.sneak",
+          1,
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/1/printedSkills/Sneak"
+        }
+      },
+      {
+        "kind": "skill",
+        "label": "Survival",
+        "ref": [
+          "qa.rules.scout.skill.survival",
+          1,
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/1/printedSkills/Survival"
+        }
+      },
+      {
+        "kind": "species",
+        "label": "Earth Pony",
+        "ref": [
+          "qa.rules.scout.species.earth-pony",
+          1,
+          "45d662c5bad5b58ada2e55723e1ceee8cd6823b85861c19cd12633926da4d6f8"
+        ],
+        "source": {
+          "artifact": "4e771dd857087e510e724fa5cb27efa294242b23346bc5e1934401d2652d9208",
+          "selector": "/records/1/species"
+        }
+      }
+    ]
+  },
+  "definitions": [
+    {
+      "schema": "ww13.definition.1",
+      "key": "qa.rules.scout",
+      "version": 1,
+      "previous": null,
+      "kind": "template",
+      "name": "Wailer Scout",
+      "origin": {
+        "kind": "authored",
+        "package": [
+          "qa.rules.scout.package.npc",
+          1,
+          "606c44279755f5c7c4779f532595ef62f6794c0ee9202e5d2ee5d4c25c8eadc8"
+        ],
+        "record": "demo:scout"
+      },
+      "source": {
+        "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+        "selector": "npc 9–35"
+      },
+      "pins": {
+        "rules": "ae047c15fa8d378dd28412bcf857438d2acc348d6c37719f5b7c83af43030740",
+        "sources": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+        "world": "f343d809a6614c2a8cfc0453c8af4b2514ae9d6d231b08fe63b37bad9114ab56",
+        "locale": "e69ea550a8ab6dabc6033f68eff47009884d71eefda5b426a62ccad3c6ccfc51",
+        "profile": "ea6edb3670bc9c6342b0aa999d9ebb9675fdb886978625c624e74fd8d2dd8bd9",
+        "policy": "adbf0b0fab8e3543de598f906f7c1d805e5a8cc8dba7c508a7ce7f1b3ae7774c",
+        "catalog": "051275d88e40558907d0f07f105ccbd113da2c479d9fdc503d526bd360fbf7dd"
+      },
+      "dependencies": [
+        [
+          "qa.rules.scout.package.npc",
+          1,
+          "606c44279755f5c7c4779f532595ef62f6794c0ee9202e5d2ee5d4c25c8eadc8"
+        ],
+        [
+          "qa.rules.scout.skill.melee-weapons",
+          1,
+          "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+        ],
+        [
+          "qa.rules.scout.skill.small-guns",
+          1,
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        [
+          "qa.rules.scout.skill.sneak",
+          1,
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        [
+          "qa.rules.scout.skill.survival",
+          1,
+          "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        ],
+        [
+          "qa.rules.scout.species.earth-pony",
+          1,
+          "45d662c5bad5b58ada2e55723e1ceee8cd6823b85861c19cd12633926da4d6f8"
+        ]
+      ],
+      "block": {
+        "abilities": [
+          {
+            "paragraph": 26,
+            "name": "Earth Pony Strength",
+            "text": "Earth Pony Strength — +2 to Strength checks and melee damage. (Included in attack statistics.)",
+            "actionCost": "unstated",
+            "limit": "unstated",
+            "rangeFt": {},
+            "includedInAttackStatistics": true
+          },
+          {
+            "paragraph": 27,
+            "name": "Strength Surge",
+            "text": "Strength Surge >> (1/day) — Gain an additional +4 to Strength checks and melee damage.",
+            "actionCost": 2,
+            "limit": "1/day",
+            "rangeFt": {},
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 28,
+            "name": "Watchful Scout",
+            "text": "Watchful Scout (1/round) — The first initiating attack made against one visible enemy within 60ft each turn gains +2 to hit and ignores 1 point of DT on a hit.",
+            "actionCost": "unstated",
+            "limit": "1/round",
+            "rangeFt": {
+              "enemy": 60
+            },
+            "includedInAttackStatistics": false
+          }
+        ],
+        "abilityExecution": "deferred",
+        "lootResolution": "deferred",
+        "lootEvidence": [
+          {
+            "paragraph": 30,
+            "printed": "Tribal Hunting Spear (30/30)"
+          },
+          {
+            "paragraph": 31,
+            "printed": ".22 Colt Foal Pistol (30/30)"
+          },
+          {
+            "paragraph": 32,
+            "printed": "Road Leathers (20/20)"
+          },
+          {
+            "paragraph": 33,
+            "printed": "Colt Foal Magazine (10 rounds)"
+          },
+          {
+            "paragraph": 34,
+            "printed": ".22LR Ammunition (2d6 rounds)"
+          },
+          {
+            "paragraph": 35,
+            "printed": "Caps (1d8)"
+          }
+        ],
+        "source": {
+          "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+          "selector": "npc 9–35"
+        },
+        "attacks": {
+          "state": "known",
+          "value": [
+            {
+              "paragraphs": [
+                18,
+                19,
+                20
+              ],
+              "name": "Tribal Hunting Spear",
+              "hit": 6,
+              "damage": "1d8+3 P",
+              "hands": 1,
+              "melee": true,
+              "thrownFt": 20
+            },
+            {
+              "paragraphs": [
+                21,
+                22,
+                23,
+                24
+              ],
+              "name": ".22 Colt Foal Pistol",
+              "hit": 4,
+              "damage": "1d4+1",
+              "hands": 1,
+              "rangeFt": 40,
+              "reliability": 2,
+              "reloadActions": 2,
+              "traits": [
+                "Agile",
+                "Concealable",
+                "Silent"
+              ],
+              "feedEvidence": {
+                "magazineLine": 33,
+                "loaded": 10,
+                "capacity": 10,
+                "caliber": ".22LR"
+              }
+            }
+          ],
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        }
+      },
+      "seed": {
+        "body": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "culture": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "years": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "occupation": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "adjustments": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "grants": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "tempHP": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "otherPools": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "attacks": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "effects": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "injuries": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "addictions": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "exposures": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "dead": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "size": {
+          "state": "known",
+          "value": "Medium",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "level": {
+          "state": "known",
+          "value": 1,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "actions": {
+          "state": "known",
+          "value": 3,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "dt": {
+          "state": "known",
+          "value": 3,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "background": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "age": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "xp": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "caps": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 12,
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 9–35"
+            }
+          },
+          "capacity": {
+            "state": "known",
+            "value": 12,
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 9–35"
+            }
+          }
+        },
+        "sp": {
+          "current": {
+            "state": "unknown",
+            "reason": "not supplied",
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 9–35"
+            }
+          },
+          "capacity": {
+            "state": "unknown",
+            "reason": "not supplied",
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 9–35"
+            }
+          }
+        },
+        "dodge": {
+          "state": "known",
+          "value": 14,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "perception": {
+          "state": "known",
+          "value": 4,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "species": {
+          "state": "known",
+          "value": [
+            "qa.rules.scout.species.earth-pony",
+            1,
+            "45d662c5bad5b58ada2e55723e1ceee8cd6823b85861c19cd12633926da4d6f8"
+          ],
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "special": {
+          "STR": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 1,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            }
+          },
+          "PER": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 1,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            }
+          },
+          "END": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 1,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            }
+          },
+          "CHA": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 0,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            }
+          },
+          "INT": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": -1,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            }
+          },
+          "AGI": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 1,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            }
+          },
+          "LCK": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 0,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 9–35"
+              }
+            }
+          }
+        },
+        "skills": {
+          "state": "known",
+          "value": {
+            "coverage": "partial",
+            "entries": [
+              {
+                "skill": [
+                  "qa.rules.scout.skill.melee-weapons",
+                  1,
+                  "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+                ],
+                "printedTotal": {
+                  "state": "known",
+                  "value": 6,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "points": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "grant": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "specialty": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                }
+              },
+              {
+                "skill": [
+                  "qa.rules.scout.skill.small-guns",
+                  1,
+                  "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+                ],
+                "printedTotal": {
+                  "state": "known",
+                  "value": 4,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "points": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "grant": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "specialty": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                }
+              },
+              {
+                "skill": [
+                  "qa.rules.scout.skill.survival",
+                  1,
+                  "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+                ],
+                "printedTotal": {
+                  "state": "known",
+                  "value": 4,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "points": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "grant": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "specialty": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                }
+              },
+              {
+                "skill": [
+                  "qa.rules.scout.skill.sneak",
+                  1,
+                  "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+                ],
+                "printedTotal": {
+                  "state": "known",
+                  "value": 4,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "points": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "grant": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "specialty": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                }
+              }
+            ]
+          },
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "movement": {
+          "state": "known",
+          "value": {
+            "coverage": "partial",
+            "entries": [
+              {
+                "mode": "ground",
+                "baseFeet": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "effectiveFeet": {
+                  "state": "known",
+                  "value": 30,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "restriction": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                }
+              },
+              {
+                "mode": "flight",
+                "baseFeet": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "effectiveFeet": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                },
+                "restriction": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 9–35"
+                  }
+                }
+              }
+            ]
+          },
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        },
+        "defenses": {
+          "state": "known",
+          "value": {
+            "coverage": "partial",
+            "entries": []
+          },
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 9–35"
+          }
+        }
+      },
+      "items": {
+        "state": "unknown",
+        "reason": "not supplied",
+        "source": {
+          "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+          "selector": "npc 9–35"
+        }
+      }
+    },
+    {
+      "schema": "ww13.definition.1",
+      "key": "qa.rules.bot",
+      "version": 1,
+      "previous": null,
+      "kind": "template",
+      "name": "Sprite-Bot",
+      "origin": {
+        "kind": "authored",
+        "package": [
+          "qa.rules.bot.package.npc",
+          1,
+          "8e66888406afbd0d15cccdde17a213fced2b0b03660b3b75a9a7d3a5a7b68f37"
+        ],
+        "record": "demo:bot"
+      },
+      "source": {
+        "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+        "selector": "npc 5062–5077"
+      },
+      "pins": {
+        "rules": "ae047c15fa8d378dd28412bcf857438d2acc348d6c37719f5b7c83af43030740",
+        "sources": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+        "world": "f343d809a6614c2a8cfc0453c8af4b2514ae9d6d231b08fe63b37bad9114ab56",
+        "locale": "e69ea550a8ab6dabc6033f68eff47009884d71eefda5b426a62ccad3c6ccfc51",
+        "profile": "ea6edb3670bc9c6342b0aa999d9ebb9675fdb886978625c624e74fd8d2dd8bd9",
+        "policy": "adbf0b0fab8e3543de598f906f7c1d805e5a8cc8dba7c508a7ce7f1b3ae7774c",
+        "catalog": "051275d88e40558907d0f07f105ccbd113da2c479d9fdc503d526bd360fbf7dd"
+      },
+      "dependencies": [
+        [
+          "qa.rules.bot.defense.elec",
+          1,
+          "6eea66ed6019d4998634c7e8cd1d2121a4f6a9c3a97703f49fa3d1673232cf47"
+        ],
+        [
+          "qa.rules.bot.package.npc",
+          1,
+          "8e66888406afbd0d15cccdde17a213fced2b0b03660b3b75a9a7d3a5a7b68f37"
+        ],
+        [
+          "qa.rules.bot.skill.hacking",
+          1,
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        ],
+        [
+          "qa.rules.bot.skill.sneak",
+          1,
+          "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+        ],
+        [
+          "qa.rules.bot.skill.society",
+          1,
+          "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        ]
+      ],
+      "block": {
+        "abilities": [
+          {
+            "paragraph": 5071,
+            "name": "Communications Relay",
+            "text": "Communications Relay — Can transmit and receive radio signals within 1 mile. Transmission range may be increased through external broadcasting equipment.",
+            "actionCost": "unstated",
+            "limit": "unstated",
+            "rangeFt": {
+              "radio": 5280
+            },
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 5072,
+            "name": "Observation Feed",
+            "text": "Observation Feed — Gain +2 to Perception checks made to observe a designated location or identify visible movement.",
+            "actionCost": "unstated",
+            "limit": "unstated",
+            "rangeFt": {},
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 5073,
+            "name": "Relay Designation",
+            "text": "Relay Designation > (1/round) — Designate one visible enemy within 80ft. One allied creature within 60ft that can receive the Sprite-Bot's transmission gains +2 to its next initiating ranged attack roll against the designated enemy before the beginning of the Sprite-Bot's next turn.",
+            "actionCost": 1,
+            "limit": "1/round",
+            "rangeFt": {
+              "enemy": 80,
+              "ally": 60
+            },
+            "includedInAttackStatistics": false
+          },
+          {
+            "paragraph": 5074,
+            "name": "Threat Warning",
+            "text": "Threat Warning (Reaction, 1/round) — When an ally within 30ft is targeted by a visible ranged attack, grant that ally +1 DC against the triggering attack. Declare before the attack roll.",
+            "actionCost": "reaction",
+            "limit": "1/round",
+            "rangeFt": {
+              "ally": 30
+            },
+            "includedInAttackStatistics": false
+          }
+        ],
+        "abilityExecution": "deferred",
+        "lootResolution": "deferred",
+        "lootEvidence": [
+          {
+            "paragraph": 5076,
+            "printed": "Scrap Materials (1d2) [R:1–3]"
+          },
+          {
+            "paragraph": 5077,
+            "printed": "Electronic Components (1d2) [R:1–3]"
+          }
+        ],
+        "source": {
+          "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+          "selector": "npc 5062–5077"
+        },
+        "attacks": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        }
+      },
+      "seed": {
+        "body": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "culture": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "years": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "occupation": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "adjustments": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "grants": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "tempHP": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "otherPools": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "attacks": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "effects": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "injuries": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "addictions": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "exposures": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "dead": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "size": {
+          "state": "known",
+          "value": "Tiny",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "level": {
+          "state": "known",
+          "value": 1,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "actions": {
+          "state": "known",
+          "value": 3,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "dt": {
+          "state": "known",
+          "value": 1,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "background": {
+          "state": "inapplicable",
+          "reason": "source N/A",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "age": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "xp": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "caps": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 6,
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 5062–5077"
+            }
+          },
+          "capacity": {
+            "state": "known",
+            "value": 6,
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 5062–5077"
+            }
+          }
+        },
+        "sp": {
+          "current": {
+            "state": "unknown",
+            "reason": "not supplied",
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 5062–5077"
+            }
+          },
+          "capacity": {
+            "state": "unknown",
+            "reason": "not supplied",
+            "source": {
+              "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+              "selector": "npc 5062–5077"
+            }
+          }
+        },
+        "dodge": {
+          "state": "known",
+          "value": 16,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "perception": {
+          "state": "known",
+          "value": 5,
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "species": {
+          "state": "unknown",
+          "reason": "not supplied",
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "special": {
+          "STR": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": -3,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            }
+          },
+          "PER": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 2,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            }
+          },
+          "END": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": -2,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            }
+          },
+          "CHA": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 0,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            }
+          },
+          "INT": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 0,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            }
+          },
+          "AGI": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 3,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            }
+          },
+          "LCK": {
+            "raw": {
+              "state": "unknown",
+              "reason": "not supplied",
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            },
+            "printedMod": {
+              "state": "known",
+              "value": 0,
+              "source": {
+                "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                "selector": "npc 5062–5077"
+              }
+            }
+          }
+        },
+        "skills": {
+          "state": "known",
+          "value": {
+            "coverage": "partial",
+            "entries": [
+              {
+                "skill": [
+                  "qa.rules.bot.skill.sneak",
+                  1,
+                  "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+                ],
+                "printedTotal": {
+                  "state": "known",
+                  "value": 6,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "points": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "grant": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "specialty": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                }
+              },
+              {
+                "skill": [
+                  "qa.rules.bot.skill.hacking",
+                  1,
+                  "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+                ],
+                "printedTotal": {
+                  "state": "known",
+                  "value": 3,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "points": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "grant": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "specialty": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                }
+              },
+              {
+                "skill": [
+                  "qa.rules.bot.skill.society",
+                  1,
+                  "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+                ],
+                "printedTotal": {
+                  "state": "known",
+                  "value": 3,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "points": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "grant": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "specialty": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                }
+              }
+            ]
+          },
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "movement": {
+          "state": "known",
+          "value": {
+            "coverage": "partial",
+            "entries": [
+              {
+                "mode": "ground",
+                "baseFeet": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "effectiveFeet": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "restriction": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                }
+              },
+              {
+                "mode": "flight",
+                "baseFeet": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "effectiveFeet": {
+                  "state": "known",
+                  "value": 20,
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                },
+                "restriction": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                }
+              }
+            ]
+          },
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        },
+        "defenses": {
+          "state": "known",
+          "value": {
+            "coverage": "partial",
+            "entries": [
+              {
+                "kind": "resist",
+                "type": [
+                  "qa.rules.bot.defense.elec",
+                  1,
+                  "6eea66ed6019d4998634c7e8cd1d2121a4f6a9c3a97703f49fa3d1673232cf47"
+                ],
+                "amount": {
+                  "state": "unknown",
+                  "reason": "not supplied",
+                  "source": {
+                    "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+                    "selector": "npc 5062–5077"
+                  }
+                }
+              }
+            ]
+          },
+          "source": {
+            "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+            "selector": "npc 5062–5077"
+          }
+        }
+      },
+      "items": {
+        "state": "unknown",
+        "reason": "not supplied",
+        "source": {
+          "artifact": "d5cb19d95e5bc0f75eff2f245246a63e3c72e022671659c455b8a8c405b14170",
+          "selector": "npc 5062–5077"
+        }
+      }
+    }
+  ]
+}

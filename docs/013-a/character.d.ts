@@ -45,12 +45,24 @@ export type Attributes = {
 }
 export type Gear<I> = {catalog:Ref,count:Int,unit:Key,equipped:Fact<boolean>,durability:Pool,
  functional:Fact<boolean>,bulk:Fact<Int|'light'|'negligible'>,rarity:Fact<Int>,source:Citation,
- container:Fact<I>,feed:Fact<{kind:'magazine'|'cell',item:I}|{kind:'internal',ammo:Ref}>,
- load:Fact<{unit:'rounds'|'shots',pool:Pool}>}
+ container:Fact<I>,ammunition:Fact<
+ | {kind:'detachable',magazine:I}
+ | {kind:'magazine'|'internal',ammo:Ref,rounds:Pool}
+ | {kind:'energy',cell:I,shots:Pool}
+ | {kind:'loose'|'cell'}>}
+// Printed evidence belongs to the immutable edition. It confers no acquired grant.
+export type PrintedAbility = {paragraph:Int,name:string,text:string,actionCost:Int|'reaction'|'unstated',
+ limit:'1/day'|'1/round'|'unstated',rangeFt:{radio?:Int,ally?:Int,enemy?:Int},includedInAttackStatistics:boolean}
+export type PrintedAttack = {paragraphs:readonly Int[],name:string,hit:Int,damage:string,hands:Int} & (
+ | {melee:true,thrownFt:Int}
+ | {rangeFt:Int,reliability:Int,reloadActions:Int,traits:readonly string[],
+ feedEvidence:{magazineLine:Int,loaded:Int,capacity:Int,caliber:string}})
+export type Block = {source:Citation,abilities:readonly PrintedAbility[],attacks:Fact<readonly PrintedAttack[]>,
+ lootEvidence:readonly {paragraph:Int,printed:string}[],abilityExecution:'deferred',lootResolution:'deferred'}
 export type Definition = {schema:'ww13.definition.1',key:Key,version:Int,previous:Ref|null,
  kind:'unique'|'template',origin:Origin,name:string,description?:string,pronouns?:string,aliases?:readonly string[],
  source:Citation,pins:Pins,dependencies:readonly Ref[],seed:Attributes,
- items:List<Gear<Int>&{serial:Int}>}
+ block?:Block,items:List<Gear<Int>&{serial:Int}>}
 export type Install = {ref:Ref,definition:Definition,via:readonly Inbound[]}
 export type Placement = {locale:Hash,cell:string,footprint:Int}
 export type Actor = {id:Instance,definition:Ref,values:Attributes,inventoryCoverage:Fact<'complete'|'partial'>,
@@ -79,7 +91,8 @@ export type Failure = 'limit'|'syntax'|'schema'|'pin'|'conflict'|'reference'|'ow
 export type Result<T> = {ok:true,value:T}|{ok:false,error:Failure}
 export type Package = {schema:'ww13.exchange.1',pins:Pins,entries:readonly Install[]} & (
  | {kind:'definitions'}
- | {kind:'campaign',campaign:Campaign,revision:Int,rows:readonly (readonly ['genesis'|'head'|'journal'|'snapshot',Int,string])[]})
+ | {kind:'campaign',campaign:Campaign,session:string,revision:Int,headDigest:Hash,rows:readonly (readonly ['genesis'|'head'|'journal'|'snapshot',Int,string])[]})
+export type Branch = {kind:'campaign',campaign:Campaign,session:string,revision:Int,headDigest:Hash}
 export type Write = {expectedRevision:Int,requestId:string}
 export type Receipt = {revision:Int,digest:Hash}
 export type Spawn = {slot:Key,definition:Ref,placement:Placement|null}
@@ -89,9 +102,13 @@ export interface CharacterService {
  bind(domain:Domain,alias:Binding['alias']):Result<Instance>
  derive(domain:Domain,id:Instance):Result<Derived>
  inspect(session:string,revision:Int,handle:string):Result<Inspection>
- exportBundle(selection:{kind:'definitions',roots:readonly Ref[]}|{kind:'campaign',campaign:Campaign}):Promise<Result<Uint8Array>>
+ exportBundle(selection:{kind:'definitions',roots:readonly Ref[]}|Branch):Promise<Result<Uint8Array>>
  install(bytes:Uint8Array,write:Write):Promise<Result<Receipt>>
 }
-export type CatalogEntry = {ref:Ref,kind:'species'|'body'|'background'|'skill'|'gear'|'grant'|'rule'|'world'|'package',
+export type CatalogEntry = {ref:Ref,kind:CatalogKind,
  label:string,source:Citation}
 export type Catalog = {schema:'ww13.catalog.1',entries:readonly CatalogEntry[]}
+export type CatalogKind = 'species'|'body'|'background'|'culture'|'occupation'|'skill'|'gear'|'ammo'|
+ 'trait'|'perk'|'spell'|'program'|'species-feature'|'background-grant'|'restriction'|'effect'|'stacking'|
+ 'injury'|'addiction'|'exposure'|'attack'|'weapon-trait'|'damage'|'defense'|'package'|'generator'|
+ 'relation'|'terms'|'goal'|'knowledge'|'faction'|'personality'|'status'
