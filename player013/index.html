@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperweight · Wasteland West</title>
+<link rel="stylesheet" href="./terminal.css">
+<link rel="stylesheet" href="./settlement.css">
+<header><b>WW <span>///</span> PAPERWEIGHT</b><time id="clock"></time><button id="files">Campaign</button></header>
+<main hidden>
+<section id="hud" aria-label="Exploration status">
+<div id="pending"></div>
+</section>
+<section id="chart">
+<div class="strip"><strong>FREIGHT OFFICE</strong><span> N ↑ · 5 ft / cell</span><div class="tools">
+<button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+<button id="center">Center</button><button id="help">Keys</button></div></div>
+<div id="map" tabindex="0" aria-label="Map. Arrows explore, Enter selects. R centers on you."><div id="layer"></div><section hidden id="menu" role="dialog" aria-label="Map actions"></section></div>
+<div id="caption" aria-live="polite"></div>
+<div class="key">@ You　! Object　# Solid　+ Door　/ Open　Dashed · remembered　<span>Blank · unseen</span></div>
+</section>
+<aside>
+<h2 id="character"></h2>
+
+<h3>In view</h3><div id="targets" role="group" aria-label="In view"></div>
+<div class="records"><button id="notes">Notebook</button><button id="status">Status</button></div>
+</aside>
+<footer><strong>FIELD LOG</strong><div id="log" role="log"></div><button id="retry" hidden>Retry</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="title"><h2 id="title"></h2><div id="body"></div></dialog>
+<script type="module" src="./player.mjs"></script>
+</html>
