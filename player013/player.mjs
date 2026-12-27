@@ -3,13 +3,14 @@ import {settlementHUD,activityLabel,campaignTime,previewCopy,receiptCopy,routeSu
 const $=id=>document.getElementById(id)
 const map=$('map'), layer=$('layer'), menu=$('menu'), panel=$('panel'), body=$('body')
 const main=document.querySelector('main')
+const reader=createInspection({map})
 const version='ww13.wire.1', shelf='ww13.player.campaigns.1'
 const worker=new Worker('./entry.mjs',{type:'module'})
 const pace=settlementHUD(document)
 let display,last
 const fraction=c=>c.p+'/'+c.q
 function valid(f){
- return f?.context==='settlement'&&f.travel?.incrementSeconds===6&&Number.isInteger(f.travel.speedFeet)&&f.travel.speedFeet>0&&
+ return validActors(f)&&f.context==='settlement'&&f.travel?.incrementSeconds===6&&Number.isInteger(f.travel.speedFeet)&&f.travel.speedFeet>0&&
   typeof f.travel.carry?.p==='string'&&typeof f.travel.carry.q==='string'&&
   f.talkSeconds===600&&Array.isArray(f.rememberedEdges)&&[0,1].includes(f.primary)&&
   /^\d\d:\d\d:\d\d$/.test(f.clock?.time)&&!['remainingFeet','usedFeet','canClose'].some(k=>k in f)
@@ -60,7 +61,7 @@ function list(){
 function remember(){
  const row={id:session,stamp:time(frame),revision:frame.revision}
  try{localStorage.setItem(shelf,JSON.stringify([row,...list().filter(a=>a.id!==session)]))}
- catch{log('Local resume list unavailable. Copy your campaign key in Status.')}
+ catch{log('Local resume list unavailable. Copy your campaign key under Campaign → Local key & recovery.')}
 }
 function campaign(message=''){
  if(busy)return
@@ -71,7 +72,7 @@ function campaign(message=''){
  const key=node('input','')
  key.placeholder='Local campaign key'
  key.setAttribute('aria-label',key.placeholder)
- key.value=pick.value
+ key.value=session||pick.value
  pick.onchange=()=>key.value=pick.value
  const through=node('input','')
  through.type='number';through.min=0;through.max=4096
@@ -115,6 +116,7 @@ async function download(){
 }
 async function start(control,id,through){
  if(busy)return
+ reader.clear()
  ++epoch;++generation
  busy=true;frame=null;session=null;unresolved=null;main.hidden=true;last=null
  $('clock').textContent='';$('log').replaceChildren()
@@ -143,6 +145,7 @@ function dismiss(){
  else map.focus({preventScroll:true})
 }
 function adopt(f){
+ reader.bind(f)
  frame=f;cells=new Map(f.terrain.map(c=>[c.handle,c]))
  hero=f.actors.find(a=>a.handle===f.actor)
  origin=cells.get(hero.cell);focus=origin;cam={x:origin.x,y:origin.y}
@@ -154,6 +157,7 @@ function adopt(f){
  render();map.focus({preventScroll:true})
 }
 async function refresh(minimum,message){
+ reader.clear()
  const g=++generation,id=session,load=epoch
  const r=await call(JSON.stringify({version,session:id,op:'View'}))
  if(g!==generation||id!==session||load!==epoch)return
@@ -188,6 +192,7 @@ async function send(raw,accept){
   return
  }
  if(r.outcome==='storageFailure'){
+  if(r.reason==='quarantine')reader.clear()
   const message=r.reason==='capacity'?'Campaign capacity reached. Export verified records.':
    r.reason==='quarantine'?'Storage verification failed. Use Campaign to recover a separate copy.':'Save failed. Free browser space and retry.'
   busy=false;unresolved=null;paint()
@@ -205,6 +210,7 @@ async function send(raw,accept){
   retryable(raw,'Action unconfirmed. Retry to check the saved result.');return
  }
  if(!valid(r.frame)||!['committed','paused','retry'].includes(r.outcome)){
+  reader.clear()
   retryable(raw,'Unable to verify this reply. Retry the original action.');return
  }
  const moved=r.facts.find(f=>f.kind==='Moved')
@@ -357,7 +363,7 @@ function positionMenu(){
   }
  }
  // Keep choices visible on short screens. Full character detail remains available.
- if(menu.scrollHeight>menu.clientHeight+1&&selection.topics){
+ if(menu.scrollHeight>menu.clientHeight+1&&menu.querySelector(".look")){
   menu.classList.add('tight')
   t=clamp(t,h-menu.offsetHeight)
  }
@@ -368,19 +374,21 @@ function popup(title,description,actions){
  const exit=button('×',dismiss);exit.setAttribute('aria-label','Dismiss')
  h.append(node('span',title),exit)
  const detail=node('p',description)
- if(selection.topics?.length&&selection.actions.includes('Talk')&&frame.primary){
-  const look=button('i',()=>{
-   modal(selection.name,description)
-   panel.addEventListener('close',()=>{if(!menu.hidden)look.focus()},{once:true})
-  },'look')
-  look.setAttribute('aria-label','Character information')
-  look.title='Character information'
+ const actor=frame.actors.includes(selection)&&!selection.controlled?selection:null
+ let look
+ if(actor){
+  look=button('i',event=>reader.open(actor,event.currentTarget),'look')
+  look.title='Inspect '+actor.name
+  look.setAttribute('aria-label',look.title)
+  look.setAttribute('aria-haspopup','dialog')
   h.insertBefore(look,exit)
+ }
+ if(actor?.topics?.length&&actor.actions.includes('Talk')&&frame.primary&&!frame.pending){
   h.firstChild.append(node('small',' · '+activityLabel(display.talkSeconds),'cost'))
  }
  menu.replaceChildren(h,detail,...actions)
  menu.hidden=false
- paint();(actions[0]||exit).focus({preventScroll:true})
+ paint();(actions[0]||look||exit).focus({preventScroll:true})
 }
 function plan(args){
  query('Preview',args,r=>{
@@ -392,6 +400,7 @@ function plan(args){
  })
 }
 function choose(t,trigger=null){
+ if(t?.name&&!frame?.actors.includes(t))return
  if(busy||unresolved||!frame)return
  ++generation;reset();selection=t;opener=trigger
  focus=cells.get(t.near||t.cell)||t
@@ -433,13 +442,10 @@ function choose(t,trigger=null){
  plan({destination:t.handle})
 }
 function read(t){query('Read',{fact:t.handle},r=>{dismiss();modal(t.speaker||t.label,r.text)})}
-function statusPanel(){
- dismiss()
-  modal(hero.name,time(frame),'Ground speed · '+distance(display.speed)+' per 6 seconds.',
-   'Progress toward the next six seconds · '+display.progress+'. Partial progress carries across walks.',
-   display.last?'Last walk · '+routeSummary(display.last):'No last walk displayed.',
- 'Saved through change '+frame.revision+'. Local campaign key',session,'Changes save automatically. Keep the key to reopen this campaign in the same browser profile.')
+function statusPanel(event){
+ if(frame&&!busy&&!unresolved)reader.open(hero,event.currentTarget,last)
 }
+$('status').setAttribute('aria-haspopup','dialog')
 $('status').onclick=statusPanel
 $('files').onclick=()=>campaign()
 $('notes').onclick=()=>{
@@ -488,7 +494,7 @@ map.onpointermove=e=>{
 map.onpointercancel=()=>drag=null
 map.onpointerup=()=>{if(drag?.moved)map.focus();drag=null}
 document.addEventListener('click',e=>{
- if(panel.open)return
+ if(panel.open||reader.active)return
  if(unresolved&&e.target!==$('retry')&&e.target!==$('files')){e.preventDefault();e.stopPropagation();$('retry').focus();return}
  if(busy){e.stopPropagation();e.preventDefault();return}
  if(!menu.hidden&&!menu.contains(e.target)){
@@ -496,6 +502,7 @@ document.addEventListener('click',e=>{
  }
 },true)
 document.addEventListener('keydown',e=>{
+ if(reader.active)return
  if(e.repeat&&['Enter',' '].includes(e.key)){e.preventDefault();return}
  if(!frame||busy||panel.open||e.ctrlKey||e.altKey||e.metaKey)return
  if(e.key==='Escape'){dismiss();return}
@@ -526,3 +533,118 @@ document.addEventListener('keydown',e=>{
 })
 new ResizeObserver(()=>paint()).observe(map)
 campaign()
+
+// TECH v0.3, T06-browser only. No connection, lookup, storage or private projector.
+function validActors(f){
+ if(!f || !Array.isArray(f.actors) || !Array.isArray(f.terrain) ||
+    !f.actor || !f.session || !Number.isSafeInteger(f.revision))return false
+ const selfKeys=new Set(['name','controlled','handle','cell','actions','inspection'])
+ const residentKeys=new Set([...selfKeys,'inReach','description','topics'])
+ const live=new Set(f.terrain.map(t=>t?.handle))
+ const seen=new Set(), occupied=new Set()
+ for(const a of f.actors){
+  if(typeof a?.handle!=='string' || !a.handle || seen.has(a.handle) || !a.cell || !live.has(a.cell) || occupied.has(a.cell))return false
+  const self=a.handle===f.actor, info=a.inspection
+  const allowed=self?selfKeys:residentKeys
+  if(Object.keys(a).some(k=>!allowed.has(k))||!Array.isArray(a.actions))return false
+  if(a.controlled!==self || typeof a.name!=='string' || !a.name ||
+     !info || Array.isArray(info) || Object.keys(info).length!==1 ||
+     !Object.hasOwn(info,'audience') || info.audience!==(self?'self':'observed'))return false
+  if(!self && (typeof a.description!=='string'||typeof a.inReach!=='boolean'))return false
+  seen.add(a.handle);occupied.add(a.cell)
+ }
+ return seen.has(f.actor)
+}
+
+function createInspection({map}){
+ const dialog=document.createElement('dialog')
+ dialog.id='inspection'
+ dialog.setAttribute('aria-labelledby','inspection-name')
+ map.ownerDocument.body.append(dialog)
+ let frame,origin,revision,session
+ function add(container,tag,text,cls){
+  const n=document.createElement(tag)
+  if(cls)n.className=cls
+  if(text!==null)n.textContent=text
+  container.append(n)
+  return n
+ }
+ // Scrub text nodes as well as releasing the old tree, even for held DOM references.
+ function erase(){
+  const nodes=document.createTreeWalker(dialog,NodeFilter.SHOW_TEXT)
+  while(nodes.nextNode())nodes.currentNode.data=''
+  dialog.replaceChildren()
+ }
+ function dismiss(restore=true){
+  const back=origin
+  origin=null
+  if(dialog.open)dialog.close()
+  erase()
+  if(restore)(back?.isConnected&&back.getClientRects().length?back:map).focus({preventScroll:true})
+ }
+ function clear(){
+  frame=session=revision=null
+  dismiss(false)
+ }
+ function bind(next){
+  clear()
+  if(!validActors(next))return false
+  frame=next;session=next.session;revision=next.revision
+  return true
+ }
+ dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()})
+ dialog.addEventListener('close',()=>{if(!dialog.open&&origin)dismiss()})
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return
+  const r=dialog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom){
+   e.preventDefault();e.stopPropagation();dismiss()
+  }
+ })
+ dialog.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss()}
+  if(e.key==='Tab'){
+   e.preventDefault()
+   const close=dialog.querySelector('button'),body=dialog.querySelector('section')
+   const next=document.activeElement===close?body:close
+   next.focus({preventScroll:true})
+  }
+ })
+ function open(actor,button,last){
+  if(dialog.open||!frame||!button?.isConnected||!button.getClientRects().length||
+     frame.session!==session||frame.revision!==revision||!frame.actors.includes(actor)||!validActors(frame))return false
+  origin=button
+  const self=actor.controlled
+  const head=add(dialog,'header',null)
+  const title=add(head,'div',null)
+  add(title,'small',self?'STATUS  /  YOU':'IN VIEW  /  CHARACTER')
+  add(title,'h2',actor.name).id='inspection-name'
+  const close=add(head,'button','Close')
+  close.type='button'
+  close.onclick=()=>dismiss()
+  const body=add(dialog,'section',null)
+  body.tabIndex=0
+  body.setAttribute('aria-label',self?'Travel status':'Visible details')
+  if(self){
+   const {travel:t,clock:c,pending:p}=frame
+   const list=add(body,'dl',null)
+   function row(label,value){
+    const group=add(list,'div',null)
+    add(group,'dt',label);add(group,'dd',value)
+   }
+   row('Campaign time',campaignTime(c))
+   row('Ground speed',t.speedFeet+' ft / '+t.incrementSeconds+' s')
+   row('Walk progress',t.carry.p+'/'+t.carry.q+' toward the next '+t.incrementSeconds+' s')
+   row('Primary action',frame.primary?'Ready':'Unavailable')
+   if(p)row(p.reason==='blocked'?'Blocked route':'Paused route',p.feetRequested+' ft'+(Number.isInteger(p.deltaSeconds)?' · +'+p.deltaSeconds+' s':''))
+   if(last)row('Last walk',last.distance+' ft · +'+last.seconds+' s')
+  }else{
+   add(body,'strong',actor.inReach?'In reach':'Out of reach')
+   add(body,'p',actor.description)
+  }
+  dialog.showModal()
+  close.focus({preventScroll:true})
+  return true
+ }
+ return {open,bind,clear,get active(){return dialog.open}}
+}

@@ -124,3 +124,23 @@ aside{display:flex;flex-direction:column;overflow:hidden}
 #menu.tight h2 button{flex:none;white-space:nowrap}
 #menu.tight h2 .cost{display:block;font-size:14px}
 #menu.tight>button{margin-top:4px;padding:3px 5px}
+#menu .look{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:26px;flex:none}
+#inspection{width:min(480px,94%);max-height:88%;padding:0;overflow:hidden;overscroll-behavior:contain;border:1px solid var(--soft);background:var(--black)}
+#inspection[open]{display:flex;flex-direction:column}
+#inspection header{padding:14px 18px;gap:16px;align-items:center;background:var(--panel);border-bottom:1px solid var(--edge);letter-spacing:normal}
+#inspection header div{min-width:0;flex:1}
+#inspection small{display:block;font-size:13px;letter-spacing:.08em}
+#inspection h2{font-size:21px;margin:2px 0 0;border:0;padding:0;overflow-wrap:anywhere}
+#inspection button{flex:none;width:auto;margin:0;font-size:16px}
+#inspection section{overflow:auto;overscroll-behavior:contain;min-height:0;padding:16px 18px;overflow-wrap:anywhere;outline-offset:-4px}
+#inspection strong,#inspection dd{color:var(--hot)}
+#inspection p{margin:8px 0 0;line-height:1.55}
+#inspection dl,#inspection dd{margin:0}
+#inspection dl div{display:grid;grid-template-columns:9em 1fr;gap:4px 10px;padding:7px 0}
+#inspection dl div+div{border-top:1px solid var(--edge)}
+#inspection dt{color:var(--soft)}
+#inspection dd{font-weight:bold}
+@container(max-width:640px){
+ #inspection dl div{grid-template-columns:1fr;gap:0}
+ #inspection header,#inspection section{padding:10px 14px}
+}
