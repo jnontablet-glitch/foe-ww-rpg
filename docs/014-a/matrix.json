@@ -2,169 +2,211 @@
   {
     "id": "A01",
     "gate": 1,
-    "area": "Trust",
-    "exercise": "Reproduce 03 inputs and replace one cited line, catalog kind, cost, selector, release or compiler.",
-    "oracle": "Only pinned release admitted. Recomputed client hashes grant no permission."
+    "area": "Release",
+    "exercise": "Swap selector, compiler, source byte or catalog kind",
+    "oracle": "Refuse before issuing any handles"
   },
   {
     "id": "A02",
     "gate": 1,
-    "area": "Readiness",
-    "exercise": "Run all ten conditional and 45 negative vectors and each future approved alternative.",
-    "oracle": "Zero current publications. Require ratified coverage table including blocked paths with reason and owner."
+    "area": "Origin",
+    "exercise": "Duplicate H or alias an edition by name",
+    "oracle": "Reserve unique identity and reject invalid mappings"
   },
   {
     "id": "A03",
     "gate": 1,
-    "area": "Ordered scores",
-    "exercise": "Use malformed dice, edited totals, name edits, stale branch, low and high scores, AGI 14/15.",
-    "oracle": "No reroll or hidden clamping. Preserve base and adjustments. Raw threshold differs despite same modifier."
+    "area": "Closure",
+    "exercise": "Forge receipt, trace, manifest, order or dependency",
+    "oracle": "Rebuild exact closure or reject"
   },
   {
     "id": "A04",
     "gate": 1,
-    "area": "Training",
-    "exercise": "Switch doctor Spellcraft to Conversation, duplicate a skill, change INT and test Gifted.",
-    "oracle": "Remove dependent Mend Flesh, invalidate surplus choices, preserve receipts, no stale grant or double Luck."
+    "area": "Rules",
+    "exercise": "Replay all 32 previews and 52 refusals under ratified decisions",
+    "oracle": "Compare full stages and report any unresolved mapping"
   },
   {
     "id": "A05",
-    "gate": 1,
-    "area": "Magic",
-    "exercise": "Check Kirin, no-casting veteran, zero SP and exact, short, excess or duplicate spell picks.",
-    "oracle": "Permission and capacity separate. Unresolved paths blocked. Reject later level perk selection."
+    "gate": 2,
+    "area": "Buy",
+    "exercise": "Refund then spend eleven, try 2 to 1 or 19 to 20",
+    "oracle": "Ten-point conservation, reject partial steps"
   },
   {
     "id": "A06",
-    "gate": 1,
-    "area": "Custody",
-    "exercise": "Change weapon after loading. Try shared magazine, wrong caliber, wrong owner, container cycle, repeated serial and double debit.",
-    "oracle": "Rebuild from source. No duplication or orphan. Conditional veteran has 60 loaded plus 30 loose and 22 rations."
+    "gate": 2,
+    "area": "Roll",
+    "exercise": "Replace STR three times then retry third and attempt fourth",
+    "oracle": "3 final before race, zero left, fourth denied"
   },
   {
     "id": "A07",
-    "gate": 1,
-    "area": "Wallet",
-    "exercise": "Try zero, exact allowance, allowance plus cash, fractional settlement, overflow, missing item facts.",
-    "oracle": "No rounding or invented funds. Conditional balances 25 and 0. Pending costs cannot authorize."
+    "gate": 2,
+    "area": "Overflow",
+    "exercise": "Apply all five boundary vectors and reopen",
+    "oracle": "Same visible raw and private credit once"
   },
   {
     "id": "A08",
     "gate": 2,
-    "area": "Draft",
-    "exercise": "Open, roll, close and reload, propose, discard, replace twice and cancel. Replay a canceled request.",
-    "oracle": "Same dice. Discard leaves bytes identical. Only one edit per base revision. Tombstone prevents resurrection."
+    "area": "Training",
+    "exercise": "Repeat Leadership and change Gifted",
+    "oracle": "Five points, one rank bonus, pre-trait slots, penalties applied"
   },
   {
     "id": "A09",
     "gate": 2,
-    "area": "Publish",
-    "exercise": "Two tabs finalize same draft using distinct IDs. Repeat winner after restart. Edit versus finalize.",
-    "oracle": "One exact immutable entry. Identical retry returns original receipt. Other stale write publishes nothing."
+    "area": "Spells",
+    "exercise": "Try education branches, zero costs, discount and noncaster",
+    "oracle": "Printed eligibility and cost, no bonus pool"
   },
   {
     "id": "A10",
     "gate": 2,
-    "area": "Abort",
-    "exercise": "Force quota, ID collision and transaction abort after final put for every mutation.",
-    "oracle": "No partial row, shelf, receipt or dirty view. Retry or recover current state."
+    "area": "Health",
+    "exercise": "Resolve invalid HP in each mode and restart",
+    "oracle": "Terminal roll versus editable buy, fresh evidence"
   },
   {
     "id": "A11",
     "gate": 2,
-    "area": "Identity",
-    "exercise": "Create equal labels and equal builds, enumerate, archive, restore, stale cursor and exact edition conflict.",
-    "oracle": "Distinct origin keys and display codes. Archive hides future selection only. No fallback edition."
+    "area": "Grants",
+    "exercise": "Change draw dependencies A B A then reopen",
+    "oracle": "First A reused, independent per-unit draws"
   },
   {
     "id": "A12",
-    "gate": 3,
-    "area": "Correction",
-    "exercise": "Keyboard and pointer navigate all stages and change an earlier prerequisite.",
-    "oracle": "Focus anchored, removed choices explained, approval distinct from error. No saved edit until confirmation."
+    "gate": 2,
+    "area": "Equipment",
+    "exercise": "Replay 11 pack cases, incompatible feed, cell and spare",
+    "oracle": "No duplicate rounds, enforce fit and bulk"
   },
   {
     "id": "A13",
-    "gate": 3,
-    "area": "Review",
-    "exercise": "Lose finalize ACK, close, inspect encyclopedia, select starter and cancel start.",
-    "oracle": "No duplicate, auto-start or silent overwrite. No world until explicit confirmation."
+    "gate": 2,
+    "area": "Payment",
+    "exercise": "Spend 825 from 800 plus 25, retry and abort",
+    "oracle": "Zero wallet on success, no partial debit"
   },
   {
     "id": "A14",
     "gate": 3,
-    "area": "Layout",
-    "exercise": "Run six 013 sizes, text zoom and magnification with long labels and errors.",
-    "oracle": "No essential control outside reachable panel. Keyboard escape, return focus and literal rendering."
+    "area": "Proposal",
+    "exercise": "Discard, supersede, change race and revisit",
+    "oracle": "No preview entropy, removals visible, stale denied"
   },
   {
     "id": "A15",
-    "gate": 4,
-    "area": "Boot",
-    "exercise": "Start each approved path in real browser. Tamper with cell, alias, role, speed or blocked spawn.",
-    "oracle": "One main c05.16, three residents, 299 day 1 08:00. Rejected start commits nothing."
+    "gate": 3,
+    "area": "Complete",
+    "exercise": "Double submit then lose reply and reload",
+    "oracle": "One immutable completion, recover prompt"
   },
   {
     "id": "A16",
-    "gate": 4,
-    "area": "Travel",
-    "exercise": "Use 25 and 30 ft ground, reverse, Talk after three steps, reload, remaining two then one.",
-    "oracle": "At five steps total 606 with zero carry or 600 with 5/6. At six 606 with 1/5 or 606 with zero. No flight substitution."
+    "gate": 3,
+    "area": "Choice",
+    "exercise": "Race yes against no, change request bytes",
+    "oracle": "One disposition, mismatches conflict"
   },
   {
     "id": "A17",
-    "gate": 4,
-    "area": "Route",
-    "exercise": "Walk 480 ft with and without three conversations per speed. Replay journal.",
-    "oracle": "25 ft gives 114 s and 1/5. 30 ft gives 96 s and 0. Add exactly 1800 s with conversations. Verify crossed cadence."
+    "gate": 3,
+    "area": "Decline",
+    "exercise": "Close selection, reload tab, release and start concurrently",
+    "oracle": "One winner, no shelf leakage"
   },
   {
     "id": "A18",
-    "gate": 5,
-    "area": "Isolation",
-    "exercise": "Start same edition twice. Change A position and notebook, reload both and inspect immutable seed.",
-    "oracle": "Independent IDs and custody. B and encyclopedia remain byte-identical. No other starters spawn."
+    "gate": 3,
+    "area": "Archive",
+    "exercise": "Change page and archive after Select",
+    "oracle": "Old cursor and selection stale, existing worlds valid"
   },
   {
     "id": "A19",
-    "gate": 5,
-    "area": "Branches",
-    "exercise": "Fork verified prefix, diverge at equal revisions, replay parent and inherited IDs.",
-    "oracle": "Fresh session, same campaign and slots, exact prefix, no repeated effects, stale handles denied."
+    "gate": 4,
+    "area": "Bindings",
+    "exercise": "Substitute weigher, duplicate MP or occupy entry",
+    "oracle": "Refuse without changing world"
   },
   {
     "id": "A20",
-    "gate": 6,
-    "area": "Disabled",
-    "exercise": "Call raw import, arbitrary manifest, starter export, old controls or transfer via backup.",
-    "oracle": "Unavailable. Zero registry or world changes. No transfer UI."
+    "gate": 4,
+    "area": "Genesis",
+    "exercise": "Start twice from one saved edition",
+    "oracle": "Different world IDs and item owners, identical starter"
   },
   {
     "id": "A21",
-    "gate": 6,
-    "area": "If authorized",
-    "exercise": "Test portable proof issuer, missing trust, version collision, duplicate origin, unsupported policy, stale receipt and altered derived value.",
-    "oracle": "Disabled until approved protocol. Verify provenance, rebuild exactly and install atomically or refuse."
+    "gate": 4,
+    "area": "Withdrawal",
+    "exercise": "Retry precommit abort and postcommit loss",
+    "oracle": "One committed outcome per applicable world"
   },
   {
     "id": "A22",
-    "gate": 7,
-    "area": "Codec",
-    "exercise": "Boundary and first excess for every byte, token, collection, depth and storage gate. Duplicate keys, malformed UTF-8, unknown fields, negative zero.",
-    "oracle": "Reject before disallowed decode or write. No partial install. Preserve all 013-B correction probe expectations."
+    "gate": 4,
+    "area": "Mail",
+    "exercise": "Enter with pending grant, inspect map",
+    "oracle": "Zero disclosed targets, entitlement retained"
   },
   {
     "id": "A23",
-    "gate": 7,
-    "area": "Visibility",
-    "exercise": "Change hidden facts. Test wrong audience, stale handle, view replacement, sight loss, pending, reload, local inspection.",
-    "oracle": "Only active self sees authorized sheet. No private handles or provenance on observed cards, logs, accessibility tree or detached DOM. Zero traffic and cost on open."
+    "gate": 5,
+    "area": "Route",
+    "exercise": "Run both west, Talk, reopen, east traces",
+    "oracle": "606 and 0 versus 600 and 5/6"
   },
   {
     "id": "A24",
+    "gate": 5,
+    "area": "Sight",
+    "exercise": "Toggle door, inspect stale MP, try blocked path",
+    "oracle": "80 then 96 reachable, local handles only"
+  },
+  {
+    "id": "A25",
+    "gate": 5,
+    "area": "Recovery",
+    "exercise": "Fork prefix and corrupt head or replay ID",
+    "oracle": "Independent branches, no new genesis draw"
+  },
+  {
+    "id": "A26",
+    "gate": 6,
+    "area": "Interface",
+    "exercise": "Run 04 acceptance cases, full keyboard and resize",
+    "oracle": "Correct actions and focus with no hidden facts"
+  },
+  {
+    "id": "A27",
+    "gate": 6,
+    "area": "Privacy",
+    "exercise": "Inspect self, observed actor, DOM, logs and errors",
+    "oracle": "Only authorized projection, clear stale details"
+  },
+  {
+    "id": "A28",
+    "gate": 6,
+    "area": "Transfer",
+    "exercise": "Submit external definition, campaign install or debug op",
+    "oracle": "Refused before mutation"
+  },
+  {
+    "id": "A29",
+    "gate": 7,
+    "area": "Bounds",
+    "exercise": "Fuzz canonical limits, quota and deep malformed inputs",
+    "oracle": "Bounded refusal and preserved data"
+  },
+  {
+    "id": "A30",
     "gate": 7,
     "area": "Regression",
-    "exercise": "Rebuild exact 013-B v0.2, rerun its preflight and 06 probes, then exercise nested readers and new build on loopback.",
-    "oracle": "Exact 30 legacy assets. Exercise IDB failures, carry, memory, focus, layouts, retry and previous same-origin saves. No migration."
+    "exercise": "Verify nested reader bytes, eight 013 gates and three fixes",
+    "oracle": "Legacy worlds and readers unchanged"
   }
 ]
