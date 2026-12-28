@@ -1,0 +1,7 @@
+# 02 → 04 and 05 · 014-A reconciliation
+
+Use RULES v0.3.2 (Vectors cd67c9c9e158b8f2b7a364f6c19fdf409e428d27ba2ac6fdfc25d42f04a4d84a), Types v0.3 (d1970338bab1a7eff40db7e38ac0eeaf0106f5349627c5172c1695360f8f1e93) and unchanged approved Mountainhoof v0.2 (69de61408fa6db417c0dd99018bd40a4367a3602eea3145d9282c8ba34cb740b). Retain 19 commands. Tag both directions ww14.creator.3. No gameplay release.
+
+**04** Show whole SPECIAL above 20. Never show the private remaining half. Use settlement.exactHundredths and charged, aggregate ammo by caliber including purchased loose rounds, feeds as individual current/capacity meters and powerCell as a separate sheet ordinal. Show effective rates and Dodge, preLoadFeet and preLoadDC for explanation, clumsy once. Preserve SP inapplicability and Lore*. Show approved variable costs through parameter slots. No phantom saddle or armor fit veto. Reuse exact same-tab prompt and session recovery. Warn before close.
+
+**05** Bind only visitor and customs. One device can reference both a projectile feed and a cell. Keep charges on cells. Derive effective movement before start. Persist the original six-second clock fractions. Physical seconds = elapsedSeconds + 6 × p/q. River Stone returns at 600 + 6 × 5/6 = 605. Chem and Enchanter each return at 606 + 6 × 2/3 = 610. Defer Mail Carrier targets with three pending in Region 2. Only successful genesis exposes a withdrawal result. No source or map changes.

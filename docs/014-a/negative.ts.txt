@@ -29,3 +29,9 @@ type Leak=Sheet['creditHalfUnits']
 const mp:import('../creator').World['bindings'][number]={alias:'customs',id:['campaign','map.customs']}
 // @ts-expect-error Legacy resident aliases cannot enter Mountainhoof.
 const wrongSite:import('../creator').SiteBinding={alias:'weigher',id:['campaign','map.customs']}
+// @ts-expect-error no banked full credits
+const extra:import('../creator').Halves=[2,0,0,0,0,0,0]
+// @ts-expect-error one weapon cannot claim a third mount
+const saddle:import('../creator').Equipment<number>['mount']=3
+// @ts-expect-error No cell balance on a magazine
+const invalidFeed:import('../creator').Supply<number>={kind:'magazine',ammo:['a',1,'h'],rounds:{} as import('../../013-a/character').Pool,shots:1}

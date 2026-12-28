@@ -16,6 +16,16 @@
           "LCK"
         ]
       },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
       "afterAllocation": {
         "state": "known",
         "value": [
@@ -92,7 +102,36 @@
             "hard": 13
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "prospector": {
@@ -146,6 +185,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -223,12 +272,70 @@
             "hard": 13
           }
         },
+        "feeds": [
+          {
+            "kind": "internal",
+            "label": ".38 Spc",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 6
+              },
+              "capacity": {
+                "state": "known",
+                "value": 6
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": ".38 Spc",
             "loaded": 6,
             "loose": 24,
             "total": 30
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 10
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 15
+            },
+            "feet": {
+              "state": "known",
+              "value": 15
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -284,6 +391,16 @@
           13,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 82500,
+          "charged": 825,
+          "allowanceUsed": 800,
+          "personalUsed": 25,
+          "expired": 0
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -361,12 +478,70 @@
             "hard": 12
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "9mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 30
+              },
+              "capacity": {
+                "state": "known",
+                "value": 30
+              }
+            }
+          },
+          {
+            "kind": "magazine",
+            "label": "9mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 30
+              },
+              "capacity": {
+                "state": "known",
+                "value": 30
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": "9mm",
             "loaded": 60,
             "loose": 90,
             "total": 150
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -422,6 +597,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -499,7 +684,50 @@
             "hard": 11
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 20
+            },
+            "feet": {
+              "state": "known",
+              "value": 20
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "ranger": {
@@ -553,6 +781,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -630,7 +868,36 @@
             "hard": 14
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 9
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "pilot": {
@@ -684,6 +951,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -761,12 +1038,84 @@
             "hard": 11
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": ".45 ACP",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 30
+              },
+              "capacity": {
+                "state": "known",
+                "value": 30
+              }
+            }
+          },
+          {
+            "kind": "magazine",
+            "label": ".45 ACP",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 30
+              },
+              "capacity": {
+                "state": "known",
+                "value": 30
+              }
+            }
+          }
+        ],
         "ammo": [
           {
-            "label": ".45",
+            "label": ".45 ACP",
             "loaded": 60,
             "loose": 120,
             "total": 180
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 18
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 18
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -822,6 +1171,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -899,7 +1258,50 @@
             "hard": 11
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 18
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 18
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "farmer": {
@@ -953,6 +1355,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1030,7 +1442,36 @@
             "hard": 21
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 10
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "mail": {
@@ -1084,6 +1525,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1161,12 +1612,56 @@
             "hard": 12
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": ".22LR",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 10
+              },
+              "capacity": {
+                "state": "known",
+                "value": 10
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": ".22LR",
             "loaded": 10,
             "loose": 30,
             "total": 40
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -1222,6 +1717,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1309,7 +1814,36 @@
             "hard": 11
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "chem": {
@@ -1363,6 +1897,16 @@
           13,
           10
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1450,7 +1994,37 @@
             "hard": 5
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 1
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 15
+            },
+            "restriction": {
+              "state": "known",
+              "value": "Encumbered"
+            }
+          }
+        ]
       }
     },
     "escape": {
@@ -1468,6 +2042,16 @@
           "AGI",
           "LCK"
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1545,7 +2129,50 @@
             "hard": 12
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 10
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 15
+            },
+            "feet": {
+              "state": "known",
+              "value": 15
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "former": {
@@ -1599,6 +2226,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1676,12 +2313,56 @@
             "hard": 14
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "9mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 10
+              },
+              "capacity": {
+                "state": "known",
+                "value": 10
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": "9mm",
             "loaded": 10,
             "loose": 30,
             "total": 40
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -1737,6 +2418,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1824,12 +2515,56 @@
             "hard": 11
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": ".22LR",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 10
+              },
+              "capacity": {
+                "state": "known",
+                "value": 10
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": ".22LR",
             "loaded": 10,
             "loose": 20,
             "total": 30
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -1885,6 +2620,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -1972,7 +2717,36 @@
             "hard": 10
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 14
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 14
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "stage": {
@@ -2026,6 +2800,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -2103,7 +2887,36 @@
             "hard": 12
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "doctor": {
@@ -2157,6 +2970,16 @@
           14,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 12000,
+          "charged": 120,
+          "allowanceUsed": 120,
+          "personalUsed": 0,
+          "expired": 680
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -2244,7 +3067,36 @@
             "hard": 10
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 14
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 14
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "legion": {
@@ -2298,6 +3150,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -2375,12 +3237,70 @@
             "hard": 13
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "10mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 8
+              },
+              "capacity": {
+                "state": "known",
+                "value": 8
+              }
+            }
+          },
+          {
+            "kind": "magazine",
+            "label": "10mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 8
+              },
+              "capacity": {
+                "state": "known",
+                "value": 8
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": "10mm",
             "loaded": 16,
             "loose": 80,
             "total": 96
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 14
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 14
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -2436,6 +3356,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -2513,12 +3443,56 @@
             "hard": 14
           }
         },
+        "feeds": [
+          {
+            "kind": "belt",
+            "label": "5.45x39mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 30
+              },
+              "capacity": {
+                "state": "known",
+                "value": 120
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": "5.45x39mm",
             "loaded": 30,
             "loose": 0,
             "total": 30
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 9
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -2574,6 +3548,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -2651,7 +3635,50 @@
             "hard": 11
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "debt": {
@@ -2705,6 +3732,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -2782,7 +3819,36 @@
             "hard": 13
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "quarry": {
@@ -2836,6 +3902,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -2913,7 +3989,36 @@
             "hard": 14
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "driver": {
@@ -2967,6 +4072,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -3044,7 +4159,36 @@
             "hard": 19
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "robot": {
@@ -3062,6 +4206,16 @@
           "AGI",
           "LCK"
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -3082,7 +4236,7 @@
           8,
           12,
           20,
-          20,
+          21,
           14,
           12
         ]
@@ -3122,11 +4276,11 @@
           "value": {
             "current": {
               "state": "known",
-              "value": 10
+              "value": 12
             },
             "capacity": {
               "state": "known",
-              "value": 10
+              "value": 12
             }
           }
         },
@@ -3149,7 +4303,36 @@
             "hard": 9
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "gang": {
@@ -3203,6 +4386,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -3280,12 +4473,56 @@
             "hard": 14
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": ".22LR",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 10
+              },
+              "capacity": {
+                "state": "known",
+                "value": 10
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": ".22LR",
             "loaded": 10,
             "loose": 20,
             "total": 30
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -3305,6 +4542,16 @@
           "AGI",
           "LCK"
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -3392,7 +4639,37 @@
             "hard": 8
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 1
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 15
+            },
+            "restriction": {
+              "state": "known",
+              "value": "Encumbered"
+            }
+          }
+        ]
       }
     },
     "reroll": {
@@ -3472,6 +4749,16 @@
           14
         ]
       },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
       "afterAllocation": {
         "state": "known",
         "value": [
@@ -3548,7 +4835,36 @@
             "hard": 7
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "overflow": {
@@ -3603,6 +4919,16 @@
           10
         ]
       },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
       "afterAllocation": {
         "state": "known",
         "value": [
@@ -3618,7 +4944,7 @@
       "afterBackground": {
         "state": "known",
         "value": [
-          20,
+          21,
           12,
           14,
           16,
@@ -3675,11 +5001,40 @@
             "packedLight": 4,
             "ignoredLight": 4,
             "chargedBulk": 2,
-            "soft": 10,
-            "hard": 15
+            "soft": 11,
+            "hard": 16
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "floor": {
@@ -3733,6 +5088,16 @@
           12,
           10
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -3820,7 +5185,36 @@
             "hard": 9
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 10
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "noSP": {
@@ -3874,6 +5268,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -3951,7 +5355,36 @@
             "hard": 13
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     },
     "pistol": {
@@ -4005,6 +5438,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -4082,12 +5525,70 @@
             "hard": 11
           }
         },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "9mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 10
+              },
+              "capacity": {
+                "state": "known",
+                "value": 10
+              }
+            }
+          }
+        ],
         "ammo": [
           {
             "label": "9mm",
             "loaded": 10,
             "loose": 30,
             "total": 40
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
           }
         ]
       }
@@ -4143,6 +5644,16 @@
           12,
           12
         ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 150,
+          "charged": 2,
+          "allowanceUsed": 2,
+          "personalUsed": 0,
+          "expired": 798
+        }
       },
       "afterAllocation": {
         "state": "known",
@@ -4230,14 +5741,3336 @@
             "hard": 11
           }
         },
-        "ammo": []
+        "feeds": [],
+        "ammo": [
+          {
+            "label": "Dart",
+            "loaded": 0,
+            "loose": 1,
+            "total": 1
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 10
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "half": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            5,
+            6,
+            6
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            6
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            3,
+            3,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          17,
+          14,
+          14,
+          14,
+          16,
+          14,
+          10
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          19,
+          12,
+          14,
+          16,
+          14,
+          16,
+          10
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          20,
+          12,
+          14,
+          16,
+          14,
+          16,
+          10
+        ]
+      },
+      "sheet": {
+        "name": "Sample half",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Earth Pony"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 5
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 10
+          },
+          "capacity": {
+            "state": "known",
+            "value": 10
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 5
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 24,
+            "packedLight": 4,
+            "ignoredLight": 4,
+            "chargedBulk": 2,
+            "soft": 10,
+            "hard": 15
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "double": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 300,
+          "charged": 3,
+          "allowanceUsed": 3,
+          "personalUsed": 0,
+          "expired": 797
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          14,
+          12,
+          14,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          16,
+          12,
+          14,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample double",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Earth Pony"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 6
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 10
+          },
+          "capacity": {
+            "state": "known",
+            "value": 10
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 5
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 25,
+            "packedLight": 4,
+            "ignoredLight": 4,
+            "chargedBulk": 2,
+            "soft": 8,
+            "hard": 13
+          }
+        },
+        "feeds": [],
+        "ammo": [
+          {
+            "label": "Dart",
+            "loaded": 0,
+            "loose": 2,
+            "total": 2
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "twins": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample twins",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 48,
+            "packedLight": 38,
+            "ignoredLight": 20,
+            "chargedBulk": 2,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "rounds": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample rounds",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 29,
+            "packedLight": 18,
+            "ignoredLight": 18,
+            "chargedBulk": 1,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [],
+        "ammo": [
+          {
+            "label": "9mm",
+            "loaded": 0,
+            "loose": 2,
+            "total": 2
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "variant": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample variant",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 49,
+            "packedLight": 19,
+            "ignoredLight": 19,
+            "chargedBulk": 3,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "magicPlus": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          18,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          12,
+          14,
+          12,
+          12,
+          20,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          12,
+          14,
+          12,
+          14,
+          20,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample magicPlus",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Unicorn"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 7
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 7
+          },
+          "capacity": {
+            "state": "known",
+            "value": 7
+          }
+        },
+        "sp": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 20
+            },
+            "capacity": {
+              "state": "known",
+              "value": 20
+            }
+          }
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": true
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 19,
+            "packedLight": 7,
+            "ignoredLight": 7,
+            "chargedBulk": 1,
+            "soft": 6,
+            "hard": 11
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "compound": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          18,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          12,
+          14,
+          12,
+          12,
+          20,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          12,
+          14,
+          12,
+          14,
+          20,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample compound",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Unicorn"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 7
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 7
+          },
+          "capacity": {
+            "state": "known",
+            "value": 7
+          }
+        },
+        "sp": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 20
+            },
+            "capacity": {
+              "state": "known",
+              "value": 20
+            }
+          }
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": true
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 19,
+            "packedLight": 7,
+            "ignoredLight": 7,
+            "chargedBulk": 1,
+            "soft": 6,
+            "hard": 11
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "opposed": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          14,
+          12,
+          14,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          16,
+          12,
+          14,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample opposed",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Earth Pony"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 6
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 10
+          },
+          "capacity": {
+            "state": "known",
+            "value": 10
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 5
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 24,
+            "packedLight": 4,
+            "ignoredLight": 4,
+            "chargedBulk": 2,
+            "soft": 8,
+            "hard": 13
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 12
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 12
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "diet": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          14,
+          12,
+          14,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          16,
+          12,
+          14,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample diet",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Earth Pony"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 6
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 7
+          },
+          "capacity": {
+            "state": "known",
+            "value": 7
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 5
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 24,
+            "packedLight": 4,
+            "ignoredLight": 4,
+            "chargedBulk": 2,
+            "soft": 7,
+            "hard": 12
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 13
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 13
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "flightLoad": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 35000,
+          "charged": 350,
+          "allowanceUsed": 350,
+          "personalUsed": 0,
+          "expired": 450
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          14,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          14,
+          16,
+          12,
+          12,
+          10,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample flightLoad",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Griffon"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 4
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 9
+          },
+          "capacity": {
+            "state": "known",
+            "value": 9
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 5
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 94,
+            "packedLight": 4,
+            "ignoredLight": 4,
+            "chargedBulk": 9,
+            "soft": 8,
+            "hard": 13
+          }
+        },
+        "feeds": [],
+        "ammo": [],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 10
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 1
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 15
+            },
+            "feet": {
+              "state": "known",
+              "value": 5
+            },
+            "restriction": {
+              "state": "known",
+              "value": "Encumbered"
+            }
+          },
+          {
+            "mode": "flight",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 5
+            },
+            "feet": {
+              "state": "known",
+              "value": 5
+            },
+            "restriction": {
+              "state": "known",
+              "value": "Encumbered"
+            }
+          }
+        ]
+      }
+    },
+    "rangerGun": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          14,
+          12,
+          14,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          18,
+          10,
+          16,
+          14,
+          12,
+          14,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample rangerGun",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Earth Pony"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 5
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 11
+          },
+          "capacity": {
+            "state": "known",
+            "value": 11
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 25
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 88,
+            "packedLight": 17,
+            "ignoredLight": 17,
+            "chargedBulk": 7,
+            "soft": 9,
+            "hard": 14
+          }
+        },
+        "feeds": [
+          {
+            "kind": "belt",
+            "label": ".223",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 20
+              },
+              "capacity": {
+                "state": "known",
+                "value": 200
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": ".223",
+            "loaded": 20,
+            "loose": 0,
+            "total": 20
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 9
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "joined": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample joined",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 30,
+            "packedLight": 18,
+            "ignoredLight": 18,
+            "chargedBulk": 1,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "9mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 10
+              },
+              "capacity": {
+                "state": "known",
+                "value": 10
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": "9mm",
+            "loaded": 10,
+            "loose": 1,
+            "total": 11
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "tied": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          18,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          14,
+          16,
+          14,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          18,
+          10,
+          14,
+          16,
+          16,
+          14,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample tied",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Earth Pony"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 10
+          },
+          "capacity": {
+            "state": "known",
+            "value": 10
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 59,
+            "packedLight": 7,
+            "ignoredLight": 7,
+            "chargedBulk": 5,
+            "soft": 9,
+            "hard": 14
+          }
+        },
+        "feeds": [
+          {
+            "kind": "belt",
+            "label": "5.45x39mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 30
+              },
+              "capacity": {
+                "state": "known",
+                "value": 120
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": "5.45x39mm",
+            "loaded": 30,
+            "loose": 0,
+            "total": 30
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 9
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "tiedLow": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            6,
+            6,
+            6
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          18,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          14,
+          14,
+          16,
+          14,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          18,
+          10,
+          14,
+          16,
+          16,
+          14,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample tiedLow",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Earth Pony"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 10
+          },
+          "capacity": {
+            "state": "known",
+            "value": 10
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 39,
+            "packedLight": 7,
+            "ignoredLight": 7,
+            "chargedBulk": 3,
+            "soft": 9,
+            "hard": 14
+          }
+        },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "9mm",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 10
+              },
+              "capacity": {
+                "state": "known",
+                "value": 10
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": "9mm",
+            "loaded": 10,
+            "loose": 0,
+            "total": 10
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 9
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 9
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 30
+            },
+            "feet": {
+              "state": "known",
+              "value": 30
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "dart": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample dart",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 39,
+            "packedLight": 18,
+            "ignoredLight": 18,
+            "chargedBulk": 2,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [
+          {
+            "kind": "internal",
+            "label": "Dart",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 5
+              },
+              "capacity": {
+                "state": "known",
+                "value": 5
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": "Dart",
+            "loaded": 5,
+            "loose": 1,
+            "total": 6
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "hvp1871": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample HVP 2mm HVP",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 61,
+            "packedLight": 18,
+            "ignoredLight": 18,
+            "chargedBulk": 4,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "2mm HVP",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 20
+              },
+              "capacity": {
+                "state": "known",
+                "value": 20
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": "2mm HVP",
+            "loaded": 20,
+            "loose": 1,
+            "total": 21
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "hvp1877": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample HVP 4mm HVP",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 70,
+            "packedLight": 18,
+            "ignoredLight": 18,
+            "chargedBulk": 5,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": "4mm HVP",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 5
+              },
+              "capacity": {
+                "state": "known",
+                "value": 5
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": "4mm HVP",
+            "loaded": 5,
+            "loose": 1,
+            "total": 6
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
+      }
+    },
+    "hvp1883": {
+      "scores": {
+        "method": "roll",
+        "remaining": 3,
+        "initial": [
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            5,
+            5
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "replacements": [],
+        "base": [
+          14,
+          12,
+          14,
+          12,
+          14,
+          12,
+          12
+        ]
+      },
+      "settlement": {
+        "state": "known",
+        "value": {
+          "exactHundredths": 0,
+          "charged": 0,
+          "allowanceUsed": 0,
+          "personalUsed": 0,
+          "expired": 800
+        }
+      },
+      "afterAllocation": {
+        "state": "known",
+        "value": [
+          16,
+          10,
+          16,
+          10,
+          12,
+          10,
+          12
+        ]
+      },
+      "afterBackground": {
+        "state": "known",
+        "value": [
+          16,
+          12,
+          16,
+          10,
+          12,
+          12,
+          12
+        ]
+      },
+      "sheet": {
+        "name": "Sample HVP .177 HVP",
+        "age": 28,
+        "sex": "Female",
+        "species": {
+          "state": "known",
+          "value": "Donkey"
+        },
+        "level": {
+          "state": "known",
+          "value": 1
+        },
+        "xp": {
+          "state": "known",
+          "value": 0
+        },
+        "leadership": {
+          "state": "known",
+          "value": 3
+        },
+        "hp": {
+          "current": {
+            "state": "known",
+            "value": 13
+          },
+          "capacity": {
+            "state": "known",
+            "value": 13
+          }
+        },
+        "sp": {
+          "state": "inapplicable"
+        },
+        "naturalCasting": {
+          "state": "known",
+          "value": false
+        },
+        "caps": {
+          "state": "known",
+          "value": 75
+        },
+        "load": {
+          "state": "known",
+          "value": {
+            "grossLight": 80,
+            "packedLight": 18,
+            "ignoredLight": 18,
+            "chargedBulk": 6,
+            "soft": 12,
+            "hard": 19
+          }
+        },
+        "feeds": [
+          {
+            "kind": "magazine",
+            "label": ".177 HVP",
+            "rounds": {
+              "current": {
+                "state": "known",
+                "value": 5
+              },
+              "capacity": {
+                "state": "known",
+                "value": 5
+              }
+            }
+          }
+        ],
+        "ammo": [
+          {
+            "label": ".177 HVP",
+            "loaded": 5,
+            "loose": 1,
+            "total": 6
+          }
+        ],
+        "dodge": {
+          "state": "known",
+          "value": 11
+        },
+        "preLoadDC": {
+          "state": "known",
+          "value": 11
+        },
+        "clumsy": {
+          "state": "known",
+          "value": 0
+        },
+        "rates": [
+          {
+            "mode": "ground",
+            "preLoadFeet": {
+              "state": "known",
+              "value": 25
+            },
+            "feet": {
+              "state": "known",
+              "value": 25
+            },
+            "restriction": {
+              "state": "inapplicable"
+            }
+          }
+        ]
       }
     }
   },
   "independentExchanges": {
     "fourth": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Reroll",
           "draft": "00000000000000000000000000000001",
@@ -4247,14 +9080,14 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "ok": false,
         "error": "invalid"
       }
     },
     "stale": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Replace",
           "draft": "00000000000000000000000000000001",
@@ -4264,14 +9097,14 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "ok": false,
         "error": "stale"
       }
     },
     "doa": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Reroll",
           "draft": "00000000000000000000000000000005",
@@ -4281,7 +9114,7 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "op": "Reroll",
         "ok": true,
         "result": {
@@ -4298,7 +9131,7 @@
     },
     "unready": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Complete",
           "draft": "00000000000000000000000000000001",
@@ -4308,14 +9141,14 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "ok": false,
         "error": "pending"
       }
     },
     "decline": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "DecideSave",
           "completion": "00000000000000000000000000000009",
@@ -4324,7 +9157,7 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "op": "DecideSave",
         "ok": true,
         "result": {
@@ -4338,7 +9171,7 @@
     },
     "lostAck": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "DecideSave",
           "completion": "00000000000000000000000000000009",
@@ -4347,7 +9180,7 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "op": "DecideSave",
         "ok": true,
         "result": {
@@ -4361,7 +9194,7 @@
     },
     "alternativeYes": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "DecideSave",
           "completion": "00000000000000000000000000000009",
@@ -4371,7 +9204,7 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "op": "DecideSave",
         "ok": true,
         "result": {
@@ -4396,7 +9229,7 @@
     },
     "missingLocale": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Select",
           "libraryRev": 0,
@@ -4407,14 +9240,14 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "ok": false,
         "error": "blockedStart"
       }
     },
     "release": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Release",
           "completion": "00000000000000000000000000000009",
@@ -4422,7 +9255,7 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "op": "Release",
         "ok": true,
         "result": {
@@ -4432,7 +9265,7 @@
     },
     "released": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Select",
           "libraryRev": 0,
@@ -4443,14 +9276,14 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "ok": false,
         "error": "unavailable"
       }
     },
     "abort": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Start",
           "libraryRev": 0,
@@ -4459,14 +9292,14 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "ok": false,
         "error": "storage"
       }
     },
     "abandon": {
       "request": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "command": {
           "op": "Cancel",
           "draft": "00000000000000000000000000000001",
@@ -4475,7 +9308,7 @@
         }
       },
       "response": {
-        "version": "ww14.creator.2",
+        "version": "ww14.creator.3",
         "op": "Cancel",
         "ok": true,
         "result": {

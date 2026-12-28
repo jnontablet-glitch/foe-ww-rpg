@@ -24,7 +24,7 @@
     "id": "A04",
     "gate": 1,
     "area": "Rules",
-    "exercise": "Replay all 32 previews and 52 refusals under ratified decisions",
+    "exercise": "Replay all 50 previews and 60 refusals under ratified decisions",
     "oracle": "Compare full stages and report any unresolved mapping"
   },
   {
@@ -45,7 +45,7 @@
     "id": "A07",
     "gate": 2,
     "area": "Overflow",
-    "exercise": "Apply all five boundary vectors and reopen",
+    "exercise": "Apply all eight boundary vectors and reopen",
     "oracle": "Same visible raw and private credit once"
   },
   {
@@ -157,8 +157,8 @@
     "id": "A23",
     "gate": 5,
     "area": "Route",
-    "exercise": "Run both west, Talk, reopen, east traces",
-    "oracle": "606 and 0 versus 600 and 5/6"
+    "exercise": "Run five west, Talk, reopen, east traces",
+    "oracle": "Physical 606, 605, 610, 610 and 630 with independently verified carries"
   },
   {
     "id": "A24",
@@ -208,5 +208,103 @@
     "area": "Regression",
     "exercise": "Verify nested reader bytes, eight 013 gates and three fixes",
     "oracle": "Legacy worlds and readers unchanged"
+  },
+  {
+    "id": "A31",
+    "gate": 2,
+    "area": "Trait pairs",
+    "exercise": "All five pairs and diet",
+    "oracle": "Remove benefits only, END 8 for diet"
+  },
+  {
+    "id": "A32",
+    "gate": 2,
+    "area": "Tie",
+    "exercise": "Union Small Guns and Big Guns at Practiced",
+    "oracle": "21 distinct, preserve fallback, uniform indices"
+  },
+  {
+    "id": "A33",
+    "gate": 2,
+    "area": "Belt",
+    "exercise": "Inspect 1679 and 1684",
+    "oracle": "30/120 and 20/200 with zero phantom loose"
+  },
+  {
+    "id": "A34",
+    "gate": 2,
+    "area": "Handling",
+    "exercise": "Bat Pony, Pegasus, Griffon, telekinesis and pony mounts",
+    "oracle": "Only Pegasus and Griffon have wing slots, universal armor, two eligible mounts maximum"
+  },
+  {
+    "id": "A35",
+    "gate": 2,
+    "area": "Caravan",
+    "exercise": "Duplicate potion and program variant",
+    "oracle": "Both issued, no spell learned, no unresolved templates"
+  },
+  {
+    "id": "A36",
+    "gate": 2,
+    "area": "Rounding",
+    "exercise": "One dart versus two",
+    "oracle": "2 versus 3 charged, allowance first"
+  },
+  {
+    "id": "A37",
+    "gate": 2,
+    "area": "HVP",
+    "exercise": "Each caliber plus one spare projectile",
+    "oracle": "2,1,1 Light respectively, separate cell links and prices"
+  },
+  {
+    "id": "A38",
+    "gate": 2,
+    "area": "Encumbrance",
+    "exercise": "59, 60, 109 and 110 charged Light at STR mod 0",
+    "oracle": "Free, clumsy, clumsy, blocked. Undo restores exact baseline"
+  },
+  {
+    "id": "A39",
+    "gate": 2,
+    "area": "Magic quotes",
+    "exercise": "Variable components and missing anchor",
+    "oracle": "Printed budget, no anchor created"
+  },
+  {
+    "id": "A40",
+    "gate": 2,
+    "area": "Source limits",
+    "exercise": "Meal, unpriced Elemental, unspecified dart",
+    "oracle": "Disabled or prompt with receipt intact"
+  },
+  {
+    "id": "A41",
+    "gate": 3,
+    "area": "Receipt",
+    "exercise": "Rollback at each transaction step and replay request",
+    "oracle": "No new draws, stale or mismatched bytes denied"
+  },
+  {
+    "id": "A42",
+    "gate": 4,
+    "area": "Isolation",
+    "exercise": "HVP links reused across campaigns or given a third mount",
+    "oracle": "Refuse corrupted ownership or slot"
+  },
+  {
+    "id": "A43",
+    "gate": 6,
+    "area": "Projection",
+    "exercise": "Inspect half, robot, merc and joined",
+    "oracle": "No private bits, INT 22, 30/120, 11 total"
+  },
+  {
+    "id": "A44",
+    "gate": 7,
+    "area": "Compatibility",
+    "exercise": "Replay historical .2 as .3",
+    "oracle": "Reject version before writes"
   }
 ]

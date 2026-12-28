@@ -17,12 +17,26 @@ def build(v):
             s.update(initialPool=10,canAdd=[a for a,r in zip(K,y['afterAllocation']) if r<=18 and s['remaining']],canRefund=[a for a,r in zip(K,y['afterAllocation']) if r>=3])
         bag=g['saddlebags']
         load=dict(grossLight=g['grossLight'],packedLight=bag['contentsLight'],ignoredLight=bag['ignoredLight'],chargedBulk=g['chargedBulk'],soft=g['soft'],hard=g['hard'])
-        sheet=dict(name=x['name'],age=x['age'],sex=x['sex'],species=known(x['species']),level=known(y['level']),xp=known(y['xp']),leadership=known(y['leadership']),hp=meter(y['hp']),sp=meter_state(y),naturalCasting=known(y['natural']),caps=known(g['wallet']),load=known(load),ammo=[dict(label=f['ammo'],loaded=(f['feeds'] or 1)*f['each'],loose=f['loose'],total=f['total']) for f in g['feeds'] if 'ammo' in f])
-        views[key]=dict(scores=s,afterAllocation=known(y['afterAllocation']),afterBackground=known(y['afterBackground']),sheet=sheet)
+        sheet=dict(name=x['name'],age=x['age'],sex=x['sex'],species=known(x['species']),level=known(y['level']),xp=known(y['xp']),leadership=known(y['leadership']),hp=meter(y['hp']),sp=meter_state(y),naturalCasting=known(y['natural']),caps=known(g['wallet']),load=known(load))
+        families=dict(g['ammoByFamily'])
+        loaded={}; rows=[]
+        for f in g['feeds']:
+            if 'cell' in f:
+                assert families.pop(f['cell'])==f['installed']+f['spare']
+                continue
+            a=f['ammo']
+            for _ in range(f['feeds'] or 1):
+                loaded[a]=loaded.get(a,0)+f['loadedEach']
+                rows.append(dict(kind=f['kind'],label=a,rounds=meter([f['loadedEach'],f['capacity']])))
+        sheet.update(feeds=rows,ammo=[dict(label=a,loaded=loaded.get(a,0),loose=n-loaded.get(a,0),total=n) for a,n in families.items()],
+            dodge=known(g['dc']),preLoadDC=known(g['preLoadDC']),clumsy=known(y['clumsy']),
+            rates=[dict(mode=m,preLoadFeet=known(u),feet=known(t),restriction=known('Encumbered') if y['clumsy'] else dict(state='inapplicable')) for m,u,t in zip(['ground','flight'],y['preLoadSpeeds'],y['speeds'])])
+        cost=known(dict(exactHundredths=g['exactHundredths'],charged=g['spent'],allowanceUsed=800-g['expired'],personalUsed=max(0,g['spent']-800),expired=g['expired']))
+        views[key]=dict(scores=s,settlement=cost,afterAllocation=known(y['afterAllocation']),afterBackground=known(y['afterBackground']),sheet=sheet)
     t=lambda n:f'{n:032x}'
     cases={}
     def add(key,op,out,**args):
-        ver='ww14.creator.2'
+        ver='ww14.creator.3'
         r=dict(version=ver,ok=False,error=out) if isinstance(out,str) else dict(version=ver,op=op,ok=True,result=out)
         cases[key]=dict(request=dict(version=ver,command=dict(op=op,**args)),response=r)
     stamp=dict(draft=t(1),rev=7)
