@@ -1,0 +1,109 @@
+{
+  "format": "world014.site.review.2",
+  "site": "ww.site.mountainhoof.west",
+  "name": "Mountainhoof Outpost West",
+  "aliases": [
+    "Mountainhoof West Outpost",
+    "Mountainhoof"
+  ],
+  "region": "ww.region.2",
+  "sheet": "R2-SE",
+  "locale": "ww.locale.mountainhoof.checkin",
+  "edition": 1,
+  "scope": "Proposed local test geometry and dialogue only. Location and start year confirmed.",
+  "clock": {
+    "yearAEW": 299,
+    "originDay": 1,
+    "originSecond": 28800,
+    "elapsedSeconds": 0,
+    "lastDue": 0,
+    "carry": [
+      "0",
+      "1"
+    ]
+  },
+  "grid": {
+    "width": 15,
+    "height": 11,
+    "z": 0,
+    "cellFeet": 5,
+    "context": "settlement",
+    "entry": "c12.05",
+    "origin": "NW",
+    "east": "x+",
+    "south": "y+",
+    "rows": [
+      "###############",
+      "#.....#.......#",
+      "#.....#.......#",
+      "#.....D.......#",
+      "#######.####..#",
+      "#=============#",
+      "#=============#",
+      "#..###...###..#",
+      "#....#........#",
+      "#....#........#",
+      "###############"
+    ],
+    "legend": {
+      "#": "solid",
+      ".": "yard",
+      "=": "Route 70 surface",
+      "D": "threshold"
+    },
+    "edges": "Cardinal only. Pass and see between open surfaces except closed door. No exterior transitions.",
+    "door": {
+      "id": "mow.d1",
+      "ends": [
+        "c06.03",
+        "c07.03"
+      ],
+      "open": false,
+      "operable": true,
+      "locked": false,
+      "cleared": true,
+      "openedPreviously": true
+    },
+    "sight": "Proposed cardinal lines through open edges to first opaque boundary. No diagonal reveal. Apply accepted remembered-tile policy."
+  },
+  "main": {
+    "alias": "visitor",
+    "slot": "map.visitor",
+    "source": "selected starter only",
+    "footprint": 1
+  },
+  "resident": {
+    "alias": "customs",
+    "slot": "map.customs",
+    "definition": [
+      "ww.mow.customs",
+      1
+    ],
+    "name": "NLR military police officer",
+    "description": "An MP on duty at the Route 70 crossing.",
+    "cell": "c08.05",
+    "blocks": true,
+    "footprint": 1,
+    "approaches": [
+      "c09.05",
+      "c08.06",
+      "c07.05"
+    ],
+    "topic": "mow.customs.q0",
+    "question": "Who runs this crossing?",
+    "reply": "mow.customs.r0",
+    "answer": "The Trade Commission handles the crossing. We’re with the Second Division."
+  },
+  "walk": [
+    "c12.05",
+    "c11.05",
+    "c10.05",
+    "c09.05"
+  ],
+  "afterTalk": [
+    "c09.05",
+    "c10.05",
+    "c11.05"
+  ],
+  "release": false
+}

@@ -1,0 +1,228 @@
+import {check,canon,keys,digest} from '../../core013/codec.mjs'
+import {integer,gcd,deriveLoad} from './rules.mjs'
+
+function amount(n,d=1){
+ const f=gcd(n,d)
+ return {numerator:integer(n/f),denominator:integer(d/f,1)}
+}
+function ammo(c,id){
+ return c.pools.ammoExpanded.find(a=>'ammo:'+a.name===id)
+}
+function quote(c,{id,rarity,program,variant}){
+ const a=ammo(c,id),child=c.pools.children[id]
+ if(a){
+  if(variant===undefined)return amount(a.hundredthsOfCap,100)
+  const group=c.ammo.cellUnitsPerLight[a.family]?'energy':a.family.includes('Gauge')||a.family.includes('ShotShell')?'shotgun':'gun'
+  check(c.ammo.variants[group].includes(variant))
+  const rule=c.ammo.elemental[variant]
+  const percent=c.ammo.variantEvidence[variant].match(/Cost ([+-]\d+)%/)
+  const [n,d]=rule?.multiplyPrice??[100+Number(percent?.[1]??0),100]
+  return amount((a.hundredthsOfCap+100*(rule?.addCapsPerRound??0))*n,100*d)
+ }
+ check(!variant&&c.items[id]&&!c.food.consumeImmediately.includes(id))
+ if(child?.unitCapsPerR)return amount(integer(rarity,...child.rarity)*child.unitCapsPerR)
+ if(child?.capsPerSP){
+  check(c.magic.naturalPriced.includes(program))
+  return amount(child.capsPerSP*integer(c.spells[program].sp))
+ }
+ if(c.ammo.variants.dart.includes(id)){
+  const [,caps,fraction='']=c.ammo.variantEvidence[id].match(/Cost: (\d+)(?:\.(\d+))? Caps/)
+  return amount(Number(caps+fraction),10**fraction.length)
+ }
+ return amount(integer(c.items[id].capsPerPrintedLot))
+}
+export function settleBasket({c},lines,personal){
+ integer(personal)
+ let exactCaps=amount(0)
+ for(const line of lines){
+  const q=quote(c,line),{numerator:n,denominator:d}=exactCaps
+  exactCaps=amount(n*q.denominator+d*q.numerator*integer(line.count,1),d*q.denominator)
+ }
+ const {numerator:n,denominator:d}=exactCaps
+ const charged=Math.ceil(n/d),limit=c.formulas.allowanceCaps,allowanceUsed=Math.min(limit,charged)
+ check(charged<=limit+personal)
+ return {exactCaps,exactHundredths:n*100%d?null:n*100/d,charged,allowanceUsed,personalUsed:charged-allowanceUsed,expired:limit-allowanceUsed}
+}
+export function randomIndex(n){
+ integer(n,1)
+ const end=2**32-(2**32%n)
+ let word
+ do{word=crypto.getRandomValues(new Uint32Array(1))[0]}while(word>=end)
+ return word%n
+}
+export async function receipt(R,book,slot,options,commit,active=null){
+ check(book.release===R.id&&options.length&&new Set(options).size===options.length)
+ const set=await digest(canon(options)),count=options.length
+ const scope=await digest(canon([R.id,book.draft,slot,set]))
+ if(active){check(!active.includes(scope));active.push(scope)}
+ const hits=book.draws.filter(d=>d.scope===scope)
+ check(hits.length<=1)
+ if(!hits.length){
+  if(!commit)throw Error('pending')
+  const index=randomIndex(count)
+  const d={scope,set,count,index,choice:options[index]}
+  book.draws.push(d);return d.choice
+ }
+ const [d]=hits
+ keys(d,['scope','set','count','index','choice'])
+ check(d.set===set&&d.count===count&&options[integer(d.index,0,count-1)]===d.choice)
+ return d.choice
+}
+export async function planEquipment(R,x,actor,draw){
+ const {c}=R,j=x.background,b=c.backgrounds[j],kit=b.kit,P=c.pools,g=x.gear
+ check(actor.release===R.id&&actor.rev===x.rev)
+ const lines=[],hooks={familyIntroduction:j===393,mail:j===347?c.formulas.start.mail:null,objective:b.objective}
+ const add=(slot,id,count=1,extra={},origin='kit')=>lines.push({...extra,slot,id,count,origin})
+ const pick=(s,opts)=>draw(j+'.'+s,opts)
+ check(b.gearAlternatives.length?b.gearAlternatives.includes(g):g===null)
+ let armor=kit.armor
+ if(j===435)armor=g
+ if(j===425)armor=await pick('armor',P.armorGeneric)
+ add('armor',armor)
+ add('bandages',1173,kit.bandages)
+ add('rations',c.food.portableRations,b.rations)
+ kit.fixedOtherLots.forEach((id,i)=>add('fixed.'+i,id,1,id===c.magic.deviceGrant.item?{program:c.magic.deviceGrant.program}:{}))
+ if(j===332||j===471)check(actor.points[c.items[g].skill])
+ if([310,332,425,471,494].includes(j))add('weapon',g,g===1907?8:1)
+ if(j===446)add('weapon',await pick('weapon.'+g,P[g]))
+ if(j===324||j===435){
+  const pools=j===324?P.weaponBySkill:P.mercenary
+  const rank=k=>c.tiers.findIndex(t=>t[0]===actor.training[k].tier)
+  const best=Math.max(...Object.keys(pools).map(rank))
+  check(best>=0)
+  const fit={hoof:x.species!=='Griffon',claw:x.species==='Griffon',wing:c.handling.wing.includes(x.species)}
+  const ids=[...new Set(Object.keys(pools).filter(k=>rank(k)===best).flatMap(k=>pools[k]))].filter(id=>fit[c.items[id].anatomy]!==false).sort((a,b)=>a-b)
+  const min=Math.min(...ids.map(id=>c.items[id].rarity))
+  add('weapon',await pick('weapon',ids.filter(id=>j!==324||c.items[id].rarity===min)))
+ }
+ if(j===366){
+  hooks.chem=await pick('chem',P.chem)
+  add('doses',hooks.chem,2)
+ }
+ if(j===457)hooks.debt=await pick('debt',Array.from({length:2501},(_,i)=>1500+i))
+ if(j===503)add('electronic',1368,1,{rarity:2})
+ for(let i=0;i<2;i++){
+  const s='material.'+i
+  if(j===317)add(s,1359,1,{rarity:await pick(s,[1,2,3])})
+  if(j===471)add(s,1365,1,{rarity:2})
+  if(j===324||j===302&&!i||j===484||j===503){
+   const id=j===484?1368:j===503?1371:await pick(s+'.type',P.materialType)
+   add(s,id,1,{rarity:j===302?2:await pick(s+'.rarity',[2,3])})
+  }
+  if(j===477){
+   const slot='caravan.'+i,id=await pick(slot,P.caravanKeys),child=P.children[id],extra={}
+   if(child?.rarity)extra.rarity=await pick(slot+'.'+id,Array.from({length:child.rarity[1]},(_,k)=>k+1))
+   if(child?.capsPerSP)extra.program=await pick(slot+'.program',c.magic.naturalPriced)
+   const darts=c.ammo.feedRules[id]?.dartRefs
+   if(darts)extra.dart=await pick(slot+'.dart',darts)
+   add(slot,id,1,extra)
+  }
+ }
+ for(const [id,count] of Object.entries(x.goods??{})){
+  check(j===457&&P.debtorGoods.includes(+id))
+  add('goods.'+id,+id,count,{},'grant')
+ }
+ check(settleBasket(R,lines.filter(l=>l.origin==='grant'),0).charged<=75)
+ for(const line of x.purchase){
+  const {id,count,key,...params}=line
+  check(typeof key==='string'&&key.length<=64&&P.caravanKeys.includes(id))
+  const allowed=[]
+  if(P.children[id]?.rarity)allowed.push('rarity')
+  if(P.children[id]?.capsPerSP)allowed.push('program')
+  if(c.ammo.feedRules[id]?.dartRefs)allowed.push('dart')
+  if(ammo(c,id)&&params.variant!==undefined)allowed.push('variant')
+  keys(params,allowed)
+  add('cart.'+key,id,count,params,'purchase')
+ }
+ const settlement=settleBasket(R,lines.filter(l=>l.origin==='purchase'),b.caps)
+ return {release:R.id,rev:x.rev,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
+}
+export function issueEquipment(R,plan){
+ check(plan.release===R.id)
+ const {c}=R,j=plan.background,rows=[],slots=new Set()
+ function emit(line,slot,id,kind,count,data={}){
+  check(!slots.has(slot));slots.add(slot)
+  const row={serial:rows.length+1,slot,id,kind,count,origin:line.origin,...data}
+  rows.push(row)
+  return row
+ }
+ for(const l of plan.lines){
+  const {id,slot,count}=l,f=c.ammo.feedRules[id],a=ammo(c,id),it=c.items[id]
+  integer(count,1,8192)
+  if(a||c.ammo.variants.dart.includes(id)){
+   emit(l,slot,id,'loose',count,{family:a?.family??c.ammo.feedRules[1606].ammo,variant:l.variant??id})
+   continue
+  }
+  check(it&&!c.food.consumeImmediately.includes(id))
+  const child=c.pools.children[id]
+  if(child)quote(c,l)
+  const light=child?.unitCapsPerR?child.lightByR1to5Then6to10[Number(l.rarity>5)]:integer(it.lightUnits)
+  const device=!!(f||it.skill||it.armorSkill||it.durability||id===1286)
+  check(!device||count<=8192-rows.length)
+  for(let i=0;i<(device?count:1);i++){
+   const path=slot+'.'+i
+   const row=emit(l,path,id,'item',device?1:count,{light,rarity:l.rarity??it.rarity,program:l.program??null,broken:j===354&&id===1286&&l.origin==='kit',condition:it.durability})
+   if(!f)continue
+   row.kind='device';row.projectile=null;row.cell=null
+   const grant=l.origin==='kit'&&[302,310,332,347,384,393,425,494,402].includes(j)?c.ammo.weapons[id]:null
+   const override=c.ammo.overrides[j]
+   const loose=l.origin==='kit'?(override?.[id]??(c.pools.pistol.includes(id)?override?.pistol:null)??grant?.[2]??c.ammo.unspecifiedLoose):0
+   if(f.ammo){
+    if(f.dartRefs)check(f.dartRefs.includes(l.dart))
+    const data={family:f.ammo,variant:l.dart??f.ammo,rounds:f.loaded,capacity:f.capacity}
+    if(f.kind==='internal')Object.assign(row,{kind:f.kind,...data})
+    else for(let k=0;k<(grant?.[0]||1);k++){
+     const sub=emit(l,path+'.feed.'+k,f.ammo,f.kind,1,data)
+     if(k===0)row.projectile=sub.serial
+    }
+   }
+   if(f.cell)row.cell=emit(l,path+'.cell',f.cell,'cell',1,{family:f.cell,shots:f.charges,capacity:f.charges}).serial
+   if(loose)emit(l,path+'.loose',f.ammo??f.cell,'loose',loose,{family:f.ammo??f.cell,variant:f.ammo??f.cell})
+  }
+ }
+ check(rows.length<=8192)
+ return rows
+}
+export function validateLedger(R,plan,rows){
+ const paid=plan.lines.filter(l=>l.origin==='purchase')
+ const wallet=R.c.backgrounds[plan.background].caps
+ const settlement=settleBasket(R,paid,wallet)
+ check(canon(settlement)===canon(plan.settlement)&&wallet-settlement.personalUsed===plan.wallet)
+ const expected=issueEquipment(R,plan)
+ check(rows.length===expected.length)
+ const installed=new Set(),seen=new Set()
+ for(const r of rows){
+  check(!seen.has(r.serial)&&canon(r)===canon(expected[integer(r.serial,1,rows.length)-1]))
+  seen.add(r.serial)
+  for(const child of [r.projectile,r.cell])if(child!=null){
+   check(!installed.has(child));installed.add(child)
+  }
+ }
+ return true
+}
+export function summarize(R,x,actor,plan,rows){
+ validateLedger(R,plan,rows)
+ const {c,policy:p}=R,groups=new Map(),balances=new Map()
+ let grossLight=0,packedLight=0
+ for(const r of [...rows].sort((a,b)=>Number(a.id)-Number(b.id))){
+  if(r.light){
+   grossLight+=r.light*r.count
+   if(r.id<1390&&!c.pools.children[r.id])packedLight+=r.light*Math.min(r.count,Math.floor((c.pack.contentsBulk*p.lightPerBulk-packedLight)/r.light))
+  }
+  if(!r.family)continue
+  const n=r.rounds??r.count
+  groups.set(r.family,(groups.get(r.family)??0)+n)
+  if(c.ammo.cellUnitsPerLight[r.family])continue
+  const b=balances.get(r.variant)??{loaded:0,loose:0,total:0}
+  b[r.rounds?'loaded':'loose']+=n;b.total+=n;balances.set(r.variant,b)
+ }
+ for(const [name,n] of groups){
+  const per=name===c.ammo.feedRules[1606].ammo?c.ammo.feedRules[1606].perLight:c.pools.ammoExpanded.find(a=>a.family===name)?.perLight
+  grossLight+=Math.ceil(n/integer(per,1))
+ }
+ const armor=c.items[rows.find(r=>r.slot==='armor.0').id]
+ const expr=/^AgiMod\s*([+−-]\d+)?$/.exec(armor.dodge)
+ const preLoadDC=expr?p.dcBase+actor.mods.AGI+Number((expr[1]??'0').replace('−','-'))+actor.training[armor.armorSkill].proficiency+actor.dcDelta:null
+ const dt=typeof armor.dt==='number'?Math.max(x.traits.includes(592)?0:-Infinity,armor.dt+actor.dtDelta):null
+ return {balances:[...balances],groups:[...groups],dt,preLoadDC,...deriveLoad(R,{strength:actor.raw[c.order.indexOf('STR')],donkey:x.species==='Donkey',perk:c.backgrounds[x.background].perk,hoarder:x.traits.includes(538),grossLight,packedLight,worn:true,preLoadSpeeds:actor.preLoadSpeeds,preLoadDC})}
+}

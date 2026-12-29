@@ -1,0 +1,147 @@
+{
+  "version": "014-A-RULES/0.3.3",
+  "nodes": [
+    {
+      "id": "identity",
+      "parents": [],
+      "result": "name sex age"
+    },
+    {
+      "id": "species",
+      "parents": [
+        "identity"
+      ],
+      "result": "eligible uniform or chosen, features and anatomy"
+    },
+    {
+      "id": "evidence",
+      "parents": [
+        "identity"
+      ],
+      "result": "worker 3d6 stream and 0..3 replacement receipts OR direct allocation operations"
+    },
+    {
+      "id": "allocation",
+      "parents": [
+        "species",
+        "evidence"
+      ],
+      "result": "race then point steps or rolls then race, per-key carry"
+    },
+    {
+      "id": "background",
+      "parents": [
+        "allocation"
+      ],
+      "result": "uniform eligible or choice, stacking boosts and penalties, perks and hooks"
+    },
+    {
+      "id": "training",
+      "parents": [
+        "background"
+      ],
+      "result": "pre-trait INT, cumulative thresholds and choices. Stable ¶358 requires distinct slots 0 and 1 only. Revalidate subsequent training and magic."
+    },
+    {
+      "id": "traits",
+      "parents": [
+        "training"
+      ],
+      "result": "distinct IDs, opposite pairs suppress benefits only, save grants"
+    },
+    {
+      "id": "stats",
+      "parents": [
+        "traits"
+      ],
+      "result": "whole scores above 20, private remainder 0/1, HP/SP, actions and speeds before load"
+    },
+    {
+      "id": "spellbook",
+      "parents": [
+        "stats",
+        "training"
+      ],
+      "result": "fixed and explicit variable costs, known spell dependencies, sum <= SP"
+    },
+    {
+      "id": "receipts",
+      "parents": [
+        "background",
+        "stats",
+        "training"
+      ],
+      "result": "scoped draws and debt, excludes withdrawal"
+    },
+    {
+      "id": "kit",
+      "parents": [
+        "receipts",
+        "stats"
+      ],
+      "result": "printed grants with approved replacements, feeds. Exclude immediate meals. Bind ¶1606 child to each rifle. Revalidate Debtor ¶469 independent goods before packing."
+    },
+    {
+      "id": "cart",
+      "parents": [
+        "kit"
+      ],
+      "result": "sum exact lines then ceil once, allowance first including HVP at Heavy rate. ¶1106 +25 caps per round, ¶1113 +25 percent."
+    },
+    {
+      "id": "load",
+      "parents": [
+        "cart",
+        "stats"
+      ],
+      "result": "actual containers, group by caliber, threshold floors, reject overload, clumsy 1 and effective speeds before review. HVP uses rifle Bulk at 20 per Light, cells separate.. Floor Donkey base before ¶482 floor(whole STR/4) and ¶538 +5. Rebuild on edits from baseline."
+    },
+    {
+      "id": "review",
+      "parents": [
+        "load",
+        "spellbook"
+      ],
+      "result": "no caller totals, errors and pending mappings"
+    },
+    {
+      "id": "complete",
+      "parents": [
+        "review"
+      ],
+      "result": "immutable starter, no mandatory encyclopedia write"
+    },
+    {
+      "id": "save",
+      "parents": [
+        "complete"
+      ],
+      "result": "optional versioned publication"
+    },
+    {
+      "id": "select",
+      "parents": [
+        "complete"
+      ],
+      "result": "verified session starter or saved edition"
+    },
+    {
+      "id": "genesis",
+      "parents": [
+        "select"
+      ],
+      "result": "WORLD v0.2 start with effective ground Speed, no free movement or mail targets, withdrawal once, persist embedded starter, consume only at commit"
+    }
+  ],
+  "saveOptional": true,
+  "invalidation": "Revalidate descendants atomically after each change. Preserve draft roll history and keyed grant receipts. No duplicate credit. Restore or retry reads existing results. No draft may start a campaign. Drop grants whose origin is removed. Recompute capacity, load, DC and Speed before review or start. Retain scoped evidence for legal retry.",
+  "lifecycle": {
+    "fresh": "all new dice and three rerolls",
+    "reroll": "same attribute allowed, automatic replacement",
+    "doa": "terminate random draft, fresh restart",
+    "pointInvalid": "warn and edit",
+    "saveDeclined": "one-time, same-tab reload, consume on successful commit only",
+    "reopen": "no draws",
+    "withdrawal": "world-specific committed genesis only"
+  }
+}
