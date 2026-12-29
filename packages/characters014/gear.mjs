@@ -1,5 +1,5 @@
 import {check,canon,keys,digest} from '../../core013/codec.mjs'
-import {integer,gcd,deriveLoad} from './rules.mjs'
+import {integer,gcd,deriveLoad,deriveActor,loadDodge} from './rules.mjs'
 
 function amount(n,d=1){
  const f=gcd(n,d)
@@ -8,11 +8,22 @@ function amount(n,d=1){
 function ammo(c,id){
  return c.pools.ammoExpanded.find(a=>'ammo:'+a.name===id)
 }
+export function variantGroup(c,a){
+ return c.ammo.cellUnitsPerLight[a.family]?'energy':a.family.includes('Gauge')||a.family.includes('ShotShell')?'shotgun':'gun'
+}
+export function variantRarity(c,a,variant){
+ if(!variant)return a.rarity
+ const rule=c.ammo.elemental[variant],line=c.ammo.variantEvidence[variant]
+ const match=/Rarity ([+-]\d+) \((min|max) (\d+)\)/.exec(line)
+ if(rule)return Math.min(rule.rarityMax,a.rarity+rule.rarityAdd)
+ if(!match)return a.rarity
+ return Math[match[2]==='min'?'max':'min'](+match[3],a.rarity+Number(match[1]))
+}
 function quote(c,{id,rarity,program,variant}){
  const a=ammo(c,id),child=c.pools.children[id]
  if(a){
   if(variant===undefined)return amount(a.hundredthsOfCap,100)
-  const group=c.ammo.cellUnitsPerLight[a.family]?'energy':a.family.includes('Gauge')||a.family.includes('ShotShell')?'shotgun':'gun'
+  const group=variantGroup(c,a)
   check(c.ammo.variants[group].includes(variant))
   const rule=c.ammo.elemental[variant]
   const percent=c.ammo.variantEvidence[variant].match(/Cost ([+-]\d+)%/)
@@ -53,6 +64,7 @@ export function randomIndex(n){
 export async function receipt(R,book,slot,options,commit,active=null){
  check(book.release===R.id&&options.length&&new Set(options).size===options.length)
  const set=await digest(canon(options)),count=options.length
+ const code=async i=>'pick.k'+(await digest(canon(options[i]))).slice(0,48)
  const scope=await digest(canon([R.id,book.draft,slot,set]))
  if(active){check(!active.includes(scope));active.push(scope)}
  const hits=book.draws.filter(d=>d.scope===scope)
@@ -60,13 +72,13 @@ export async function receipt(R,book,slot,options,commit,active=null){
  if(!hits.length){
   if(!commit)throw Error('pending')
   const index=randomIndex(count)
-  const d={scope,set,count,index,choice:options[index]}
-  book.draws.push(d);return d.choice
+  const d={scope,set,count,index,choice:await code(index)}
+  book.draws.push(d);return options[index]
  }
  const [d]=hits
  keys(d,['scope','set','count','index','choice'])
- check(d.set===set&&d.count===count&&options[integer(d.index,0,count-1)]===d.choice)
- return d.choice
+ check(d.set===set&&d.count===count&&await code(integer(d.index,0,count-1))===d.choice)
+ return options[d.index]
 }
 export async function planEquipment(R,x,actor,draw){
  const {c}=R,j=x.background,b=c.backgrounds[j],kit=b.kit,P=c.pools,g=x.gear
@@ -135,22 +147,24 @@ export async function planEquipment(R,x,actor,draw){
   add('cart.'+key,id,count,params,'purchase')
  }
  const settlement=settleBasket(R,lines.filter(l=>l.origin==='purchase'),b.caps)
- return {release:R.id,rev:x.rev,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
+ return {release:R.id,rev:x.rev,species:x.species,packing:x.packing??null,mounts:x.mounts??null,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
 }
 export function issueEquipment(R,plan){
  check(plan.release===R.id)
  const {c}=R,j=plan.background,rows=[],slots=new Set()
  function emit(line,slot,id,kind,count,data={}){
   check(!slots.has(slot));slots.add(slot)
+  check(rows.length<8192)
   const row={serial:rows.length+1,slot,id,kind,count,origin:line.origin,...data}
   rows.push(row)
   return row
  }
+ const bag=emit({origin:'kit'},'saddlebags','Saddlebags','item',1,{light:c.pack.wornLight,equipped:true})
  for(const l of plan.lines){
   const {id,slot,count}=l,f=c.ammo.feedRules[id],a=ammo(c,id),it=c.items[id]
   integer(count,1,8192)
   if(a||c.ammo.variants.dart.includes(id)){
-   emit(l,slot,id,'loose',count,{family:a?.family??c.ammo.feedRules[1606].ammo,variant:l.variant??id})
+   emit(l,slot,id,'loose',count,{family:a?.family??c.ammo.feedRules[1606].ammo,variant:l.variant??id,rarity:a?variantRarity(c,a,l.variant):it.rarity})
    continue
   }
   check(it&&!c.food.consumeImmediately.includes(id))
@@ -180,6 +194,39 @@ export function issueEquipment(R,plan){
    if(loose)emit(l,path+'.loose',f.ammo??f.cell,'loose',loose,{family:f.ammo??f.cell,variant:f.ammo??f.cell})
   }
  }
+ let remaining=c.pack.contentsBulk*R.policy.lightPerBulk
+ const custom=plan.packing===null?null:new Map(plan.packing)
+ const manual=plan.mounts===null?null:new Set(plan.mounts)
+ const ordered=rows.slice().sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0))
+ const hands=plan.species==='Griffon'
+ let mounted=0
+ for(const row of ordered){
+  const item=c.items[row.id]
+  if(!item)continue
+  row.fit=({wing:c.handling.wing.includes(plan.species),hoof:!hands,claw:hands})[item.anatomy]??true
+  row.mount=null
+  row.equipped=row.slot==='armor.0'
+  if(!row.fit)continue
+  row.mountable=!hands&&['2H','BS'].includes(item.grip)
+  if(row.mountable&&(manual?manual.has(row.slot):mounted<c.handling.ponyMountSlots)){
+   row.mount=++mounted;manual?.delete(row.slot);row.equipped=true
+  }
+  if(!row.light||row.equipped||row.kind!=='item'||item.armorSkill||item.skill)continue
+  row.packable=true
+  const count=custom?(custom.get(row.slot)??0):row.id<1390&&!c.pools.children[row.id]?Math.min(row.count,Math.floor(remaining/row.light)):0
+  custom?.delete(row.slot)
+  integer(count,0,row.count)
+  remaining-=row.light*count
+  check(remaining>=0)
+  if(!count)continue
+  if(count<row.count){
+   const {serial,slot,id,kind,count:n,origin,...rest}=row
+   emit(row,slot+'.outside',id,kind,n-count,{...rest,packable:false})
+   row.count=count
+  }
+  row.container=bag.serial
+ }
+ check(!manual?.size&&!custom?.size&&mounted<=c.handling.ponyMountSlots)
  check(rows.length<=8192)
  return rows
 }
@@ -190,7 +237,25 @@ export function validateLedger(R,plan,rows){
  check(canon(settlement)===canon(plan.settlement)&&wallet-settlement.personalUsed===plan.wallet)
  const expected=issueEquipment(R,plan)
  check(rows.length===expected.length)
- const installed=new Set(),seen=new Set()
+ const installed=new Set(),seen=new Set(),lookup=new Map(rows.map(r=>[r.serial,r]))
+ for(const l of plan.lines){
+  const units=rows.filter(r=>r.slot===l.slot||r.slot.startsWith(l.slot+'.')&&r.id===l.id)
+  check(units.reduce((n,r)=>n+r.count,0)===l.count&&units.every(r=>r.origin===l.origin&&r.id===l.id))
+  const f=R.c.ammo.feedRules[l.id]
+  if(!f)continue
+  for(const parent of units){
+   check(parent.count===1)
+   if(f.cell){
+    const cell=lookup.get(parent.cell)
+    check(cell?.slot===parent.slot+'.cell'&&cell.family===f.cell&&cell.shots===f.charges&&cell.count===1)
+   }
+   if(f.ammo){
+    const feed=f.kind==='internal'?parent:lookup.get(parent.projectile)
+    check(feed?.kind===f.kind&&feed.family===f.ammo&&feed.rounds===f.loaded&&feed.capacity===f.capacity&&feed.variant===(l.dart??f.ammo))
+    if(feed!==parent)check(feed.slot===parent.slot+'.feed.0')
+   }
+  }
+ }
  for(const r of rows){
   check(!seen.has(r.serial)&&canon(r)===canon(expected[integer(r.serial,1,rows.length)-1]))
   seen.add(r.serial)
@@ -200,21 +265,22 @@ export function validateLedger(R,plan,rows){
  }
  return true
 }
-export function summarize(R,x,actor,plan,rows){
+export function summarize(R,x,actor,plan,rows,withdrawal=null){
  validateLedger(R,plan,rows)
  const {c,policy:p}=R,groups=new Map(),balances=new Map()
  let grossLight=0,packedLight=0
  for(const r of [...rows].sort((a,b)=>Number(a.id)-Number(b.id))){
   if(r.light){
    grossLight+=r.light*r.count
-   if(r.id<1390&&!c.pools.children[r.id])packedLight+=r.light*Math.min(r.count,Math.floor((c.pack.contentsBulk*p.lightPerBulk-packedLight)/r.light))
+   if(r.container)packedLight+=r.light*r.count
   }
   if(!r.family)continue
   const n=r.rounds??r.count
   groups.set(r.family,(groups.get(r.family)??0)+n)
   if(c.ammo.cellUnitsPerLight[r.family])continue
-  const b=balances.get(r.variant)??{loaded:0,loose:0,total:0}
-  b[r.rounds?'loaded':'loose']+=n;b.total+=n;balances.set(r.variant,b)
+  const balanceKey=typeof r.id==='string'&&r.id.startsWith('ammo:')?r.family+(typeof r.variant==='number'?' '+c.ammo.variantEvidence[r.variant].split(' - ')[0]:''):r.variant
+  const b=balances.get(balanceKey)??{loaded:0,loose:0,total:0}
+  b[r.rounds?'loaded':'loose']+=n;b.total+=n;balances.set(balanceKey,b)
  }
  for(const [name,n] of groups){
   const per=name===c.ammo.feedRules[1606].ammo?c.ammo.feedRules[1606].perLight:c.pools.ammoExpanded.find(a=>a.family===name)?.perLight
@@ -222,7 +288,14 @@ export function summarize(R,x,actor,plan,rows){
  }
  const armor=c.items[rows.find(r=>r.slot==='armor.0').id]
  const expr=/^AgiMod\s*([+−-]\d+)?$/.exec(armor.dodge)
- const preLoadDC=expr?p.dcBase+actor.mods.AGI+Number((expr[1]??'0').replace('−','-'))+actor.training[armor.armorSkill].proficiency+actor.dcDelta:null
- const dt=typeof armor.dt==='number'?Math.max(x.traits.includes(592)?0:-Infinity,armor.dt+actor.dtDelta):null
- return {balances:[...balances],groups:[...groups],dt,preLoadDC,...deriveLoad(R,{strength:actor.raw[c.order.indexOf('STR')],donkey:x.species==='Donkey',perk:c.backgrounds[x.background].perk,hoarder:x.traits.includes(538),grossLight,packedLight,worn:true,preLoadSpeeds:actor.preLoadSpeeds,preLoadDC})}
+ const derive=active=>deriveActor(R,c.species[x.species],actor.units,actor.points,x.traits,actor.careful,active,withdrawal)
+ const pre=withdrawal?derive(false):actor
+ const result=deriveLoad(R,{strength:pre.effectiveRaw[c.order.indexOf('STR')],donkey:x.species==='Donkey',perk:c.backgrounds[x.background].perk,hoarder:x.traits.includes(R.delta.hoarder.trait),grossLight,packedLight,worn:true,preLoadSpeeds:pre.preLoadSpeeds,preLoadDC:null})
+ const effective=result.active?derive(true):pre
+ const preLoadDC=expr?p.dcBase+effective.mods.AGI+Number((expr[1]??'0').replace('−','-'))+effective.training[armor.armorSkill].proficiency+effective.dcDelta:null
+ const dt=typeof armor.dt==='number'?Math.max(x.traits.includes(592)?0:-Infinity,armor.dt+effective.dtDelta):null
+ result.dodge=loadDodge(preLoadDC,result.clumsy)
+ const checks={...effective.checks}
+ for(const skill of c.load.affectedSkills)checks[skill]-=result.clumsy
+ return {effective,balances:[...balances],groups:[...groups],dt,preLoadDC,checks,...result}
 }

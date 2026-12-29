@@ -1,0 +1,1047 @@
+{
+  "format": "wwtrpg.rules.delta",
+  "version": "014-B1-RULES/0.1",
+  "issued": "2026-12-29",
+  "ownerRole": "03",
+  "scope": "Stable-Bred and Hoarder only. Prospective B1 compiler input. No change to historical editions.",
+  "basis": {
+    "acceptedCommit": "1d886109b81516de7d650648eb9b22c2429aa7ac",
+    "catalogVersion": "014-A-RULES/0.3.3",
+    "sha256": {
+      "WWTRPG-014-A-RULES-Authority-v0.3.3.md": "7fb28f22c8d5898fd31d42384a2229c1fcbe09e819286e74e296c795331d3fd8",
+      "WWTRPG-014-A-RULES-Catalog-v0.3.3.json": "0292e4dc50c4c567a03eed946a79dcfbdbdfa8e472b114d367218f001a31f147",
+      "WWTRPG-014-A-RULES-Check-v0.3.3.py": "6fc242cc48eeafeda1fefd2c6658c7af5be5cba164a16474d8e912628c78297c",
+      "WWTRPG-014-A-RULES-Edges-v0.3.3.md": "5694eb38f31099effe7fa86c1b16ef18d05cb5791f8f98940b2bdb963ffbe8d7",
+      "WWTRPG-014-A-RULES-Graph-v0.3.3.json": "1fd16762ee3f91b10c39e8afb2b8f531f3aee18dfa74f03cb45ab66cf3aee0f6",
+      "WWTRPG-014-A-RULES-Vectors-v0.3.3.json": "a0de54941fb203daf11c1e70b2a4728d07814c941889de2d5b7479adf4eedf1e"
+    },
+    "core": {
+      "revision": "AIABs5-2RuXyuL9B_glB7p7sscU09wt6XdAuyo5DPI4ilIFpRXBLzF1W3YZBYOXkT8Zgl9SRW1wlggZZZTPFPQ",
+      "modified": "2026-12-23T22:08:15.721Z",
+      "url": "https://docs.google.com/document/d/1cfqF-pIkoBstdYRN0LAep_anQeYsQMeniOwyCWRvrm4",
+      "matches013": true
+    },
+    "register": {
+      "id": "19HdzKWEg61Oj9nzeCfHoZQdHZjFxAdl2jDpSUCTEA9I",
+      "revision": "AIABs58dlk3c8bzJALeVnF2pS0Io7QeO-zero_F2bVw3JKAa5afdK0_lCRT-o6MsiliZq4NNCz2v-BB0cDpCIM-mF1ydwFAt53uTB1zpgHs",
+      "modified": "2026-12-29T23:15:46.008Z"
+    },
+    "order": "libfile_c7ba285849688191b8bee4d98a0e2f76",
+    "authorityIndex": "libfile_e9b0d12112448191b1f258e268c8224e",
+    "request": "libfile_398c07c3bb548191a2a3b881c0883bed",
+    "technicalReferenceOnly": "fb844a5c220fa265c09c50936ff038c0fbb3b1dc"
+  },
+  "ownerVerbatim": [
+    "Technical Education - Mark as a lore skill related feature for AI integration",
+    "Careful Training - Make this a choice of any of the character's trained skills to get a +2 bonus",
+    "Hoarder - Calculate the 80% threshold before adding Hoarder's bonus, and the -2 is to raw SPECIAL but doesn't affect total carry capacity."
+  ],
+  "precedence": [
+    "Owner decisions as recorded in continuation order",
+    "01 controlling application in the same order",
+    "Unchanged RULES v0.3.3 and its existing source hierarchy"
+  ],
+  "sourceLines": {
+    "274": "\tBeast of Burden - 50% extra carry weight",
+    "354": ">Stable Dweller",
+    "358": "Skill Training: Gain Practiced proficiency in one skill of your choice that reflects your Stable's education or assigned duties, and Trained proficiency in another skill appropriate to your upbringing.",
+    "359": "Perk — Stable-Bred: Your upbringing provided a degree of structure and education that many wastelanders never received. Choose one of the following benefits when selecting this background:",
+    "360": "Technical Education: Gain a +2 bonus to checks made to recall or apply knowledge about pre-war technology and Stable systems.",
+    "361": "Careful Training: Gain a +2 bonus to checks made to perform a specific professional or academic task associated with your Stable upbringing. Choose the task when selecting this benefit.",
+    "477": ">Caravan Driver",
+    "482": "Perk — Pack Hauler: Your years transporting cargo have taught you how to distribute weight and make the most of your carrying capacity. Increase your carrying capacity by 1 point for every 4 points of Strength you have. This bonus represents your ability to load and carry equipment efficiently, rather than increasing your actual Strength score.",
+    "538": ">Hoarder",
+    "539": "\tBenefits: +5 carry capacity.",
+    "540": "\tPenalty: -2 to all SPECIAL while under 80% carry capacity."
+  },
+  "selectors": [
+    "/backgrounds/354",
+    "/skills",
+    "/tiers",
+    "/traits/538",
+    "/load",
+    "/order",
+    "/backgrounds/477",
+    "/species/Donkey"
+  ],
+  "binding": {
+    "protocol": "ww14.creator.3",
+    "keySource": "03 authored closed keys for B1. Resolve names against the pinned catalog. Never construct keys from display text at runtime.",
+    "skillOptions": {
+      "skill.big-guns": "Big Guns",
+      "skill.melee-weapons": "Melee Weapons",
+      "skill.power-armor": "Power Armor",
+      "skill.intimidation": "Intimidation",
+      "skill.energy-weapons": "Energy Weapons",
+      "skill.explosives": "Explosives",
+      "skill.lockpick": "Lockpick",
+      "skill.society": "Society",
+      "skill.animals": "Animals",
+      "skill.enchanting": "Enchanting",
+      "skill.unarmed": "Unarmed",
+      "skill.survival": "Survival",
+      "skill.medium-armor": "Medium Armor",
+      "skill.conversation": "Conversation",
+      "skill.linguistics": "Linguistics",
+      "skill.leadership": "Leadership",
+      "skill.barter": "Barter",
+      "skill.sorcery": "Sorcery",
+      "skill.magic-weapons": "Magic Weapons",
+      "skill.hacking": "Hacking",
+      "skill.repair": "Repair",
+      "skill.medicine": "Medicine",
+      "skill.mutants": "Mutants",
+      "skill.spellcraft": "Spellcraft",
+      "skill.small-guns": "Small Guns",
+      "skill.light-armor": "Light Armor",
+      "skill.sneak": "Sneak"
+    },
+    "specialty": {
+      "field": "specialty",
+      "slot": "stable-bred",
+      "quantity": 1,
+      "options": {
+        "stable-bred.technical-education": 360,
+        "stable-bred.careful-training": 361
+      }
+    },
+    "trait": {
+      "trait.hoarder": 538
+    }
+  },
+  "stableBred": {
+    "background": 354,
+    "perk": 359,
+    "selectExactly": 1,
+    "distinctBaseTrainingSlots": [
+      0,
+      1
+    ],
+    "additionalGrantsMayRepeat": true,
+    "technicalEducation": {
+      "option": "stable-bred.technical-education",
+      "selector": 360,
+      "ownerQuoteIndex": 0,
+      "kind": "contextual-lore",
+      "status": "deferred-ai",
+      "contextSource": "/sourceLines/360",
+      "retainedCheckBonus": 2,
+      "currentCheckBonus": 0,
+      "grantRank": false,
+      "parameterCount": 0
+    },
+    "carefulTraining": {
+      "option": "stable-bred.careful-training",
+      "selector": 361,
+      "ownerQuoteIndex": 1,
+      "replaces": "Specific professional or academic task selection and scope only",
+      "parameter": {
+        "field": "parameter",
+        "slot": "stable-bred.careful-training.skill",
+        "count": 1,
+        "quantity": 1,
+        "optionMap": "/binding/skillOptions",
+        "minimumPermanentTier": "Trained",
+        "eligibleAfter": [
+          "background grants",
+          "independent grants",
+          "pre-trait INT training awards"
+        ],
+        "exclude": [
+          "untrained",
+          "temporary bonuses",
+          "free text",
+          "unregistered keys"
+        ]
+      },
+      "effect": {
+        "channel": "skillCheck",
+        "target": "selectedSkillOnly",
+        "add": 2,
+        "applications": 1,
+        "changesPoints": false,
+        "changesRank": false,
+        "changesProficiency": false,
+        "changesDC": false,
+        "changesTrainingSlots": false,
+        "leadership": "Use the resulting Leadership check once when targeted."
+      },
+      "invalidation": {
+        "on": [
+          "species",
+          "background",
+          "benefit",
+          "training",
+          "training budget"
+        ],
+        "valid": "retain if still eligible",
+        "lost": "remove visibly and require replacement while selected",
+        "empty": "block with no eligible trained skills",
+        "unselected": "remove parameter and bonus",
+        "invalidSubmission": "reject missing, stale, extra or invalid parameter at validation",
+        "preserve": [
+          "unrelated legal choices",
+          "draw receipts",
+          "reroll history"
+        ]
+      }
+    }
+  },
+  "hoarder": {
+    "trait": 538,
+    "ownerQuoteIndex": 2,
+    "bonusSource": 539,
+    "penaltySource": 540,
+    "inputs": {
+      "strength": "permanent whole pre-Hoarder STR",
+      "bulk": "charged whole Bulk after containment and grouping",
+      "capacity": "/load/order before Hoarder"
+    },
+    "order": [
+      "Resolve pre-penalty whole scores and preserve private remainder",
+      "Compute both base limits using unpenalized STR modifier",
+      "Apply Donkey floor separately, then Pack Hauler and other applicable non-Hoarder capacity adjustments once to obtain S0 and H0",
+      "Add capacity bonus to S0 and H0 only if Hoarder is present",
+      "Test strict integer inequality using H0 and charged whole Bulk",
+      "From clean permanent whole values apply effective penalty once if active",
+      "Recalculate affected mechanics with actual fixed capacity limits and ordinary load checks"
+    ],
+    "bonusEach": 5,
+    "predicate": {
+      "requiresTrait": true,
+      "left": [
+        "multiply",
+        5,
+        "chargedWholeBulk"
+      ],
+      "operator": "lt",
+      "right": [
+        "multiply",
+        4,
+        "H0"
+      ],
+      "equal": false
+    },
+    "effect": {
+      "channel": "temporaryEffectiveRaw",
+      "targets": [
+        "STR",
+        "PER",
+        "END",
+        "CHA",
+        "INT",
+        "AGI",
+        "LCK"
+      ],
+      "add": -2,
+      "floor": 1,
+      "applyAfterWholeConversion": true,
+      "repeatOverflowConversion": false
+    },
+    "unchanged": [
+      "permanent raw scores",
+      "private half credits",
+      "training grants and points",
+      "award budgets",
+      "receipts",
+      "S0",
+      "H0",
+      "actual soft and hard",
+      "trigger inputs"
+    ],
+    "downstream": [
+      "effective modifiers including Luck contribution",
+      "checks and Leadership",
+      "HP and applicable SP maxima",
+      "actions",
+      "AGI-based defenses",
+      "ordinary encumbrance using actual limits, Clumsy and effective movement"
+    ],
+    "reevaluate": [
+      "load change",
+      "repack",
+      "stat, species, background or trait change",
+      "preview",
+      "completion",
+      "start",
+      "replay",
+      "reopen",
+      "inspection"
+    ],
+    "poolScope": "Use existing current-pool and validation rules. No new refill, spending, spell grant or grant removal rule. Escalate any unresolved pool or effect ordering to 01."
+  },
+  "integration": {
+    "owner": "02",
+    "pin": "Verify base hashes. Bind exact delta bytes in successor source manifest. Compile rule fields only. Fail on selector drift or missing pin.",
+    "consumers": "Use one shared authoritative derivation. No option lists or rule calculations in UI or world.",
+    "testIsolation": "The tests member contains independent expectations only. Never consume as runtime rule data."
+  },
+  "tests": {
+    "scope": "Focused partial inputs, not wire commands or complete starters. All keys case-sensitive. Preserve existing 53 B1 rows. Error names describe outcomes, not new protocol codes.",
+    "stableDefaults": {
+      "background": 354,
+      "branch": [
+        "Repair",
+        "Sneak",
+        "Sorcery"
+      ],
+      "extra": [
+        "Leadership"
+      ],
+      "points": {
+        "Repair": 3,
+        "Sneak": 1,
+        "Sorcery": 3,
+        "Leadership": 1
+      },
+      "eligible": [
+        "skill.repair",
+        "skill.sneak",
+        "skill.sorcery",
+        "skill.leadership"
+      ],
+      "scope": "Use defaults unless replaced. Eligibility compared as a set. Check baselines already include all other applicable adjustments."
+    },
+    "stable": [
+      {
+        "id": "lore",
+        "benefit": "stable-bred.technical-education",
+        "parameters": [],
+        "expected": {
+          "valid": true,
+          "retained": 2,
+          "checkDelta": 0,
+          "lorePointsAdded": 0,
+          "deferredAI": true
+        }
+      },
+      {
+        "id": "train-sneak",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.sneak",
+            "quantity": 1
+          }
+        ],
+        "baseline": 3,
+        "expected": {
+          "valid": true,
+          "selectedCheck": 5,
+          "otherCheckDelta": 0,
+          "pointsDelta": 0,
+          "rankChanged": false
+        }
+      },
+      {
+        "id": "train-repair",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.repair",
+            "quantity": 1
+          }
+        ],
+        "baseline": 6,
+        "expected": {
+          "valid": true,
+          "selectedCheck": 8,
+          "otherCheckDelta": 0,
+          "pointsDelta": 0,
+          "rankChanged": false
+        }
+      },
+      {
+        "id": "train-leadership",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.leadership",
+            "quantity": 1
+          }
+        ],
+        "baseline": 4,
+        "expected": {
+          "valid": true,
+          "selectedCheck": 6,
+          "otherCheckDelta": 0,
+          "pointsDelta": 0,
+          "rankChanged": false
+        }
+      },
+      {
+        "id": "train-sorcery",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.sorcery",
+            "quantity": 1
+          }
+        ],
+        "baseline": 5,
+        "expected": {
+          "valid": true,
+          "selectedCheck": 7,
+          "otherCheckDelta": 0,
+          "pointsDelta": 0,
+          "rankChanged": false
+        }
+      },
+      {
+        "id": "stack",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.repair",
+            "quantity": 1
+          }
+        ],
+        "branch": [
+          "Repair",
+          "Sneak",
+          "Repair"
+        ],
+        "extra": [
+          "Repair"
+        ],
+        "expected": {
+          "valid": true,
+          "repairPoints": 7,
+          "tier": "Proficient",
+          "bonus": 2
+        }
+      },
+      {
+        "id": "distinct",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.repair",
+            "quantity": 1
+          }
+        ],
+        "branch": [
+          "Repair",
+          "Repair",
+          "Sorcery"
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "base slots must differ"
+        }
+      },
+      {
+        "id": "missing",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [],
+        "expected": {
+          "valid": false,
+          "reason": "required"
+        }
+      },
+      {
+        "id": "untrained",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.medicine",
+            "quantity": 1
+          }
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "untrained"
+        }
+      },
+      {
+        "id": "unknown",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.astro",
+            "quantity": 1
+          }
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "unknown option"
+        }
+      },
+      {
+        "id": "text",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "Engine tuning",
+            "quantity": 1
+          }
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "free text"
+        }
+      },
+      {
+        "id": "two",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.repair",
+            "quantity": 1
+          },
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.sneak",
+            "quantity": 1
+          }
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "one only"
+        }
+      },
+      {
+        "id": "double",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.repair",
+            "quantity": 2
+          }
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "quantity"
+        }
+      },
+      {
+        "id": "wrong-slot",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "other",
+            "option": "skill.repair",
+            "quantity": 1
+          }
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "slot"
+        }
+      },
+      {
+        "id": "stale",
+        "benefit": "stable-bred.technical-education",
+        "parameters": [
+          {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.repair",
+            "quantity": 1
+          }
+        ],
+        "expected": {
+          "valid": false,
+          "reason": "unexpected parameter"
+        }
+      },
+      {
+        "id": "empty",
+        "benefit": "stable-bred.careful-training",
+        "parameters": [],
+        "isolatedEligibilityInput": {},
+        "expected": {
+          "valid": false,
+          "reason": "no eligible trained skills"
+        }
+      }
+    ],
+    "edits": [
+      {
+        "start": "train-leadership",
+        "edit": {
+          "extra": [
+            "Medicine"
+          ]
+        },
+        "expect": {
+          "remove": "skill.leadership",
+          "visible": true,
+          "requiresReplacement": true,
+          "retainDraws": true
+        },
+        "repair": {
+          "field": "parameter",
+          "slot": "stable-bred.careful-training.skill",
+          "option": "skill.medicine",
+          "quantity": 1
+        },
+        "after": {
+          "checkBonus": 2,
+          "leadershipDelta": 0
+        }
+      },
+      {
+        "start": "train-repair",
+        "edit": {
+          "benefit": "stable-bred.technical-education"
+        },
+        "expect": {
+          "parameter": null,
+          "checkBonus": 0,
+          "deferredAI": true
+        }
+      },
+      {
+        "start": "train-sneak",
+        "edit": {
+          "background": 477
+        },
+        "expect": {
+          "benefit": null,
+          "parameter": null,
+          "checkBonus": 0
+        }
+      },
+      {
+        "start": "train-sneak",
+        "edit": "species change preserving eligibility",
+        "expect": {
+          "retain": {
+            "field": "parameter",
+            "slot": "stable-bred.careful-training.skill",
+            "option": "skill.sneak",
+            "quantity": 1
+          },
+          "checkBonus": 2,
+          "applications": 1
+        }
+      }
+    ],
+    "loadColumns": [
+      "species",
+      "STR",
+      "packHauler",
+      "hoarder",
+      "chargedBulk",
+      "S0",
+      "H0",
+      "soft",
+      "hard",
+      "active",
+      "effectiveSTR",
+      "encumbered",
+      "blocked"
+    ],
+    "loadRows": [
+      [
+        "Earth Pony",
+        16,
+        true,
+        true,
+        13,
+        12,
+        17,
+        17,
+        22,
+        true,
+        14,
+        false,
+        false
+      ],
+      [
+        "Earth Pony",
+        16,
+        true,
+        true,
+        14,
+        12,
+        17,
+        17,
+        22,
+        false,
+        16,
+        false,
+        false
+      ],
+      [
+        "Earth Pony",
+        16,
+        true,
+        true,
+        15,
+        12,
+        17,
+        17,
+        22,
+        false,
+        16,
+        false,
+        false
+      ],
+      [
+        "Earth Pony",
+        16,
+        true,
+        true,
+        17,
+        12,
+        17,
+        17,
+        22,
+        false,
+        16,
+        false,
+        false
+      ],
+      [
+        "Earth Pony",
+        16,
+        true,
+        true,
+        18,
+        12,
+        17,
+        17,
+        22,
+        false,
+        16,
+        true,
+        false
+      ],
+      [
+        "Earth Pony",
+        16,
+        true,
+        true,
+        22,
+        12,
+        17,
+        17,
+        22,
+        false,
+        16,
+        true,
+        false
+      ],
+      [
+        "Earth Pony",
+        16,
+        true,
+        true,
+        23,
+        12,
+        17,
+        17,
+        22,
+        false,
+        16,
+        false,
+        true
+      ],
+      [
+        "Earth Pony",
+        16,
+        true,
+        false,
+        13,
+        12,
+        17,
+        12,
+        17,
+        false,
+        16,
+        true,
+        false
+      ],
+      [
+        "Earth Pony",
+        16,
+        false,
+        true,
+        10,
+        8,
+        13,
+        13,
+        18,
+        true,
+        14,
+        false,
+        false
+      ],
+      [
+        "Donkey",
+        16,
+        true,
+        true,
+        18,
+        16,
+        23,
+        21,
+        28,
+        true,
+        14,
+        false,
+        false
+      ],
+      [
+        "Donkey",
+        16,
+        true,
+        true,
+        19,
+        16,
+        23,
+        21,
+        28,
+        false,
+        16,
+        false,
+        false
+      ],
+      [
+        "Donkey",
+        18,
+        false,
+        true,
+        15,
+        13,
+        21,
+        18,
+        26,
+        true,
+        16,
+        false,
+        false
+      ],
+      [
+        "Donkey",
+        14,
+        true,
+        true,
+        15,
+        13,
+        21,
+        18,
+        26,
+        true,
+        12,
+        false,
+        false
+      ]
+    ],
+    "predicateOnly": {
+      "H0": 20,
+      "bulkActive": [
+        [
+          15,
+          true
+        ],
+        [
+          16,
+          false
+        ],
+        [
+          17,
+          false
+        ]
+      ]
+    },
+    "replay": {
+      "species": "Earth Pony",
+      "background": 477,
+      "trait": 538,
+      "raw": [
+        16,
+        14,
+        14,
+        12,
+        12,
+        16,
+        12
+      ],
+      "effectiveActive": [
+        14,
+        12,
+        12,
+        10,
+        10,
+        14,
+        10
+      ],
+      "modsActive": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "activeHPMax": 9,
+      "inactiveHPMax": 10,
+      "sp": null,
+      "actions": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "charged": [
+        13,
+        14,
+        13,
+        13
+      ],
+      "events": [
+        "preview",
+        "edit",
+        "undo",
+        "reopen"
+      ],
+      "active": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "limits": [
+        17,
+        22
+      ],
+      "newDraws": 0,
+      "permanentChange": false
+    },
+    "floorAndOverflow": {
+      "scope": "isolated active raw transform",
+      "raw": [
+        21,
+        1,
+        2,
+        3,
+        20,
+        22,
+        9
+      ],
+      "half": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "effective": [
+        19,
+        1,
+        1,
+        1,
+        18,
+        20,
+        7
+      ],
+      "preserveHalf": true
+    },
+    "combined": {
+      "scope": "Kirin Stable Dweller with Hoarder and Careful Training, no other check effects",
+      "raw": [
+        16,
+        12,
+        14,
+        12,
+        14,
+        16,
+        12
+      ],
+      "branch": [
+        "Repair",
+        "Sneak",
+        "Sorcery"
+      ],
+      "extra": [
+        "Leadership",
+        "Repair"
+      ],
+      "parameter": {
+        "field": "parameter",
+        "slot": "stable-bred.careful-training.skill",
+        "option": "skill.repair",
+        "quantity": 1
+      },
+      "charged": [
+        10,
+        11
+      ],
+      "limits": [
+        13,
+        18
+      ],
+      "active": [
+        true,
+        false
+      ],
+      "repairPoints": 4,
+      "repairCheck": [
+        7,
+        9
+      ],
+      "spMax": [
+        1,
+        2
+      ],
+      "hpMax": [
+        9,
+        10
+      ],
+      "actions": [
+        3,
+        4
+      ],
+      "trainingSlots": [
+        2,
+        2
+      ]
+    },
+    "rejectImplementations": [
+      "Uses soft or +5 hard as denominator",
+      "Rounds 13.6 before comparison",
+      "Triggers at equality",
+      "Uses effective STR to recompute capacity",
+      "Subtracts two from modifiers",
+      "Rewrites private remainder, points, awards or receipts",
+      "Stacks on reload",
+      "Grants Lore rank or generic +2",
+      "Applies skill effect twice or to proficiency"
+    ],
+    "sourceMutationProbes": [
+      "With a deliberately repinned isolated test source, change check add from 2 to 3. Only selected check and dependents move by one.",
+      "Change bonusEach from 5 to 6 in an isolated repinned source. Both actual limits increase by one. H0 and activation remain unchanged.",
+      "Original pin must reject changed bytes. Never alter production sources for these probes."
+    ]
+  }
+}

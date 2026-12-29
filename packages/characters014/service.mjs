@@ -24,7 +24,7 @@ export async function evaluateRevision(R,input,book,commit=false){
 
 // Serial and edge conversion for the private ledger, prior to Domain serialization.
 export function mapLedger(rows,campaign,holder){
- check(handle(campaign)&&handle(holder)&&holder!==campaign)
+ check(handle(campaign)&&(holder==='map.visitor'||handle(holder))&&holder!==campaign)
  const owner=[campaign,holder],index=new Map()
  for(const {serial} of rows){
   check(Number.isInteger(serial)&&serial>0&&!index.has(serial))
@@ -57,7 +57,7 @@ function displayName(c,id){
 const known=value=>({state:'known',value})
 const meter=(current,capacity)=>({current:known(current),capacity:known(capacity)})
 const na={state:'inapplicable'},unknown={state:'unknown'}
-// Only a verified private calculation may reach this projector. No self sheet is admitted yet.
+// Only verified calculations reach the private gear projection used by creator and self sheets.
 export async function projectAuthorized(R,x,calculation,audience){
  if(audience==='observed')return {audience}
  check(audience==='creator'&&x.release===R.id&&x.rev===calculation.actor.rev)
@@ -71,12 +71,15 @@ export async function projectAuthorized(R,x,calculation,audience){
   const rounds=r.rounds?known(meter(r.rounds,r.capacity)):na
   if(r.rounds)feeds.push({kind:r.kind,label:variant,rounds:rounds.value})
   const gear=c.items[r.id],grip=gear?.grip
-  const handling=[...(c.handling[grip]??[])]
-  if(c.species[x.species].natural&&c.handling.telekineticHold.includes(grip))handling.push('telekinetic hold')
+  const handling=r.fit===false?[]:[...(c.handling[grip]??[])]
+  if(r.mount)handling.push('Mount '+r.mount)
+  if(r.program)handling.push(c.spells[r.program].header)
+  if(r.broken)handling.push('Broken')
+  if(r.fit!==false&&c.species[x.species].natural&&c.handling.telekineticHold.includes(grip))handling.push('telekinetic hold')
   const applicable=r.condition!=null
-  items.push({ordinal:index.get(r.serial),label:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
-   equipped:unknown,condition:applicable?meter(r.condition,gear.durability):{current:na,capacity:na},
-   feed:r.rounds?known(variant):na,container:unknown,installed:r.projectile?known(index.get(r.projectile)):na,
+  items.push({ordinal:index.get(r.serial),label:['belt','magazine'].includes(r.kind)?r.kind:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
+   equipped:r.equipped===undefined?unknown:known(r.equipped),condition:applicable?meter(r.condition,gear.durability):{current:na,capacity:na},
+   feed:r.rounds?known(variant):na,container:r.container?known(index.get(r.container)):na,installed:r.projectile?known(index.get(r.projectile)):na,
    powerCell:r.cell?known(index.get(r.cell)):na,handling,rounds,shots:r.shots?known(meter(r.shots,r.capacity)):na,
    bulk:r.light!=null?known(r.light+' Light'):unknown,rarity:r.rarity!=null?known(r.rarity):unknown,origin:r.origin})
  }

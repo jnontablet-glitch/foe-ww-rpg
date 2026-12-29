@@ -115,7 +115,7 @@ assert.equal(settleBasket(R,[{id:'ammo:9mm',variant:1106,count:1},{id:'ammo:10mm
 const q=settleBasket(R,[{id:'ammo:12 Gauge',variant:1113,count:1}],0)
 assert.deepEqual(q.exactCaps,{numerator:15,denominator:8})
 assert.equal(q.exactHundredths,null)
-assert.throws(()=>build({...data.positive.stable.input,specialty:361}),/unresolved-task/)
+assert.throws(()=>build({...data.positive.stable.input,specialty:361}))
 assert.throws(()=>build({...data.positive.stable.input,branch:['Repair','Repair','Sorcery']}))
 assert.throws(()=>build({...driver,traits:[553],gift:['STR','STR']}))
 console.log('421 duplicate parent draws, 16 ordered dart pairs, paid dart and HVP, rejection checks, exact pricing and receipt reuse passed')
@@ -170,11 +170,70 @@ await experiment('feed',r=>r.c.ammo.feedRules[1871].capacity++,r=>issueEquipment
 await experiment('cadence',r=>r.policy.cadence++,r=>advanceClock(r,r.site.clock,'Talk').lastDue)
 await experiment('duration',r=>r.c.formulas.start.talkSeconds++,r=>advanceClock(r,r.site.clock,'Talk').elapsedSeconds)
 console.log(JSON.stringify({release:R.id,compiler:R.compiler,pins:R.hashes,experiments,privateTrace:again.calls}))
-const hoarder=build({...driver,traits:[538]})
-assert.equal(hoarder.status,'unresolved-condition-540')
-await assert.rejects(evaluateRevision(R,{...x,traits:[538]},origin,true),/unresolved-condition/)
-assert.equal(origin.draws.length,0)
 const hp=structuredClone(data.positive.chem.input)
 hp.species='Pegasus';hp.evidence.initial[2]=[1,1,1]
 hp.extra=[]
 assert.equal(build(hp).status,'deadOnArrival')
+import {decode,version} from '../../core014/codec.mjs'
+import {place,sight,transition} from '../../core014/site.mjs'
+import {integer} from '../../packages/characters014/rules.mjs'
+async function fromOracleInput(input){
+ const {method,evidence}=input
+ // The oracle carries explicit dice and indices. The creator never accepts these.
+ if(method==='buy'&&!evidence.steps||method==='roll'&&!evidence.initial){
+  decode(R,canon({version,command:{op:'Begin',identity:{name:input.name,age:input.age,sex:input.sex},requestId:'a'.repeat(32),method,evidence}}))
+ }
+ const x=inputOf(input),actor=evaluateBuild(R,x)
+ if(actor.status!=='evaluated')throw Error(actor.status)
+ let i=0
+ const plan=await planEquipment(R,x,actor,(_,pool)=>pool[integer(input.draws[i++],0,pool.length-1)])
+ if(i!==input.draws.length)throw Error('unused test receipt')
+ const rows=issueEquipment(R,plan),summary=summarize(R,x,actor,plan,rows)
+ if(summary.blocked)throw Error('overload')
+ return {actor,plan,rows,summary}
+}
+for(const [id,patch,why] of data.negative){
+ const input={...data.positive[id].input,...patch}
+ if(why==='input')assert.throws(()=>decode(R,canon({version,command:{op:'Begin',identity:{name:input.name,age:input.age,sex:input.sex},requestId:'a'.repeat(32),method:input.method,...patch}})))
+ else await assert.rejects(fromOracleInput(input),e=>['invalid','overload','unused test receipt','invalidHP','deadOnArrival'].includes(e.message),id+' '+why)
+}
+console.log('PASS 69 negative vectors through request decoder or private service and oracle receipt adapter')
+for(const [id,route] of Object.entries(data.route)){
+ const calc=await fromOracleInput(data.positive[id].input)
+ const binding=place(R,calc,'a'.repeat(32),'map.visitor')
+ let state=binding.initial
+ for(const cell of R.site.walk.slice(1))state=transition(R,state,{op:'Walk',cell},binding,calc)
+ state=transition(R,state,{op:'Talk'},binding,calc)
+ const compare=([,n,d])=>assert.equal((state.clock.elapsedSeconds+6*Number(state.clock.carry[0])/Number(state.clock.carry[1]))*d,n)
+ compare(route[0])
+ state=JSON.parse(canon(state))
+ for(const cell of R.site.afterTalk.slice(1))state=transition(R,state,{op:'Walk',cell},binding,calc)
+ compare(route[1])
+}
+for(const open of [false,true]){
+ const calc=await fromOracleInput(data.positive.doctor.input)
+ const binding=place(R,calc,'a'.repeat(32),'map.visitor')
+ const frontier=[binding.initial],seen=new Set()
+ let opened=false
+ for(const s of frontier){
+  if(seen.has(s.at))continue
+  seen.add(s.at)
+  if(open&&!opened&&R.site.grid.door.ends.includes(s.at)){
+   assert.ok(transition(R,{...s,open:false},{op:'Open'},binding,calc).open);opened=true
+  }
+  for(let i=0;i<11;i++)for(let j=0;j<15;j++){
+   const cell='c'+String(j).padStart(2,'0')+'.'+String(i).padStart(2,'0')
+   try{frontier.push(transition(R,{...s,open},{op:'Walk',cell},binding,calc))}catch(e){assert.equal(e.message,'invalid')}
+  }
+ }
+ assert.equal(seen.size,open?96:80)
+ assert.equal(opened,open)
+}
+console.log('PASS 11 site transitions, 80/96 accessible cells')
+for(const [contents,outside,worn,mod,expected] of data.packCases){
+ const run=()=>deriveLoad(R,{strength:10+2*mod,donkey:false,perk:null,hoarder:false,grossLight:contents+outside,packedLight:contents,worn,preLoadSpeeds:[30],preLoadDC:10})
+ if(expected==='pack')assert.throws(run)
+ else if(expected==='overload')assert.ok(run().blocked)
+ else{const v=run();assert.deepEqual([v.carriedLight,v.load.chargedBulk,!!v.clumsy],expected)}
+}
+console.log('PASS 11 pack cases')

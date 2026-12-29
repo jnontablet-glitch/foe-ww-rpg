@@ -22,6 +22,23 @@ export async function compileRelease(load=read){
   if(file.endsWith('.json'))inputs[file.split('-')[1]??file]=JSON.parse(data)
  }
  const {Catalog:c,Graph:g,Mountainhoof:site}=inputs
+ const deltaName='WWTRPG-014-B1-RULES-Addendum-v0.1.json'
+ const bytes=Buffer.from(load(deltaName))
+ hashes[deltaName]=await digest(bytes)
+ check(hashes[deltaName]==='e6ce3d989bf6496e83ec7efb8b36b40a04d048b1f770654989d43acdeac48aba')
+ const {basis,binding,stableBred,hoarder,selectors,sourceLines}=JSON.parse(bytes)
+ for(const [file,h] of Object.entries(basis.sha256))check(pins[file]===h)
+ for(const path of selectors)check(path.slice(1).split('/').reduce((o,k)=>o[k],c))
+ for(const [k,line] of Object.entries(sourceLines))check(c.sourceLines[k]===line)
+ check(canon(Object.values(binding.skillOptions).sort())===canon(Object.keys(c.skills).sort()))
+ check(canon(hoarder.effect.targets)===canon(c.order)&&hoarder.predicate.operator==='lt')
+ check(canon(c.backgrounds[stableBred.background].chooseOne)===canon(Object.values(binding.specialty.options)))
+ const hpBytes=load('owner-hp.json')
+ hashes['owner-hp.json']=await digest(hpBytes)
+ check(hashes['owner-hp.json']==='9b779beaa20e2a967d2bddab131ff2d64a6707bbe15098250ef948c77e35207d')
+ const hp=JSON.parse(hpBytes)
+ check(hp.hpModifierSource==='higher-of-permanent-and-effective')
+ const delta={binding,stableBred,hoarder,hp}
  const nodes=new Set()
  for(const {id,parents} of g.nodes){
   check(!nodes.has(id)&&parents.every(p=>nodes.has(p)))
@@ -50,11 +67,26 @@ export async function compileRelease(load=read){
  for(const t of c.tiers)check(t.length===3&&Number.isInteger(t[2]))
  for(const id of [...c.magic.naturalIds,...c.magic.basic,...c.magic.free])check(c.spells[id]&&!c.magic.deviceOnly.includes(id))
  // Numeric policy selectors represent the approved text-only rules. Never read test vectors.
- const policy={round:6,cadence:600,lightPerBulk:10,soft:5,hard:10,donkey:[3,2],haulerDivisor:4,hoarder:5,
+ const policy={round:6,cadence:600,lightPerBulk:10,soft:5,hard:10,donkey:[3,2],haulerDivisor:4,
   cap:20,step:c.formulas.buy.rawStep,rerolls:3,die:6,actionBase:3,actionStep:5,dcBase:10,
   trait:{556:{skills:{Conversation:2,Barter:2,Medicine:2}},583:{skills:{Survival:-2,Animals:-2}},562:{skills:{Sneak:-2}},529:{actions:2,dt:-3,dc:-3},526:{dc:2,AGI:2},565:{strength:2,speed:-5},595:{speed:-10},592:{dt:-2},541:{checks:1},553:{checks:-1}}}
- const files=['compile.mjs','../../core013/codec.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
+ const withdrawal={}
+ for(const id of c.pools.chem){
+  const entry=Object.entries(c.items[id].details).find(([,line])=>line.startsWith('Withdrawal Symptoms:'))
+  check(entry)
+  const [paragraph,line]=entry,raw={},other=[]
+  let movement=0,actions=0
+  for(const part of line.split(': ')[1].split(', ')){
+   const m=part.match(/^(Str|Int|Agi|Perc|Cha|End) (-[0-9]+)$/)
+   if(m)raw[m[1].slice(0,3).toUpperCase()]=Number(m[2])
+   else if(/^-\d+ AP$/.test(part))actions=parseInt(part)
+   else if(/^-\d+ft Movement$/.test(part))movement=parseInt(part)
+   else other.push(part)
+  }
+  withdrawal[id]={paragraph,raw,actions,movement,other,line}
+ }
+ const files=['compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
  const compiler=await digest(canon(await Promise.all(files.map(p=>digest(read(p))))))
  const id=await digest(canon({hashes,compiler,policy}))
- return seal({id,compiler,hashes,c,site,policy,nodes:[...nodes]})
+ return seal({withdrawal,delta,id,compiler,hashes,c,site,policy,nodes:[...nodes]})
 }

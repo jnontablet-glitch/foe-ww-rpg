@@ -1,0 +1,11 @@
+{
+  "version": "014-B1.owner.hp.1",
+  "source": "Direct owner instruction to 02, 29 December 2026, after the Buck withdrawal example",
+  "verbatim": [
+    "There shouldn't be dynamic changes in max health like that in the first place",
+    "Except in the case of positive temporary End"
+  ],
+  "scope": "Permanent END sets the baseline HP maximum. Temporary END may raise the maximum through a higher effective modifier, never lower it below baseline. No healing grant.",
+  "hpModifierSource": "higher-of-permanent-and-effective",
+  "precedence": "Overrides the temporary HP reductions in 03 v0.1, including replay.activeHPMax and combined.hpMax at active Hoarder. No change to SP or permanent creation adjustments."
+}
