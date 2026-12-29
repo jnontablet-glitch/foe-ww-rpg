@@ -1,0 +1,3313 @@
+{
+  "pair00": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 10,
+        "loose": 0,
+        "total": 10
+      }
+    ]
+  },
+  "pair01": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Debilitant Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair02": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Venom Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair03": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Paralytic Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair10": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Debilitant Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair11": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Debilitant Dart",
+        "loaded": 10,
+        "loose": 0,
+        "total": 10
+      }
+    ]
+  },
+  "pair12": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Debilitant Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Venom Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair13": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Debilitant Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Paralytic Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair20": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Venom Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair21": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Debilitant Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Venom Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair22": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Venom Dart",
+        "loaded": 10,
+        "loose": 0,
+        "total": 10
+      }
+    ]
+  },
+  "pair23": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Venom Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Paralytic Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair30": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Unloaded Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Unloaded Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Paralytic Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair31": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Debilitant Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Paralytic Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair32": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Venom Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Venom Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Venom Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      },
+      {
+        "label": "Paralytic Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "pair33": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Paralytic Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      },
+      {
+        "kind": "internal",
+        "label": "Paralytic Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Paralytic Dart",
+        "loaded": 10,
+        "loose": 0,
+        "total": 10
+      }
+    ]
+  },
+  "paid": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "DMT Chemical Dart Rifle",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "Debilitant Dart"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 5
+            },
+            "capacity": {
+              "state": "known",
+              "value": 5
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "Healing Potion",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 3,
+        "label": "Unloaded Dart",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "purchase"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "internal",
+        "label": "Debilitant Dart",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 5
+          },
+          "capacity": {
+            "state": "known",
+            "value": 5
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 0,
+        "loose": 1,
+        "total": 1
+      },
+      {
+        "label": "Debilitant Dart",
+        "loaded": 5,
+        "loose": 0,
+        "total": 5
+      }
+    ]
+  },
+  "dual": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "Bongowe ZPG-R",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "known",
+          "value": 3
+        },
+        "powerCell": {
+          "state": "known",
+          "value": 2
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "3.5MW ZL TaliCell",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 160
+            },
+            "capacity": {
+              "state": "known",
+              "value": 160
+            }
+          }
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 3,
+        "label": "magazine",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "known",
+          "value": true
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "2mm HVP"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 20
+            },
+            "capacity": {
+              "state": "known",
+              "value": 20
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 4,
+        "label": "Bongowe ZPG-R",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "known",
+            "value": 30
+          },
+          "capacity": {
+            "state": "known",
+            "value": 30
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "known",
+          "value": 6
+        },
+        "powerCell": {
+          "state": "known",
+          "value": 5
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [
+          "two hands",
+          "saddle"
+        ],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 5,
+        "label": "3.5MW ZL TaliCell",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 160
+            },
+            "capacity": {
+              "state": "known",
+              "value": 160
+            }
+          }
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 6,
+        "label": "magazine",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "known",
+          "value": true
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "known",
+          "value": "2mm HVP"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "known",
+          "value": {
+            "current": {
+              "state": "known",
+              "value": 20
+            },
+            "capacity": {
+              "state": "known",
+              "value": 20
+            }
+          }
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      }
+    ],
+    "feeds": [
+      {
+        "kind": "magazine",
+        "label": "2mm HVP",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 20
+          },
+          "capacity": {
+            "state": "known",
+            "value": 20
+          }
+        }
+      },
+      {
+        "kind": "magazine",
+        "label": "2mm HVP",
+        "rounds": {
+          "current": {
+            "state": "known",
+            "value": 20
+          },
+          "capacity": {
+            "state": "known",
+            "value": 20
+          }
+        }
+      }
+    ],
+    "ammo": [
+      {
+        "label": "2mm HVP",
+        "loaded": 40,
+        "loose": 0,
+        "total": 40
+      }
+    ]
+  },
+  "split": {
+    "items": [
+      {
+        "ordinal": 1,
+        "label": "Unloaded Dart",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 2,
+        "label": "Unloaded Dart",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "kit"
+      },
+      {
+        "ordinal": 3,
+        "label": "Unloaded Dart",
+        "quantity": 1,
+        "unit": "item",
+        "equipped": {
+          "state": "unknown"
+        },
+        "condition": {
+          "current": {
+            "state": "inapplicable"
+          },
+          "capacity": {
+            "state": "inapplicable"
+          }
+        },
+        "feed": {
+          "state": "inapplicable"
+        },
+        "container": {
+          "state": "unknown"
+        },
+        "installed": {
+          "state": "inapplicable"
+        },
+        "powerCell": {
+          "state": "inapplicable"
+        },
+        "rounds": {
+          "state": "inapplicable"
+        },
+        "shots": {
+          "state": "inapplicable"
+        },
+        "handling": [],
+        "bulk": {
+          "state": "unknown"
+        },
+        "rarity": {
+          "state": "unknown"
+        },
+        "origin": "purchase"
+      }
+    ],
+    "feeds": [],
+    "ammo": [
+      {
+        "label": "Unloaded Dart",
+        "loaded": 0,
+        "loose": 3,
+        "total": 3
+      }
+    ]
+  }
+}

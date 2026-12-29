@@ -1,22 +1,20 @@
-# WWTRPG-014-A · Correction record for 01 and 06
+# 02 → 01 · Q014A-03 correction record
 
-29 December 2026 · 02 Technical Lead · planning only
+29 December 2026 · TECH v0.3.2 · Planning evidence for production review
 
-The parent is the exact v0.3 reviewed by 06, commit 75a4439167382cc188b4d9ca962ed35ee72ef514. The evidence folder records the baseline failures reproduced with the independent script. Old failures are expected only there. Use the corrected inputs and current checkers for retest. Retain 013-B v0.2, all legacy readers and the live 012-C deployment without changes.
+The 06 script reproduced the failures on parent 6c9fc91f0dbc9621fc8d831f52e1a71f04059481. The independent retest reports in evidence refer exclusively to that parent. Its original failing predecessor 75a4439167382cc188b4d9ca962ed35ee72ef514 remains in bundle history. No acceptance is implied.
 
-| Finding | Parent behavior | Corrected expectation and evidence |
+| Case | Parent evidence | Successor check |
 |---|---|---|
-| Q014A-01 · Major | STR 16 Earth Pony Driver had limits 8/13. At 9 Bulk the candidate applied Clumsy, and at 14 it rejected the build. | 12/17. At 9 Bulk use 30 ft, Dodge 13 and 605 seconds. At 14 use 20 ft, Dodge 12 and 607.5 seconds. At 18 reject for overload. Check all 40 combinations, all nine original Donkeys at 16/23 and all eleven walks in A04, A12, A38 and A47. |
-| Q014A-02 · Moderate | Repair / Repair / Sorcery was accepted. | Reject the duplicate upbringing. Repair / Sneak / Sorcery re-enables education. The independent Sorcery repeat reaches seven points. Check A09 and A48. |
-| Q014A-C01 · Coverage | Only the empty Debtor grant was demonstrated. | Verify the 0 and 75 endpoints, reject 80 and a synthetic 75.01, remove and restore goods, keep one free and one paid water distinct, replay the original debt. A13, A45 and A46. |
-| Q014A-R01 · Owner decisions | Guarded exceptions for meals, prices and dart loads. | Rations portable, other meals consumed immediately. Gun Elemental adds 25 caps, shotgun retains 25 percent. All four dart variants compatible with independent balances. A40 and A49. |
+| A · pair03 and all 16 ordered pairs | Both rifles became one count-two row with the last load. | Two count-one rifles, each with five rounds and exact Ref. Two meters even when identical, ten rounds in the variant totals. |
+| B · paid | The potion inherited the purchased dart Ref. | Debilitant stays loaded, the Healing Potion remains separate, and the Unloaded Dart is a purchased row. A single 1.50-cap quote charges 2. Split retains two kit draws plus a purchase. |
+| C · dual | A per-installation comparison against a whole cell family asserted. | Two Bongowe ZPG-R devices, two distinct 20/20 magazines, two distinct 160/160 cells and one 40-round projectile summary. No cell-as-ammunition row. |
 
-## Exact inputs
+## Pin roles
 
-Use 03 RULES v0.3.3 and TECH, UI and WORLD v0.3.1. Preserve the approved WORLD Mountainhoof source v0.2. The 19 operations and creator channel remain unchanged. Inputs are pinned by digest in inputs.json and the complete bundle manifest. sources.json retains the original orders alongside the later owner decisions. The later rulings and the 29 December owner-confirmed Donkey order in RULES take precedence over prior conflicting language.
+- Active authority is 03 RULES v0.3.3. Active integration is 05 WORLD v0.3.2 and 02 TECH v0.3.2. Mountainhoof remains byte-identical at v0.2. The 19 commands, ww14.creator.3 and the declaration bytes are unchanged. Types v0.3.1 and Coordination v0.3.1 remain pinned for the exact specialist comparisons.
+- Original 04 UI v0.3.1 and its six archived files are unchanged. Only the historical checker receives history/WWTRPG-014-A-WORLD-Vectors-v0.3.1.json. The runner stages those dependencies in an isolated temporary directory and checks the old pin. The old vector is never the successor world input.
+- The successor check separately verifies the 40 shared examples and all 64 cards, all eleven paths, and the 19 additions. issuance.py checks source draw positions and payment evidence against private seed rows, validates public labels and ordinals, then compares typed public excerpts. The 05 checker separately exercises both campaigns, reversed order and invalid graphs. Neither test oracle is an engine component.
+- Q014A-01, -02 and -C01 remain covered by corrections.py. R01 covers the original prices, meals and individual variants plus the new combinations. Retain debt, same-tab recovery, site, movement and visibility boundaries.
 
-## What was checked
-
-The integrated runner recalculates limits from whole STR and compares the same outputs across technical excerpts, interface cards and world fixtures. The 05 checker calls the unchanged 013-B forecast function on eleven paths, including fractional carry after Talk. Stored movement time is whole seconds plus a fraction of a six-second increment. A posted 606 with 1/4 carry is exactly 607.5 physical seconds. The technical review also tests grant provenance and validation failures before checking the complete specialist handoffs and UI archive.
-
-This is static evidence. The 49 matrix rows remain prospective runtime tests. No independent retest, implementation, save migration, deployment, browser session or production acceptance is claimed. 01 controls the release of this exact successor to 06.
+The authority audit identifies existing repeated timing values, prior-generation arithmetic and legacy reward copies. B requires proof of a single calculation path and data-only propagation. The 53 matrix cases are prospective. The historical 44 human UI cases were not executed as browser tests. No production code, deployment, catalog, sourcebook or schema change. Send this exact package to 01 for disposition before a new independent 06 retest.

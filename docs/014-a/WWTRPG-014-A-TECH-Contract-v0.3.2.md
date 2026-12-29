@@ -1,10 +1,10 @@
-# 014-A · Combined technical contract v0.3.1
+# 014-A · Combined technical contract v0.3.2
 
-29 December 2026 • 02 • Candidate for 01 review only. The final twelve decisions in sources.json supersede conflicting D1–D8 language. Use RULES v0.3.3 including the subsequent HVP clarification, the approved WORLD Mountainhoof v0.2 source, TECH Types v0.3.1 and the integrated projections and traces here. Use UI v0.3.1 and WORLD v0.3.1 as pinned in inputs.json. No PnP, runtime or deployment change.
+29 December 2026 • 02 • Candidate for 01 review only. The final twelve decisions in sources.json supersede conflicting D1–D8 language. Use RULES v0.3.3 including the subsequent HVP clarification, the approved WORLD Mountainhoof v0.2 source, TECH Types v0.3.2 and the integrated projections and traces here. Use UI v0.3.1 and WORLD v0.3.2 as pinned in inputs.json. No PnP, runtime or deployment change.
 
 ## Compatibility and registry
 
-Accepted 013-B v0.2 is ece5caba17c4d0e5bf198bbbef55e47d78b6f788. Parent 75a4439167382cc188b4d9ca962ed35ee72ef514 and its two planning predecessors are planning history only.
+Accepted 013-B v0.2 is ece5caba17c4d0e5bf198bbbef55e47d78b6f788. Parent 6c9fc91f0dbc9621fc8d831f52e1a71f04059481 and its planning predecessors are planning history only.
 
 | Accepted surface | Proposed change |
 |---|---|
@@ -148,3 +148,17 @@ Require one Issuance per seed serial. Validate slot, exact item, origin and quan
 ### Review boundary
 
 The 19 operations remain ww14.creator.3. Require an exact release match including the corrected declaration digest before binding a reader. A prior declaration is insufficient. No migration. See reconciliation.md for input precedence. The examples are partial projections. The matrix defines prospective tests. No live runtime or independent retest is claimed.
+
+## Q014A-03 · Controlling amendment for v0.3.2
+
+**Ownership.** Apply the single-source and single-runtime-implementation rules in the accompanying Authority Audit. Its proposed entry points govern the B plan. The 03 source selector and release fix each value. All consumers use one 02 calculation for a given rule and revision. 05 maps the resulting identities. 04 displays the result. A changed price, capacity or balance must propagate with no separate UI or world calculation. Only changes to presentation schema, interaction or user-facing functionality justify asking 04 for a revision. This correction introduces none. Independent test calculations remain permitted.
+
+**Occurrence before aggregation.** The authoritative occurrence is the receipt scope, stable source slot and unit ordinal under the exact release. Never join by item key, feed enumeration, label, list position or most recently issued row. A parent device may have multiple named child connections. Each connection resolves to that parent's private typed link and its exclusive child. Identical catalog entries remain different occurrences even if every value matches. Resolve kit, grant and purchase identity and origin as part of constructing each row. A paid-only lot creates its own row before any reference is assigned. Do not update a previous item as a side effect.
+
+**Validation.** Independently enumerate expected issuance from accepted source slots, trusted receipt choices and settled purchase/grant lines. Check exactly one row for each expected unit or authorized stack, no extras and no reused receipt, seed serial or child. Enforce exact Ref, quantity, kind, origin, holder, caliber, installed capacity, variant, payment and parentage. For two internal weapons preserve count one and the correct rounds and ammunition Ref on each. For dual feed require two separate typed connections per device, each uniquely owned. Compare all physical balances to the authoritative ledger. Multiple installations of one cell type contribute to that family's total. Exclude the cell family from projectile summaries only after every installed and spare unit reconciles. Never transfer charges into the round count.
+
+**World and recovery.** Validate the supplied seed before allocation. Map its entire serial set through a bijection into a fresh campaign owner, then map all edges through that same table. Reverse-map and validate the result before writing. An order-only permutation must preserve the graph. Reject mismatched owner, missing child, key substitution, repeated receipt or changed paid status before publication, on replay and on restoration. The zero-based serials in 05's review fixtures are private test identifiers. The positive serial convention for compiled starters is unchanged. If translating review data, map all identities and edges together, never use a zero sentinel for an absent link.
+
+**Projection.** Only after validation, assign view-local ordinals. Emit a GearRow for each distinct device, magazine, cell and separately sourced loose lot. Internal weapons carry their own variant label and meter. Each HVP row links to one magazine and one cell by separate ordinals. FeedView preserves multiplicity even for equal labels. AmmoSummary consolidates by exact public variant, counting each loaded and loose unit once. The separate shot meter stays on the cell. The self sheet may display authorized counts and source categories only. Never emit private serials, receipt slots, owner IDs, reference tuples or digests. Existing observation restrictions apply.
+
+The new public-equipment.json is a set of typed excerpts for 19 additional scenarios. Unrelated equipment is omitted. Unknown display facts in these excerpts are not readiness defaults. examples.json includes these excerpts alongside 64 shared cases and 12 exchanges. Both sets are test data. The original 04 check uses its old WORLD comparison pin in isolation. The new 02 tests validate WORLD v0.3.2, including the same 40 shared examples and the additional receipt cases, without altering the UI checker.

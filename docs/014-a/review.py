@@ -7,8 +7,13 @@ def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 def one(s):return next(inputs.glob('*RULES-'+s+'*'))
 def read(s):return json.loads(one(s).read_bytes())
 assert sys.flags.optimize==0
+history=inputs.parent/'history'
+old=next(history.glob('*WORLD-Vectors-v0.3.1.json'))
+assert sha(old)=='ae65c133c9b56150d51d38fdaf01f1109cb118d96ad0a7d95d9fd2a388d75abc'
+assert sha(next(inputs.glob('*TECH-Types-v0.3.2*')))==sha(here/'creator.d.ts')
+assert sha(next(inputs.glob('*TECH-Coordination-v0.3.2*')))==sha(next(here.glob('*Coordination-v0.3.2*')))
 pins=json.loads((here/'inputs.json').read_bytes())
-assert pins=={f.name:sha(f) for f in [*inputs.iterdir(),here/'creator.d.ts',inputs.parent/'sources.json']}
+assert pins=={f.name:sha(f) for f in [*inputs.iterdir(),old,here/'creator.d.ts',inputs.parent/'sources.json']}
 pairs=re.findall(r'^([a-f0-9]{64})  (WWTRPG-.*)$',one('Handoff').read_text(),re.M)
 assert len(pairs)==6 and all(pins[n]==d for d,n in pairs)
 assert sha(next(inputs.glob('*Mountainhoof*')))=='69de61408fa6db417c0dd99018bd40a4367a3602eea3145d9282c8ba34cb740b'
@@ -22,7 +27,7 @@ assert len(seen)==18
 out=build(v)
 from corrections import check
 check(inputs,v,out["projections"])
-assert (here/'examples.json').read_text()==dump(out)
+
 for key,row in v['positive'].items():
     x,y=row['input'],row['expected']
     e=x['evidence'];r=c['species'][x['species']]
@@ -103,7 +108,7 @@ type Projection=Pick<DraftView,'scores'|'afterAllocation'|'afterBackground'|'bud
     subprocess.run([root/'node_modules/.bin/tsc','--noEmit','--strict','--target','es2023','--moduleResolution','node','--skipLibCheck',f],cwd=root,check=True)
 print('PASS',len(pins),'pins, 18 nodes,',len(out['projections']),'typed partial projections,',len(cases),'exchanges, 21 type refusals, draw reuse and exclusive start/release tables,',len(matrix),'prospective gates/cases. Planning only.')
 assert sha(here/'creator.d.ts')==pins['WWTRPG-014-A-TECH-Types-v0.3.1.d.ts']
-assert sha(next(here.glob('*Coordination*')))==sha(next(inputs.glob('*Coordination*')))
+assert sha(next(here.glob('*Coordination-v0.3.1*')))==sha(next(inputs.glob('*Coordination-v0.3.1*')))
 def verify_manifest(role):
     matches=re.findall(r'^([a-f0-9]{64})  (?:Handoffs/)?(WWTRPG-.*)$',next(inputs.glob('*-'+role+'-Handoff*')).read_text(),re.M)
     assert len(matches)>=3
@@ -122,7 +127,23 @@ with tempfile.TemporaryDirectory() as tmp:
     (base/'TIP').write_bytes(subprocess.check_output(['git','rev-parse','ece5caba17c4d0e5bf198bbbef55e47d78b6f788^{commit}'],cwd=root))
     subprocess.run([sys.executable,'-B',next(inputs.glob('*WORLD-Check*')),inputs,base],cwd=inputs,check=True)
 verify_manifest('UI')
-subprocess.run([sys.executable,'-B',next(inputs.glob('*UI-Check*'))],cwd=inputs,check=True)
+import shutil
+with tempfile.TemporaryDirectory() as td:
+    pinned=Path(td)
+    for path in [*inputs.glob('*UI-*'),*inputs.glob('*RULES-*'),*inputs.glob('*TECH-Types-v0.3.1*'),*inputs.glob('*Mountainhoof*'),old]:
+        shutil.copyfile(path,pinned/path.name)
+    subprocess.run([sys.executable,'-B',next(pinned.glob('*UI-Check*'))],cwd=pinned,check=True)
+    print('PASS historical 04 checker using its original WORLD v0.3.1 dependency only')
+assert world['examples']==json.loads(old.read_bytes())['examples']
+import issuance
+extra=issuance.run(inputs,world)
+assert (here/'public-equipment.json').read_text()==dump(extra)
+assert (here/'examples.json').read_text()==dump(dict(out,equipmentCases=extra))
+with tempfile.TemporaryDirectory(dir=here) as td:
+    f=Path(td)/'public.ts'
+    f.write_text("import type {Sheet} from '../creator'\nconst samples="+dump(extra).strip()+" satisfies Record<string,Pick<Sheet,'items'|'ammo'|'feeds'>>\n")
+    subprocess.run([root/'node_modules/.bin/tsc','--strict','--noEmit','--skipLibCheck','--target','es2023','--moduleResolution','node',f],cwd=root,check=True)
+print('PASS successor 02 projection probes against WORLD v0.3.2, 16 dart pairs plus paid, dual and split')
 ui=json.loads(next(inputs.glob('*UI-Examples*')).read_bytes())
 assert ui['routeQA']==world['exactSeconds']==v['route']
 assert set(ui['cards'])==set(out['projections'])

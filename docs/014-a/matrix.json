@@ -276,8 +276,8 @@
     "id": "A40",
     "gate": 2,
     "area": "Resolved owner rulings",
-    "exercise": "Check five meals, rations, two Gun Elemental bases, shotgun and each of four dart receipts",
-    "oracle": "Immediate meal consumption, portable rations, flat +25 versus separate +25%, one explicit loaded variant and independent loose balances"
+    "exercise": "Repeat all dart pairs, add a purchased Unloaded Dart after a potion. Retain meals and both Elemental tests",
+    "oracle": "Two count-one rifles, 5+5 exact, paid Ref on dart only. No invented portable meals. Flat gun +25 versus shotgun +25 percent"
   },
   {
     "id": "A41",
@@ -290,8 +290,8 @@
     "id": "A42",
     "gate": 4,
     "area": "Isolation",
-    "exercise": "HVP links reused across campaigns or given a third mount",
-    "oracle": "Refuse corrupted ownership or slot"
+    "exercise": "Issue two HVP devices and mutate child serial, receipt, owner, variant and payment. Replay in two campaigns. Also attempt third mount",
+    "oracle": "Two exclusive magazines, 40 rounds, two exclusive 160-shot cells. Refuse all corrupt joins and third mount"
   },
   {
     "id": "A43",
@@ -339,7 +339,35 @@
     "id": "A49",
     "gate": 6,
     "area": "Darts",
-    "exercise": "Inspect four loaded plus distinct loose pairs",
-    "oracle": "Variant labels and counts preserved without added aggregate inventory"
+    "exercise": "Inspect all 16 rifle pairs, potion with paid dart, duplicate HVP and split origins",
+    "oracle": "Preserve one meter per device. Exact public labels, source and ordinals. No receipt, slot, serial, owner, digest or extra cell ammo row"
+  },
+  {
+    "id": "A50",
+    "gate": 4,
+    "area": "Receipt bijection",
+    "exercise": "Reverse seed storage, clone a receipt, cross holders and exchange child links",
+    "oracle": "Equivalent permutation only. Independent validation rejects lost, overwritten and duplicated units"
+  },
+  {
+    "id": "A51",
+    "gate": 6,
+    "area": "Value propagation",
+    "exercise": "Mutate one pinned source at a time and replay the full lifecycle under both builds",
+    "oracle": "Identical UI and world logic. Changed projections and legality agree, old edition stable"
+  },
+  {
+    "id": "A52",
+    "gate": 7,
+    "area": "Authority trace",
+    "exercise": "Inspect compiled imports, service calls, cache lineage and negative controls",
+    "oracle": "One live owner per derivation, no fallback literals or oracle imports, no stale cached variant"
+  },
+  {
+    "id": "A53",
+    "gate": 5,
+    "area": "Clock parity",
+    "exercise": "Change duration and cadence independently in controlled test releases",
+    "oracle": "Same preview and commit transition, matching displayed interval, exact carry at reopen"
   }
 ]

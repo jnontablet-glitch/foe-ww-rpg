@@ -26,15 +26,19 @@ def build(v):
         load=dict(packHauler=g.get('packHauler',0),grossLight=g['grossLight'],packedLight=bag['contentsLight'],ignoredLight=bag['ignoredLight'],chargedBulk=g['chargedBulk'],soft=g['soft'],hard=g['hard'])
         sheet=dict(name=x['name'],age=x['age'],sex=x['sex'],species=known(x['species']),level=known(y['level']),xp=known(y['xp']),leadership=known(y['leadership']),hp=meter(y['hp']),sp=meter_state(y),naturalCasting=known(y['natural']),caps=known(g['wallet']),load=known(load))
         families=dict(g['ammoByFamily'])
-        loaded={}; rows=[]
+        loaded={}; rows=[]; cells={}
         for f in g['feeds']:
             if 'cell' in f:
-                assert families.pop(f['cell'])==f['installed']+f['spare']
+                label=f['cell']
+                cells[label]=cells.get(label,0)+f['installed']+f['spare']
                 continue
             a=darts[str(f['variant'])] if f['ammo']=='Dart' else f['ammo']
             for _ in range(f['feeds'] or 1):
                 loaded[a]=loaded.get(a,0)+f['loadedEach']
                 rows.append(dict(kind=f['kind'],label=a,rounds=meter([f['loadedEach'],f['capacity']])))
+        # Validate every installation before excluding the cell family from projectile summaries.
+        for label,count in cells.items():
+            if families.pop(label,None)!=count:raise ValueError('cell balance')
         if 'dartBalances' in g:
             assert families.pop('Dart')==sum(b['loaded']+b['loose'] for b in g['dartBalances'].values())
             for ref,b in g['dartBalances'].items():
