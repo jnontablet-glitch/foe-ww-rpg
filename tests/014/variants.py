@@ -5,6 +5,7 @@ from hashlib import sha256
 import json,shutil,sys,subprocess
 origin=Path.cwd()
 dest=Path(sys.argv[1]).resolve()
+dest.mkdir(parents=True,exist_ok=True)
 def sha(p):return sha256(p.read_bytes()).hexdigest()
 def replace(p,a,b):
  text=p.read_text()
