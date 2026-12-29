@@ -20,6 +20,8 @@ for n in g['nodes']:
     seen.add(n['id'])
 assert len(seen)==18
 out=build(v)
+from corrections import check
+check(inputs,v,out["projections"])
 assert (here/'examples.json').read_text()==dump(out)
 for key,row in v['positive'].items():
     x,y=row['input'],row['expected']
@@ -92,15 +94,15 @@ with tempfile.TemporaryDirectory(dir=here) as tmp:
     src="""import type {Request,Response,Inspection,Replies,Command,Sheet,DraftView,Node} from '../creator'
 type Same<T extends never> = T
 type Check=Same<Exclude<keyof Replies, Command['op']>|Exclude<Command['op'],keyof Replies>>
-type Projection=Pick<DraftView,'scores'|'afterAllocation'|'afterBackground'|'settlement'>&{sheet:Pick<Sheet,'name'|'age'|'sex'|'species'|'level'|'xp'|'leadership'|'hp'|'sp'|'naturalCasting'|'caps'|'load'|'ammo'|'feeds'|'clumsy'|'rates'|'preLoadDC'|'dodge'>}
+type Projection=Pick<DraftView,'scores'|'afterAllocation'|'afterBackground'|'budgets'|'settlement'>&{sheet:Pick<Sheet,'name'|'age'|'sex'|'species'|'level'|'xp'|'leadership'|'hp'|'sp'|'naturalCasting'|'caps'|'load'|'ammo'|'feeds'|'clumsy'|'rates'|'preLoadDC'|'dodge'>}
 """
     src+='const nodes='+json.dumps(dict.fromkeys(sorted(seen),True))+' satisfies Record<Node,boolean>\n'
     src+='const cases='+dump(cases).strip()+' satisfies Record<string,{request:Request,response:Response}>\n'
     src+='const views='+dump(out['projections']).strip()+' satisfies Record<string,Projection>\n'
     f.write_text(src+(here/'negative.ts.txt').read_text())
     subprocess.run([root/'node_modules/.bin/tsc','--noEmit','--strict','--target','es2023','--moduleResolution','node','--skipLibCheck',f],cwd=root,check=True)
-print('PASS',len(pins),'pins, 18 nodes,',len(out['projections']),'typed partial projections,',len(cases),'exchanges, 18 type refusals, draw reuse and exclusive start/release tables,',len(matrix),'prospective gates/cases. Planning only.')
-assert sha(here/'creator.d.ts')==pins['WWTRPG-014-A-TECH-Types-v0.3.d.ts']
+print('PASS',len(pins),'pins, 18 nodes,',len(out['projections']),'typed partial projections,',len(cases),'exchanges, 21 type refusals, draw reuse and exclusive start/release tables,',len(matrix),'prospective gates/cases. Planning only.')
+assert sha(here/'creator.d.ts')==pins['WWTRPG-014-A-TECH-Types-v0.3.1.d.ts']
 assert sha(next(here.glob('*Coordination*')))==sha(next(inputs.glob('*Coordination*')))
 def verify_manifest(role):
     matches=re.findall(r'^([a-f0-9]{64})  (?:Handoffs/)?(WWTRPG-.*)$',next(inputs.glob('*-'+role+'-Handoff*')).read_text(),re.M)
@@ -126,6 +128,18 @@ assert ui['routeQA']==world['exactSeconds']==v['route']
 assert set(ui['cards'])==set(out['projections'])
 for k,view in out['projections'].items():
     card=ui['cards'][k];sheet=view['sheet'];inv=card['inventory']
+    load=sheet['load']['value']
+    assert all(load[q]==inv[q] for q in ('packHauler','soft','hard','chargedBulk'))
+    row=v['positive'][k]
+    if 'goodsGrant' in card:
+        budget,=view['budgets']
+        for a,b in [('used','value'),('remaining','unused')]:
+            assert budget[a]['value']=={'numerator':card['goodsGrant'][b],'denominator':1}
+    else:assert view['budgets']==[]
+    if row['input']['background']==354:
+        t=card['training']
+        assert t['education']!=t['upbringing']
+        assert [t['education'],t['upbringing'],t['independent']]==row['input']['branch']
     assert card['settlement']==view['settlement']['value']
     assert card['afterAllocation']==view['afterAllocation']['value']
     assert card['afterBackground']==view['afterBackground']['value']
@@ -138,7 +152,7 @@ for k,view in out['projections'].items():
     assert inv['feeds']==[dict(kind=f['kind'],label=f['label'],current=f['rounds']['current']['value'],capacity=f['rounds']['capacity']['value']) for f in sheet['feeds']]
     if k in world['examples']:
         assert world['examples'][k]['expected']['raw']==card['raw']
-assert len(world['examples'])==22
+assert len(world['timing'])==11 and set(world['timing'])==set(v['route'])<=set(world['examples'])
 print('PASS TECH, UI and WORLD comparisons including all shared feed balances, prices, effects and clocks')
 import zipfile
 with zipfile.ZipFile(next(inputs.glob('*UI-Review*'))) as z:

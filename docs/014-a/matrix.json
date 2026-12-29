@@ -24,8 +24,8 @@
     "id": "A04",
     "gate": 1,
     "area": "Rules",
-    "exercise": "Replay all 50 previews and 60 refusals under ratified decisions",
-    "oracle": "Compare full stages and report any unresolved mapping"
+    "exercise": "Replay 64 positives, 69 refusals, 40 capacity rows and all nine former Caravan Donkeys",
+    "oracle": "Whole STR 16 Donkey Driver 16/23. All projections and start use one result"
   },
   {
     "id": "A05",
@@ -59,8 +59,8 @@
     "id": "A09",
     "gate": 2,
     "area": "Spells",
-    "exercise": "Try education branches, zero costs, discount and noncaster",
-    "oracle": "Printed eligibility and cost, no bonus pool"
+    "exercise": "Stable education Repair plus upbringing Repair, then repair to Sneak. Repeat Sorcery via third grant and INT",
+    "oracle": "Conflict on upbringing blocks apply. Preserve evidence. Revalidate spells. Legal stacking gives Sorcery 7 and Repair 1"
   },
   {
     "id": "A10",
@@ -80,15 +80,15 @@
     "id": "A12",
     "gate": 2,
     "area": "Equipment",
-    "exercise": "Replay 11 pack cases, incompatible feed, cell and spare",
-    "oracle": "No duplicate rounds, enforce fit and bulk"
+    "exercise": "Pack 11 cases. Move Earth Driver from 9 to 14 Bulk and restore. Inspect prior Donkeys",
+    "oracle": "Freeze receipts. 30/20/30 ft and Dodge 13/12/13. All nine corrected to 16/23"
   },
   {
     "id": "A13",
     "gate": 2,
     "area": "Payment",
-    "exercise": "Spend 825 from 800 plus 25, retry and abort",
-    "oracle": "Zero wallet on success, no partial debit"
+    "exercise": "Separate 800 plus wallet from Debtor grant. Retry paid and free identical water",
+    "oracle": "One paid 25, one free, zero cross-debits. Preview grants and preserve separate serials"
   },
   {
     "id": "A14",
@@ -157,8 +157,8 @@
     "id": "A23",
     "gate": 5,
     "area": "Route",
-    "exercise": "Run five west, Talk, reopen, east traces",
-    "oracle": "Physical 606, 605, 610, 610 and 630 with independently verified carries"
+    "exercise": "Run eleven west, Talk, reopen, east traces",
+    "oracle": "Original 606, 605, 610, 610 and 630 plus three 605 and three 607.5 with independently verified carries"
   },
   {
     "id": "A24",
@@ -262,8 +262,8 @@
     "id": "A38",
     "gate": 2,
     "area": "Encumbrance",
-    "exercise": "59, 60, 109 and 110 charged Light at STR mod 0",
-    "oracle": "Free, clumsy, clumsy, blocked. Undo restores exact baseline"
+    "exercise": "Test Earth Driver Bulk 1,9,12,13,14,17,18 and all 40 STR combinations",
+    "oracle": "12/17 at STR 16. 13 through 17 encumbered, 18 refused for load alone. Donkey multiplier before flat bonuses"
   },
   {
     "id": "A39",
@@ -275,9 +275,9 @@
   {
     "id": "A40",
     "gate": 2,
-    "area": "Source limits",
-    "exercise": "Meal, unpriced Elemental, unspecified dart",
-    "oracle": "Disabled or prompt with receipt intact"
+    "area": "Resolved owner rulings",
+    "exercise": "Check five meals, rations, two Gun Elemental bases, shotgun and each of four dart receipts",
+    "oracle": "Immediate meal consumption, portable rations, flat +25 versus separate +25%, one explicit loaded variant and independent loose balances"
   },
   {
     "id": "A41",
@@ -306,5 +306,40 @@
     "area": "Compatibility",
     "exercise": "Replay historical .2 as .3",
     "oracle": "Reject version before writes"
+  },
+  {
+    "id": "A45",
+    "gate": 2,
+    "area": "Debtor grant",
+    "exercise": "0, 75, 75.01, 80 and ineligible goods at debt endpoints",
+    "oracle": "Only 0 through 75, ceil once, no cash conversion or debt modification"
+  },
+  {
+    "id": "A46",
+    "gate": 3,
+    "area": "Grant restore",
+    "exercise": "Remove background, restore, repeat identical write and inject duplicate origins",
+    "oracle": "Orphan grants gone, same principal, no duplicated units, preserve paid copy"
+  },
+  {
+    "id": "A47",
+    "gate": 4,
+    "area": "Caravan route",
+    "exercise": "At 9 and 14 Bulk reopen after Talk and complete return",
+    "oracle": "605 and 607.5 physical seconds with preserved carry"
+  },
+  {
+    "id": "A48",
+    "gate": 6,
+    "area": "Skill repair",
+    "exercise": "Try duplicate education and upbringing, repair and inspect dependent spells",
+    "oracle": "Inline upbringing error, original picks and RNG preserved, no invalid review"
+  },
+  {
+    "id": "A49",
+    "gate": 6,
+    "area": "Darts",
+    "exercise": "Inspect four loaded plus distinct loose pairs",
+    "oracle": "Variant labels and counts preserved without added aggregate inventory"
   }
 ]

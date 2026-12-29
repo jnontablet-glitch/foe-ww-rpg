@@ -51,7 +51,7 @@ export type Option={key:Key,label:string,help:string,enabled:boolean,reason:stri
 export type Slot={node:Node,field:Field,slot:Key,title:string,min:Int,max:Int,quantityMin:Int,quantityMax:Int,options:readonly Option[]}
 export type Problem={node:Node,slot:Key|null,code:'required'|'ineligible'|'budget'|'conflict'|'unsupported'|'decision'|'invalidated',decision:Decision|null,message:string}
 export type Amount={numerator:Int,denominator:Int}
-export type Settlement={exactHundredths:Int,charged:Int,allowanceUsed:Int,personalUsed:Int,expired:Int}
+export type Settlement={exactHundredths:Int|null,exactCaps:Amount,charged:Int,allowanceUsed:Int,personalUsed:Int,expired:Int}
 export type Budget={key:Key,label:string,unit:string,available:Public<Amount>,used:Public<Amount>,remaining:Public<Amount>}
 export type Meter={current:Public<Int>,capacity:Public<Int>}
 export type Row={label:string,detail:string}
@@ -66,7 +66,7 @@ export type Sheet={
  features:readonly Row[],traits:readonly Row[],perks:readonly Row[],spells:readonly Row[],defenses:readonly Row[],effects:readonly Row[],
  obligations:readonly Row[],items:readonly GearRow[],load:Public<Load>,feeds:readonly FeedView[],ammo:readonly AmmoSummary[],caps:Public<Int>,incomplete:readonly string[]
 }
-export type Load={grossLight:Int,packedLight:Int,ignoredLight:Int,chargedBulk:Int,soft:Int,hard:Int}
+export type Load={grossLight:Int,packedLight:Int,ignoredLight:Int,chargedBulk:Int,packHauler:Int,soft:Int,hard:Int}
 export type AmmoSummary={label:string,loaded:Int,loose:Int,total:Int}
 export type DraftAction='Propose'|'Reroll'|'Randomize'|'Restart'|'Preview'|'Cancel'
 export type DraftView=Stamp&{rules:Hash,permitted:readonly DraftAction[],choices:Choices,scores:Scores,afterAllocation:Public<Seven>,afterBackground:Public<Seven>,slots:readonly Slot[],budgets:readonly Budget[],settlement:Public<Settlement>,issues:readonly Problem[],removed:readonly PickValue[],sheet:Sheet}
@@ -107,9 +107,10 @@ export type Supply<I>=
  | {kind:'cell',shots:Pool}
  | {kind:'loose'}
 export type Equipment<I>=Omit<Gear<I>,'ammunition'>&{ammunition:Fact<Supply<I>>,mount:null|1|2}
+export type Issuance={serial:Int,origin:'kit'|'purchase'|'grant'|'other',slot:Key}
 export type Starter=Omit<Definition,'schema'|'kind'|'origin'|'version'|'previous'|'block'|'items'>&{
  schema:'ww14.starter.3',kind:'unique',origin:Extract<Origin,{kind:'player-created'}>,version:1,previous:null,
- items:Fact<{coverage:'complete',entries:readonly (Equipment<Int>&{serial:Int})[]}>,identity:Identity,creditHalfUnits:Halves,hooks:Hooks}
+ issuance:readonly Issuance[],items:Fact<{coverage:'complete',entries:readonly (Equipment<Int>&{serial:Int})[]}>,identity:Identity,creditHalfUnits:Halves,hooks:Hooks}
 export type Stored={schema:'ww14.entry.3',proof:Proof,book:ReceiptBook,definition:Starter,ref:Ref}
 export type SiteBinding={alias:'visitor'|'customs',id:Domain['main']}
 export type World=Omit<Domain,'schema'|'bindings'|'items'>&{schema:'ww14.domain.3',release:Hash,starter:Ref,items:readonly (Equipment<ItemId>&Pick<Item,'id'|'owner'|'holder'|'location'>)[],bindings:readonly SiteBinding[]}

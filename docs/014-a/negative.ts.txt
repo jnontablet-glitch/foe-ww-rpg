@@ -35,3 +35,18 @@ const extra:import('../creator').Halves=[2,0,0,0,0,0,0]
 const saddle:import('../creator').Equipment<number>['mount']=3
 // @ts-expect-error No cell balance on a magazine
 const invalidFeed:import('../creator').Supply<number>={kind:'magazine',ammo:['a',1,'h'],rounds:{} as import('../../013-a/character').Pool,shots:1}
+// @ts-expect-error Caller may not award capacity bonuses.
+const fakeCapacity:Command={op:'Preview',draft:'x',rev:0,packHauler:4}
+// @ts-expect-error A settlement cannot omit its exact rational quote.
+const lostPrecision:import('../creator').Settlement={exactHundredths:188,charged:2,allowanceUsed:2,personalUsed:0,expired:798}
+// @ts-expect-error No UI-originated item issuance.
+const free:Command={op:'Complete',draft:'x',rev:1,requestId:'r',review:'t',issuance:[]}
+const fractional:import('../creator').Settlement={exactCaps:{numerator:15,denominator:8},exactHundredths:null,charged:2,allowanceUsed:2,personalUsed:0,expired:798}
+const stableConflict = {
+  canApply:false,changed:['training'],unresolved:['training','spellbook'],
+  issues:[{node:'training',slot:'upbringing',code:'conflict',decision:null,message:'Choose a different skill for upbringing.'}]
+} satisfies Pick<import('../creator').Change,'canApply'|'changed'|'unresolved'> & Pick<DraftView,'issues'>
+const sameItemDistinctSources=[
+  {serial:1,origin:'grant',slot:'debtor.goods.water'},
+  {serial:2,origin:'purchase',slot:'buy.water'}
+] satisfies readonly import('../creator').Issuance[]
