@@ -42,17 +42,29 @@ function quote(c,{id,rarity,program,variant}){
  }
  return amount(integer(c.items[id].capsPerPrintedLot))
 }
-export function settleBasket({c},lines,personal){
- integer(personal)
+function priceBasket(c,lines){
  let exactCaps=amount(0)
  for(const line of lines){
   const q=quote(c,line),{numerator:n,denominator:d}=exactCaps
   exactCaps=amount(n*q.denominator+d*q.numerator*integer(line.count,1),d*q.denominator)
  }
  const {numerator:n,denominator:d}=exactCaps
- const charged=Math.ceil(n/d),limit=c.formulas.allowanceCaps,allowanceUsed=Math.min(limit,charged)
+ return {exactCaps,exactHundredths:n*100%d?null:n*100/d,charged:Math.ceil(n/d)}
+}
+export function grantBudget({c},goods){
+ const lines=Object.entries(goods).map(([id,count])=>{
+  check(c.pools.debtorGoods.includes(+id)&&String(+id)===id)
+  return {id:+id,count:integer(count,1,8192)}
+ })
+ const available=c.backgrounds[457].goods.maxCaps
+ const used=priceBasket(c,lines).charged
+ return {available,used,remaining:available-used}
+}
+export function settleBasket({c},lines,personal){
+ integer(personal)
+ const price=priceBasket(c,lines),{charged}=price,limit=c.formulas.allowanceCaps,allowanceUsed=Math.min(limit,charged)
  check(charged<=limit+personal)
- return {exactCaps,exactHundredths:n*100%d?null:n*100/d,charged,allowanceUsed,personalUsed:charged-allowanceUsed,expired:limit-allowanceUsed}
+ return {...price,allowanceUsed,personalUsed:charged-allowanceUsed,expired:limit-allowanceUsed}
 }
 export function randomIndex(n){
  integer(n,1)
@@ -134,7 +146,7 @@ export async function planEquipment(R,x,actor,draw){
   check(j===457&&P.debtorGoods.includes(+id))
   add('goods.'+id,+id,count,{},'grant')
  }
- check(settleBasket(R,lines.filter(l=>l.origin==='grant'),0).charged<=75)
+ if(j===457)check(grantBudget(R,x.goods??{}).remaining>=0)
  for(const line of x.purchase){
   const {id,count,key,...params}=line
   check(typeof key==='string'&&key.length<=64&&P.caravanKeys.includes(id))
@@ -148,6 +160,28 @@ export async function planEquipment(R,x,actor,draw){
  }
  const settlement=settleBasket(R,lines.filter(l=>l.origin==='purchase'),b.caps)
  return {release:R.id,rev:x.rev,species:x.species,packing:x.packing??null,mounts:x.mounts??null,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
+}
+function isIndividual(item,feed,id){
+ return !!(feed||item.skill||item.armorSkill||item.durability||id===1286)
+}
+function itemAttributes(c,background,line){
+ const {id}=line,item=c.items[id],child=c.pools.children[id]
+ if(child)quote(c,line)
+ const light=child?.unitCapsPerR?child.lightByR1to5Then6to10[Number(line.rarity>5)]:integer(item.lightUnits)
+ return {light,rarity:line.rarity??item.rarity,program:line.program??null,broken:background===354&&id===1286&&line.origin==='kit',condition:item.durability}
+}
+function feedGrant(c,j,{id,origin}){
+ const grant=origin==='kit'&&[302,310,332,347,384,393,425,494,402].includes(j)?c.ammo.weapons[id]:null
+ const override=c.ammo.overrides[j]
+ const loose=origin==='kit'?(override?.[id]??(c.pools.pistol.includes(id)?override?.pistol:null)??grant?.[2]??c.ammo.unspecifiedLoose):0
+ return {loose,feeds:grant?.[0]||1}
+}
+function handling(c,species,item){
+ const hands=species==='Griffon'
+ return {fit:({wing:c.handling.wing.includes(species),hoof:!hands,claw:hands})[item.anatomy]??true,mountable:!hands&&['2H','BS'].includes(item.grip)}
+}
+function packCount(c,custom,row,total,remaining){
+ return custom?(custom.get(row.slot)??0):row.id<1390&&!c.pools.children[row.id]?Math.min(total,Math.floor(remaining/row.light)):0
 }
 export function issueEquipment(R,plan){
  check(plan.release===R.id)
@@ -168,24 +202,19 @@ export function issueEquipment(R,plan){
    continue
   }
   check(it&&!c.food.consumeImmediately.includes(id))
-  const child=c.pools.children[id]
-  if(child)quote(c,l)
-  const light=child?.unitCapsPerR?child.lightByR1to5Then6to10[Number(l.rarity>5)]:integer(it.lightUnits)
-  const device=!!(f||it.skill||it.armorSkill||it.durability||id===1286)
+  const device=isIndividual(it,f,id),attributes=itemAttributes(c,j,l)
   check(!device||count<=8192-rows.length)
   for(let i=0;i<(device?count:1);i++){
    const path=slot+'.'+i
-   const row=emit(l,path,id,'item',device?1:count,{light,rarity:l.rarity??it.rarity,program:l.program??null,broken:j===354&&id===1286&&l.origin==='kit',condition:it.durability})
+   const row=emit(l,path,id,'item',device?1:count,attributes)
    if(!f)continue
    row.kind='device';row.projectile=null;row.cell=null
-   const grant=l.origin==='kit'&&[302,310,332,347,384,393,425,494,402].includes(j)?c.ammo.weapons[id]:null
-   const override=c.ammo.overrides[j]
-   const loose=l.origin==='kit'?(override?.[id]??(c.pools.pistol.includes(id)?override?.pistol:null)??grant?.[2]??c.ammo.unspecifiedLoose):0
+   const {loose,feeds}=feedGrant(c,j,l)
    if(f.ammo){
     if(f.dartRefs)check(f.dartRefs.includes(l.dart))
     const data={family:f.ammo,variant:l.dart??f.ammo,rounds:f.loaded,capacity:f.capacity}
     if(f.kind==='internal')Object.assign(row,{kind:f.kind,...data})
-    else for(let k=0;k<(grant?.[0]||1);k++){
+    else for(let k=0;k<feeds;k++){
      const sub=emit(l,path+'.feed.'+k,f.ammo,f.kind,1,data)
      if(k===0)row.projectile=sub.serial
     }
@@ -198,22 +227,22 @@ export function issueEquipment(R,plan){
  const custom=plan.packing===null?null:new Map(plan.packing)
  const manual=plan.mounts===null?null:new Set(plan.mounts)
  const ordered=rows.slice().sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0))
- const hands=plan.species==='Griffon'
  let mounted=0
  for(const row of ordered){
   const item=c.items[row.id]
   if(!item)continue
-  row.fit=({wing:c.handling.wing.includes(plan.species),hoof:!hands,claw:hands})[item.anatomy]??true
+  const {fit,mountable}=handling(c,plan.species,item)
+  row.fit=fit
   row.mount=null
   row.equipped=row.slot==='armor.0'
   if(!row.fit)continue
-  row.mountable=!hands&&['2H','BS'].includes(item.grip)
+  row.mountable=mountable
   if(row.mountable&&(manual?manual.has(row.slot):mounted<c.handling.ponyMountSlots)){
    row.mount=++mounted;manual?.delete(row.slot);row.equipped=true
   }
   if(!row.light||row.equipped||row.kind!=='item'||item.armorSkill||item.skill)continue
   row.packable=true
-  const count=custom?(custom.get(row.slot)??0):row.id<1390&&!c.pools.children[row.id]?Math.min(row.count,Math.floor(remaining/row.light)):0
+  const count=packCount(c,custom,row,row.count,remaining)
   custom?.delete(row.slot)
   integer(count,0,row.count)
   remaining-=row.light*count
@@ -231,37 +260,109 @@ export function issueEquipment(R,plan){
  return rows
 }
 export function validateLedger(R,plan,rows){
+ const {c}=R,j=plan.background
+ check(plan.release===R.id&&rows.length<=8192)
  const paid=plan.lines.filter(l=>l.origin==='purchase')
- const wallet=R.c.backgrounds[plan.background].caps
+ const wallet=c.backgrounds[j].caps
  const settlement=settleBasket(R,paid,wallet)
  check(canon(settlement)===canon(plan.settlement)&&wallet-settlement.personalUsed===plan.wallet)
- const expected=issueEquipment(R,plan)
- check(rows.length===expected.length)
- const installed=new Set(),seen=new Set(),lookup=new Map(rows.map(r=>[r.serial,r]))
- for(const l of plan.lines){
-  const units=rows.filter(r=>r.slot===l.slot||r.slot.startsWith(l.slot+'.')&&r.id===l.id)
-  check(units.reduce((n,r)=>n+r.count,0)===l.count&&units.every(r=>r.origin===l.origin&&r.id===l.id))
-  const f=R.c.ammo.feedRules[l.id]
-  if(!f)continue
-  for(const parent of units){
-   check(parent.count===1)
-   if(f.cell){
-    const cell=lookup.get(parent.cell)
-    check(cell?.slot===parent.slot+'.cell'&&cell.family===f.cell&&cell.shots===f.charges&&cell.count===1)
+ const grants={},slots=new Map(),serials=new Set(),sources=new Set()
+ for(const r of rows){
+  integer(r.serial,1,rows.length)
+  check(!slots.has(r.slot)&&!serials.has(r.serial))
+  slots.set(r.slot,r);serials.add(r.serial)
+ }
+ // Consume each planned occurrence once. Child identity follows its named
+ // source occurrence even when several guns use the same ammunition.
+ const take=(slot,origin,id,kind,count)=>{
+  const r=slots.get(slot)
+  check(r&&r.id===id&&r.origin===origin&&r.kind===kind&&r.count===count)
+  slots.delete(slot)
+  return r
+ }
+ const bag=take('saddlebags','kit','Saddlebags','item',1)
+ check(bag.equipped&&bag.light===c.pack.wornLight)
+ const roots=[]
+ for(const line of plan.lines){
+  const {slot,origin,id,count}=line
+  integer(count,1,8192)
+  check(!sources.has(slot));sources.add(slot)
+  check(origin===(slot.startsWith('cart.')?'purchase':slot.startsWith('goods.')?'grant':'kit'))
+  if(origin==='grant'){
+   check(j===457&&slot==='goods.'+id)
+   grants[id]=count
+  }
+  const a=ammo(c,id),f=c.ammo.feedRules[id],item=c.items[id]
+  if(a||c.ammo.variants.dart.includes(id)){
+   const lot=take(slot,origin,id,'loose',count)
+   check(lot.family===(a?.family??c.ammo.feedRules[1606].ammo)&&lot.variant===(line.variant??id))
+   check(lot.rarity===(a?variantRarity(c,a,line.variant):item.rarity))
+   if(item)roots.push([lot,line,count])
+   continue
+  }
+  const units=isIndividual(item,f,id)?count:1
+  for(let n=0;n<units;n++){
+   const path=slot+'.'+n,kind=!f?'item':f.kind==='internal'?'internal':'device'
+   const split=slots.get(path+'.outside')
+   const amount=count/units
+   if(split){
+    check(kind==='item'&&split.count>0&&split.count<amount)
+    take(split.slot,origin,id,kind,split.count)
    }
-   if(f.ammo){
-    const feed=f.kind==='internal'?parent:lookup.get(parent.projectile)
-    check(feed?.kind===f.kind&&feed.family===f.ammo&&feed.rounds===f.loaded&&feed.capacity===f.capacity&&feed.variant===(l.dart??f.ammo))
-    if(feed!==parent)check(feed.slot===parent.slot+'.feed.0')
+   const parent=take(path,origin,id,kind,amount-(split?.count??0))
+   roots.push([parent,line,amount,split])
+   const attributes=itemAttributes(c,j,line)
+   for(const k of Object.keys(attributes))check(parent[k]===attributes[k])
+   if(!f)continue
+   const spec=feedGrant(c,j,line)
+   const rounds=r=>check(r.family===f.ammo&&r.variant===(line.dart??f.ammo)&&r.rounds===f.loaded&&r.capacity===f.capacity)
+   if(f.dartRefs)check(f.dartRefs.includes(line.dart))
+   if(f.ammo&&kind==='internal')rounds(parent)
+   if(f.ammo&&kind==='device'){
+    for(let i=0;i<spec.feeds;i++){
+     const child=take(path+'.feed.'+i,origin,f.ammo,f.kind,1)
+     rounds(child)
+     if(i===0)check(parent.projectile===child.serial)
+    }
+   }else check(parent.projectile===null)
+   if(f.cell){
+    const cell=take(path+'.cell',origin,f.cell,'cell',1)
+    check(parent.cell===cell.serial&&cell.family===f.cell&&cell.shots===f.charges&&cell.capacity===f.charges)
+   }else check(parent.cell===null)
+   if(spec.loose){
+    const family=f.ammo??f.cell
+    const lot=take(path+'.loose',origin,family,'loose',spec.loose)
+    check(lot.family===family&&lot.variant===family)
    }
   }
  }
- for(const r of rows){
-  check(!seen.has(r.serial)&&canon(r)===canon(expected[integer(r.serial,1,rows.length)-1]))
-  seen.add(r.serial)
-  for(const child of [r.projectile,r.cell])if(child!=null){
-   check(!installed.has(child));installed.add(child)
+ check(!slots.size&&grantBudget(R,grants).remaining>=0)
+ let remaining=c.pack.contentsBulk*R.policy.lightPerBulk,mounted=0
+ const custom=plan.packing===null?null:new Map(plan.packing)
+ const manual=plan.mounts===null?null:new Set(plan.mounts)
+ for(const [r,line,total,split] of roots.sort(([a],[b])=>Number(a.id)-Number(b.id))){
+  const {fit,mountable}=handling(c,plan.species,c.items[r.id])
+  check(r.fit===fit&&r.mountable===(fit?mountable:undefined))
+  const mount=fit&&mountable&&(manual?manual.delete(r.slot):mounted<c.handling.ponyMountSlots)?++mounted:null
+  check(r.mount===mount&&r.equipped===(mount!==null||r.slot==='armor.0'))
+  const item=c.items[r.id]
+  const eligible=fit&&!!r.light&&!r.equipped&&r.kind==='item'&&!item.armorSkill&&!item.skill
+  check(r.packable===(eligible?true:undefined))
+  const packed=eligible?packCount(c,custom,r,total,remaining):0
+  if(eligible)custom?.delete(r.slot)
+  check(packed>=0&&packed<=total&&r.count===(packed||total)&&r.container===(packed?bag.serial:undefined))
+  remaining-=packed*(r.light??0)
+  if(split){
+   const {serial,slot,count,container,...base}=r
+   check(canon(split)===canon({...base,packable:false,serial:split.serial,slot:slot+'.outside',count:total-count}))
   }
+ }
+ check(!manual?.size&&!custom?.size&&mounted<=c.handling.ponyMountSlots&&remaining>=0)
+ for(const r of rows){
+  if(!['device','internal'].includes(r.kind))check(!('cell'in r)&&!('projectile'in r))
+  if(r.kind!=='cell')check(!('shots'in r))
+  if(!['magazine','belt','internal'].includes(r.kind))check(!('rounds'in r))
+  if(r.kind!=='item')check(!('container'in r))
  }
  return true
 }

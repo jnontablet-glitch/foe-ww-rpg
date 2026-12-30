@@ -7,6 +7,7 @@ const hash=x=>digest(canon(x))
 export async function evaluateRevision(R,input,book,commit=false){
  const x=structuredClone(input),next=structuredClone(book)
  check(handle(next.draft)&&next.release===R.id&&canon(next.evidence)===canon(x.evidence))
+ check(new Set(next.draws.map(d=>d.scope)).size===next.draws.length)
  const calls=[],active=[]
  async function run(name,args,work){
   const inputHash=await hash(args)
@@ -38,17 +39,32 @@ export function mapLedger(rows,campaign,holder){
   return row
  })
 }
-export function checkMapping(rows,mapped,campaign,holder){
- const expected=mapLedger(rows,campaign,holder)
- const byId=new Map(expected.map(r=>[canon(r.idRef),canon(r)]))
- for(const row of mapped){
-  const key=canon(row.idRef)
-  check(byId.get(key)===canon(row))
-  byId.delete(key)
+// Reverse the campaign bijection against the verified source, without
+// invoking either mapper. A reference must belong to this exact owner.
+export function reverseItems(rows,mapped,campaign,holder,unpack){
+ check(handle(campaign)&&(holder==='map.visitor'||handle(holder))&&holder!==campaign)
+ const owner=canon([campaign,holder])
+ const source=new Map(rows.map(r=>[r.serial,r])),remaining=new Set(source.keys())
+ check(source.size===rows.length&&rows.length===mapped.length)
+ function serial(ref){
+  check(Array.isArray(ref)&&ref.length===3&&ref[0]===campaign&&ref[1]===holder)
+  check(Number.isInteger(ref[2])&&ref[2]>0&&source.has(ref[2]))
+  return ref[2]
  }
- check(!byId.size)
+ for(const item of mapped){
+  check(canon(item.owner)===owner)
+  const restored=unpack(structuredClone(item),serial,owner)
+  check(remaining.delete(restored.serial)&&canon(restored)===canon(source.get(restored.serial)))
+ }
+ check(!remaining.size)
 }
-
+export function checkMapping(rows,mapped,campaign,holder){
+ reverseItems(rows,mapped,campaign,holder,({idRef,holder,owner,...row},serial,key)=>{
+  check(canon(holder)===key)
+  for(const k of ['cell','projectile'])if(row[k]!=null)row[k]=serial(row[k])
+  return {...row,serial:serial(idRef)}
+ })
+}
 function displayName(c,id){
  const item=c.items[id]
  if(item)return item.displayName??item.header.replace(/^>/,'').split(/\s+(?:[-—]\s+)?Cost:/)[0].trim()

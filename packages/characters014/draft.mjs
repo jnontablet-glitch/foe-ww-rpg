@@ -6,7 +6,7 @@ export function healthMeter(current,capacity){
 }
 import {canon,check,limit,digest} from '../../core013/codec.mjs'
 import {allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
-import {summarize,variantGroup} from './gear.mjs'
+import {summarize,variantGroup,grantBudget} from './gear.mjs'
 import {evaluateRevision,projectAuthorized} from './service.mjs'
 const known=value=>({state:'known',value}),pending={state:'pending'},na={state:'inapplicable'}
 const meter=n=>({current:known(n),capacity:known(n)})
@@ -73,7 +73,7 @@ export async function draftView(R,d,book,commit=false){
   }
   check(result.length<=max)
   if(result.length<min)problem(node,slot,'Choose '+title+'.')
-  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled})=>({key,label,help:'',enabled,reason:enabled?null:'Unavailable for this build'}))})
+  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled,reason})=>({key,label,help:'',enabled,reason:enabled?null:reason??'Unavailable for this build'}))})
   return result
  }
  const oneOptional=(...args)=>ask(...args,0,1)[0]?.value
@@ -104,7 +104,7 @@ export async function draftView(R,d,book,commit=false){
    if(t.oneOf.length===1&&!['any','education','upbringing'].includes(t.oneOf[0]))continue
    const exclude=b.distinctTrainingSlots?.find(([,v])=>v===i)
    const list=t.oneOf.length>1?t.oneOf:skills
-   const v=one('training','branch',group+'.branch'+i,t.rank+' skill '+(i+1),skill(list.filter(k=>!exclude||x.branch[exclude[0]]!==k)))
+   const v=one('training','branch',group+'.branch'+i,t.rank+' skill '+(i+1),skill(list).map(o=>exclude&&x.branch[exclude[0]]===o.value?{...o,enabled:false,reason:'Upbringing must differ from education.'}:o))
    if(v)x.branch.push(v)
   }
   if(stage)for(let i=0;i<stage.slots;i++){
@@ -130,6 +130,11 @@ export async function draftView(R,d,book,commit=false){
   if(x.traits.includes(553))x.gift=ask('traits','gifted','gifted','Gifted abilities',abilities,2,2).map(o=>o.value)
   if(b.gearAlternatives.length)x.gear=one('kit','weapon',group+'.gear','equipment',b.gearAlternatives.map(id=>make('w'+id,c.items[id]?.header??id,id)))
   if(background===457)x.goods=Object.fromEntries(ask('kit','buy','debtor','granted goods',c.pools.debtorGoods.map(id=>make('i'+id,c.items[id].header,id)),0,c.pools.debtorGoods.length,8192).map(o=>[o.value,o.quantity]))
+  if(x.goods){
+   const {available,used,remaining}=grantBudget(R,x.goods)
+   budgets.push(budget('debtor.goods','Debtor goods','caps',available,used))
+   if(remaining<0)problem('kit','debtor','Granted goods exceed '+available+' caps.','budget')
+  }
   const race=c.species[species]
   if(race.natural&&[354,402].includes(background)){
    const ids=background===354?c.magic.basic:c.magic.naturalIds.filter(n=>!race.spellRefs.includes(n)&&n!==4151)

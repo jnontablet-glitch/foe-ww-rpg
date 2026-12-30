@@ -2,7 +2,7 @@ import {canon,bytes,check,handle,keys,token,Mi} from '../core013/codec.mjs'
 import {hash,fail,encode} from './store.mjs'
 import {place,frame,transition} from './site.mjs'
 import {draftView,inWorld} from '../packages/characters014/draft.mjs'
-import {definition,bindDomain} from '../packages/characters014/definition.mjs'
+import {definition,bindDomain,verifySeedItems,verifyWorldItems} from '../packages/characters014/definition.mjs'
 import {randomIndex} from '../packages/characters014/gear.mjs'
 const equal=(a,b)=>check(canon(a)===canon(b))
 export async function reserve(tx,kind){
@@ -21,6 +21,7 @@ export async function freeze(R,d,book,creation){
  const recipe={schema:'ww14.recipe.3',release:R.id,creation,choices:result.view.choices,activeDraws:result.calc.active}
  const proof={recipe,receipt:await hash(book),trace:await hash(result.calc.calls)}
  const starter=await definition(R,d,result.calc,creation,recipe)
+ await verifySeedItems(starter,result.calc.rows)
  const stored={schema:'ww14.entry.3',definition:starter,proof,book,ref:[starter.key,1,await hash(starter)]}
  encode(stored)
  return {stored,...result}
@@ -46,6 +47,7 @@ async function genesis(R,session,stored,calc,campaign,holder,withdrawal){
   equal(withdrawal,{chem:hooks.chem,index:withdrawal.index,active:withdrawal.index===0})
  }else check(withdrawal===null)
  const initial=await bindDomain(R,stored,campaign)
+ verifyWorldItems(R,stored,campaign,initial)
  equal(initial.bindings,binding.bindings)
  const draw=withdrawal?{scope:await hash([R.id,campaign,holder,stored.ref,withdrawal.chem,'genesis']),set:await hash(['active','inactive']),count:2,index:withdrawal.index,choice:withdrawal.active?'active':'inactive'}:null
  const genesis={schema:'ww14.genesis.3',session,initial,starter:stored,locale:initial.pins.locale,mail:hooks.mail?{region:2,...hooks.mail}:null,withdrawal:draw?{draw,active:withdrawal.active}:null}

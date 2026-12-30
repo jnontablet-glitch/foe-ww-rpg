@@ -88,6 +88,13 @@ try{
  let draft=await edit(await begin(),stable)
  const base=(await preview(draft))
  assert.ok(base.ready,JSON.stringify(base.issues))
+ const branch=v=>v.slots.find(x=>x.slot==='b354.branch1').options
+ const repair=branch(base).find(x=>x.key==='skill.repair')
+ assert.equal(repair.enabled,false)
+ assert.match(repair.reason,/differ from education/)
+ assert.equal(branch(base).find(x=>x.key==='skill.sneak').enabled,true)
+ assert.equal(base.slots.find(x=>x.slot==='b354.branch2').options.find(x=>x.key==='skill.repair').enabled,true)
+ console.log('PASS conflicting upbringing disabled with reason, separate third grant enabled')
  const lead=s=>s.skills.find(t=>t.label==='Leadership')
  assert.equal(base.sheet.leadership.value,lead(base.sheet).baseline.value+2)
  const broken=await change(draft,stable.map(p=>p.field==='extra'?{...p,option:'skill.medicine'}:p))

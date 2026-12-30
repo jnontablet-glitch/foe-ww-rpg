@@ -22,6 +22,8 @@ export async function compileRelease(load=read){
   if(file.endsWith('.json'))inputs[file.split('-')[1]??file]=JSON.parse(data)
  }
  const {Catalog:c,Graph:g,Mountainhoof:site}=inputs
+ const debtor=c.backgrounds[457]
+ check(Number.isSafeInteger(debtor.goods.maxCaps)&&debtor.goods.maxCaps>=0&&debtor.goodsLimitCaps===debtor.goods.maxCaps)
  const deltaName='WWTRPG-014-B1-RULES-Addendum-v0.1.json'
  const bytes=Buffer.from(load(deltaName))
  hashes[deltaName]=await digest(bytes)

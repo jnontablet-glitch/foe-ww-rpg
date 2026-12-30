@@ -29,6 +29,11 @@ def build(key):
   a=json.loads(delta.read_text())
   if key=='bonus':a['hoarder']['bonusEach']+=1
   elif key=='check':a['stableBred']['carefulTraining']['effect']['add']+=1
+  elif key=='debtor':
+   b=c['backgrounds']['457']
+   assert b['goods']['maxCaps']==b['goodsLimitCaps']==75
+   b['goods']['maxCaps']=b['goodsLimitCaps']=50
+   b['kit']['rule']=b['kit']['rule'].replace('75','50')
   elif key=='price':c['items']['2695']['capsPerPrintedLot']+=1
   elif key=='threshold':c['tiers'][1][2]=4
   elif key=='raw':c['traits']['526']['raw']['END']=-4
@@ -36,16 +41,16 @@ def build(key):
   elif key=='talk':c['formulas']['start']['talkSeconds']+=10
   elif key=='cadence':replace(compiler,'cadence:600','cadence:620')
   elif key=='load':replace(compiler,'haulerDivisor:4','haulerDivisor:5')
-  if key in ['price','threshold','raw','feed','talk']:
+  if key in ['debtor','price','threshold','raw','feed','talk']:
    source.write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
    replace(manifest,source0,sha(source))
    replace(compiler,manifest0,sha(manifest))
    a['basis']['sha256'][source.name]=sha(source)
-  if key in ['price','threshold','raw','feed','talk','bonus','check']:
+  if key in ['debtor','price','threshold','raw','feed','talk','bonus','check']:
    delta.write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n')
    replace(compiler,delta0,sha(delta))
   for consumer in ['core014/worker.mjs','core014/site.mjs','packages/characters014/draft.mjs','player014/transport.mjs']:
    assert sha(tree/consumer)==sha(origin/consumer)
   subprocess.run(['node','core014/build.mjs',dest/key],cwd=tree,check=True)
   assert sha(dest/key/'transport.mjs')==sha(dest/'base/transport.mjs')
-for k in 'base bonus check price threshold raw feed talk cadence load'.split():build(k)
+for k in 'base bonus check price threshold raw feed talk cadence load debtor'.split():build(k)

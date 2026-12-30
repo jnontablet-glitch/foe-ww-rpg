@@ -96,3 +96,47 @@ export async function bindDomain(R,stored,campaign){
   bindings:[{alias:site.main.alias,id:main},{alias:site.resident.alias,id:mp}],
   actors:[actor(main,stored.ref,d.seed,site.grid.entry,facts(d.source).known('complete')),actor(mp,residentRef,values,site.resident.cell,unknown)],items,links:[]}
 }
+
+import {reverseItems} from './service.mjs'
+export function verifyWorldItems(R,stored,campaign,world){
+ const d=stored.definition,slot=R.site.main.slot
+ check(world.campaign===campaign&&canon(world.main)===canon([campaign,slot])&&canon(world.starter)===canon(stored.ref))
+ const {known,na}=facts({artifact:d.pins.locale,selector:'/resident'})
+ reverseItems(d.items.value.entries,world.items,campaign,slot,({id,owner,holder,location,...item},serial)=>{
+  check(canon(holder)===canon(known(owner))&&canon(location)===canon(na))
+  if(item.container.state==='known')item.container.value=serial(item.container.value)
+  const supply=item.ammunition.value
+  if(supply?.kind==='device')for(const k of ['projectile','cell'])if(supply[k]!==null)supply[k]=serial(supply[k])
+  return {...item,serial:serial(id)}
+ })
+}
+export async function verifySeedItems(starter,rows){
+ const bySerial=new Map(rows.map(r=>[r.serial,r]))
+ const remaining=new Set(bySerial.keys()),slots=new Set()
+ check(remaining.size===rows.length&&starter.issuance.length===rows.length)
+ for(const entry of starter.issuance){
+  const r=bySerial.get(entry.serial)
+  check(remaining.delete(entry.serial)&&r.origin===entry.origin&&!slots.has(entry.slot))
+  check(entry.slot==='issue.u'+(await hash(r.slot)).slice(0,32))
+  slots.add(entry.slot)
+ }
+ for(const item of starter.items.value.entries){
+  const r=bySerial.get(item.serial)
+  check(r&&bySerial.delete(item.serial)&&item.count===r.count&&item.mount===(r.mount??null))
+  const ref=async(kind,id)=>{
+   const h=await hash([starter.pins.rules,kind,id])
+   return [kind+'.r'+h.slice(0,32),1,h]
+  }
+  check(canon(item.catalog)===canon(await ref('item',[r.kind,r.id,r.variant??null,r.program??null,r.rarity??null])))
+  check((item.container.value??null)===(r.container??null))
+  const a=item.ammunition.value
+  if(r.kind==='item')check(item.ammunition.state==='inapplicable')
+  else{
+   check(a.kind===r.kind)
+   if(a.kind==='device')check(a.projectile===r.projectile&&a.cell===r.cell)
+   if(r.rounds!=null)check(canon(a.ammo)===canon(await ref('ammo',r.variant))&&a.rounds.current.value===r.rounds&&a.rounds.capacity.value===r.capacity)
+   if(r.shots!=null)check(a.shots.current.value===r.shots&&a.shots.capacity.value===r.capacity)
+  }
+ }
+ check(!remaining.size&&!bySerial.size)
+}

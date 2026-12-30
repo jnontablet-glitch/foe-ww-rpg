@@ -47,11 +47,21 @@ async function sweep(tab,release){
 }
 async function respond(R,tx,c,tmp,tab,intent){
  const {op}=c
- const meta=await tx.get('metadata','profile')??{release:R.id,libraryRev:0,drafts:[],entries:[]}
+ const profile=await tx.get('metadata','profile')
+ const meta=profile??{release:R.id,libraryRev:0,drafts:[],entries:[]}
  valid(meta.release===R.id,'version')
  const leases=await tx.get('metadata','leases')??[]
  const consume=key=>retireCompletion(tx,key,leases)
- const save=()=>tx.put('metadata','profile',meta)
+ if(profile){
+  keys(meta,['release','libraryRev','drafts','entries','seal'])
+  const {seal,...index}=meta
+  check(seal===await hash(index)&&new Set(meta.entries).size===meta.entries.length)
+ }
+ const save=async()=>{
+  const {seal,...index}=meta
+  meta.seal=await hash(index)
+  await tx.put('metadata','profile',meta)
+ }
  const {libraryRev}=meta
  if('libraryRev'in c)valid(c.libraryRev===libraryRev)
  const writeDraft=async(d,book)=>{
@@ -81,12 +91,26 @@ async function respond(R,tx,c,tmp,tab,intent){
   await save()
   tmp.proposal=tmp.review=null
  }
+ const listing=async(id,index)=>{
+  const row=await tx.get('listings',id)
+  valid(row&&index>=0,'unavailable')
+  const seal=await tx.get('reservations',id)
+  check(handle(id)&&seal?.kind==='entry'&&seal.listing===await hash(row))
+  const stored=await tx.get('entries',id)
+  check(seal.digest===await hash(stored)&&stored.proof.recipe.release===R.id)
+  const {name,identity}=stored.definition,{archived}=row
+  check(typeof archived==='boolean'&&identity.name===name)
+  const {picks}=stored.proof.recipe.choices
+  const species=speciesName(R,picks.find(p=>p.field==='species').option)
+  const background=R.c.backgrounds[picks.find(p=>p.field==='background').option.slice(1)].name
+  const entry={entry:id,edition:1,name,species,background,archived,displayCode:'#'+(index+1),
+   actions:archived?['ReadStarter','Archive']:['ReadStarter','Select','Archive']}
+  check(canon(entry)===canon(row))
+  return {entry,stored}
+ }
  const read=async target=>{
-  const entry=await tx.get('listings',target.entry)
-  valid(entry&&entry.edition===target.edition,'unavailable')
-  const stored=await tx.get('entries',target.entry)
-  const seal=await tx.get('reservations',target.entry)
-  check(entry.entry===target.entry&&seal?.kind==='entry'&&seal.digest===await hash(stored)&&seal.listing===await hash(entry))
+  const {entry,stored}=await listing(target.entry,meta.entries.indexOf(target.entry))
+  valid(entry.edition===target.edition,'unavailable')
   const verified=await restore(R,tx,stored)
   check(entry.name===verified.view.sheet.name)
   return {entry,...verified}
@@ -106,7 +130,16 @@ async function respond(R,tx,c,tmp,tab,intent){
   valid(o.status==='session')
   return restore(R,tx,o.stored)
  }
- if(op==='Catalog')return {nodes:R.nodes,pending:[],transfer:false,libraryRev,drafts:meta.drafts.map(({draft,rev,name})=>({draft,rev,name}))}
+ if(op==='Catalog'){
+  const drafts=[]
+  for(const info of meta.drafts){
+   const d=await tx.get('drafts',info.draft)
+   check(d&&d.release===R.id&&same(d,info)&&d.choices.name===info.name&&info.hash===await hash(d))
+   check((await tx.get('reservations',d.draft))?.kind==='draft'&&d.bookHash===await hash(await tx.get('evidence',d.draft)))
+   drafts.push({...stamp(d),name:d.choices.name})
+  }
+  return {nodes:R.nodes,pending:[],transfer:false,libraryRev,drafts}
+ }
  if(op==='List'){
   let index=0
   if(c.cursor){
@@ -117,7 +150,7 @@ async function respond(R,tx,c,tmp,tab,intent){
   const entries=[]
   let next=null
   for(;index<meta.entries.length;index++){
-   const row=await tx.get('listings',meta.entries[index])
+   const {entry:row}=await listing(meta.entries[index],index)
    if(row.archived!==c.archived)continue
    if(entries.length===32){
     if(Object.keys(tmp.cursors).length>=64)delete tmp.cursors[Object.keys(tmp.cursors)[0]]

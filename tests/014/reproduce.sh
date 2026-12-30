@@ -10,11 +10,13 @@ node tests/014/codec.mjs
 node tests/014/core.mjs
 node tests/014/delta.mjs
 node tests/014/physical.mjs
+node tests/014/issuance.mjs
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 node core014/build.mjs "$out/site"
 node tests/014/browser.mjs "$out/site" "$out/probe"
 python3 tests/014/variants.py "$out/variants"
 node tests/014/variants.mjs "$out/variants" "$out/mutation"
+node tests/014/debtor.mjs "$out/variants" "$out/grants"
 node tests/014/faults.mjs "$out/site" "$out/faults"
 node tests/014/stress.mjs "$out/site" "$out/stress"

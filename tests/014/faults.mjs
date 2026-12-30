@@ -155,6 +155,25 @@ try{
  const yes=write('DecideSave',{save:true,completion:f.completion,libraryRev:0})
  const saved=await grid(yes)
  const target={entry:saved.entry.entry,edition:1}
+ const originalListing=await db('listings',target.entry)
+ const list={op:'List',archived:false,cursor:null}
+ for(const patch of [{name:'Different'},{unlisted:true},{edition:2},{actions:[]},{archived:true}]){
+  await db('listings',target.entry,canon({...originalListing,...patch}))
+  assert.equal((await send(list)).ok,false)
+  await db('listings',target.entry,canon(originalListing))
+  assert.deepEqual((await ok(list)).entries,[originalListing])
+ }
+ const pendingDraft=await ok(begin()),profile=await db('metadata','profile')
+ for(const patch of [{name:'Different'},{rev:9},{unexpected:1}]){
+  const other=structuredClone(profile)
+  Object.assign(other.drafts.find(x=>x.draft===pendingDraft.draft),patch)
+  await db('metadata','profile',canon(other))
+  assert.equal((await send({op:'Catalog'})).ok,false)
+  await db('metadata','profile',canon(profile))
+  assert.deepEqual((await ok({op:'Catalog'})).drafts,[{...stamp(pendingDraft),name:identity.name}])
+ }
+ await ok(write('Cancel',stamp(pendingDraft)))
+ console.log('PASS A03 A27 summary controls and original restoration')
  const stored=await db('entries',target.entry)
  verify('Stored',stored)
  for(const alter of [
