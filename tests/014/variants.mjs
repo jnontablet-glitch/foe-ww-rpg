@@ -52,11 +52,20 @@ try{
   let frame=await view()
   assert.deepEqual(frame.actors[0].inspection.sheet,sheet)
   for(const label of ['c11.05','c10.05','c09.05','Who runs this crossing?']){
+   const forecast=frame.choices.find(c=>c.label===label).forecast
    await call('Act',{session,revision:frame.revision,requestId:id(),handle:frame.choices.find(c=>c.label===label).handle},'play')
    frame=await view()
+   assert.deepEqual(frame.clock,forecast)
   }
   await boot()
   const reopened=await view()
+  if(variant==='base'){
+   await p.goto(origin+'/bonus/index.html')
+   const mixed=await p.evaluate(async()=>{const c=await (await import('./transport.mjs')).connect();return c.send({op:'Catalog'})})
+   assert.equal(mixed.error,'version')
+   await boot()
+   assert.deepEqual((await view()).actors,reopened.actors)
+  }
   assert.deepEqual(reopened.actors[0].inspection.sheet,sheet)
   assert.deepEqual(reopened.clock,frame.clock)
   if(variant==='load')assert.equal(sheet.load.value.packHauler,2)

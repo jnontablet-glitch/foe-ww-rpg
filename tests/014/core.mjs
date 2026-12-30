@@ -237,3 +237,86 @@ for(const [contents,outside,worn,mod,expected] of data.packCases){
  else{const v=run();assert.deepEqual([v.carriedLight,v.load.chargedBulk,!!v.clumsy],expected)}
 }
 console.log('PASS 11 pack cases')
+import {allocate,deriveActor} from '../../packages/characters014/rules.mjs'
+const eq=assert.deepEqual
+const steps=(ability,n)=>Array.from({length:Math.abs(n)},()=>({ability,delta:Math.sign(n)}))
+const buy=steps=>allocate(R,null,{method:'buy',steps})
+const spent=[...steps('STR',-1),...steps('END',5),...steps('PER',5),...steps('AGI',1)]
+eq(buy(spent).remaining,0)
+for(const test of [[...spent,...steps('CHA',1)],steps('INT',-5),steps('END',6),[{ability:'INT',delta:0}]])assert.throws(()=>buy(test))
+const {c}=R
+for(const [start,change,raw,credit] of data.overflowCases){
+ const args=[R,c.species.Pegasus,[Math.max(1,start+change),10,10,10,10,10,10],{},[]]
+ for(const a of [deriveActor(...args),deriveActor(...[R,...JSON.parse(canon(args.slice(1)))])])eq([a.raw[0],a.creditHalfUnits[0]],[raw,credit])
+}
+for(const pair of c.oppositePairs){
+ const actor=build({...driver,traits:pair})
+ eq(actor.suppressBenefits,pair)
+ eq(actor.retainPenalties,pair)
+}
+eq(build(data.positive.diet.input).raw[2],8)
+eq(build(data.positive.robot.input).raw[4],22)
+for(const name of data.oldCaravans){
+ const {summary}=await fromOracleInput(data.positive[name].input)
+ eq([summary.load.soft,summary.load.hard],[16,23])
+}
+console.log('PASS buy +11 after refund, bounds, eight overflow replays, five pairs, diet, robot and nine Donkey corrections')
+const doctor=await fromOracleInput(data.positive.doctor.input)
+for(const patch of [{cell:R.site.grid.entry},{slot:R.site.main.slot},{alias:'weigher'},{footprint:2}]){
+ const r=structuredClone(R)
+ Object.assign(r.site.resident,patch)
+ assert.throws(()=>place(r,doctor,firstCampaign,R.site.main.slot))
+}
+const tied=data.positive.tied.input,union=new Set()
+for(let i=0;i<21;i++){
+ const plan=await planEquipment(R,inputOf(tied),build(tied),(slot,options)=>{
+  assert.equal(options.length,21);union.add(options[i]);return options[i]
+ })
+ assert.ok(plan.lines.some(l=>l.slot==='weapon'))
+}
+eq(union.size,21)
+for(const [id,loaded,cap] of [[1679,30,120],[1684,20,200]]){
+ const {rows}=await scenario([id,1176])
+ const belt=rows.find(r=>r.kind==='belt')
+ eq([belt.rounds,belt.capacity],[loaded,cap])
+ assert.ok(!rows.some(r=>r.family===belt.family&&r.kind==='loose'))
+}
+for(const species of ['Bat Pony','Pegasus','Griffon','Unicorn']){
+ const test=issueEquipment(R,{...hvp.plan,species,lines:[...hvp.plan.lines,{origin:'kit',slot:'fit',id:2352,count:1}]})
+ eq(test.find(r=>r.id===2352).fit,['Pegasus','Griffon'].includes(species))
+ eq(test.filter(r=>r.mount).length,species==='Griffon'?0:2)
+ assert.ok(test.find(r=>r.slot==='armor.0').fit)
+}
+const three={...hvp.plan,lines:[...hvp.plan.lines,{slot:'third',id:1871,count:1,origin:'kit'}]}
+const mounted=issueEquipment(R,three).filter(r=>r.id===1871)
+assert.throws(()=>issueEquipment(R,{...three,mounts:mounted.map(r=>r.slot)}))
+for(const id of [1871,1877,1883]){
+ const f=c.ammo.feedRules[id]
+ const {result,rows}=await scenario([id,1176],[{id:'ammo:'+f.ammo,key:'spare',count:1}])
+ const shots=new Map(result.balances).get(f.ammo)
+ eq(shots,{loaded:f.loaded,loose:1,total:f.loaded+1})
+ eq(Math.ceil(shots.total/f.perLight),id===1871?2:1)
+ eq(rows.filter(r=>r.kind==='cell').length,1)
+}
+console.log('PASS invalid resident joins, 21 tied weapon indices, belts, wing fit, mounts and three HVP spare cases')
+const debt=data.positive.debtBuy.input
+for(const principal of [1500,4000]){
+ const quote=goods=>planEquipment(R,{...inputOf(debt),goods},build(debt),(_,options)=>options[principal-1500])
+ for(const goods of [{},{1265:3}]){
+  const p=await quote(goods)
+  eq(p.hooks.debt,principal);eq(p.settlement.charged,25);eq(p.settlement.personalUsed,0)
+ }
+ for(const goods of [{1265:3,1293:1},{1429:1},{1265:0}])await assert.rejects(quote(goods))
+}
+const synthetic=structuredClone(R)
+synthetic.c.pools.ammoExpanded.find(a=>a.name==='9mm').hundredthsOfCap=1
+const frac=settleBasket(synthetic,[{id:1265,count:3},{id:'ammo:9mm',count:1}],0)
+eq([frac.exactHundredths,frac.charged],[7501,76])
+console.log('PASS debt endpoints 0/75/80, zero and ineligible goods, synthetic fractional settlement')
+const injured={...data.positive.chem.input,species:'Pegasus',method:'buy',evidence:{steps:[['END',-1],['END',-1],['END',-1]]},extra:[],traits:[]}
+eq(build(injured).status,'invalidHP')
+injured.evidence.steps.pop()
+eq(build(injured).status,'evaluated')
+const joined=await fromOracleInput(data.positive.joined.input)
+assert.ok(joined.summary.balances.some(([,v])=>v.total===11))
+console.log('PASS editable buy zero capacity, repair without restart and joined ammunition 11')

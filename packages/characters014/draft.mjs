@@ -1,3 +1,9 @@
+import {pool} from '../characters013/service.mjs'
+export function healthMeter(current,capacity){
+ const result={current:known(current),capacity:known(capacity)}
+ pool(result)
+ return result
+}
 import {canon,check,limit,digest} from '../../core013/codec.mjs'
 import {allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
 import {summarize,variantGroup} from './gear.mjs'
@@ -40,7 +46,7 @@ async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
  scores:c.order.map((ability,i)=>({ability,raw:known(a.raw[i]),baseMod:known(base.mods[ability]),effectiveMod:known(a.mods[ability])})),
  skills:Object.keys(c.skills).map(label=>({label,points:known(a.points[label]??0),tier:known(a.training[label].tier??'Untrained'),
  baseline:known(base.totalsBeforeEffects[label]),effects:[row('Check',String(s.checks[label]))]})),
- hp:{current:known(currentHP),capacity:known(a.hp)},sp:a.natural?known(meter(a.sp)):na,naturalCasting:known(a.natural),actions:known(a.actions),
+ hp:healthMeter(currentHP,a.hp),sp:a.natural?known(meter(a.sp)):na,naturalCasting:known(a.natural),actions:known(a.actions),
  rates:s.speeds.map((n,i)=>({mode:i?'flight':'ground',preLoadFeet:known(a.preLoadSpeeds[i]),feet:known(n),restriction:na})),
  preLoadDC:s.preLoadDC===null?na:known(s.preLoadDC),dodge:s.dodge===null?na:known(s.dodge),dt:s.dt===null?na:known(s.dt),clumsy:known(s.clumsy),
  features:race.features.map(i=>row(x.species,line(i))),traits:x.traits.map(i=>row(c.traits[i].name,c.traits[i].lines.map(line).filter(t=>!a.suppressBenefits.includes(i)||!/^Benefits?:/.test(t)).join(' '))),

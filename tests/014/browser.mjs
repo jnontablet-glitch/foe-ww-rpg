@@ -1,3 +1,4 @@
+import {verify,coverage} from './conformance.mjs'
 import {url,browser,server,assert} from '../013/harness.mjs'
 try{
  const page=await browser.newPage()
@@ -11,6 +12,8 @@ try{
  const id=()=>crypto.randomUUID().replaceAll('-','')
  const rpc=async(command,channel='creator',error=null)=>{
   const r=await page.evaluate(([c,k])=>client.send(c,k),[command,channel])
+  if(channel==='creator')verify('Response',r)
+  if(command.op==='View'&&r.ok)for(const actor of r.result.actors)verify('Inspection',actor.inspection)
   if(error){assert.equal(r.error,error,command.op);return}
   assert.ok(r.ok,command.op+' '+r.error)
   return r.result
@@ -226,4 +229,69 @@ try{
  await boot()
  assert.deepEqual((await view(w)).actors,now.actors)
  console.log('PASS distinct upbringing, full health through Chem Addict start and reopen')
+ const background=(n,s=220)=>[pick('species','species','s'+s),pick('background','background','b'+n)]
+ const debt=[...background(457),pick('free','b457.free0','cha'),pick('penalty','b457.penalty','per'),pick('branch','b457.branch1','skill.sneak'),pick('specialty','b457.specialty','f465'),pick('buy','debtor','i1265'),pick('buy','purchase','i1265')]
+ let borrower=await begin()
+ const first=await change(borrower,debt)
+ const second=await change(borrower,debt)
+ await call('Replace',{...stamp(borrower),proposal:first.proposal,requestId:id()},'stale')
+ const setDebt={...stamp(borrower),proposal:second.proposal,requestId:id()}
+ borrower=await call('Replace',setDebt)
+ assert.deepEqual(await call('Replace',setDebt),borrower)
+ const prior=await preview(borrower)
+ assert.ok(prior.ready,JSON.stringify(prior.issues))
+ assert.equal(prior.settlement.value.charged,25)
+ assert.equal(prior.settlement.value.personalUsed,0)
+ const water=prior.sheet.items.filter(i=>i.label.includes('Dirty'))
+ assert.deepEqual(water.map(i=>i.origin).sort(),['grant','purchase'])
+ assert.equal(new Set(water.map(i=>i.ordinal)).size,2)
+ const dropped=await change(borrower,[...background(347),...debt.slice(2)])
+ assert.ok(dropped.after.removed.some(v=>v.slot==='debtor'))
+ borrower=await apply(borrower,dropped)
+ assert.ok(!borrower.sheet.obligations.some(i=>i.label==='Debt'))
+ assert.ok(!borrower.sheet.items.some(i=>i.origin==='grant'))
+ borrower=await edit(borrower,debt)
+ await boot()
+ assert.deepEqual((await preview(borrower)).sheet,prior.sheet)
+ const invalid=await change(borrower,[...debt,pick('buy','purchase','unknown')])
+ assert.equal(invalid.canApply,false)
+ await call('Cancel',{...stamp(borrower),requestId:id()})
+ console.log('PASS A-B-A debtor payment, separate identical water, receipt reuse, supersession and forged option')
+ const courier=await edit(await begin(),background(347))
+ const envelope=await complete(courier)
+ const publishOnce=async f=>{
+  const {source}=await call('DecideSave',{completion:f.completion,save:false,requestId:id()})
+  return start(await call('Select',{source,libraryRev:5}))
+ }
+ const mail=await publishOnce(envelope)
+ const mailView=await view(mail)
+ assert.ok(mailView.actors[0].inspection.sheet.obligations.some(i=>i.label==='Mail'&&i.detail==='3 pending'))
+ assert.ok(!/targets|mailTargets|receipt|serial|holder|issuance|originDayPrivate/.test(JSON.stringify(mailView)))
+ const stale=mailView.choices[0].handle
+ await view(mail)
+ await play('Act',{session:mail,revision:0,handle:stale,requestId:id()},'stale')
+ assert.equal((await view(mail)).revision,0)
+ console.log('PASS pending mail and no targets, invalidated previous frame')
+ for(const bulk of [9,14]){
+  const base=background(477)
+  let e=await edit(await begin(),base)
+  for(let i=0;i<2;i++)e=await apply(e,await call('Propose',{...stamp(e),edit:{kind:'point',step:{ability:'STR',delta:1}}}))
+  e=await apply(e,await call('Propose',{...stamp(e),edit:{kind:'point',step:{ability:'AGI',delta:1}}}))
+  const delta=bulk-e.sheet.load.value.chargedBulk
+  assert.ok(delta>0)
+  e=await edit(e,[...base,pick('buy','purchase','i2695',delta)])
+  const snap=await preview(e)
+  assert.equal(snap.sheet.load.value.chargedBulk,bulk)
+  assert.deepEqual([snap.sheet.rates[0].feet.value,snap.sheet.dodge.value],bulk===9?[30,13]:[20,12])
+  const run=await publishOnce(await complete(e))
+  for(const cell of ['c11.05','c10.05','c09.05','Who runs this crossing?'])await step(run,cell)
+  await boot()
+  assert.deepEqual((await view(run)).actors[0].inspection.sheet,snap.sheet)
+  await step(run,'c10.05')
+  const {clock}=await step(run,'c11.05')
+  assert.equal(clock.elapsedSeconds+6*Number(clock.carry[0])/Number(clock.carry[1]),bulk===9?605:607.5)
+  console.log('PASS Earth Driver',bulk,clock)
+ }
+ await call('ReadStarter',{entry:saved.entry.entry,edition:1})
+ coverage()
 }finally{await browser.close();server.close()}

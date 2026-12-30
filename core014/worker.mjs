@@ -10,10 +10,47 @@ const same=(a,b)=>a?.draft===b.draft&&a.rev===b.rev
 const closed=d=>({...stamp(d),name:d.choices.name,status:'deadOnArrival',permitted:['Restart','Cancel']})
 const valid=(v,e='stale')=>{if(!v)fail(e)}
 const fresh=()=>({proposal:null,review:null,selection:null,cursors:{},frame:null})
+// Keep at most 64 private completions. Start a five minute grace period on
+// first observed lease loss. Never use elapsed time for game decisions.
+async function retireCompletion(tx,key,list){
+ const i=list.findIndex(r=>r.key===key)
+ check(i>=0)
+ const [row]=list.splice(i,1)
+ for(const id of row.ids){
+  const r=await tx.get('receipts',id)
+  check(r.privateTab===row.tab)
+  await tx.put('receipts',id,{...r,body:null})
+ }
+ await tx.put('completions',key,undefined)
+ await tx.put('metadata','leases',list)
+}
+async function sweep(tab,release){
+ const held=new Set((await navigator.locks.query()).held.map(x=>x.name))
+ valid(held.has('ww14.tab.'+tab),'unavailable')
+ await transact(async tx=>{
+  const rows=await tx.get('metadata','leases')??[],now=Math.floor(Date.now()/1000)
+  const profile=await tx.get('metadata','profile')
+  valid(!profile||profile.release===release,'version')
+  check(rows.length<=64)
+  let removed=0,dirty=false
+  for(const row of [...rows]){
+   if(held.has('ww14.tab.'+row.tab)){
+    if(row.until){row.until=0;dirty=true}
+   }else if(!row.until){row.until=now+300;dirty=true}
+   else if(row.until<=now&&removed<4){
+    await retireCompletion(tx,row.key,rows)
+    removed++
+   }
+  }
+  if(dirty)await tx.put('metadata','leases',rows)
+ },true)
+}
 async function respond(R,tx,c,tmp,tab,intent){
  const {op}=c
  const meta=await tx.get('metadata','profile')??{release:R.id,libraryRev:0,drafts:[],entries:[]}
  valid(meta.release===R.id,'version')
+ const leases=await tx.get('metadata','leases')??[]
+ const consume=key=>retireCompletion(tx,key,leases)
  const save=()=>tx.put('metadata','profile',meta)
  const {libraryRev}=meta
  if('libraryRev'in c)valid(c.libraryRev===libraryRev)
@@ -48,6 +85,8 @@ async function respond(R,tx,c,tmp,tab,intent){
   const entry=await tx.get('listings',target.entry)
   valid(entry&&entry.edition===target.edition,'unavailable')
   const stored=await tx.get('entries',target.entry)
+  const seal=await tx.get('reservations',target.entry)
+  check(entry.entry===target.entry&&seal?.kind==='entry'&&seal.digest===await hash(stored)&&seal.listing===await hash(entry))
   const verified=await restore(R,tx,stored)
   check(entry.name===verified.view.sheet.name)
   return {entry,...verified}
@@ -80,7 +119,9 @@ async function respond(R,tx,c,tmp,tab,intent){
   for(;index<meta.entries.length;index++){
    const row=await tx.get('listings',meta.entries[index])
    if(row.archived!==c.archived)continue
-   if(entries.length===32){next=token();tmp.cursors[next]={index,archived:c.archived,libraryRev};break}
+   if(entries.length===32){
+    if(Object.keys(tmp.cursors).length>=64)delete tmp.cursors[Object.keys(tmp.cursors)[0]]
+    next=token();tmp.cursors[next]={index,archived:c.archived,libraryRev};break}
    entries.push(row)
   }
   return {entries,libraryRev,next}
@@ -90,6 +131,8 @@ async function respond(R,tx,c,tmp,tab,intent){
   if(op==='ReadStarter')return {entry,sheet:view.sheet,libraryRev}
   if(c.archived!==entry.archived){
    entry.archived=c.archived;entry.actions=c.archived?['ReadStarter','Archive']:['ReadStarter','Select','Archive']
+   const seal=await tx.get('reservations',entry.entry)
+   await tx.put('reservations',entry.entry,{...seal,listing:await hash(entry)})
    await tx.put('listings',entry.entry,entry)
    meta.libraryRev++;await save()
    tmp.selection=null
@@ -98,19 +141,22 @@ async function respond(R,tx,c,tmp,tab,intent){
  }
  if(op==='Release'||op==='DecideSave'){
   const o=await completion(c.completion)
-  if(op==='Release'){await tx.put('completions',c.completion,undefined);tmp.selection=null;return {released:true}}
+  if(op==='Release'){await consume(c.completion);tmp.selection=null;return {released:true}}
   valid(o.status==='pending','conflict')
   const {view}=await restore(R,tx,o.stored)
   if(!c.save){
+   leases.find(r=>r.key===c.completion).ids.push(c.requestId)
+   await tx.put('metadata','leases',leases)
    o.status='session';await tx.put('completions',c.completion,o)
    return {saved:false,source:{kind:'session',completion:c.completion}}
   }
   valid(meta.entries.length<256,'capacity')
   const id=await reserve(tx,'entry'),sheet=view.sheet
   const entry={entry:id,edition:1,name:sheet.name,species:sheet.species.value,background:sheet.background.value,displayCode:'#'+(meta.entries.length+1),actions:['ReadStarter','Select','Archive'],archived:false}
+  await tx.put('reservations',id,{kind:'entry',digest:await hash(o.stored),listing:await hash(entry)})
   await tx.add('entries',id,o.stored);await tx.add('listings',id,entry)
   meta.entries.push(id);meta.libraryRev++;await save()
-  await tx.put('completions',c.completion,undefined)
+  await consume(c.completion)
   tmp.selection=null
   return {saved:true,entry,libraryRev:meta.libraryRev}
  }
@@ -131,7 +177,7 @@ async function respond(R,tx,c,tmp,tab,intent){
   const verified=await source(s.source)
   valid(canon(s.ref)===canon(verified.stored.ref))
   const result=await start(R,tx,verified,intent)
-  if(s.source.kind==='session')await tx.put('completions',s.source.completion,undefined)
+  if(s.source.kind==='session')await consume(s.source.completion)
   tmp.selection=null
   return result
  }
@@ -170,8 +216,11 @@ async function respond(R,tx,c,tmp,tab,intent){
   const creation=await reserve(tx,'creation')
   const {stored,view}=await freeze(R,d,book,creation)
   valid(tmp.review.hash===await hash(view))
-  await tx.put('reservations',creation,{kind:'creation',digest:stored.ref[2],rev:d.rev})
+  await tx.put('reservations',creation,{kind:'creation',digest:await hash(stored),rev:d.rev})
   const id=await reserve(tx,'completion')
+  valid(leases.length<64,'capacity')
+  leases.push({key:id,tab,ids:[c.requestId],until:0})
+  await tx.put('metadata','leases',leases)
   await tx.add('completions',id,{tab,status:'pending',stored})
   await retire(d)
   return {completion:id,sheet:view.sheet,savePrompt:true}
@@ -192,7 +241,10 @@ async function respond(R,tx,c,tmp,tab,intent){
   next.rev++
   const {view:after}=await draftView(R,next,evidence)
   const unresolved=[...new Set(after.issues.map(i=>i.node))]
-  const canApply=!after.issues.some(i=>i.node==='allocation'||i.code==='budget'||i.code==='conflict')
+  const invented=after.removed.some(p=>!before.choices.picks.some(q=>canon(p)===canon(q)))
+  if(invented)after.issues.push({node:'review',slot:null,code:'ineligible',decision:null,message:'Remove unsupported choices.'})
+  if(invented&&!unresolved.includes('review'))unresolved.push('review')
+  const canApply=!invented&&!after.issues.some(i=>i.node==='allocation'||i.code==='budget'||i.code==='conflict')
   const proposal=token()
   tmp.proposal={...stamp(d),id:proposal,next,evidence,canApply}
   tmp.review=null
@@ -231,6 +283,7 @@ export function install(R){
   check(play||channel==='creator')
   const c=play?parse(raw,192*1024):decode(R,raw)
   if(play)check(canon(c)===raw)
+  await sweep(tab,R.id)
   const state=structuredClone(tmp),id=c.requestId
   const inputHash=await digest(channel+raw)
   // Allocate a start identity privately. Aborts retain the pending row. A replay must match the original source and intent.
@@ -245,6 +298,10 @@ export function install(R){
     }
     const s=tmp.selection
     valid(s&&s.selection===c.selection&&s.libraryRev===c.libraryRev)
+    const profile=await tx.get('metadata','profile')
+    valid(profile?.libraryRev===s.libraryRev)
+    valid(!await tx.get('reservations','used.'+s.selection))
+    if(s.source.kind==='session')valid((await tx.get('completions',s.source.completion))?.status==='session','unavailable')
     const record={inputHash,tab,release:R.id,selection:s,campaign:await reserve(tx,'pending'),session:await reserve(tx,'pending'),index:s.addiction?randomIndex(2):null}
     await tx.add('intents',id,record)
     return record
@@ -259,10 +316,13 @@ export function install(R){
      valid(old.inputHash===inputHash,'conflict')
      valid(!old.privateTab||old.privateTab===tab,'unavailable')
      if(old.draft)valid((await tx.get('reservations',old.draft))?.kind==='draft','unavailable')
+     if(old.draft&&(await tx.get('drafts',old.draft))?.dead)valid(old.body?.result.status==='deadOnArrival','unavailable')
+     valid(old.body,'unavailable')
      valid(old.resultHash===await hash(old.body),'storage')
      return encode(old.body)
     }
    }
+   if(id&&!intent)valid(!await tx.get('intents',id),'conflict')
    if(intent){
     valid(canon(await tx.get('intents',id))===canon(intent))
     await tx.put('intents',id,undefined)
@@ -281,7 +341,7 @@ export function install(R){
     await tx.add('receipts',id,{inputHash,resultHash:await hash(body),privateTab,draft,body})
    }
    return result
-  })
+  },['Cancel','Release'].includes(c.op))
   tmp=state
   return response
  }
@@ -298,7 +358,7 @@ export function install(R){
     valid(tab===m.tab,'unavailable')
     port.postMessage(await navigator.locks.request('ww14-creator-v3.commit',()=>run(m)))
    }catch(e){
-    if(m?.channel==='play')tmp.frame=null
+    if(m?.channel==='play'&&e.message!=='storage')tmp.frame=null
     const error=['stale','conflict','limit','capacity','pending','unavailable','version','storage','blockedStart'].includes(e.message)?e.message:'invalid'
     port.postMessage(canon({version:m?.channel==='play'?'ww14.play.1':version,ok:false,error}))
    }finally{port.close()}

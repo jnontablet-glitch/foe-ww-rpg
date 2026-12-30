@@ -32,6 +32,7 @@ function remember(site,state){
 }
 export function place(R,calc,campaign,holder){
  const {site,site:{resident,grid}}=R
+ check(holder===site.main.slot&&resident.slot!==holder&&site.main.alias==='visitor'&&resident.alias==='customs')
  check(calc.actor.release===R.id&&calc.actor.status==='evaluated'&&!calc.summary.blocked&&calc.summary.speeds[0]>0)
  check(site.main.footprint===1&&resident.footprint===1&&grid.entry!==resident.cell)
  for(const cell of [grid.entry,resident.cell])check(['.','=','D'].includes(tile(grid,cell)))
@@ -78,7 +79,8 @@ export function frame(R,state,revision,session,calc,sheet){
  const option=(label,command)=>{
   const id=token()
   actions.set(id,command)
-  return {label,handle:id}
+  const forecast=command.op==='Open'?state.clock:advanceClock(R,state.clock,command.op,calc.summary.speeds[0])
+  return {label,handle:id,forecast}
  }
  const choices=neighbors(site,state).map(cell=>option(cell,{op:'Walk',cell}))
  if(canOpen(site,state))choices.push(option('Open',{op:'Open'}))

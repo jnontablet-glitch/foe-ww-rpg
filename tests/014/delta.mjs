@@ -65,3 +65,13 @@ for(const [end,adjustment,max] of [[14,-4,10],[14,0,10],[14,1,10],[14,2,11],[15,
  eq(restored.hp,10)
 }
 console.log('PASS temporary END gains across even and odd scores, penalty floor and expiry')
+import {healthMeter} from '../../packages/characters014/draft.mjs'
+const hpAt=n=>deriveActor(R,R.c.species['Earth Pony'],[10,10,15,10,10,10,10],{},[],null,false,{raw:{END:n}}).hp
+for(const current of [9,10,11,12]){
+ const peak=healthMeter(current,hpAt(3))
+ eq(peak.current.value,current)
+ if(current<=10)eq(healthMeter(current,hpAt(0)).current.value,current)
+ else assert.throws(()=>healthMeter(current,hpAt(0)),/invalid/)
+ eq(peak.capacity.value,12)
+}
+console.log('PASS END +3 expiry to 10 preserves 9/10, rejects 11/12 by existing pool constraint')

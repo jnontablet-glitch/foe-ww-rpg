@@ -32,7 +32,7 @@ export async function restore(R,tx,stored){
  check((await tx.get('reservations',h))?.kind==='creation')
  const rebuilt=await freeze(R,draft,book,h)
  equal(rebuilt.stored,stored)
- equal(await tx.get('reservations',h),{kind:'creation',digest:stored.ref[2],rev:draft.rev})
+ equal(await tx.get('reservations',h),{kind:'creation',digest:await hash(stored),rev:draft.rev})
  return rebuilt
 }
 const stamp=(rev,chain,state)=>({rev,chain,state})
@@ -103,7 +103,7 @@ async function replay(R,tx,session,through){
  }
  return {source,root,head,seen,size,journal,seal}
 }
-async function append(tx,session,context,id,cmd,state){
+export async function append(tx,session,context,id,cmd,state){
  const {head,seal}=context,revision=head.rev+1
  if(revision>4096)fail('limit')
  const row={id,cmd,revision,previous:head.chain,after:await hash(state)}

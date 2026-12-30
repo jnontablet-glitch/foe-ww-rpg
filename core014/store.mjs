@@ -18,14 +18,14 @@ function completion(tx){
   tx.onabort=()=>no(Error(tx.error?.name==='QuotaExceededError'?'capacity':'storage'))
  })
 }
-function unpack(name,key,raw){
+export function unpack(name,key,raw){
  if(raw===undefined)return
  const data=parse(raw,cap(name,key))
  check(raw===canon(data))
  return data
 }
 // Reads may cross transactions. Every read, including a missing key, is checked again at commit.
-export async function transact(work){
+export async function transact(work,cleanup=false){
  const db=await open()
  try{
   const reads=new Map(),changes=new Map()
@@ -53,7 +53,7 @@ export async function transact(work){
     if(name==='sessions')continue
     ledger.total+=(next===undefined?0:size(key,next))-(raw===undefined?0:size(key,raw))
    }
-   if(ledger.total<0||ledger.total+4096>64*Mi)fail('capacity')
+   if(ledger.total<0||ledger.total+(cleanup?128:4096)>64*Mi)fail('capacity')
    await put('metadata','bytes',ledger)
   }
   if(!reads.size)return result

@@ -19,7 +19,11 @@ export async function connect(){
   if(saved.pending&&(saved.pending.raw!==raw||saved.pending.channel!==channel))throw Error('pending')
   busy=true
   try{
-   if(command.requestId){saved.pending={raw,channel};persist()}
+   if(command.requestId){
+    const previous=saved.pending
+    saved.pending={raw,channel}
+    try{persist()}catch(e){saved.pending=previous;throw e}
+   }
    const reply=await new Promise((ok,no)=>{
     const {port1,port2}=new MessageChannel()
     function fail(){clearTimeout(alarm);port1.close();worker.terminate();launch();no(Error('unavailable'))}
@@ -36,6 +40,7 @@ export async function connect(){
      if(command.op==='DecideSave')saved.source=command.save?null:{...saved.source,decision:raw,completion:command.completion}
      if(command.op==='Release'||command.op==='Start'&&saved.selection===command.selection)saved.source=null
     }
+    if(body.error==='unavailable'&&[saved.source?.complete,saved.source?.decision].includes(raw))saved.source=null
     saved.pending=null;persist()
    }
    if(body.ok&&command.op==='Select'){
