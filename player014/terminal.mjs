@@ -1,5 +1,5 @@
 import {connect} from './transport.mjs'
-import {el,box,tag,text,title,sub,row,warning,detail,cap,val,amount,budgets,inventory,sheet,rates} from './views.mjs'
+import {el,box,tag,text,title,sub,row,warning,detail,cap,val,amount,price,learning,learningBalance,budgets,inventory,sheet,rates} from './views.mjs'
 
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
 const mode=document.querySelector('#mode'),signal=document.querySelector('#signal')
@@ -165,7 +165,7 @@ async function propose(edit,focus){
  renderEditor()
  const next=main.querySelector('section')
  next.scrollTop=top
- const conflict=change.after.issues.find(i=>i.code==='conflict'&&i.slot)
+ const conflict=change.after.issues.find(i=>['conflict','budget'].includes(i.code)&&i.slot)
  if(conflict)jump(conflict)
  else if(focus)focusSlot(focus)
  if(change.canApply&&!conflict)main.querySelector('.apply').focus({preventScroll:true})
@@ -219,6 +219,7 @@ function renderEditor(){
   form.append(button('Review identity',()=>{const info=fields();if(info)return propose({kind:'choices',choices:{...d.choices,...info}}).catch(e=>{if(e.code!=='invalid')throw e;form.querySelector('[role=alert]').textContent='The worker declined these identity details.';name.focus()})},'',!!point))
   panel.push(form)
  }
+ if(stage===6)panel.push(learningBalance(d),learning(d.sheet))
  if(stage===2)panel.push(scores(d))
  if(stage===7||stage===8)panel.push(budgets(d))
  if(stage===8){
@@ -298,6 +299,10 @@ function choices(d,s){
    const n=el('input');n.type='number';n.min=s.quantityMin;n.max=s.quantityMax;n.value=p?.quantity??s.quantityMin;n.disabled=disabled
    n.setAttribute('aria-label',label+' quantity')
    item.append(bar(n,button(p?'Update':'Add',()=>{if(n.reportValidity()&&n.value)return set(o,n.valueAsNumber)},'',disabled)))
+  }
+  if(p&&s.field==='buy'&&s.slot==='purchase'){
+   const line=d.cartQuotes.find(q=>q.option===o.key)
+   if(line)item.append(row('Line total',val(line.quote,v=>price(v.total))))
   }
   if(o.help)item.append(text(o.help))
   if(o.reason){const why=warning(o.reason);why.id=toggle.getAttribute('aria-describedby');item.append(why)}

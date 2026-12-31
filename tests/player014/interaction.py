@@ -11,6 +11,7 @@ url='http://127.0.0.1:'+str(server.server_port)
 a=sync_playwright().start()
 b=a.chromium.launch(executable_path=chrome,args=['--no-sandbox','--disable-dev-shm-usage'])
 errors=[]
+findings=[]
 def open_page():
  global p
  p=b.new_context(viewport={'width':1366,'height':768},has_touch=True).new_page()
@@ -134,9 +135,20 @@ def loss():
   p.wait_for_function('window.lost===true')
   p.reload();ready()
  click('Create character →');fill(method='roll')
- pick('Earth Pony');stage(3);click('Reroll STR')
+ pick('Earth Pony');stage(3)
+ evidence=p.locator('section details').all_text_contents()
+ stage(4);pick('NLR Citizen');pick('STR');pick('PER')
+ stage(3);assert p.locator('section details').all_text_contents()==evidence
+ click('Reroll STR')
  drop('Reroll','Reroll now')
  stage(3);assert '2 SHARED' in p.locator('section').inner_text()
+ after=p.locator('section details').all_text_contents()
+ click('Restart');click('Review restart');click('Go back');click('Back');stage(3)
+ assert p.locator('section details').all_text_contents()==after
+ assert '2 SHARED' in p.locator('section').inner_text()
+ click('Restart');click('Review restart');click('Restart draft');stage(3)
+ assert '3 SHARED' in p.locator('section').inner_text()
+ print('PASS roll evidence retained across grant change and declined restart, confirmed reset',flush=True)
  click('Discard draft');click('Discard draft')
  create();click('Complete')
  drop('Complete','Confirm completion')
@@ -198,12 +210,37 @@ def copied():
  assert p.locator('.self').count()==1
  p.close()
  print('PASS copied tab refused and stale one-time Start recovers after library change',flush=True)
-for f in (copied,loss,boundaries,modes,journey):
+def close_original():
+ open_page();create();confirm();p.reload();ready()
+ click('Continue without saving');p.reload();ready()
+ assert 'Closing' in p.locator('section').inner_text()
+ with p.expect_popup() as opened:
+  p.evaluate("window.open(location.href,'duplicate')")
+ copy=opened.value
+ copy.wait_for_selector('section')
+ assert 'Action paused' in copy.locator('main').inner_text()
+ p.close()
+ assert 'Action paused' in copy.locator('main').inner_text()
+ copy.get_by_role('button',name='Retry recovery').click()
+ copy.wait_for_selector('main:not([aria-busy]) section')
+ print('Post-close recovery',copy.locator('section').inner_text()[:250],flush=True)
+ (out/'lease.ax.txt').write_text(copy.locator('body').aria_snapshot())
+ copy.screenshot(path=out/'lease.png')
+ assert not copy.locator('.map').count()
+ if copy.get_by_role('button',name='Select as main').count():
+  findings.append('H33 copied tab recovered one-time selection after original closed')
+ copy.close()
+for f in (close_original,loss,copied,boundaries,modes,journey):
  try:f()
  except Exception:
+  if p.is_closed():raise
   p.screenshot(path=out/('FAIL-'+f.__name__+'.png'))
   print(p.locator('body').inner_text()[:340],flush=True)
   raise
 assert not errors,errors
 print('PASS no console messages or uncaught errors')
 b.close();a.stop();server.shutdown()
+
+if findings:
+ print('FAIL',*findings)
+ sys.exit(2)
