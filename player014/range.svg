@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350">
+<defs><pattern id="bars" width="1" height="7" patternUnits="userSpaceOnUse"><rect width="1" height="5" fill="#bedb74"/></pattern>
+<g id="pole" stroke="#071b14" stroke-width="6"><path d="M0 0v-154m-26 23h52m-44-16h36m-36 8v-16m36 16v-16M0-74l-24-52m24 52 24-52"/></g></defs>
+<circle fill="url(#bars)" cx="567" cy="145" r="95"/>
+<path fill="#38674b" d="M0 142l70-36 82 13 35 47 86 19 58-21 31-56 23-6 5-23 68-3 14 63 60 42 72-7 42-48 114-19v243H0"/>
+<path fill="#214532" d="M0 217l147-49 131 60 174-29 43 14 66-4 64-54 20-60 51-6 8-24 56-10v295H0"/>
+<path fill="#071b14" d="M0 219l137-14 75 29 128 16 125-19 90 13 205-70v176H0"/>
+<path fill="#36624b" d="M340 250q233 43 49 100H121q357-62 219-100"/>
+<use href="#pole" transform="translate(666 230) rotate(8) scale(1.4)"/><use href="#pole" transform="translate(511 252) scale(.72)"/><use href="#pole" transform="translate(422 257) scale(.39)"/>
+<path fill="none" stroke="#071b14" stroke-width="2" d="M760 76q-36 21-68-28-110 124-181 110-43 51-89 48l-62 39M760 95q-48 20-71-22-102 125-178 96-47 55-89 44l-62 34"/>
+</svg>

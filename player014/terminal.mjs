@@ -1,0 +1,455 @@
+import {connect} from './transport.mjs'
+import {el,box,tag,text,title,sub,row,warning,detail,cap,val,amount,budgets,inventory,sheet,rates} from './views.mjs'
+
+const main=document.querySelector('main'),modal=document.querySelector('dialog')
+const mode=document.querySelector('#mode'),signal=document.querySelector('#signal')
+const stages=['Identity','Species','SPECIAL','Background','Training','Traits','Spells','Equipment','Review']
+const nodes=[['identity'],['species'],['allocation','evidence'],['background'],['training'],['traits'],['spellbook'],['kit','cart','load','receipts'],['review','stats']]
+const stageOf=n=>nodes.findIndex(group=>group.includes(n))
+const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
+const stamp=d=>({draft:d.draft,rev:d.rev})
+const target=e=>({entry:e.entry,edition:e.edition})
+const uid=()=>crypto.randomUUID().replaceAll('-','')
+const sessionKey='ww14.presentation.current'
+let client,busy=false,escape,libraryRev,unpublished=false,stage=0,draft,change,point,frame,session
+let focusReturn,moveKey
+const pane=()=>main.querySelector('.current')
+function switchPane(n){
+ main.querySelectorAll('.layout>*').forEach((x,i)=>x.classList.toggle('current',i===n))
+ pane().focus()
+}
+function shell(label,content,side,actions=[],rail=null){
+ escape=null;moveKey=null;mode.textContent=label
+ const body=el('section','current',content),secondary=el('aside','',side)
+ const layout=box('layout'+(rail?' editor':''),rail,body,secondary)
+ for(const [i,node] of [...layout.children].entries()){
+  node.tabIndex=0
+  node.setAttribute('aria-label',node===body?label:node===rail?'Stages':'Details')
+ }
+ const tabs=box('row',rail&&button('Steps',()=>switchPane(0),'compact'),button(label==='Field'?'Map':'Main',()=>switchPane(rail?1:0),'compact'),button('Details',()=>switchPane(rail?2:1),'compact'))
+ main.replaceChildren(layout,el('footer','',tabs,...actions))
+ body.focus({preventScroll:true})
+}
+function button(label,fn,cls='',off=false){
+ const b=el('button',cls,label);b.type='button';b.disabled=off
+ b.onclick=()=>run(fn)
+ return b
+}
+const primary=(label,fn,off)=>button(label,fn,'primary',off)
+const bar=(...items)=>box('row',...items)
+function ask(name,body,confirm,fn){
+ focusReturn=document.activeElement
+ const h=sub(name);h.id='question'
+ modal.replaceChildren(h,body,bar(button('Go back',()=>modal.close()),primary(confirm,()=>{modal.close();return fn()})))
+ modal.showModal()
+}
+modal.onclose=()=>{if(focusReturn?.isConnected)focusReturn.focus()}
+document.addEventListener('keydown',e=>{
+ if(modal.open||busy)return
+ if(e.key==='F6'){
+  e.preventDefault()
+  const regions=[...main.querySelectorAll('.layout>*,footer')].filter(n=>n.clientWidth)
+  const i=regions.findIndex(n=>n.contains(document.activeElement))
+  const r=regions[(i+(e.shiftKey?-1:1)+regions.length)%regions.length]
+  if(r.tagName==='FOOTER')r.querySelector('button:not(.compact):enabled')?.focus()
+  else r.focus()
+ }else if(e.key==='Escape'&&escape){e.preventDefault();run(escape)}
+ else if(moveKey&&!e.altKey&&!e.ctrlKey&&!e.metaKey)moveKey(e)
+})
+window.addEventListener('beforeunload',e=>{if(unpublished||change||busy){e.preventDefault();e.returnValue=true}})
+window.addEventListener('pagehide',()=>client?.close())
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+async function run(fn){
+ if(busy)return
+ busy=true;signal.removeAttribute('aria-label');signal.textContent='Working…';main.setAttribute('aria-busy','true')
+ try{await fn();if(signal.textContent==='Working…')signal.textContent='●  Connected'}
+ catch(err){
+  modal.close()
+  const message={invalid:'Check your entries. The worker declined this change.',stale:'This view is out of date. Refresh before trying again.',conflict:'This tab or revision is already in use.',capacity:'Storage capacity reached. Resume an existing record.',blockedStart:'This character cannot start here.',limit:'The request exceeds a supported limit.',version:'Incompatible version. Reopen the accepted build.',unavailable:'This selection or session is unavailable.'}[err?.code]||'Connection or storage interrupted. Retry recovery before continuing.'
+  frame=null;change=null
+  const retry=()=>client?recover():boot()
+  shell('Interrupted',[title('Action paused'),warning(message),primary('Retry recovery',retry)],text('No automatic replacement, publication or campaign start.'),[button('Reload tab',()=>location.reload())])
+  signal.textContent='Paused'
+ }finally{busy=false;main.removeAttribute('aria-busy')}
+}
+function unwrap(r){if(!r.ok)throw {code:r.error};return r.result}
+async function call(op,args={},write=false,channel='creator'){
+ const r=await client.send({op,...args,...(write?{requestId:uid()}:{})},channel)
+ return unwrap(r)
+}
+const write=(op,args)=>call(op,args,true)
+async function boot(){client=await connect();await recover()}
+async function recover(){
+ const r=await client.recover()
+ if(r){
+  if(!r.ok&&r.error==='storage')throw {code:r.error}
+  if(r.ok){
+   if(r.op==='Complete')return promptSave(r.result)
+   if(r.op==='DecideSave'&&!r.result.saved)return once(r.result.source)
+   if(['Start','Recover'].includes(r.op))return enter(r.result.session)
+   if(r.op==='Act'&&sessionStorage.getItem(sessionKey))return enter(sessionStorage.getItem(sessionKey))
+   if(r.result.permitted)return edit(r.result,1)
+  }
+  if(!r.ok)return shell('Recovery',[title('Request unavailable'),warning('The previous request could not be restored.'),button('Check saved records',home)],text('Use only verified records.'))
+ }
+ unpublished=false
+ return home()
+}
+async function catalog(){const c=await call('Catalog');libraryRev=c.libraryRev;return c}
+async function home(){
+ const c=await catalog()
+ draft=change=frame=null
+ const last=sessionStorage.getItem(sessionKey)
+ shell('Field terminal',[tag('FIELD TERMINAL   /   LOCAL RECORDS'),title('Wasteland West'),
+ box('stack',last&&primary('Continue campaign  →',()=>enter(last)),button('Create character  →',()=>identity(),last?'':'primary'),button('New campaign',()=>shelf()),button('Encyclopedia',()=>shelf(false)))],
+ [tag('WORKSPACE'),sub('Drafts'),!c.drafts.length&&text('No unfinished characters. Create a character to begin.'),
+ c.drafts.map((d,i)=>box('card',sub(d.name),text('Draft '+(i+1)+' · revision '+d.rev),button('Resume draft '+(i+1),async()=>edit(await call('Resume',{draft:d.draft}),0)))),
+ c.pending.length>0&&warning('Some choices are awaiting review.'),detail('Keyboard controls',text('Tab moves between controls. Enter activates the focused button. F6 cycles panels. Escape backs out one layer.'))],
+ [el('small','','Local to this browser')])
+ pane().classList.add('hero')
+}
+function identity(restart=false){
+ const prior=restart?draft?.choices:null
+ const name=el('input'),age=el('input'),sex=el('select'),method=el('select')
+ name.value=prior?.name??draft?.name??'';age.type='number';age.value=prior?.age??''
+ sex.append(new Option('Choose…',''),new Option('Female','Female'),new Option('Male','Male'))
+ sex.value=prior?.sex??''
+ method.append(new Option('Point-buy','buy'),new Option('Random · roll now','roll'))
+ method.value=draft?.scores?.method??'buy'
+ const form=el('form','',tag(restart?'RESTART':'NEW CHARACTER'),title('Identity'),text('Enter your character’s details, then choose how to generate SPECIAL.'))
+ const fields=identityFields(form,name,sex,age)
+ form.append(el('label','','Generation method',method),primary(restart?'Review restart':'Begin character',()=>submit()))
+ const back=()=>restart?edit(draft,0):home()
+ function submit(){
+  const identity=fields();if(!identity)return
+  const start=async()=>{
+   try{edit(await write(restart?'Restart':'Begin',{...(restart?stamp(draft):{}),method:method.value,identity}),1)}
+   catch(e){if(e.code!=='invalid')throw e
+    form.querySelector('[role=alert]').textContent='Check the name and age. The character was not created.'
+    name.focus()}
+  }
+  return restart?ask('Restart this character?',text('This retires the whole draft, including all rolls and choices.'),'Restart draft',start):start()
+ }
+ shell('Identity',form,[tag('GENERATION'),sub('Point-buy'),text('Adjust scores after selecting a species. Refund points to spend them elsewhere.'),sub('Random'),text('Roll all abilities at creation. Rerolls are shared across the draft and replace the previous roll.'),warning('Completing a character will give you a separate choice about saving.')],[button('Back',back)])
+ escape=back
+}
+function identityFields(form,name,sex,age){
+ form.onsubmit=e=>e.preventDefault()
+ const error=el('div');error.setAttribute('role','alert')
+ form.append(el('label','','Name',name),bar(el('label','','Sex',sex),el('label','','Age · 18–60',age)),error)
+ return ()=>{
+  const problem=!name.value.trim()?[name,'Enter a name.']:!sex.value?[sex,'Choose a sex.']:!age.value||!age.checkValidity()?[age,'Enter a whole age.']:null
+  if(problem){error.textContent=problem[1];problem[0].focus();return}
+  return {name:name.value,sex:sex.value,age:age.valueAsNumber}
+ }
+}
+
+const current=()=>change?.after??draft
+const labelOf=(v,p)=>v.slots.find(s=>s.slot===p.slot)?.options.find(o=>o.key===p.option)?.label
+function edit(d,index=stage){
+ draft=d;change=point=null;stage=index
+ if(d.status==='deadOnArrival'){
+  shell('Draft closed',[title(d.name),warning('Dead on arrival. Restart with a fresh draft or discard this one.')],text('This draft cannot be completed.'),[bar(button('Discard draft',cancelDraft),primary('Restart',()=>identity(true)))])
+  return
+ }
+ renderEditor()
+}
+function cancelDraft(){
+ ask('Discard '+draft.name+'?',text('This permanently retires the selected draft.'),'Discard draft',async()=>{await write('Cancel',stamp(draft));return home()})
+}
+async function propose(edit,focus){
+ const body=main.querySelector('section'),top=body.scrollTop
+ change=await call('Propose',{...stamp(draft),edit})
+ point=edit.kind==='point'
+ draft=change.before
+ renderEditor()
+ const next=main.querySelector('section')
+ next.scrollTop=top
+ const conflict=change.after.issues.find(i=>i.code==='conflict'&&i.slot)
+ if(conflict)jump(conflict)
+ else if(focus)focusSlot(focus)
+ if(change.canApply&&!conflict)main.querySelector('.apply').focus({preventScroll:true})
+}
+async function discard(){
+ await call('Discard',{...stamp(draft),proposal:change.proposal})
+ edit(draft)
+}
+async function apply(){
+ const key=change.after.issues[0]
+ const top=main.querySelector('section').scrollTop
+ const d=await write('Replace',{...stamp(draft),proposal:change.proposal})
+ edit(d)
+ main.querySelector('section').scrollTop=top
+ if(d.slots&&key&&stageOf(key.node)===stage)focusSlot(key.slot)
+}
+function focusSlot(slot){
+ const i=current().slots.findIndex(s=>s.slot===slot)
+ const field=document.getElementById('choice'+i)
+ if(field){field.focus();field.scrollIntoView({block:'nearest'})}
+}
+function jump(issue){
+ stage=Math.max(0,stageOf(issue.node))
+ renderEditor()
+ focusSlot(issue.slot)
+}
+async function go(n){
+ if(n===8&&!change)draft=await call('Preview',stamp(draft))
+ stage=n;renderEditor()
+}
+function renderEditor(){
+ const d=current(),rail=el('nav','',tag('Character'),stages.map((n,i)=>{
+  const b=button(String(i+1).padStart(2,'0')+' '+n+(d.issues.some(x=>stageOf(x.node)===i)?' •':''),()=>go(i),stage===i?'active':'')
+  if(i===stage)b.setAttribute('aria-current','step')
+  return b
+ }))
+ const panel=[tag('STEP '+(stage+1)+' / '+stages.length+'    •    '+(change?'PROPOSED':'DRAFT')),title(stages[stage])]
+ const slots=d.slots.filter(s=>stageOf(s.node)===stage)
+ const issues=d.issues.filter(i=>stageOf(i.node)===stage)
+ if(change){
+  const losses=draft.choices.picks.filter(p=>!d.choices.picks.some(q=>q.slot===p.slot&&q.option===p.option)).map(p=>labelOf(draft,p)??'Unavailable choice')
+  panel.push(warning([change.canApply?'Review changes, then Apply or Discard.':'Resolve the conflict or discard this proposal.',
+   losses.length>0&&box('','Removed: '+losses.join(', ')),point&&text('Apply or discard this point step before another edit.'),
+   d.issues.filter(i=>i.code!=='required'&&stageOf(i.node)!==stage).map(i=>button(i.message,()=>jump(i))) ]))
+ }
+ panel.push(issues.filter(i=>!slots.some(s=>s.slot===i.slot)).map(i=>warning(i.message)))
+ if(stage===0){
+  const form=el('form'),name=el('input'),sex=el('select'),age=el('input')
+  name.value=d.choices.name;sex.append(new Option('Male','Male'),new Option('Female','Female'));sex.value=d.choices.sex;age.type='number';age.value=d.choices.age
+  const fields=identityFields(form,name,sex,age)
+  form.append(button('Review identity',()=>{const info=fields();if(info)return propose({kind:'choices',choices:{...d.choices,...info}}).catch(e=>{if(e.code!=='invalid')throw e;form.querySelector('[role=alert]').textContent='The worker declined these identity details.';name.focus()})},'',!!point))
+  panel.push(form)
+ }
+ if(stage===2)panel.push(scores(d))
+ if(stage===7||stage===8)panel.push(budgets(d))
+ if(stage===8){
+  panel.push(d.ready&&!change?tag('Ready for completion'):warning(change?'Apply or discard changes before final review.':'Review outstanding choices.'),issuesList(d),sheet(d.sheet))
+ }else{
+  if(!slots.length&&![0,2].includes(stage))panel.push(text('No choices available here yet. Check the current sheet and outstanding steps.'))
+  panel.push(slots.map(s=>choices(d,s)))
+  if(stage===7)panel.push(inventory(d.sheet))
+  if(stage===6)panel.push(d.sheet.spells.map(r=>box('card',el('b','',r.label),text(r.detail))))
+ }
+ const side=[tag(change?'PROPOSED SHEET':'CHARACTER PREVIEW'),sheet(d.sheet)]
+ if(change)side.unshift(detail('Before this change',sheet(change.before.sheet),budgets(change.before)),
+  detail('Sections checked',stages.filter((_,i)=>change.changed.some(n=>stageOf(n)===i)).join(' · ')))
+ side.push(budgets(d),issuesList(d))
+ const leave=()=>home()
+ if(!change)side.push(bar(button('Restart',()=>identity(true)),button('Discard draft',cancelDraft)))
+ const next=()=>issues.length?jump(issues[0]):go(stage+1)
+ const back=()=>stage?go(stage-1):leave()
+ const status=stage===2?d.scores.remaining+(d.scores.method==='buy'?' points':' rerolls'):d.issues.length+' open'
+ const address=d.budgets.map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
+ if(address.length&&[4,6,7].includes(stage))panel.splice(2,0,text(address.join(' · ')))
+ const actions=change?bar(primary('Apply',apply,!change.canApply),button('Discard',discard),button('Changes',()=>switchPane(2))):
+ bar(stage===8?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',async()=>promptSave(await write('Complete',{...stamp(draft),review:d.review}))),!d.ready):primary(issues.length?'Fix choice':'Next →',next),button('Back',back),button('Leave',leave))
+ if(change)actions.firstChild.classList.add('apply')
+ shell(stages[stage],panel,side,[button(status,()=>d.issues.length?jump(d.issues[0]):go(8)),actions],rail)
+ escape=change?discard:back
+ signal.textContent=(change?'Proposal · ':'')+status
+ signal.setAttribute('aria-label',[signal.textContent,...address].join(', '))
+}
+function issuesList(d){
+ return d.issues.length?box('stack',tag('Outstanding choices'),d.issues.map(i=>button(stages[stageOf(i.node)]+' · '+i.message,()=>jump(i)))):null
+}
+function scores(d){
+ const sc=d.scores,roll=sc.method==='roll'
+ const at=(v,i)=>val(v,a=>a[i])
+ return box('',tag(sc.remaining+(roll?' shared rerolls remaining':' points remaining')),
+ text(roll?'Rerolling immediately replaces the chosen roll, even if lower.':'Choose a step and review its effect. Unavailable steps are disabled.'),
+ abilities.map((a,i)=>{
+  const s=d.sheet.scores.find(r=>r.ability===a)
+  const step=delta=>{
+   const b=button(delta>0?'Add':'Refund',()=>propose({kind:'point',step:{ability:a,delta}}),'',!!change||d.afterAllocation.state!=='known'||!(delta>0?sc.canAdd:sc.canRefund).includes(a))
+   b.setAttribute('aria-label',b.textContent+' '+a)
+   return b
+  }
+  return box('card',bar(sub(a),el('b','',at(d.afterAllocation,i)),roll?button('Reroll '+a,()=>ask('Replace '+a+'?',text('The new result is automatic. You cannot keep the previous roll.'),'Reroll now',async()=>edit(await write('Reroll',{...stamp(draft),ability:a}))),'',!!change||!d.permitted.includes('Reroll')):bar(step(-1),step(1))),
+   roll&&detail('Current roll '+sc.base[i],row('Initial',sc.initial[i].join(' + ')),sc.replacements.filter(r=>r.ability===a).map(r=>row('Replacement',r.faces.join(' + ')))),
+   row('After background',at(d.afterBackground,i)),s&&row('Final / effective modifier',val(s.raw)+' / '+val(s.effectiveMod)))
+ }))
+}
+function choices(d,s){
+ const picks=d.choices.picks.filter(p=>p.slot===s.slot)
+ const id='choice'+d.slots.indexOf(s)
+ const field=el('fieldset','',el('legend','',s.title),el('small','',picks.length+' selected · '+(s.min===s.max?'Choose '+s.max:s.min+'–'+s.max)))
+ field.id=id;field.tabIndex=-1
+ for(const error of d.issues.filter(i=>i.slot===s.slot)){
+  const alert=warning(error.message);alert.id=id+'error'+field.childElementCount
+  field.append(alert);field.setAttribute('aria-describedby',alert.id)
+ }
+ if(['species','background'].includes(s.field)&&d.permitted.includes('Randomize')){
+  field.append(button('Random '+s.title,()=>ask('Draw a random '+s.title+'?',text('This changes the draft immediately. Dependent choices may be removed.'),'Draw now',async()=>edit(await write('Randomize',{...stamp(draft),field:s.field}))),'',!!change))
+ }
+ const items=box(s.options.length>12?'options':'grid')
+ function set(o,q){
+  const next=d.choices.picks.filter(p=>p.slot!==s.slot||(s.max!==1&&p.option!==o.key))
+  if(q)next.push({field:s.field,slot:s.slot,option:o.key,quantity:q})
+  return propose({kind:'choices',choices:{...d.choices,picks:next}},s.slot)
+ }
+ const list=s.options.map(o=>{
+  const p=picks.find(x=>x.option===o.key)
+  const disabled=!!point||(!p&&(!o.enabled||(s.max!==1&&picks.length>=s.max)))
+  const label=String(o.label).replace(/^>\s*/,'').replace(/\s+/g,' ')
+  const toggle=button((p?'✓ ':'')+label,()=>set(o,p?0:s.quantityMin),'',disabled)
+  toggle.setAttribute('aria-pressed',String(!!p))
+  const item=box('',toggle)
+  if(o.reason){toggle.setAttribute('aria-describedby',id+'reason'+s.options.indexOf(o))}
+  if(s.quantityMax>s.quantityMin){
+   const n=el('input');n.type='number';n.min=s.quantityMin;n.max=s.quantityMax;n.value=p?.quantity??s.quantityMin;n.disabled=disabled
+   n.setAttribute('aria-label',label+' quantity')
+   item.append(bar(n,button(p?'Update':'Add',()=>{if(n.reportValidity()&&n.value)return set(o,n.valueAsNumber)},'',disabled)))
+  }
+  if(o.help)item.append(text(o.help))
+  if(o.reason){const why=warning(o.reason);why.id=toggle.getAttribute('aria-describedby');item.append(why)}
+  return {item,label,p}
+ })
+ if(list.length>12){
+  const search=el('input');search.type='search';search.placeholder='Filter '+s.title;search.setAttribute('aria-label',search.placeholder)
+  search.oninput=()=>list.forEach(x=>x.item.hidden=!x.label.toLowerCase().includes(search.value.toLowerCase()))
+  field.append(search)
+ }
+ if(!list.length)field.append(text('No available options.'))
+ items.append(...list.sort((a,b)=>Number(!!b.p)-Number(!!a.p)).map(x=>x.item))
+ field.append(items)
+ return field
+}
+
+function abandon(completion){
+ ask('Abandon this character?',text('You will lose the unsaved copy.'),'Abandon copy',async()=>{
+  await write('Release',{completion});unpublished=false;return home()
+ })
+}
+async function promptSave(result){
+ unpublished=true;change=draft=null
+ await catalog()
+ async function decision(save){
+  const reply=await write('DecideSave',{completion:result.completion,save,...(save?{libraryRev}:{})})
+  if(!reply.saved)return once(reply.source)
+  unpublished=false;libraryRev=reply.libraryRev
+  return inspect(reply.entry,false)
+ }
+ shell('Save decision',[tag('CHARACTER COMPLETE'),title(result.sheet.name),sub('Save for reuse?'),text('Save an immutable starting edition to this browser, or use this character once without a shelf entry.'),
+ warning('Closing this tab can lose the unsaved copy. Keep this tab open until the decision is complete.'),
+ box('stack',primary('Save to encyclopedia',()=>decision(true)),button('Continue without saving',()=>decision(false)))],
+ sheet(result.sheet),[button('Abandon copy',()=>abandon(result.completion))])
+}
+async function once(source){
+ unpublished=true;await catalog()
+ shell('One-time character',[tag('NEW CAMPAIGN'),title('One-time character'),text('Select this character to review the starting sheet and location. Starting a campaign keeps the character in that world.'),
+ warning('This copy is available in this tab only. Closing the tab can lose it.'),primary('Select as main',()=>select(source,()=>once(source)))],
+ text('No encyclopedia edition was created.'),[button('Abandon copy',()=>abandon(source.completion))])
+}
+const edition=e=>e.displayCode+' · Edition '+e.edition
+async function shelf(archived=false,cursor=null,prior=[]){
+ const reply=await call('List',{archived,cursor})
+ if(cursor&&reply.libraryRev!==libraryRev)return shelf(archived)
+ libraryRev=reply.libraryRev
+ const entries=[...prior,...reply.entries]
+ const search=el('input');search.type='search';search.placeholder='Search loaded characters';search.setAttribute('aria-label',search.placeholder)
+ const list=box('')
+ function filter(){
+  const matches=entries.filter(e=>[e.name,e.species,e.background,e.displayCode].join(' ').toLowerCase().includes(search.value.toLowerCase()))
+  list.replaceChildren(...matches.map(e=>box('card',tag(edition(e)),sub(e.name),text(e.species+' · '+e.background),bar(
+   e.actions.includes('ReadStarter')&&button('Inspect '+e.displayCode,()=>inspect(e,archived)),
+   entryButtons(e,archived)))))
+  if(!matches.length)list.append(text('No matching characters here.'))
+ }
+ search.oninput=filter;filter()
+ shell('Encyclopedia',[tag('LOCAL RECORDS'),title(archived?'Archive':'Encyclopedia'),el('label','','Find a character',search),list,reply.next&&button('Load more',()=>shelf(archived,reply.next,entries))],
+ [sub('Starting editions'),text('Choose one main character. Each campaign starts with its own copy. Archiving a record leaves its existing campaigns intact.'),button(archived?'Active entries':'Archived entries',()=>shelf(!archived))],
+ [bar(button('Home',home),primary('Create character',()=>identity()))])
+ escape=home
+}
+function entryButtons(e,archived){
+ const back=()=>shelf(archived)
+ return [e.actions.includes('Select')&&primary('Select as main',()=>select({kind:'saved',target:target(e)},back,e)),
+ e.actions.includes('Archive')&&button(archived?'Restore':'Archive',()=>ask((archived?'Restore ':'Archive ')+e.name+'?',text(edition(e)),archived?'Restore entry':'Archive entry',async()=>{
+  await write('Archive',{...target(e),archived:!archived,libraryRev});return back()
+ }))]
+}
+async function inspect(e,archived){
+ const r=await call('ReadStarter',target(e));libraryRev=r.libraryRev
+ const back=()=>shelf(archived)
+ shell('Starting edition',[tag(edition(r.entry)),sheet(r.sheet)],[sub('Saved character'),text('Select to review the campaign start.'),box('stack',entryButtons(r.entry,archived))],[bar(button('Encyclopedia',back),button('Home',home))])
+ escape=back
+}
+async function select(source,back,e){
+ const r=await call('Select',{source,libraryRev})
+ const begin=async()=>{
+  const started=await write('Start',{selection:r.selection,libraryRev:r.libraryRev})
+  unpublished=false;return enter(started.session)
+ }
+ shell('Confirm start',[tag('NEW CAMPAIGN   /   '+(e?edition(e):'ONE TIME')),title(r.sheet.name),text('Main character'),box('card',sub(r.site.label),row('Year',r.site.yearAEW+' AEW'),text(val(r.site.arrival))),!e&&warning('This consumes the one-time copy. Keep this tab open.'),
+ text('Starting creates a separate world and switches this tab to it.')],sheet(r.sheet),[bar(primary('Confirm start',begin,!r.ready),button('Back',back))])
+ escape=back
+}
+const clock=c=>c.elapsedSeconds+' s · carry '+c.carry.join('/')+' round · interval '+c.lastDue
+async function enter(id){
+ session=id;sessionStorage.setItem(sessionKey,id)
+ return refresh()
+}
+async function refresh(){
+ frame=null;main.replaceChildren()
+ frame=await call('View',{session},false,'play')
+ field()
+}
+async function act(choice){
+ const command={session,revision:frame.revision,handle:choice.handle}
+ frame=null;moveKey=null;main.replaceChildren()
+ try{await call('Act',command,true,'play')}
+ catch(e){if(!['stale','conflict','unavailable'].includes(e.code))throw e}
+ return refresh()
+}
+function field(actor=null){
+ const v=frame,self=v.actors.find(a=>a.inspection.audience==='self')
+ const xy=c=>c.slice(1).split('.').map(Number)
+ const coords=v.terrain.map(t=>xy(t.cell))
+ const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1])
+ const x0=Math.min(...xs),y0=Math.min(...ys),cols=Math.max(...xs)-x0+1,rows=Math.max(...ys)-y0+1
+ const map=box('map')
+ map.style.gridTemplateColumns='repeat('+cols+', minmax(0,min(3.2rem,'+(45/rows)+'dvh)))'
+ const terrain=new Set(v.terrain.map(t=>t.cell))
+ const show=a=>{field(a);switchPane(1)}
+ const moves=[]
+ const [sx,sy]=xy(self.cell)
+ const dir=(x,y)=>x<sx?'West':x>sx?'East':y<sy?'North':'South'
+ for(const t of v.terrain){
+  const [x,y]=xy(t.cell),occupant=v.actors.find(a=>a.cell===t.cell)
+  const step=v.choices.find(c=>c.label===t.cell)
+  const cls=occupant?.inspection.audience??(step?'target':!t.visible?'memory':t.glyph==='#'?'wall':'')
+  const glyph=occupant?(occupant===self?'@':'!'):t.glyph
+  const tile=button(glyph,()=>occupant?show(occupant):act(step),cls,!occupant&&!step)
+  tile.style.gridColumn=x-x0+1;tile.style.gridRow=y-y0+1
+  const label=occupant?occupant.name:step?'Walk '+dir(x,y)+' · '+clock(step.forecast):(t.visible?'Visible ':'Last observed ')+t.glyph
+  tile.setAttribute('aria-label',label);tile.title=label
+  map.append(tile)
+  if(step)moves.push({label:dir(x,y),step})
+ }
+ const inspectSelf=()=>show(self)
+ const data=self.inspection.sheet
+ const options=v.choices.filter(c=>!terrain.has(c.label))
+ const actions=options.map(o=>box('card',primary(o.label,()=>act(o)),text('After action · '+clock(o.forecast))))
+ const back=()=>{field();main.querySelector('.self').focus()}
+ const panel=actor?[tag(actor===self?'Current character':'Observed'),button('Back to map',back),
+  actor.inspection.audience==='self'?sheet(actor.inspection.sheet):[sub(actor.name),text(actor.description)]]:
+ [tag('Available actions'),...actions,...moves.map(({label,step})=>box('card',button('Walk '+label,()=>act(step)),text('After move · '+clock(step.forecast)))),
+ detail('Recover a branch',text('Create a separate campaign at a previous action count. This tab switches to the new branch.'),
+ button('Choose action count',()=>{
+  const count=el('input');count.type='number';count.min=0;count.max=v.revision;count.value=v.revision;count.required=true
+  ask('Branch this campaign?',el('label','','Through action · 0 to '+v.revision,count),'Create branch',async()=>{
+   if(!count.value||!count.checkValidity())return
+   const r=await call('Recover',{session,through:count.valueAsNumber,requestId:uid()},false,'play')
+   return enter(r.session)
+  })
+ }))]
+ shell('Field',[tag('FIELD MAP    /    '+v.clock.yearAEW+' AEW'),sub(self.name),text(rates(data)+' · '+clock(v.clock)),map,
+ text('@ You    ! Observed    ·    Arrows to walk'),v.answer&&box('card',tag('Reply'),v.answer),...options.map(o=>primary(o.label,()=>act(o)))],panel,
+ [bar(button('Sheet',inspectSelf),button('Refresh',refresh),button('Home',home)),el('small','','Action '+v.revision)])
+ escape=actor?back:home
+ if(!actor)moveKey=e=>{
+  const name={ArrowLeft:'West',ArrowRight:'East',ArrowDown:'South',ArrowUp:'North'}[e.key]
+  const move=moves.find(m=>m.label===name)
+  if(move&&!e.repeat){e.preventDefault();run(()=>act(move.step))}
+ }
+}
+run(boot)
