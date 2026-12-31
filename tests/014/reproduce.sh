@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../.."
 base=1d886109b81516de7d650648eb9b22c2429aa7ac
 test "$(git rev-parse "$base^{tree}")" = 3232f5793024daffee1b39825ba93a574e8bb997
 git merge-base --is-ancestor "$base" HEAD
-git diff --exit-code "$base" HEAD -- . ':!content/014' ':!core014' ':!packages/characters014' ':!tests/014' ':!player014'
+git diff --exit-code "$base" HEAD -- . ':!content/014' ':!core014' ':!packages/characters014' ':!tests/014' ':!player014' ':!tests/player014' ':!tests/014-b2'
 echo "4ab27603bbe0d7254f97542a198f3dda28d02c859c4f39d6ff0bee2d47140ab1  package-lock.json" | sha256sum -c -
 node tests/014/codec.mjs
 node tests/014/core.mjs

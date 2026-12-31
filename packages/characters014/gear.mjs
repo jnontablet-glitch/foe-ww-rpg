@@ -42,14 +42,24 @@ function quote(c,{id,rarity,program,variant}){
  }
  return amount(integer(c.items[id].capsPerPrintedLot))
 }
+function exactPrice(caps){
+ const {numerator:n,denominator:d}=caps
+ return {caps,exactHundredths:n*100%d?null:n*100/d}
+}
+export function lineQuote(c,line){
+ const unit=quote(c,line),quantity=integer(line.count,1)
+ const total=amount(unit.numerator*quantity,unit.denominator)
+ const basis=ammo(c,line.id)||c.ammo.variants.dart.includes(line.id)?'projectile':'lot'
+ return {basis,quantity,unit:exactPrice(unit),total:exactPrice(total)}
+}
 function priceBasket(c,lines){
  let exactCaps=amount(0)
  for(const line of lines){
-  const q=quote(c,line),{numerator:n,denominator:d}=exactCaps
-  exactCaps=amount(n*q.denominator+d*q.numerator*integer(line.count,1),d*q.denominator)
+  const q=lineQuote(c,line).total.caps,{numerator:n,denominator:d}=exactCaps
+  exactCaps=amount(n*q.denominator+d*q.numerator,d*q.denominator)
  }
  const {numerator:n,denominator:d}=exactCaps
- return {exactCaps,exactHundredths:n*100%d?null:n*100/d,charged:Math.ceil(n/d)}
+ return {exactCaps,exactHundredths:exactPrice(exactCaps).exactHundredths,charged:Math.ceil(n/d)}
 }
 export function grantBudget({c},goods){
  const lines=Object.entries(goods).map(([id,count])=>{
@@ -176,9 +186,12 @@ function feedGrant(c,j,{id,origin}){
  const loose=origin==='kit'?(override?.[id]??(c.pools.pistol.includes(id)?override?.pistol:null)??grant?.[2]??c.ammo.unspecifiedLoose):0
  return {loose,feeds:grant?.[0]||1}
 }
+export function equipmentSlots(c,species){
+ return {wing:c.handling.wing.includes(species),armor:c.handling.armor==='all species',mounts:species==='Griffon'?0:c.handling.ponyMountSlots}
+}
 function handling(c,species,item){
- const hands=species==='Griffon'
- return {fit:({wing:c.handling.wing.includes(species),hoof:!hands,claw:hands})[item.anatomy]??true,mountable:!hands&&['2H','BS'].includes(item.grip)}
+ const {wing,mounts}=equipmentSlots(c,species),hands=species==='Griffon'
+ return {fit:({wing,hoof:!hands,claw:hands})[item.anatomy]??true,mountable:mounts>0&&['2H','BS'].includes(item.grip)}
 }
 function packCount(c,custom,row,total,remaining){
  return custom?(custom.get(row.slot)??0):row.id<1390&&!c.pools.children[row.id]?Math.min(total,Math.floor(remaining/row.light)):0

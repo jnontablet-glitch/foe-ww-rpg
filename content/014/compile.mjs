@@ -21,6 +21,9 @@ export async function compileRelease(load=read){
   hashes[name]=hash
   if(file.endsWith('.json'))inputs[file.split('-')[1]??file]=JSON.parse(data)
  }
+ const contract=await digest(Buffer.from(load('../../core014/creator.d.ts')))
+ check(contract==='d52de4d53891db9386083ed649487807dd9609062bf83060668453b2b97016d7')
+ hashes['B2-creator.d.ts']=contract
  const {Catalog:c,Graph:g,Mountainhoof:site}=inputs
  const debtor=c.backgrounds[457]
  check(Number.isSafeInteger(debtor.goods.maxCaps)&&debtor.goods.maxCaps>=0&&debtor.goodsLimitCaps===debtor.goods.maxCaps)

@@ -131,8 +131,19 @@ try{
  await call('Cancel',{...stamp(randomized),requestId:id()})
  await call('Resume',{draft:reset.draft},'stale')
  console.log('PASS reroll budget, retry conflict, restart, randomize and cancel')
+ // Use the approved haul9 grant words. A random pair can already exceed
+ // the target before the test buys the remaining load.
+ async function beginDriver(picks){
+  await page.route('**/entry.mjs',async route=>{
+   const response=await route.fetch()
+   const harness='const haulWords=[13,42],haulRand=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=a=>a instanceof Uint32Array&&a.length===1&&haulWords.length?a.fill(haulWords.shift()):haulRand(a);'
+   await route.fulfill({response,body:harness+'\n'+await response.text()})
+  })
+  try{await boot();return await edit(await begin(),picks)}
+  finally{await page.unroute('**/entry.mjs')}
+ }
  const carrier=[pick('species','species','s220'),pick('background','background','b477'),pick('traits','traits','trait.hoarder')]
- let driver=await edit(await begin(),carrier)
+ let driver=await beginDriver(carrier)
  for(let i=0;i<2;i++)driver=await apply(driver,await call('Propose',{...stamp(driver),edit:{kind:'point',step:{ability:'STR',delta:1}}}))
  const initial=await preview(driver)
  assert.ok(initial.ready,JSON.stringify(initial.issues))
@@ -281,7 +292,7 @@ try{
  console.log('PASS pending mail and no targets, invalidated previous frame')
  for(const bulk of [9,14]){
   const base=background(477)
-  let e=await edit(await begin(),base)
+  let e=await beginDriver(base)
   for(let i=0;i<2;i++)e=await apply(e,await call('Propose',{...stamp(e),edit:{kind:'point',step:{ability:'STR',delta:1}}}))
   e=await apply(e,await call('Propose',{...stamp(e),edit:{kind:'point',step:{ability:'AGI',delta:1}}}))
   const delta=bulk-e.sheet.load.value.chargedBulk

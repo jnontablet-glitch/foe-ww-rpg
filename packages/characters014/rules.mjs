@@ -39,7 +39,11 @@ export function allocate({c,policy:p},species,e){
   canAdd:order.filter((_,i)=>possible(i,1)),canRefund:order.filter((_,i)=>possible(i,-1))}
  return {base,remaining,afterAllocation,scores}
 }
-function learn(c,x,race,points,sp){
+export function learningBudget(prices,available){
+ const used=sum(Object.values(prices))
+ return {used,available,remaining:available-used}
+}
+function learn(c,x,race,points,sp,report){
  const m=c.magic,known=[...race.spellRefs],prices={},active=new Set()
  unique(x.spells)
  if(race.natural&&x.background===413&&points.Spellcraft)known.push(3205)
@@ -73,7 +77,9 @@ function learn(c,x,race,points,sp){
   check(m.naturalIds.includes(id)&&!known.includes(id))
   prices[id]=cost(id)
  }
- if(magician)check(sum(Object.values(prices))<=sp)
+ const balance=magician?learningBudget(prices,sp):null
+ report?.(prices,balance)
+ if(balance)check(balance.remaining>=0)
  return {learningCosts:prices,spells:[...new Set([...known,...x.spells])].sort((a,b)=>a-b)}
 }
 function whole(u,p){return u-Math.ceil(Math.max(0,u-p.cap)/2)}
@@ -171,7 +177,7 @@ export function checkSpecialty(R,x,points){
  check(selected)
  return selected[1]
 }
-export function evaluateBuild(R,x){
+export function evaluateBuild(R,x,report){
  const {c,policy:p}=R,race=c.species[x.species],b=c.backgrounds[x.background]
  check(normalizeIdentity(c,x)===x.name)
  check(x.release===R.id&&integer(x.rev)>=0&&b&&race&&(!b.requires||b.requires===x.species))
@@ -200,7 +206,7 @@ export function evaluateBuild(R,x){
  const actor=deriveActor(R,race,units,points,x.traits,careful)
  const status=actor.hp>0?'evaluated':x.evidence.method==='roll'?'deadOnArrival':'invalidHP'
  return {release:R.id,rev:x.rev,...a,slots,afterBackground,...actor,status,
-  ...learn(c,x,race,points,actor.sp)}
+  ...learn(c,x,race,points,actor.sp,report)}
 }
 export function underThreshold(R,charged,H0){
  const {left,right}=R.delta.hoarder.predicate

@@ -1,7 +1,7 @@
 // Private calculation boundary. Never install this as an RPC dispatcher.
 import {canon,digest,check,handle} from '../../core013/codec.mjs'
 import {evaluateBuild} from './rules.mjs'
-import {issueEquipment,planEquipment,receipt,summarize} from './gear.mjs'
+import {lineQuote,issueEquipment,planEquipment,receipt,summarize} from './gear.mjs'
 
 const hash=x=>digest(canon(x))
 export async function evaluateRevision(R,input,book,commit=false){
@@ -93,7 +93,13 @@ export async function projectAuthorized(R,x,calculation,audience){
   if(r.broken)handling.push('Broken')
   if(r.fit!==false&&c.species[x.species].natural&&c.handling.telekineticHold.includes(grip))handling.push('telekinetic hold')
   const applicable=r.condition!=null
-  items.push({ordinal:index.get(r.serial),label:['belt','magazine'].includes(r.kind)?r.kind:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
+  let projectileQuote=na
+  if(r.rounds){
+   const id=typeof r.variant==='number'?r.variant:'ammo:'+r.family
+   const priced=typeof id==='number'?c.ammo.variants.dart.includes(id):c.pools.ammoExpanded.some(a=>'ammo:'+a.name===id)
+   projectileQuote=priced?known(lineQuote(c,{id,count:r.capacity})):unknown
+  }
+  items.push({projectileQuote,ordinal:index.get(r.serial),label:['belt','magazine'].includes(r.kind)?r.kind:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
    equipped:r.equipped===undefined?unknown:known(r.equipped),condition:applicable?meter(r.condition,gear.durability):{current:na,capacity:na},
    feed:r.rounds?known(variant):na,container:r.container?known(index.get(r.container)):na,installed:r.projectile?known(index.get(r.projectile)):na,
    powerCell:r.cell?known(index.get(r.cell)):na,handling,rounds,shots:r.shots?known(meter(r.shots,r.capacity)):na,

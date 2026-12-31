@@ -1,7 +1,7 @@
 // Independent of the codec, runtime, projections and compiler.
 import ts from 'typescript'
 import assert from 'node:assert/strict'
-const path='docs/014-a/creator.d.ts'
+const path='core014/creator.d.ts'
 const prog=ts.createProgram([path],{strict:true,types:[],target:ts.ScriptTarget.ESNext})
 const checker=prog.getTypeChecker(),file=prog.getSourceFile(path),F=ts.TypeFlags
 assert.deepEqual(prog.getSemanticDiagnostics(file).map(x=>x.messageText),[])

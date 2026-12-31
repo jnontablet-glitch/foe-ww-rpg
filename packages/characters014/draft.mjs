@@ -5,8 +5,8 @@ export function healthMeter(current,capacity){
  return result
 }
 import {canon,check,limit,digest} from '../../core013/codec.mjs'
-import {allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
-import {summarize,variantGroup,grantBudget} from './gear.mjs'
+import {learningBudget,allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
+import {equipmentSlots,lineQuote,summarize,variantGroup,grantBudget} from './gear.mjs'
 import {evaluateRevision,projectAuthorized} from './service.mjs'
 const known=value=>({state:'known',value}),pending={state:'pending'},na={state:'inapplicable'}
 const meter=n=>({current:known(n),capacity:known(n)})
@@ -19,9 +19,12 @@ export function backgrounds(R,species){
  return Object.keys(R.c.backgrounds).filter(id=>!R.c.backgrounds[id].requires||R.c.backgrounds[id].requires===species).map(id=>'b'+id).sort()
 }
 export function speciesName(R,key){return Object.keys(R.c.species).find(s=>'s'+R.c.species[s].paragraph===key)}
+function learningRows(c,x,prices){
+ return x.spells.map(n=>({option:'s'+n,label:c.spells[n].header,cost:Object.hasOwn(prices,n)?known(prices[n]):pending}))
+}
 function blank(x){
  const {name,age,sex}=x
- return {name,age,sex,species:pending,body:pending,size:pending,background:pending,level:pending,xp:pending,scores:[],skills:[],leadership:pending,
+ return {equipmentSlots:pending,learningQuotes:[],name,age,sex,species:pending,body:pending,size:pending,background:pending,level:pending,xp:pending,scores:[],skills:[],leadership:pending,
  hp:{current:pending,capacity:pending},sp:pending,naturalCasting:pending,clumsy:pending,preLoadDC:pending,rates:[],actions:pending,dodge:pending,dt:pending,
  features:[],traits:[],perks:[],spells:[],defenses:[],effects:[],obligations:[],items:[],load:pending,feeds:[],ammo:[],caps:pending,incomplete:[]}
 }
@@ -41,7 +44,7 @@ async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
  if(plan.hooks.mail)obligations.push(row('Mail',plan.hooks.mail.pending+' pending'))
  if(plan.hooks.familyIntroduction)obligations.push(row('Family introduction','Available'))
  if(plan.hooks.chem)obligations.push(row('Addiction',c.items[plan.hooks.chem].header))
- return {...blank(x),...gear,load:known(s.load),species:known(x.species),background:known(b.name),body:{state:'unknown'},size:known(a.size),
+ return {...blank(x),...gear,equipmentSlots:known(equipmentSlots(c,x.species)),learningQuotes:learningRows(c,x,base.learningCosts),load:known(s.load),species:known(x.species),background:known(b.name),body:{state:'unknown'},size:known(a.size),
  level:known(c.formulas.identity.level),xp:known(c.formulas.identity.xp),leadership:known(a.leadership),
  scores:c.order.map((ability,i)=>({ability,raw:known(a.raw[i]),baseMod:known(base.mods[ability]),effectiveMod:known(a.mods[ability])})),
  skills:Object.keys(c.skills).map(label=>({label,points:known(a.points[label]??0),tier:known(a.training[label].tier??'Untrained'),
@@ -56,7 +59,7 @@ async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
 export async function draftView(R,d,book,commit=false){
  const {c}=R,{name,sex,age,picks}=d.choices
  check(d.release===R.id&&d.draft===book.draft&&book.release===R.id)
- const issues=[],slots=[],kept=[],budgets=[],nodes=new Map()
+ const cartQuotes=[],issues=[],slots=[],kept=[],budgets=[],nodes=new Map()
  const problem=(node,slot,message,code='required')=>issues.push({node,slot,message,code,decision:null})
  const make=(key,label,value,enabled=true)=>({key,label,value,enabled})
  function ask(node,field,slot,title,options,min=1,max=1,quantityMax=1){
@@ -88,7 +91,7 @@ export async function draftView(R,d,book,commit=false){
  const background=species?one('background','background','background','background',backgrounds(R,species).map(k=>make(k,c.backgrounds[k.slice(1)].name,Number(k.slice(1))))):undefined
  const b=c.backgrounds[background]
  let sheet=blank(d.choices),afterBackground=pending,settlement=pending,calc=null,dead=false
- if(species)sheet.species=known(species)
+ if(species){sheet.species=known(species);sheet.equipmentSlots=known(equipmentSlots(c,species))}
  const x={name,sex,age,release:R.id,rev:d.rev,evidence:book.evidence,species,background,free:[],branch:[],extra:[],specialty:null,gear:null,spells:[],options:{},purchase:[],traits:[],gift:[],penalties:[]}
  if(b){
   sheet.background=known(b.name)
@@ -148,6 +151,10 @@ export async function draftView(R,d,book,commit=false){
     else x.options[n]=ask('spellbook','parameter',slot,'known components',[...race.spellRefs,4151,...x.spells].filter(k=>k!==n&&c.spells[k].skill==='Spellcraft').map(k=>make('s'+k,c.spells[k].header,k)),r.knownSpellcraft,r.knownSpellcraft).map(o=>o.value)
    }
   }
+  sheet.learningQuotes=learningRows(c,x,{})
+  let balance=null
+  const learnSlot=group+'.learn'
+  const over=()=>problem('spellbook',learnSlot,'Learning costs exceed the available budget of '+balance.available+' SP.','budget')
   const stock=c.pools.caravanKeys.map(id=>{
    const a=c.pools.ammoExpanded.find(v=>'ammo:'+v.name===id)
    return a?make('a'+a.ref+'.v'+a.name.replace(/[^a-zA-Z0-9]/g,'_').toLowerCase(),a.name,id):make('i'+id,c.items[id].displayName??c.items[id].header,id)
@@ -163,13 +170,19 @@ export async function draftView(R,d,book,commit=false){
     const option=oneOptional('cart','parameter',key+'.variant','ammunition variant',variants.map(i=>make('v'+i,c.ammo.variantEvidence[i],i)))
     if(option)line.variant=option
    }
+   const incomplete=issues.some(i=>i.slot?.startsWith(key+'.'))
+   const label=stock.find(o=>o.key===key).label
+   cartQuotes.push({option:key,label,quote:incomplete?pending:known(lineQuote(c,line))})
    x.purchase.push(line)
   }
   if(!issues.length){
    try{
     x.purchase.sort((a,b)=>cmp(a.key,b.key))
     for(const k of ['traits','gift','spells','penalties'])x[k].sort((a,b)=>typeof a==='number'?a-b:cmp(a,b))
-    const actor=evaluateBuild(R,x)
+    const actor=evaluateBuild(R,x,(prices,limit)=>{
+     sheet.learningQuotes=learningRows(c,x,prices)
+     balance=limit
+    })
     if(actor.status==='deadOnArrival')dead=true
     if(actor.status!=='evaluated')problem('stats',null,'Health or condition prevents completion.','ineligible')
     else{
@@ -190,7 +203,10 @@ export async function draftView(R,d,book,commit=false){
       if(mount==='manual')x.mounts=ask('load','pack','mount.items','mounted weapons',mounts,0,c.handling.ponyMountSlots).map(o=>o.value)
      }
      if(x.packing||x.mounts)calc=await evaluateRevision(R,x,calc.book)
-     if(Object.values(actor.learningCosts).reduce((sum,n)=>sum+n,0)>calc.summary.effective.sp&&x.background===402)problem('spellbook',null,'Learning costs exceed effective spell capacity.','budget')
+     if(balance){
+      balance=learningBudget(actor.learningCosts,calc.summary.effective.sp)
+      if(balance.remaining<0)over()
+     }
      sheet=await project(R,x,calc)
      settlement=known(calc.plan.settlement)
      budgets.push(budget('allowance','Allowance','caps',c.formulas.allowanceCaps,calc.plan.settlement.allowanceUsed),budget('wallet','Personal','caps',b.caps,calc.plan.settlement.personalUsed))
@@ -198,9 +214,14 @@ export async function draftView(R,d,book,commit=false){
     }
    }catch(e){
     if(e.message==='pending')problem('receipts',null,'Grant will be drawn on confirmation.','decision')
+    else if(e.message==='invalid'&&balance?.remaining<0)over()
     else if(e.message==='invalid')problem('review',null,'Check skill choices, spells, equipment and funds.','conflict')
     else throw e
    }
+  }
+  if(race.natural&&background===402){
+   budgets.push(balance?budget('learning','Spell learning','SP',balance.available,balance.used):
+    {key:'learning',label:'Spell learning',unit:'SP',available:pending,used:pending,remaining:pending})
   }
  }
  const removed=picks.filter(z=>!kept.includes(z))
@@ -211,7 +232,7 @@ export async function draftView(R,d,book,commit=false){
  const permitted=['Propose','Randomize','Restart','Preview','Cancel']
  if(book.evidence.method==='roll'&&alloc.remaining)permitted.push('Reroll')
  const view={draft:d.draft,rev:d.rev,rules:R.id,permitted,choices,scores:alloc.scores,afterAllocation:species?known(alloc.afterAllocation):pending,
- afterBackground,slots,budgets,settlement,issues,removed,sheet}
+ afterBackground,slots,budgets,cartQuotes,settlement,issues,removed,sheet}
  return {view,dead,calc,x,book:calc?.book??book,ready:!!calc&&!issues.length&&!removed.length}
 }
 
