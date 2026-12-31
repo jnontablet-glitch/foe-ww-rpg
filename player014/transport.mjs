@@ -1,18 +1,39 @@
 import {canon,token,parse,check,Mi} from '../core013/codec.mjs'
 const key='ww14.creator.3.intent'
+// Keep same-document double connects separate from competing tabs.
+let active=false
 export async function connect(){
+ if(active)throw Error('conflict')
+ active=true
+ try{return await acquire()}catch(e){active=false;throw e}
+}
+async function acquire(){
  let saved=JSON.parse(sessionStorage.getItem(key)??'null')??{tab:token(),pending:null,source:null}
  const persist=()=>{sessionStorage.setItem(key,canon(saved));check(sessionStorage.getItem(key)===canon(saved))}
+ // The opener's sessionStorage is copied even if the child loads only
+ // after the opener closes. Its navigation history is independent.
+ const ownerKey=key+'.entry'
+ const nav=globalThis.navigation
+ const previous=sessionStorage.getItem(ownerKey)
+ function detach(){
+  sessionStorage.removeItem(key)
+  sessionStorage.removeItem(ownerKey)
+  throw Error('conflict')
+ }
+ if(previous&&nav?.currentEntry&&!nav.entries().some(e=>e.key===previous))detach()
  persist()
  let release,worker,busy=false
  await new Promise((ok,no)=>{
   navigator.locks.request('ww14.tab.'+saved.tab,{ifAvailable:true},lock=>{
-   if(!lock)return no(Error('conflict'))
+   if(!lock)detach()
    return new Promise(done=>{release=done;ok()})
   }).catch(no)
  })
  function launch(){worker=new Worker(new URL('./entry.mjs',import.meta.url),{type:'module'})}
- launch()
+ try{
+  if(nav?.currentEntry)sessionStorage.setItem(ownerKey,nav.currentEntry.key)
+  launch()
+ }catch(e){release();throw e}
  async function send(command,channel='creator'){
   if(busy)throw Error('pending')
   const raw=canon(channel==='creator'?{version:'ww14.creator.3',command}:command)
@@ -58,5 +79,5 @@ export async function connect(){
   if(saved.source)return send(JSON.parse(saved.source.decision??saved.source.complete).command)
   return null
  }
- return {send,recover,close(){worker.terminate();release()}}
+ return {send,recover,close(){if(!release)return;worker.terminate();release();release=null;active=false}}
 }

@@ -451,7 +451,8 @@ for(const a of [0,1,2,3])for(const b of [0,1,2,3])cases.push(['pair'+a+b,{...dat
 for(const [k,draws,cart] of [['dual',[415,415],{}],['split',[71,71],{1429:1}],['potion',[106,1,13],{1429:1}]])cases.push([k,{...data.driver.input,draws,cart}])
 try{
  const jobs=cases.filter(([k])=>!process.env.ONLY||process.env.ONLY.split(',').includes(k))
- if(process.env.EMPTY){
+ if(process.env.NEGATIVE)await (await import('../014-b2/negative.mjs')).run({browser,url,cases,picks,setup,ready,click,out})
+ else if(process.env.EMPTY){
   await test('empty',{...data.stableStack.input,spells:[]},'empty/',async(p,r)=>{
    await p.locator('nav button').nth(6).click();await ready(p)
    const pane=p.locator('section')
