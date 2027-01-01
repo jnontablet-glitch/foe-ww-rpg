@@ -314,7 +314,9 @@ body:has(.editor,section[aria-label="Identity"]) header{display:none}
  .editor .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.22rem}
  .editor .scores>:is(.tag,p){grid-column:1/-1;margin:0}
  .editor .scores .card{display:block}
- .editor .scores .row{flex-wrap:nowrap}
+ .editor .scores .row{flex-wrap:nowrap;gap:.32rem}
+ .editor .scores .row>:is(h2,b){flex:none;white-space:nowrap}
+ .editor .scores .row>.row{flex:0 1 auto;margin-left:auto}
  .editor .scores .between{justify-content:space-between}
  .editor .scores .row button{padding:.25rem}
 }

@@ -26,7 +26,12 @@ try:
  click('Sound');assert p.locator('dialog input:disabled').count()==5;click('Done')
  create()
  assert btn('Complete').is_enabled()
- stage(3);shot('scores')
+ stage(3)
+ for w,h in [(800,480),(1024,600),(1366,768)]:
+  width(w,h)
+  assert p.locator('.scores .card>.row').evaluate_all('rows=>rows.length===7 && rows.every(r=>r.scrollWidth<=r.clientWidth+1 && [...r.querySelectorAll("h2,b")].every(e=>e.offsetHeight<30 && e.scrollWidth<=e.clientWidth+1))')
+  shot('scores-'+str(w))
+ shot('scores')
  assert not p.locator('aside').count()
  click('Add STR');assert '9 POINTS REMAINING' in p.locator('.scores').inner_text()
  click('Refund STR');assert '10 POINTS REMAINING' in p.locator('.scores').inner_text()
