@@ -116,3 +116,12 @@ footer>.compact,footer>.row:has(.compact):not(:has(.compact+button:not(.compact)
  section,aside,nav{padding:.6rem}
  footer{padding:.2rem}
 }
+.map .route{background:var(--lime);color:var(--ink);font-weight:bold}
+.map .door{background:var(--amber);color:var(--ink);z-index:2;clip-path:inset(0 23%)}
+.map .memory{opacity:.55}
+.map button:disabled:not(.memory){opacity:1}
+.map button.target{box-shadow:none;background:#193b2c}
+.map button.target:is(:hover,:focus-visible){background:var(--lime);color:var(--ink)}
+.layout:has(.map) section{padding:.7rem}
+.layout:has(.map) p{margin:.35rem 0}
+.layout:has(.map) .map{margin:.7rem auto}

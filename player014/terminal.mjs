@@ -394,50 +394,62 @@ async function enter(id){
  return refresh()
 }
 async function refresh(){
- frame=null;main.replaceChildren()
+ // Keep the committed field mounted until the next authoritative view arrives.
  frame=await call('View',{session},false,'play')
  field()
 }
 async function act(choice){
  const command={session,revision:frame.revision,handle:choice.handle}
- frame=null;moveKey=null;main.replaceChildren()
+ moveKey=null
  try{await call('Act',command,true,'play')}
  catch(e){if(!['stale','conflict','unavailable'].includes(e.code))throw e}
  return refresh()
 }
-function field(actor=null){
+// The worker supplies the entire path, eligibility and cost. Only an Act handle can commit it.
+function field(actor=null,preview=null){
  const v=frame,self=v.actors.find(a=>a.inspection.audience==='self')
  const xy=c=>c.slice(1).split('.').map(Number)
  const coords=v.terrain.map(t=>xy(t.cell))
  const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1])
  const x0=Math.min(...xs),y0=Math.min(...ys),cols=Math.max(...xs)-x0+1,rows=Math.max(...ys)-y0+1
  const map=box('map')
- map.style.gridTemplateColumns='repeat('+cols+', minmax(0,min(3.2rem,'+(45/rows)+'dvh)))'
- const terrain=new Set(v.terrain.map(t=>t.cell))
+ map.style.gridTemplateColumns='repeat('+cols+',minmax(0,min(2.7rem,'+(48/rows)+'dvh)))'
  const show=a=>{field(a);switchPane(1)}
- const moves=[]
- const [sx,sy]=xy(self.cell)
- const dir=(x,y)=>x<sx?'West':x>sx?'East':y<sy?'North':'South'
+ const moves=[],routes=new Map(v.choices.filter(c=>c.path).map(c=>[c.label,c]))
+ const talk=v.choices.find(c=>c.kind==='Talk'),open=v.choices.find(c=>c.kind==='Open')
+ const plan=c=>{field(null,c);main.querySelector('.confirm-walk').focus({preventScroll:true})}
+ const distance=c=>'Walk '+c.feet+' ft'
+ const dir=([x,y],[u,w])=>x<u?'East':x>u?'West':y<w?'South':'North'
+ const directions={East:'→',West:'←',North:'↑',South:'↓'}
  for(const t of v.terrain){
   const [x,y]=xy(t.cell),occupant=v.actors.find(a=>a.cell===t.cell)
-  const step=v.choices.find(c=>c.label===t.cell)
-  const cls=occupant?.inspection.audience??(step?'target':!t.visible?'memory':t.glyph==='#'?'wall':'')
-  const glyph=occupant?(occupant===self?'@':'!'):t.glyph
-  const tile=button(glyph,()=>occupant?show(occupant):act(step),cls,!occupant&&!step)
+  const step=routes.get(t.cell),i=preview?.path.indexOf(t.cell)??-1
+  const cls=occupant?.inspection.audience??(i>0?'route':step?'target':!t.visible?'memory':t.glyph==='#'?'wall':'')
+  const glyph=occupant?(occupant===self?'@':occupant.name[0]):i>0?(i===preview.path.length-1?'*':directions[dir([x,y],xy(preview.path[i+1]))]):t.glyph
+  const tile=button(glyph,()=>occupant?show(occupant):plan(step),cls,!occupant&&!step)
   tile.style.gridColumn=x-x0+1;tile.style.gridRow=y-y0+1
-  const label=occupant?occupant.name:step?'Walk '+dir(x,y)+' · '+clock(step.forecast):(t.visible?'Visible ':'Last observed ')+t.glyph
-  tile.setAttribute('aria-label',label);tile.title=label
+  const label=occupant?occupant.name:step?distance(step)+' · +'+step.seconds+' s':(t.visible?'Visible ':'Last observed ')+t.glyph
+  tile.setAttribute('aria-label',label+' at '+x+', '+y);tile.title=tile.getAttribute('aria-label')
   map.append(tile)
-  if(step)moves.push({label:dir(x,y),step})
+  if(step?.path.length===2)moves.push({label:dir(xy(self.cell),[x,y]),step})
+  if(v.door?.near===t.cell){
+   const d=v.door
+   const edge=button(d.open?'/':'+',()=>act(open),'door'+(d.visible?'':' memory'),!open)
+   edge.setAttribute('aria-label',open?'Open door':(d.visible?'':'Remembered ')+(d.open?'Open threshold':'Closed threshold'))
+   edge.style.gridColumn=tile.style.gridColumn;edge.style.gridRow=tile.style.gridRow
+   edge.style.transform='translate('+50*d.dx+'%,'+50*d.dy+'%)'
+   map.append(edge)
+  }
  }
- const inspectSelf=()=>show(self)
- const data=self.inspection.sheet
- const options=v.choices.filter(c=>!terrain.has(c.label))
- const actions=options.map(o=>box('card',primary(o.label,()=>act(o)),text('After action · '+clock(o.forecast))))
+ const inspectSelf=()=>show(self),data=self.inspection.sheet
+ const action=c=>primary(c.label,()=>act(c))
  const back=()=>{field();main.querySelector('.self').focus()}
+ const approach=a=>a.approach&&routes.has(a.approach)&&button('Preview approach',()=>plan(routes.get(a.approach)))
  const panel=actor?[tag(actor===self?'Current character':'Observed'),button('Back to map',back),
-  actor.inspection.audience==='self'?sheet(actor.inspection.sheet):[sub(actor.name),text(actor.description)]]:
- [tag('Available actions'),...actions,...moves.map(({label,step})=>box('card',button('Walk '+label,()=>act(step)),text('After move · '+clock(step.forecast)))),
+  actor.inspection.audience==='self'?sheet(actor.inspection.sheet):[sub(actor.name),text(actor.description),approach(actor),talk&&action(talk)]]:
+ [tag('In view'),...v.actors.slice(1).map(a=>box('card',button(a.name,()=>show(a)),approach(a),talk&&text('After action · '+clock(talk.forecast)))),
+  tag('Movement'),text('Select ground to preview a route. Arrow keys step one cell.'),
+  ...moves.map(({label,step})=>button('Walk '+label,()=>plan(step))),
  detail('Recover a branch',text('Create a separate campaign at a previous action count. This tab switches to the new branch.'),
  button('Choose action count',()=>{
   const count=el('input');count.type='number';count.min=0;count.max=v.revision;count.value=v.revision;count.required=true
@@ -447,11 +459,15 @@ function field(actor=null){
    return enter(r.session)
   })
  }))]
- shell('Field',[tag('FIELD MAP    /    '+v.clock.yearAEW+' AEW'),sub(self.name),text(rates(data)+' · '+clock(v.clock)),map,
- text('@ You    ! Observed    ·    Arrows to walk'),v.answer&&box('card',tag('Reply'),v.answer),...options.map(o=>primary(o.label,()=>act(o)))],panel,
- [bar(button('Sheet',inspectSelf),button('Refresh',refresh),button('Home',home)),el('small','','Action '+v.revision)])
- escape=actor?back:home
- if(!actor)moveKey=e=>{
+ const confirm=preview&&button(distance(preview),()=>act(preview),'primary confirm-walk')
+ const context=preview?bar(confirm,text('+'+preview.seconds+' s · carry '+preview.forecast.carry.join('/')),button('Cancel',back)):
+  bar(!actor&&talk&&action(talk),!actor&&talk&&text('+'+v.talkSeconds+' s'),open&&action(open))
+ shell('Field',[tag(v.place+' · '+v.clock.yearAEW+' AEW · Day '+v.day+' · '+v.time),
+  text(rates(data)+' · '+clock(v.clock)),context,map,
+  text('@ '+self.name+' · '+v.cellFeet+' ft / cell · dim tiles remembered'),v.answer&&box('card',tag('Reply'),v.answer)],panel,
+  [bar(button('Sheet',inspectSelf),button('Refresh',refresh),button('Home',home)),el('small','','Action '+v.revision)])
+ escape=actor||preview?back:home
+ if(!actor&&!preview)moveKey=e=>{
   const name={ArrowLeft:'West',ArrowRight:'East',ArrowDown:'South',ArrowUp:'North'}[e.key]
   const move=moves.find(m=>m.label===name)
   if(move&&!e.repeat){e.preventDefault();run(()=>act(move.step))}
