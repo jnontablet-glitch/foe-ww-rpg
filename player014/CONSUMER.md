@@ -1,6 +1,6 @@
-# 015-A client contract · v0.2
+# 015-A client contract · v0.3
 
-The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v1. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
+The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v2. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
 
 ## Draft changes
 
@@ -16,8 +16,11 @@ Load-stage pack slots named fill.* and install.* use worker-generated keys. Quan
 
 ## UI sound
 
-The terminal creates a single wwAudio via the transport before boot. The client listens to trusted gestures. Call play(event, category, receipt) for successful item changes with an opaque request ID. Do not re-emit after recovery, rejection or rerender. A notice is distinct from a successful transaction. Keyboard focus and navigation are throttled at 110 ms. Two simultaneous sources, ten cached buffers and a 200 ms decode deadline bound playback. No hover, game timer or network audio.
+The terminal creates a single wwAudio via the transport before boot. The client listens to trusted gestures. Call play(event, category, receipt) for successful item changes with an opaque request ID. Do not re-emit after recovery, rejection or rerender. A notice is distinct from a successful transaction. Keyboard focus and navigation are throttled at 110 ms. Install and reopen prime all mapped variants before ready resolves. Playback schedules up to two sources with no decoding or fetching. Each decoded bank is capped at 16 MiB of PCM, with one temporary replacement bank during validation. Gains use the hottest 20 ms RMS, capped at 2× and 0.44 peak per voice. The first trusted gesture resumes suspended output. No hover, game timer or network audio.
 
 Use status(), settings(bus), set(bus, {volume, muted}), install(file) and clear(). UI and gameplay have separate settings. Only the UI bus plays. The sound pack is a local ZIP with PCM WAVs. Name replacement files after an event. Supported stems are focus, navigate, confirm, select, cancel, page, notice, item.acquire and item.remove. Append .apparel, .smallArms, .heavyArms or .melee to an item event for specialized effects. Up to four variants can use suffixes like _01 and _02, in archive order. For example, item.acquire.apparel_01.wav. The importer also understands tagged menu and item audio. Missing events are silent and absent category overrides fall back to the corresponding generic item cue.
 
 Stored or deflated files, up to 32 MiB per archive, 512 entries, 512 KiB per selected cue, one or two channels, up to 48 kHz and four seconds. No archive comment. Only validated mapped cues enter the separate ww.client.cues.v1 database. The old pack survives failed replacement. No audio recordings accompany the public game.
+
+
+A host may supply an authorized ZIP Blob to createAudio(blob) before loading the terminal and assign the service to globalThis.wwAudio. A saved local pack overrides that default. Explicit removal records a silent preference. The public Pages build has no bundled recordings. Existing local audio choices persist on the same origin. The v0.3 compiler changes the release ID, so gameplay uses separate v2 storage, lock and pending command keys. Return to the original build and origin for v0.2 saves. There is no automatic migration.

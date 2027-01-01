@@ -1,13 +1,11 @@
 // Optional client service. Match semantic WAV tags locally, never fetch a recording.
-const gain={focus:.23,navigate:.30,confirm:.55,select:.34,cancel:.34,page:.22,notice:.32,
- 'item.acquire':.38,'item.remove':.38}
-const classes={apparel:.38,smallArms:.15,heavyArms:.15,melee:.21}
+const keys=['focus','navigate','confirm','select','cancel','page','notice','item.acquire','item.remove']
 for(const direction of ['item.acquire','item.remove'])
- for(const [key,value] of Object.entries(classes))gain[direction+'.'+key]=value
+ for(const key of ['apparel','smallArms','heavyArms','melee'])keys.push(direction+'.'+key)
 function eventKey(path){
  if(!path.endsWith('.wav'))return
  const stem=path.split('/').at(-1).slice(0,-4).replace(/[_-]\d+$/,'')
- const direct=Object.keys(gain).find(key=>key.toLowerCase()===stem)
+ const direct=keys.find(key=>key.toLowerCase()===stem)
  if(direct)return direct
  const words=stem.split(/[_ .-]/),action=words.at(-1)
  if(words.includes('menu')&&['focus','prevnext','ok','cancel'].includes(action))
@@ -75,10 +73,38 @@ function storage(value){
   }
  })
 }
-export function createAudio(){
+const levels=new WeakMap()
+function measure(buffer){
+ const frames=Math.max(1,Math.round(buffer.sampleRate*.020))
+ let peak=0,hot=0
+ for(let c=0;c<buffer.numberOfChannels;c++){
+  const data=buffer.getChannelData(c)
+  let sum=0
+  for(let i=0;i<data.length;i++){
+   peak=Math.max(peak,Math.abs(data[i]))
+   sum+=data[i]**2
+   if(i>=frames)sum-=data[i-frames]**2
+   hot=Math.max(hot,sum)
+  }
+ }
+ levels.set(buffer,{peak,rms:Math.sqrt(hot/Math.min(frames,buffer.length))})
+}
+function calibrated(event,buffer){
+ const {peak,rms}=levels.get(buffer)
+ if(!peak||!rms)return 0
+ const target={focus:-24,navigate:-22,page:-22,cancel:-21,confirm:-19,notice:-19}[event]??-20
+ return Math.min(2,.44/peak,10**(target/20)/rms)
+}
+
+// Optional authorized archive supplied by the host at startup. The default
+// build supplies no media. An installed local override takes precedence.
+export function createAudio(bundled=null){
  let ctx,pack={},last=-Infinity,loading=false
- const voices=[],seen=new Set(),decoded=new Map(),index=new Map()
- const ready=storage().then(v=>{pack=v??{}}).catch(()=>{})
+ const voices=[],seen=new Set(),index=new Map()
+ const ready=storage().catch(()=>null).then(async value=>{
+  const saved=value??(bundled?await extract(bundled):{})
+  pack=await prime(saved)
+ }).catch(()=>{})
  const prefs={ui:{volume:35,muted:false},gameplay:{volume:35,muted:true}}
  const valid=p=>Number.isInteger(p?.volume)&&p.volume>=0&&p.volume<=100&&typeof p.muted==='boolean'
  for(const bus of Object.keys(prefs)){
@@ -94,13 +120,26 @@ export function createAudio(){
   try{localStorage.setItem('ww.sound.'+bus,JSON.stringify(value))}catch{}
  }
  function unlock(){
-  if(!Object.keys(pack).length&&!loading)return
+  if(!ctx&&!loading)return
   try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch{}
  }
- async function decode(bytes){
-  const audio=await ctx.decodeAudioData(bytes.slice(0))
-  requireOK(audio.duration>0&&audio.duration<=4)
-  return audio
+ async function prime(raw){
+  const next={}
+  let size=0
+  for(const [id,clips] of Object.entries(raw)){
+   requireOK(keys.includes(id)&&Array.isArray(clips)&&clips.length>0&&clips.length<=4)
+   next[id]=[]
+   ctx??=new AudioContext()
+   for(const bytes of clips){
+    requireOK(bytes instanceof ArrayBuffer&&bytes.byteLength<=524288)
+    const buffer=await ctx.decodeAudioData(bytes.slice(0))
+    size+=buffer.length*buffer.numberOfChannels*4
+    requireOK(buffer.duration>0&&buffer.duration<=4&&buffer.numberOfChannels<=2&&size<=16*1024*1024)
+    measure(buffer)
+    next[id].push({buffer,level:calibrated(id.split('.')[0],buffer)})
+   }
+  }
+  return next
  }
  async function replace(file){
   if(loading)return false
@@ -109,10 +148,10 @@ export function createAudio(){
    if(file)unlock()
    await ready
    const next=file?await extract(file):{}
-   for(const bytes of Object.values(next).flat())await decode(bytes)
+   const bank=await prime(next)
    await storage(next)
    for(const v of voices.splice(0))v.node.disconnect()
-   pack=next;decoded.clear();index.clear()
+   pack=bank;index.clear()
    return true
   }catch{return false}finally{loading=false}
  }
@@ -130,16 +169,10 @@ export function createAudio(){
    const now=performance.now()
    if(['focus','navigate'].includes(event)&&now-last<110)return false
    last=now
-   const current=pack,cycle=pack[id],n=index.get(id)??0,bytes=cycle[n]
+   const cycle=pack[id],n=index.get(id)??0,{buffer,level}=cycle[n]
    index.set(id,(n+1)%cycle.length)
-   if(!decoded.has(bytes)){
-    if(decoded.size>=10)decoded.delete(decoded.keys().next().value)
-    decoded.set(bytes,decode(bytes))
-   }
-   const buffer=await decoded.get(bytes)
-   if(pack!==current||muted()||performance.now()-now>200)return false
    if(voices.length>=2)voices.shift().source.stop()
-   const source=ctx.createBufferSource(),node=ctx.createGain(),level=gain[id]
+   const source=ctx.createBufferSource(),node=ctx.createGain()
    voices.push({source,node,level})
    source.onended=()=>{
     const pos=voices.findIndex(v=>v.source===source)

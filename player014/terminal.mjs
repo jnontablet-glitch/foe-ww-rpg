@@ -12,7 +12,7 @@ const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
 const stamp=d=>({draft:d.draft,rev:d.rev})
 const target=e=>({entry:e.entry,edition:e.edition})
 const uid=()=>crypto.randomUUID().replaceAll('-','')
-const sessionKey='ww15.presentation.current'
+const sessionKey='ww15.presentation.2.current'
 let client,busy=false,escape,libraryRev,unpublished=false,stage=0,draft,change,point,frame,session
 let focusReturn,moveKey
 const pane=()=>main.querySelector('.current')
@@ -656,11 +656,13 @@ function field(){
   layer.style.setProperty('--tile',zoom+'px')
   const [left,top]=screen([0,0])
   layer.style.transform='translate('+left+'px,'+top+'px)'
+  windowMemory()
   if(!popup.hidden)placeMenu()
  }
  function point(cell,reveal=false){
   tiles.get(cursor)?.classList.remove('cursor')
   cursor=cell
+  if(!tiles.has(cell))mount(memory.get(cell),xy(cell))
   tiles.get(cell).classList.add('cursor')
   caption.textContent=describe(cell)
   const [x,y]=screen(xy(cell))
@@ -733,15 +735,38 @@ function field(){
   b.style.left='calc(var(--tile) * '+x+')';b.style.top='calc(var(--tile) * '+y+')'
   layer.append(b)
  }
+ // Keep the complete navigation index and all visible routes. Only
+ // offscreen remembered ground can be absent from the DOM.
+ const memory=new Map()
  for(const t of v.terrain){
-  const pos=xy(t.cell),a=occupants.get(t.cell),c=routes.get(t.cell)
+  const pos=xy(t.cell)
+  positions.set(pos.join(),t.cell)
+  if(t.visible||v.terrain.length<=512)mount(t,pos)
+  else memory.set(t.cell,t)
+ }
+ function windowMemory(){
+  if(!memory.size)return
+  const dx=map.clientWidth/(2*zoom)+1,dy=map.clientHeight/(2*zoom)+1
+  const [x,y]=cam
+  for(const [cell,b] of tiles){
+   if(cell===cursor||!memory.has(cell))continue
+   const [u,z]=xy(cell)
+   if(Math.abs(u-x)>dx||Math.abs(z-y)>dy){b.remove();tiles.delete(cell)}
+  }
+  for(let u=Math.ceil(x-dx);u<=x+dx;u++)for(let z=Math.ceil(y-dy);z<=y+dy;z++){
+   const cell=positions.get(u+','+z)
+   if(memory.has(cell)&&!tiles.has(cell))mount(memory.get(cell),[u,z])
+  }
+ }
+ function mount(t,pos){
+  const a=occupants.get(t.cell),c=routes.get(t.cell)
   const label=(a?a.name:!t.visible?'Remembered '+t.glyph:c?distance(c)+' · +'+c.seconds+' s':'Visible '+t.glyph)+' at '+pos.join(', ')
   const glyph=a?(a===self?'@':a.name[0]):t.glyph
   const b=control(glyph,label,()=>choose(t.cell))
   b.className=a?.inspection.audience??(!t.visible?'memory':t.glyph==='#'?'wall':'target')
   b.dataset.glyph=glyph;b.tabIndex=-1
   b.disabled=!t.visible
-  tiles.set(t.cell,b);positions.set(pos.join(),t.cell)
+  tiles.set(t.cell,b)
   pin(b,pos)
  }
  let edgePos
@@ -793,12 +818,17 @@ function field(){
  const campaign=()=>panel('Campaign',sub(self.name),text(v.place),text(rates(hero)+' · '+clock(v.clock)),text('Action '+v.revision),recover,button('Refresh',refresh),button('Sound',soundSettings))
  const toolbar=box('instruments',control('−','Zoom out',()=>scale(-4)),control('+','Zoom in',()=>scale(4)),button('Center',center),button('Targets',targets),button('Keys',keys))
  const time=v.clock.yearAEW+' AEW · Day '+v.day+' · '+v.time
- const host=el('section','field current',map,toolbar,caption)
+ let host=el('section','field current',map,toolbar,caption)
  host.setAttribute('aria-label',v.place)
  const footer=el('footer','field-tools',el('time','',time),button('Sheet',showSheet),button('Notebook '+Number(!!v.answer),notebook),button('Campaign',campaign),button('Home',home))
  fieldObserver?.disconnect()
  mode.textContent='Field'
- main.replaceChildren(host,footer)
+ const mounted=main.querySelector('.field.current')
+ if(mounted){
+  mounted.replaceChildren(...host.childNodes)
+  main.lastElementChild.replaceWith(footer)
+  host=mounted
+ }else main.replaceChildren(host,footer)
  if(v.answer&&announceAnswer){
   const reply=box('reply',text(v.answer),button('Close',()=>reply.remove()))
   reply.setAttribute('role','status');host.append(reply)

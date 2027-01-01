@@ -121,6 +121,34 @@ export async function append(tx,session,context,id,cmd,state){
  await tx.put('reservations','head.'+session,{root:seal.root,rev:revision,chain:next.chain})
  context.head=next
 }
+// One worker-local campaign. Never use a cache for a recovery prefix.
+// The witness also covers the two retained snapshots and creation reservation.
+let recent
+async function current(R,tx,session){
+ if(recent?.R===R&&recent.session===session&&await tx.matches(recent.rows))
+  return {...recent.context}
+ recent=undefined
+ const context=await replay(R,tx,session)
+ rememberSession(R,tx,session,context)
+ return context
+}
+function rememberSession(R,tx,session,context){
+ recent=undefined
+ if(!tx.witness||context.size>4*Mi)return
+ const rows=new Map()
+ function add(name,key){
+  const [id,row]=tx.witness(name,key)
+  rows.set(id,row)
+ }
+ add('reservations','head.'+session)
+ add('reservations',context.root.genesis.starter.proof.recipe.creation)
+ const sessionRow=(kind,i)=>add('sessions',sessionKey(session,kind,i))
+ sessionRow('genesis');sessionRow('head')
+ const rev=context.head.rev
+ for(let i=1;i<=rev;i++)sessionRow('journal',i)
+ for(let i=rev-rev%32;i>0&&i>rev-rev%32-64;i-=32)sessionRow('snapshot',i)
+ recent={R,session,rows,context:{...context}}
+}
 export async function game(R,tx,command,previous){
  const {session,op}=command
  check(handle(session))
@@ -140,7 +168,7 @@ export async function game(R,tx,command,previous){
   }
   return {result:{session:fork,revision:next.head.rev}}
  }
- const ctx=await replay(R,tx,session)
+ const ctx=await current(R,tx,session)
  if(op==='Act'){
   keys(command,['session','op','revision','handle','requestId'])
   check(handle(command.handle)&&handle(command.requestId))
@@ -150,6 +178,12 @@ export async function game(R,tx,command,previous){
   if(!cmd)fail('stale')
   const state=transition(R,ctx.head.state,cmd,ctx.root.binding,ctx.source.calc)
   await append(tx,session,ctx,command.requestId,cmd,state)
+  // Publish a separate context. Aborted writes cannot pass the byte check.
+  const row=await tx.get('sessions',sessionKey(session,'journal',ctx.head.rev))
+  ctx.seen=new Map(ctx.seen).set(row.id,row)
+  ctx.journal=[...ctx.journal,row]
+  ctx.seal={root:ctx.seal.root,rev:ctx.head.rev,chain:ctx.head.chain}
+  rememberSession(R,tx,session,ctx)
   return {result:{revision:ctx.head.rev}}
  }
  check(op==='View');keys(command,['session','op'])

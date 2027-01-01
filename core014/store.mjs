@@ -6,7 +6,7 @@ const names={drafts:2*Mi,evidence:2*Mi,entries:2*Mi,completions:2*Mi,receipts:2*
 const cap=(name,key)=>name==='sessions'&&key[1]==='journal'?256*1024:names[name]??192*1024
 const size=(key,value)=>bytes(canon(key)).length+bytes(value).length
 const open=()=>new Promise((resolve,reject)=>{
- const req=indexedDB.open('ww15-creator-v1',1)
+ const req=indexedDB.open('ww15-creator-v2',1)
  req.onupgradeneeded=()=>{for(const name of stores)req.result.createObjectStore(name)}
  req.onerror=req.onblocked=()=>reject(Error('storage'))
  req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result)}
@@ -46,7 +46,26 @@ export async function transact(work,cleanup=false){
    unpack(name,key,next)
    changes.set(id,{...reads.get(id),next})
   }
-  const result=await work({get,put,add:(name,key,value)=>put(name,key,value,true)})
+  // A replay witness contains the exact bytes of every dependency. Even a
+  // cache hit participates in the normal commit-time stale-read checks below.
+  async function matches(rows){
+   const tx=db.transaction(['sessions','reservations'])
+   const same=await Promise.all([...rows].map(async ([id,row])=>{
+    if(changes.has(id))return false
+    if(!reads.has(id)){
+     const {name,key}=row
+     const raw=await request(tx.objectStore(name).get(key))
+     reads.set(id,{name,key,raw})
+    }
+    return reads.get(id).raw===row.raw
+   }))
+   return same.every(Boolean)
+  }
+  function witness(name,key){
+   const id=canon([name,key]),change=changes.get(id)
+   return [id,change?{name,key,raw:change.next}:reads.get(id)]
+  }
+  const result=await work({get,put,matches,witness,add:(name,key,value)=>put(name,key,value,true)})
   if(changes.size){
    const ledger=await get('metadata','bytes')??{total:0}
    for(const {name,key,raw,next} of changes.values()){

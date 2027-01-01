@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-exec(Path('tests/player014/interaction.py').read_text().split('def modes():')[0])
+exec(Path('tests/player015/ui.py').read_text().split('\nopen_page()')[0])
 open_page();create();confirm();click('Save to encyclopedia');click('Select as main');click('Confirm start')
 def watch():
  p.evaluate("""()=>{window.gaps=0;new MutationObserver(()=>{if(!document.querySelector('.map .self'))gaps++}).observe(document.querySelector('main'),{childList:true,subtree:true})}""")
