@@ -11,7 +11,7 @@ const out=process.argv[2] || 'dist/check-ui'
 mkdirSync(out,{recursive:true})
 const root='dist/dispatch-test'
 rmSync(root,{recursive:true,force:true})
-cpSync('dist/browser',root,{recursive:true})
+cpSync('dist/legacy-006',root,{recursive:true})
 cpSync('dist/dispatch',root+'/dispatch',{recursive:true})
 const server=await preview({configFile:false,build:{outDir:root},preview:{host:'127.0.0.1',port:0}})
 const base='http://127.0.0.1:'+server.httpServer.address().port

@@ -43,7 +43,7 @@ const server = createServer((req, res) => {
   }
   const local = path === '/b1.html' || /\/assets\/(worker|index)-/.test(path) && !exists(path);
   function exists(p) { try {
-    readFileSync('dist/browser' + p);
+    readFileSync('dist/legacy-006' + p);
     return true;
   }
   catch {
@@ -51,7 +51,7 @@ const server = createServer((req, res) => {
   } }
   try {
     res.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' })[extname(path)] || 'application/octet-stream');
-    res.end(readFileSync(local ? 'dist/b1' + (path === '/b1.html' ? '/index.html' : path) : 'dist/browser' + path));
+    res.end(readFileSync(local ? 'dist/b1' + (path === '/b1.html' ? '/index.html' : path) : 'dist/legacy-006' + path));
   }
   catch {
     res.writeHead(404);

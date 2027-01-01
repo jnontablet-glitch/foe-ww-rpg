@@ -63,7 +63,7 @@ const stage=mkdtempSync('dist/dispatch-')
 const copy=(src,dest=src)=>cpSync(src,stage+'/'+dest,{recursive:true})
 const run=(...args)=>execFileSync(process.execPath,args,{cwd:stage,stdio:'inherit'})
 try {
-  for(const path of ['packages/local','tests/b1','dist/browser']) copy(path)
+  for(const path of ['packages/local','tests/b1','dist/legacy-006']) copy(path)
   copy(root+'catalog.json','tests/b1/catalog.json')
   for(const key of Object.keys(catalog)) copy(root+key+'.json','tests/b1/fixtures/'+key+'.json')
   run('tests/b1/build.mjs')

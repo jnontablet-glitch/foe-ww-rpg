@@ -17,12 +17,15 @@
     "validate": "node apps/headless/index.ts validate",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
-    "build": "tsc && node dist/apps/headless/index.js validate && vite build",
+    "build": "node scripts/build-pages.mjs",
     "trace": "node apps/headless/index.ts trace",
-    "test:e2e": "node tests/browser.mjs",
+    "test:e2e": "node tests/player014/pages.mjs",
     "trace:b": "node apps/headless/replay.ts",
-    "preview": "vite preview --host 127.0.0.1",
-    "check:rules": "cd content/rules && python WWTRPG-002-Check-v0.3.py"
+    "preview": "vite preview --host 127.0.0.1 --outDir dist/browser",
+    "check:rules": "cd content/rules && python WWTRPG-002-Check-v0.3.py",
+    "build:006": "tsc && node dist/apps/headless/index.js validate && vite build",
+    "preview:006": "vite preview --host 127.0.0.1",
+    "test:006": "node tests/browser.mjs"
   },
   "dependencies": {
     "zod": "4.1.12"
