@@ -97,7 +97,7 @@ export async function compileRelease(load=read){
  check(await digest(reference)===localeHash)
  site.mask=masks(JSON.parse(reference))
  await joinCatalog(c,load('../015/catalog.json'),hashes)
- const files=['../015/catalog.mjs','../../packages/characters014/inventory.mjs','../../core014/exploration.mjs','../../core012c/reducer.mjs','../../core012c/world.mjs','../../core012c/codec.mjs','../../docs/012-c/profile.json','../../sandbox012/dist/locale.json','compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters013/service.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
+ const files=['../015/catalog.mjs','../../packages/characters014/inventory.mjs','../../core014/exploration.mjs','../../core012c/reducer.mjs','../../core012c/world.mjs','../../core012c/codec.mjs','../../docs/012-c/profile.json','../../sandbox012/dist/locale.json','compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','atlas','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters013/service.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
  const compiler=await digest(canon(await Promise.all(files.map(p=>digest(read(p))))))
  const id=await digest(canon({hashes,compiler,policy}))
  return seal({withdrawal,delta,id,compiler,hashes,c,site,policy,nodes:[...nodes]})

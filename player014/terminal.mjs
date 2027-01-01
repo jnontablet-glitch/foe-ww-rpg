@@ -1,4 +1,4 @@
-import {connect,createAudio} from './transport.mjs'
+import {connect,createAudio,applyPage,cellId} from './transport.mjs'
 import {fieldInk,cue,display,el,box,tag,text,title,sub,row,meter,warning,detail,cap,val,amount,price,learning,learningBalance,budgets,inventory,sheet,rates} from './views.mjs'
 globalThis.wwAudio??=createAudio()
 
@@ -12,7 +12,7 @@ const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
 const stamp=d=>({draft:d.draft,rev:d.rev})
 const target=e=>({entry:e.entry,edition:e.edition})
 const uid=()=>crypto.randomUUID().replaceAll('-','')
-const sessionKey='ww15.presentation.2.current'
+const sessionKey='ww15.presentation.3.current'
 let client,busy=false,escape,libraryRev,unpublished=false,stage=0,draft,change,point,frame,session
 let focusReturn,moveKey
 const pane=()=>main.querySelector('.current')
@@ -666,7 +666,10 @@ async function enter(id){
 }
 async function refresh(){
  // Keep the committed field mounted until the next authoritative view arrives.
- frame=await call('View',{session},false,'play')
+ const old=frame?.atlas
+ const next=await call('View',{session,base:old?.token??null},false,'play')
+ next.atlas=applyPage(old,next.page)
+ frame=next
  field()
 }
 async function act(choice){
@@ -687,7 +690,7 @@ function field(){
  const v=frame,self=v.actors.find(a=>a.inspection.audience==='self')
  const routes=new Map(v.choices.filter(c=>c.path).map(c=>[c.label,c]))
  const talk=v.choices.find(c=>c.kind==='Talk'),open=v.choices.find(c=>c.kind==='Open')
- const tiles=new Map(),positions=new Map(),occupants=new Map(v.actors.map(a=>[a.cell,a]))
+ const occupants=new Map(v.actors.map(a=>[a.cell,a]))
  const origin=xy(self.cell),map=box('map'),layer=el('canvas','terrain'),popup=box('field-menu')
  const caption=el('div','readout'),route=el('b','','Select ground')
  const distance=c=>'Walk '+c.feet+' ft'
@@ -705,7 +708,7 @@ function field(){
   const b=button(label,fn);b.title=name;b.setAttribute('aria-label',name);return b
  }
  function describe(cell){
-  const t=tiles.get(cell)
+  const t=v.atlas.get(...xy(cell))??{visible:false,glyph:""}
   const a=occupants.get(cell),c=routes.get(cell)
   return (a?a.name:!t.visible?'Remembered '+t.glyph:c?distance(c)+' · +'+c.seconds+' s':'Visible '+t.glyph)+' at '+xy(cell).join(', ')
  }
@@ -728,12 +731,57 @@ function field(){
    if(score<best){best=score;popup.style.left=l+'px';popup.style.top=t+'px'}
   }
  }
- // 04 interaction adapter for the current single-floor View. 02 can replace
- // the index and camera without changing fieldInk or the action handlers.
  const ctx=layer.getContext('2d'),path=new Map()
- for(const t of v.terrain){
-  tiles.set(t.cell,t)
-  positions.set(xy(t.cell).join(),t.cell)
+ let pending=false,failed=false
+ function requestWindow(dx,dy){
+  if(pending||failed||!v.atlas.needs(...cam,dx,dy))return
+  pending=true
+  const base=v.atlas.token
+  client.terrain(Math.floor(cam[0]),Math.floor(cam[1]),base).then(page=>{
+   if(frame===v&&map.isConnected&&v.atlas.token===base){
+    v.atlas=applyPage(v.atlas,page)
+    paint()
+   }
+  }).catch(()=>{
+   failed=true
+   if(frame===v&&map.isConnected)caption.textContent='Map update interrupted. Refresh from Campaign.'
+  }).finally(()=>{pending=false})
+ }
+ // Cache the ground/fog layer separately from actors, routes and highlights.
+ // Tiny views draw directly. Larger pages reuse only viewport-adjacent chunks.
+ const sprites=new Map()
+ let scaleKey=''
+ function ground(ink,w,h,dx,dy,dpr){
+  if(v.atlas.chunks.size<=2){
+   for(let y=Math.ceil(cam[1]-dy);y<=cam[1]+dy;y++)for(let x=Math.ceil(cam[0]-dx);x<=cam[0]+dx;x++){
+    const t=v.atlas.get(x,y)
+    if(t)ink.ground(w/2+(x-cam[0])*zoom,h/2+(y-cam[1])*zoom,t,false)
+   }
+   return
+  }
+  const unit=zoom*16,budget=12*1024*1024/4
+  const capacity=(Math.ceil(w/unit)+2)*(Math.ceil(h/unit)+2)
+  const pixels=16*Math.max(1,Math.floor(Math.min(unit*dpr,Math.sqrt(budget/capacity))/16))
+  const limit=Math.max(1,Math.floor(budget/(pixels*pixels)))
+  if(scaleKey!==pixels){sprites.clear();scaleKey=pixels}
+  for(const part of v.atlas.chunks.values()){
+   const x=part.i*16,y=part.j*16
+   if(x>cam[0]+dx||x+16<cam[0]-dx||y>cam[1]+dy||y+16<cam[1]-dy)continue
+   let sprite=sprites.get(part)
+   if(sprite){sprites.delete(part);sprites.set(part,sprite)}
+   else{
+    sprite=document.createElement('canvas')
+    sprite.width=sprite.height=pixels
+    const c=sprite.getContext('2d'),brush=fieldInk(c,zoom)
+    c.scale(pixels/unit,pixels/unit)
+    for(let n=0;n<256;n++)if(part.fog[n]!=='0'){
+     brush.ground((n%16+.5)*zoom,((n>>4)+.5)*zoom,{glyph:part.glyphs[n],visible:part.fog[n]==='2'},false)
+    }
+    if(sprites.size>=limit)sprites.delete(sprites.keys().next().value)
+    sprites.set(part,sprite)
+   }
+   ctx.drawImage(sprite,Math.round(w/2+(x-cam[0]-.5)*zoom),Math.round(h/2+(y-cam[1]-.5)*zoom),unit,unit)
+  }
  }
  const door=v.door
  const edgePos=door&&xy(door.near).map((n,i)=>n+(i?door.dy:door.dx)/2)
@@ -751,17 +799,10 @@ function field(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h)
   const ink=fieldInk(ctx,zoom)
   const dx=w/(2*zoom)+.5,dy=h/(2*zoom)+.5
-  for(let y=Math.ceil(cam[1]-dy);y<=cam[1]+dy;y++){
-   for(let x=Math.ceil(cam[0]-dx);x<=cam[0]+dx;x++){
-    const cell=positions.get(x+','+y)
-    if(!cell)continue
-    const u=w/2+(x-cam[0])*zoom,z=h/2+(y-cam[1])*zoom
-    const a=occupants.get(cell),mark=path.get(cell)
-    ink.ground(u,z,tiles.get(cell),a||mark)
-    if(mark)ink.route(u,z,mark)
-    if(a)ink.actor(u,z,a===self?'@':a.name[0],a===self)
-   }
-  }
+  requestWindow(dx,dy)
+  ground(ink,w,h,dx,dy,dpr)
+  for(const [cell,mark] of path)ink.route(...screen(xy(cell)),mark)
+  for(const a of occupants.values())ink.actor(...screen(xy(a.cell)),a===self?'@':a.name[0],a===self)
   if(door)ink.door(...screen(edgePos),door)
   ink.cursor(...screen(xy(cursor)))
   if(hover)ink.hover(...screen(hover===door?edgePos:xy(hover)))
@@ -847,8 +888,8 @@ function field(){
   const x=cam[0]+(e.clientX-r.left-r.width/2)/zoom
   const y=cam[1]+(e.clientY-r.top-r.height/2)/zoom
   if(door?.visible&&Math.abs(x-edgePos[0])<(door.dx ? .30 : .5)&&Math.abs(y-edgePos[1])<(door.dy ? .30 : .5))return door
-  const cell=positions.get(Math.round(x)+','+Math.round(y))
-  return tiles.get(cell)?.visible?cell:null
+  const u=Math.round(x),z=Math.round(y)
+  return v.atlas.get(u,z)?.visible?cellId(u,z):null
  }
  map.onpointerdown=e=>{
   if(busy||e.button||popup.contains(e.target))return
@@ -941,8 +982,9 @@ function field(){
    cam=[cam[0]+d[0],cam[1]+d[1]]
    hover=null;paint();return
   }
-  const next=positions.get(xy(cursor).map((n,i)=>n+d[i]).join())
-  if(next)point(next)
+  if(!v.atlas.get(...xy(cursor))){point(cursor,true);return}
+  const next=xy(cursor).map((n,i)=>n+d[i])
+  if(v.atlas.get(...next))point(cellId(...next))
  }
 }
 run(boot)

@@ -186,7 +186,9 @@ export async function game(R,tx,command,previous){
   rememberSession(R,tx,session,ctx)
   return {result:{revision:ctx.head.rev}}
  }
- check(op==='View');keys(command,['session','op'])
- const f=frame(R,ctx.head.state,ctx.head.rev,session,ctx.source.calc,ctx.source.view.sheet)
+ const windowed=op==='View'&&Object.hasOwn(command,'base')
+ check(op==='View');keys(command,windowed?['session','op','base']:['session','op'])
+ if(windowed)check(command.base===null||handle(command.base))
+ const f=frame(R,ctx.head.state,ctx.head.rev,session,ctx.source.calc,ctx.source.view.sheet,windowed)
  return {result:f.view,frame:f}
 }

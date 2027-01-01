@@ -13,6 +13,7 @@ for(const [id,c] of C.C)if(c.walkable)for(const opened of [[],[...C.doors.keys()
 }
 console.log('PASS C cells and edges, closed and open',count)
 import {place,transition,frame} from '../../core014/site.mjs'
+import {project,applyPage} from '../../core014/atlas.mjs'
 const w=geometry(R.site)
 for(const speed of [20,25,30]){
  // Isolate route accounting. The actual speed and load cases run through the creator separately.
@@ -38,6 +39,22 @@ for(const speed of [20,25,30]){
   assert.equal(lastDue,0)
  }
  console.log('PASS 250 ft, reversed 25 ft segments',speed,state.clock)
+ let prior,cache
+ function compare(state,revision){
+  const args=[R,state,revision,'fixture',calc,{name:'Test'}]
+  const full=frame(...args),live=frame(...args,true)
+  assert.deepEqual(live.view.terrain,[])
+  const {source}=live
+  const result=project(source,...source.center,cache?.token??null,prior)
+  cache=applyPage(cache,result.page);prior=result
+  for(const [cell,{x,y}] of w.C){
+   const expected=full.view.terrain.find(t=>t.cell===cell)
+   assert.deepEqual(cache.get(x,y),expected&&{visible:expected.visible,glyph:expected.glyph})
+  }
+  const stable=f=>({...f.view,terrain:[],choices:f.view.choices.map(({handle,...choice})=>choice)})
+  assert.deepEqual(stable(full),stable(live))
+  assert.deepEqual([...full.actions.values()],[...live.actions.values()])
+ }
  const split=walk(walk(start,'c12.06'),'c08.06')
  assert.deepEqual(split.clock,walk(start,'c08.06').clock)
  const stop=walk(start,'c09.05')
@@ -55,6 +72,7 @@ for(const speed of [20,25,30]){
  assert.deepEqual(open.clock,door.clock)
  assert.equal(transition(R,open,cross,binding,calc).at,'c06.03')
  const away=walk(walk(open,'c12.03'),'c12.05')
+ ;[start,stop,talk,door,open,away].forEach(compare)
  assert.equal(away.door.open,true)
  assert.ok(away.memory.includes('c06.03'))
 }

@@ -13,7 +13,7 @@ const init=async p=>{
   window.client=await (await import('./transport.mjs')).connect()
   window.readDB=async(name,key,value)=>{
    const get=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})
-   const db=await get(indexedDB.open('ww15-creator-v2'))
+   const db=await get(indexedDB.open('ww15-creator-v3'))
    try{
     if(name){
      const s=db.transaction(name,value?'readwrite':'readonly').objectStore(name)
@@ -117,7 +117,7 @@ try{
   const pair=await page.evaluate(async raws=>Promise.all(raws.map(raw=>new Promise(resolve=>{
    const {port1,port2}=new MessageChannel()
    port1.onmessage=e=>resolve(JSON.parse(e.data))
-   worker.postMessage({channel:'creator',tab:JSON.parse(sessionStorage.getItem('ww15.creator.2.intent')).tab,raw},[port2])
+   worker.postMessage({channel:'creator',tab:JSON.parse(sessionStorage.getItem('ww15.creator.3.intent')).tab,raw},[port2])
   }))),[a,b].map(command=>canon({version:'ww15.creator.1',command})))
   assert.equal(pair.filter(v=>v.ok).length,1,JSON.stringify(pair.map(v=>v.error)))
   assert.ok(['conflict','stale','unavailable'].includes(pair[1].error))
@@ -238,7 +238,7 @@ try{
  const live=await ok(await make())
  const second=await ctx.newPage()
  await second.goto(url)
- const key='ww15.creator.2.intent'
+ const key='ww15.creator.3.intent'
  const savedTab=await page.evaluate(k=>sessionStorage.getItem(k),key)
  assert.ok(!savedTab.includes('sheet'))
  assert.equal(await second.evaluate(async([k,v])=>{

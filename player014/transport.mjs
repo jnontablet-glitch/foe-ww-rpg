@@ -1,5 +1,5 @@
 import {canon,token,parse,check,Mi} from '../core013/codec.mjs'
-const key='ww15.creator.2.intent'
+const key='ww15.creator.3.intent'
 // Keep same-document double connects separate from competing tabs.
 let active=false
 export async function connect(){
@@ -79,7 +79,24 @@ async function acquire(){
   if(saved.source)return send(JSON.parse(saved.source.decision??saved.source.complete).command)
   return null
  }
- return {send,recover,close(){if(!release)return;worker.terminate();release();release=null;active=false}}
+ function terrain(x,y,base){
+  return new Promise((ok,no)=>{
+   const {port1,port2}=new MessageChannel()
+   const timer=setTimeout(()=>{port1.close();no(Error('stale'))},5000)
+   port1.onmessage=e=>{
+    clearTimeout(timer);port1.close()
+    try{
+     const page=parse(e.data,128*1024)
+     check(page.base===base)
+     ok(page)
+    }catch(e){no(e)}
+   }
+   worker.postMessage({channel:'terrain',tab:saved.tab,raw:canon({x,y,base})},[port2])
+  })
+ }
+ return {send,recover,terrain,close(){if(!release)return;worker.terminate();release();release=null;active=false}}
 }
 
+export {applyPage} from '../core014/atlas.mjs'
+export {id as cellId} from '../core014/exploration.mjs'
 export {createAudio} from './sound.mjs'

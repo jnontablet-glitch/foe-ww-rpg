@@ -1,7 +1,7 @@
 import {check,keys,token} from '../core013/codec.mjs'
 import {advanceClock} from '../packages/characters014/rules.mjs'
 import {mapLedger,checkMapping} from '../packages/characters014/service.mjs'
-import {geometry,route,preflight,reach,canOpen,clock} from './exploration.mjs'
+import {id,xy,geometry,route,preflight,reach,canOpen,clock} from './exploration.mjs'
 const position=(site,s)=>({at:s.at,opened:s.open?[site.grid.door.id]:[]})
 function vision(site,s){return geometry(site).sight(s.at,position(site,s).opened)}
 export function sight(site,s){return [...vision(site,s).cells].sort()}
@@ -69,7 +69,7 @@ export function transition(R,state,cmd,binding,calc){
  }
  return remember(site,next)
 }
-export function frame(R,state,revision,session,calc,sheet){
+export function frame(R,state,revision,session,calc,sheet,windowed=false){
  const {site}=R,mp=site.resident,w=geometry(site),s=position(site,state)
  const visible=vision(site,state),actions=new Map(),choices=[]
  const option=(label,command,forecast,extra={})=>{
@@ -99,8 +99,22 @@ export function frame(R,state,revision,session,calc,sheet){
   }
   actors.push(actor)
  }
- const terrain=state.memory.map(cell=>({cell,visible:visible.cells.has(cell),glyph:w.C.get(cell).glyph}))
- return {session,revision,actions,view:{revision,clock:state.clock,terrain,actors,choices,answer:state.answered?mp.answer:null,
+ // The legacy reader retains its full projection. The live renderer
+ // looks up only a bounded window of the sorted, verified memory ledger.
+ const source=windowed?{session,revision,floor:site.grid.z,width:site.grid.width,height:site.grid.height,
+  center:xy(state.at),
+  at(x,y){
+   const cell=id(x,y),list=state.memory
+   let a=0,b=list.length
+   while(a<b){
+    const mid=(a+b)>>>1
+    if(list[mid]<cell)a=mid+1
+    else b=mid
+   }
+   if(list[a]===cell)return {glyph:w.C.get(cell).glyph,visible:visible.cells.has(cell)}
+  }}:null
+ const terrain=windowed?[]:state.memory.map(cell=>({cell,visible:visible.cells.has(cell),glyph:w.C.get(cell).glyph}))
+ return {session,revision,actions,...(source?{source}:{}),view:{revision,clock:state.clock,terrain,actors,choices,answer:state.answered?mp.answer:null,
   place:site.name,time:clock(state.clock,site.clock).time,day:clock(state.clock,site.clock).day,door,cellFeet:site.grid.cellFeet,
   talkSeconds:R.c.formulas.start.talkSeconds,roundSeconds:R.policy.round}}
 }

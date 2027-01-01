@@ -63,7 +63,7 @@ try{
   const d=await begin()
   await rpc('DecideSave',{completion:orphan,save:false,requestId:id()})
   const get=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})
-  const db=await get(indexedDB.open('ww15-creator-v2'))
+  const db=await get(indexedDB.open('ww15-creator-v3'))
   const ledger=async()=>JSON.parse(await get(db.transaction('metadata').objectStore('metadata').get('bytes'))).total
   const base=await ledger(),max=64*1024*1024-4096
   const fill=async()=>{

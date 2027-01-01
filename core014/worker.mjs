@@ -1,3 +1,4 @@
+import {project} from './atlas.mjs'
 import {check,token,canon,parse,handle,digest,keys} from '../core013/codec.mjs'
 import {version,decode} from './codec.mjs'
 import {transact,fail,encode,hash} from './store.mjs'
@@ -309,7 +310,7 @@ async function respond(R,tx,c,tmp,tab,intent){
  return writeDraft(d,book)
 }
 export function install(R){
- let tmp=fresh(),tab=null
+ let tmp=fresh(),tab=null,atlas,source
  async function run(message){
   const {channel,raw}=message
   const play=channel==='play'
@@ -341,6 +342,7 @@ export function install(R){
    })
    if(intent)state.selection=intent.selection
   }
+  let projected,snapshot
   const response=await transact(async tx=>{
    if(id){
     check(handle(id))
@@ -361,6 +363,12 @@ export function install(R){
     await tx.put('intents',id,undefined)
    }
    const out=play?await game(R,tx,c,state.frame):{result:await respond(R,tx,c,state,tab,intent)}
+   if(out.frame?.source){
+    snapshot=out.frame.source
+    delete out.frame.source
+    projected=project(snapshot,...snapshot.center,c.base,atlas)
+    out.result.page=projected.page
+   }
    if(play)state.frame=out.frame??null
    const body={version:play?'ww15.play.1':version,op:c.op,ok:true,result:out.result}
    const result=encode(body)
@@ -375,6 +383,8 @@ export function install(R){
    }
    return result
   },['Cancel','Release'].includes(c.op))
+  if(projected){atlas=projected;source=snapshot}
+  else if(!play||c.op!=='Act'){atlas=null;source=null}
   tmp=state
   return response
  }
@@ -387,9 +397,22 @@ export function install(R){
    try{
     keys(m,['tab','channel','raw'])
     check(handle(m.tab))
+    // Read only the last committed observation. No lock, simulation,
+    // journal, visibility query, action handles or persistence on pan.
+    if(m.channel==='terrain'){
+     check(tab===m.tab&&source&&tmp.frame?.session===source.session&&tmp.frame.revision===source.revision)
+     const q=parse(m.raw,512)
+     keys(q,['x','y','base'])
+     check(q.base===atlas.token)
+     const next=project(source,q.x,q.y,q.base,atlas)
+     const body=encode(next.page)
+     atlas=next
+     port.postMessage(body)
+     return
+    }
     if(tab===null)tab=m.tab
     valid(tab===m.tab,'unavailable')
-    port.postMessage(await navigator.locks.request('ww15-creator-v2.commit',()=>run(m)))
+    port.postMessage(await navigator.locks.request('ww15-creator-v3.commit',()=>run(m)))
    }catch(e){
     if(m?.channel==='play'&&e.message!=='storage')tmp.frame=null
     const error=['stale','conflict','limit','capacity','pending','unavailable','version','storage','blockedStart'].includes(e.message)?e.message:'invalid'

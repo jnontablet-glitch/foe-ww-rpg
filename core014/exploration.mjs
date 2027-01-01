@@ -3,7 +3,7 @@ import {check} from '../core013/codec.mjs'
 import {route,preflight,reach,canOpen,clock} from '../core012c/reducer.mjs'
 export {route,preflight,reach,canOpen,clock}
 export const xy=id=>id.slice(1).split('.').map(Number)
-const id=(x,y)=>'c'+String(x).padStart(2,'0')+'.'+String(y).padStart(2,'0')
+export const id=(x,y)=>'c'+String(x).padStart(2,'0')+'.'+String(y).padStart(2,'0')
 const axes=[[0,-1],[1,0],[0,1],[-1,0]]
 export function masks(locale){
  const unique=new Map()

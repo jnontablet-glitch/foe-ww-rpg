@@ -1,6 +1,6 @@
-# 015-A client contract · v0.3
+# 015-A client contract · v0.4
 
-The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v2. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
+The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v3. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
 
 ## Draft changes
 
@@ -23,4 +23,13 @@ Use status(), settings(bus), set(bus, {volume, muted}), install(file) and clear(
 Stored or deflated files, up to 32 MiB per archive, 512 entries, 512 KiB per selected cue, one or two channels, up to 48 kHz and four seconds. No archive comment. Only validated mapped cues enter the separate ww.client.cues.v1 database. The old pack survives failed replacement. No audio recordings accompany the public game.
 
 
-A host may supply an authorized ZIP Blob to createAudio(blob) before loading the terminal and assign the service to globalThis.wwAudio. A saved local pack overrides that default. Explicit removal records a silent preference. The public Pages build has no bundled recordings. Existing local audio choices persist on the same origin. The v0.3 compiler changes the release ID, so gameplay uses separate v2 storage, lock and pending command keys. Return to the original build and origin for v0.2 saves. There is no automatic migration.
+A host may supply an authorized ZIP Blob to createAudio(blob) before loading the terminal and assign the service to globalThis.wwAudio. A saved local pack overrides that default. Explicit removal records a silent preference. The public Pages build has no bundled recordings. Existing local audio choices persist on the same origin. The v0.4 compiler changes the release ID, so gameplay uses separate v3 storage, lock and pending command keys. Return to the original build and origin for v0.2 and v0.3 saves. There is no automatic migration.
+
+
+## Bounded field observation
+
+The ordinary View command remains available for the original single-floor reader. Send View with session and base (null initially, then the last applied page token) for a windowed observation. Choices, inspection, door, clock and actors remain authoritative. In this mode terrain is empty and page carries all known ground in the current window. Apply only a matching base or a null-base reset. Keep just the live directory and replace changed chunks. Every refresh creates new action handles. Never dispatch a move on pointer release after dragging.
+
+Each observation is bound to the selected campaign, floor and revision. An 8 by 8 window of 16 by 16 chunks contains at most 16,384 positions. Each chunk holds 256 single-unit terrain glyphs and 256 fog codes in row-major order. Code 0 is unknown and carries a blank, 1 is remembered and 2 is visible. A token identifies this presentation snapshot only. Read-only terrain requests take integer camera x and y and the exact base token. They read the last displayed snapshot without generating actions, rerunning sight, advancing time or touching storage. A mismatched page requires refresh. Only the active floor is exposed. Do not use the original flat projection for generated maps.
+
+The display has one viewport canvas with a backing scale up to 2. Ground and fog cache up to 12 MiB of nominal RGBA surfaces for a large view. Actors, doors and path, cursor and hover marks draw independently. Only mapped cells respond to a tap. Hold Shift with an arrow to pan, R to center, or use a captured drag of at least six CSS pixels. A prior sound installation may require one reimport for the new event assignments.
