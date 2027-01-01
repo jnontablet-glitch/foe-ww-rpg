@@ -99,3 +99,17 @@ export async function feedChoices(c,rows,ask,make){
  }
  return result
 }
+
+// Display metadata is issued by the worker. Numeric quantities and prices stay structured.
+export function itemView(c,id){
+ const info=detail(c,id)
+ if(!info)return {info:null,category:'Equipment',detail:'',soundCategory:null}
+ const item=c.items[id]
+ const soundCategory=item?.armorSkill?'apparel':({'Small Guns':'smallArms','Big Guns':'heavyArms','Melee Weapons':'melee'})[item?.skill]??null
+ const description=[info.description,info.compatible.length?'Compatible with '+info.compatible.join(', '):''].filter(Boolean).join(' · ')
+ return {info,category:info.category,detail:description,soundCategory}
+}
+export function spellView(c,id){
+ const info=spellInfo(c,id)
+ return {info,school:info.category,detail:[info.cost,info.frequency,info.description].filter(Boolean).join(' · ')}
+}

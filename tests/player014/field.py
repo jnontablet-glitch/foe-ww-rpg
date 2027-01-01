@@ -4,6 +4,8 @@ exec(Path('tests/player014/interaction.py').read_text().split('def modes():')[0]
 open_page();create();confirm();click('Save to encyclopedia');click('Select as main');click('Confirm start')
 def watch():
  p.evaluate("""()=>{window.gaps=0;new MutationObserver(()=>{if(!document.querySelector('.map .self'))gaps++}).observe(document.querySelector('main'),{childList:true,subtree:true})}""")
+def campaign():
+ click('Campaign');value=p.locator('aside').inner_text();click('Back to map');return value
 def tile(x,y):return p.locator(f'.map button[title$=" at {x}, {y}"]')
 def walk(x,y,feet):
  tile(x,y).tap();ready()
@@ -11,7 +13,7 @@ def walk(x,y,feet):
  click(f'Walk {feet} ft')
  assert 'self' in tile(x,y).get_attribute('class')
  assert p.evaluate('gaps')==0
- print('arrived',x,y,p.locator('section p').first.inner_text(),flush=True)
+ print('arrived',x,y,p.locator('time').inner_text(),flush=True)
 watch();shot('arrival')
 m=p.locator('.map')
 def size():return p.locator('.self').bounding_box()['width']
@@ -40,11 +42,11 @@ for w,h in [(950,600),(720,480),(683,384),(360,640),(320,568)]:
 p.set_viewport_size({'width':1366,'height':768})
 click('Center')
 p.locator('.observed').tap();ready();click('Preview approach');shot('approach');click('Cancel')
-assert 'Action 0' in p.locator('footer').inner_text()
+assert 'Action 0' in campaign()
 walk(9,5,15);p.locator('.observed').tap();ready();shot('officer');click('Who runs this crossing?');click('Notebook 1');shot('notes');click('Back to map')
-assert '600 s · carry 1/2' in p.locator('section').inner_text()
+assert '600 s · carry 1/2' in campaign()
 walk(12,5,15)
-assert '606 s · carry 0/1' in p.locator('section').inner_text()
+assert '606 s · carry 0/1' in campaign()
 p.set_viewport_size({'width':360,'height':640})
 walk(12,3,10);walk(7,3,25)
 assert not tile(6,3).count()
@@ -55,12 +57,12 @@ assert not p.locator('.observed').count()
 assert p.locator('.memory').count()
 shot('memory')
 assert p.evaluate('gaps')==0
-clock=p.locator('section p').first.inner_text()
+clock=p.locator('time').inner_text()
 click('Home');p.reload();click('Continue campaign →')
-assert p.locator('section p').first.inner_text()==clock and p.locator('.memory').count()
+assert p.locator('time').inner_text()==clock and p.locator('.memory').count()
 assert 'self' in tile(3,3).get_attribute('class')
 click('Home');click('Encyclopedia');click('Select as main');click('Confirm start')
-assert 'self' in tile(12,5).get_attribute('class') and 'Action 0' in p.locator('footer').inner_text()
+assert 'self' in tile(12,5).get_attribute('class') and 'Action 0' in campaign()
 assert not p.locator('.memory').count()
 watch();p.keyboard.press('ArrowDown');ready()
 assert 'self' in tile(12,5).get_attribute('class')

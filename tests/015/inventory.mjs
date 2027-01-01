@@ -38,7 +38,7 @@ eq(simple.calc.rows.filter(r=>r.kind==='magazine').map(r=>r.rounds),[0,0])
 const stock=simple.view.slots.find(s=>s.slot==='purchase').options
 eq(stock.length,659)
 assert.ok(stock.every(o=>!o.label.includes('>')))
-eq(stock.find(o=>o.key==='i1293').detail.lot,10)
+eq(stock.find(o=>o.key==='i1293').info.lot,10)
 for(const id of [1265,1268])eq(stock.filter(o=>o.key==='i'+id).length,1)
 const orders=[buy('i1507',1),buy('mag.w1507.n20',3),buy('a1119.v4_6mm',140)]
 const initial=await run(1176,orders)

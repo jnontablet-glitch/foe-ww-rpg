@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 
-const version='WWTRPG-015-A · v0.1'
+const version='WWTRPG-015-A · v0.2'
 const git=spawnSync('git',['rev-parse','--verify','HEAD'],{encoding:'utf8'})
 const head=git.status===0?git.stdout.trim():null
 const commit=process.env.CF_PAGES_COMMIT_SHA || head

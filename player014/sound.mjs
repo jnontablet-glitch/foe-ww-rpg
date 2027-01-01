@@ -1,9 +1,21 @@
-// Optional local UI sounds. Paths are selectors only. No archive is shipped or fetched.
-const cues={
- focus:'menu/ui_menu_focus', cancel:'menu/ui_menu_cancel', confirm:'menu/ui_menu_ok',
- page:'menu/ui_menu_prevnext', add:'items/generic/up/ui_items_generic_up_01',
- remove:'items/ui_items_generic_down', 'add.ammo':'items/ammo/bbs/up/ui_items_ammo_bbs_up_01',
- 'remove.ammo':'items/ammo/bbs/down/ui_items_ammo_bbs_down'
+// Optional client service. Match semantic WAV tags locally, never fetch a recording.
+const gain={focus:.23,navigate:.30,confirm:.55,select:.34,cancel:.34,page:.22,notice:.32,
+ 'item.acquire':.38,'item.remove':.38}
+const classes={apparel:.38,smallArms:.15,heavyArms:.15,melee:.21}
+for(const direction of ['item.acquire','item.remove'])
+ for(const [key,value] of Object.entries(classes))gain[direction+'.'+key]=value
+function eventKey(path){
+ if(!path.endsWith('.wav'))return
+ const stem=path.split('/').at(-1).slice(0,-4).replace(/[_-]\d+$/,'')
+ const direct=Object.keys(gain).find(key=>key.toLowerCase()===stem)
+ if(direct)return direct
+ const words=stem.split(/[_ .-]/),action=words.at(-1)
+ if(words.includes('menu')&&['focus','prevnext','ok','cancel'].includes(action))
+  return ({prevnext:'navigate',ok:'confirm'})[action]??action
+ if(['select','tab','messagewindow'].includes(action))return {select:'select',tab:'page',messagewindow:'notice'}[action]
+ if(!['up','down'].includes(action))return
+ const category={generic:'',clothing:'.apparel',gunssmall:'.smallArms',gunsbig:'.heavyArms',melee:'.melee'}
+ if(Object.hasOwn(category,words.at(-2)))return (action==='up'?'item.acquire':'item.remove')+category[words.at(-2)]
 }
 function requireOK(value){if(!value)throw Error('pack')}
 async function extract(file){
@@ -15,15 +27,15 @@ async function extract(file){
  requireOK(u32(end)===0x06054b50&&!u32(end+4)&&!u16(end+20)&&u16(end+10)<=512&&u16(end+8)===u16(end+10))
  let p=u32(end+16)
  requireOK(p+u32(end+12)===end)
- const pack={}
+ const pack={},seen=new Set()
  for(let i=0;i<u16(end+10);i++){
   requireOK(u32(p)===0x02014b50)
   const path=name(p+46,u16(p+28)),at=u32(p+42),size=u32(p+24),length=u32(p+20),method=u16(p+10),crc=u32(p+16)
   requireOK(!(u16(p+8)&1)&&!path.startsWith('/')&&!path.includes('..')&&!path.includes('\\')&&!path.includes('\0'))
   p+=46+u16(p+28)+u16(p+30)+u16(p+32)
-  const id=Object.keys(cues).find(k=>path===k+'.wav'||path===cues[k]+'.wav')
+  const id=eventKey(path)
   if(!id)continue
-  requireOK(!pack[id]&&size>=44&&size<=524288&&u32(at)===0x04034b50&&u16(at+8)===method&&name(at+30,u16(at+26))===path)
+  requireOK(!seen.has(path)&&(pack[id]?.length??0)<4&&size>=44&&size<=524288&&u32(at)===0x04034b50&&u16(at+8)===method&&name(at+30,u16(at+26))===path)
   const start=at+30+u16(at+26)+u16(at+28)
   requireOK(start+length<=u32(end+16)&&[0,8].includes(method))
   let stream=new Blob([data.subarray(start,start+length)]).stream()
@@ -44,14 +56,14 @@ async function extract(file){
   const h=new DataView(out.buffer)
   requireOK(n===size&&(~sum>>>0)===crc&&h.getUint32(0)===0x52494646&&h.getUint32(8)===0x57415645)
   requireOK(h.getUint32(12)===0x666d7420&&h.getUint16(20,true)===1&&[1,2].includes(h.getUint16(22,true))&&h.getUint32(24,true)<=48000)
-  pack[id]=out.buffer
+  seen.add(path);(pack[id]??=[]).push(out.buffer)
  }
  requireOK(p===end&&Object.keys(pack).length)
  return pack
 }
 function storage(value){
  return new Promise((resolve,reject)=>{
-  const q=indexedDB.open('ww.client.sounds',1)
+  const q=indexedDB.open('ww.client.cues.v1',1)
   q.onupgradeneeded=()=>q.result.createObjectStore('ui')
   q.onerror=q.onblocked=()=>reject(Error('storage'))
   q.onsuccess=()=>{
@@ -64,17 +76,22 @@ function storage(value){
  })
 }
 export function createAudio(){
- let ctx,pack={},volume=35,mute=false,last=-Infinity,playing,loading=false
- const decoded=new Map(),seen=new Set()
+ let ctx,pack={},last=-Infinity,loading=false
+ const voices=[],seen=new Set(),decoded=new Map(),index=new Map()
  const ready=storage().then(v=>{pack=v??{}}).catch(()=>{})
- try{
-  const p=JSON.parse(localStorage.getItem('ww.ui.sound'))
-  if(Number.isInteger(p?.volume)&&p.volume>=0&&p.volume<=100){volume=p.volume;mute=p.mute===true}
- }catch{}
- function settings(v,m){
-  volume=Math.min(100,Math.max(0,Number(v)||0));mute=!!m
-  if(playing)playing.gain.value=mute?0:volume/100
-  try{localStorage.setItem('ww.ui.sound',JSON.stringify({volume,mute}))}catch{}
+ const prefs={ui:{volume:35,muted:false},gameplay:{volume:35,muted:true}}
+ const valid=p=>Number.isInteger(p?.volume)&&p.volume>=0&&p.volume<=100&&typeof p.muted==='boolean'
+ for(const bus of Object.keys(prefs)){
+  try{
+   const value=JSON.parse(localStorage.getItem('ww.sound.'+bus))
+   if(valid(value))prefs[bus]=value
+  }catch{}
+ }
+ function set(bus,value){
+  if(!Object.hasOwn(prefs,bus)||!valid(value))return
+  prefs[bus]={...value}
+  if(bus==='ui')for(const v of voices)v.node.gain.value=value.muted?0:v.level*value.volume/100
+  try{localStorage.setItem('ww.sound.'+bus,JSON.stringify(value))}catch{}
  }
  function unlock(){
   if(!Object.keys(pack).length&&!loading)return
@@ -92,34 +109,49 @@ export function createAudio(){
    if(file)unlock()
    await ready
    const next=file?await extract(file):{}
-   for(const bytes of Object.values(next))await decode(bytes)
+   for(const bytes of Object.values(next).flat())await decode(bytes)
    await storage(next)
-   pack=next;decoded.clear()
+   for(const v of voices.splice(0))v.node.disconnect()
+   pack=next;decoded.clear();index.clear()
    return true
   }catch{return false}finally{loading=false}
  }
- async function play(event,receipt,category){
+ async function play(event,category,receipt){
   try{
    if(receipt){
     if(seen.has(receipt))return false
     seen.add(receipt)
     if(seen.size>512)seen.delete(seen.values().next().value)
    }
-   if(!ctx||mute||volume===0||loading||ctx.state!=='running')return false
+   const muted=()=>prefs.ui.muted||!prefs.ui.volume
+   if(!ctx||muted()||loading||ctx.state!=='running')return false
    const id=Object.hasOwn(pack,event+'.'+category)?event+'.'+category:event
    if(!Object.hasOwn(pack,id))return false
-   if(event==='focus'&&performance.now()-last<140)return false
-   last=performance.now()
-   const current=pack
-   if(!decoded.has(id))decoded.set(id,decode(pack[id]))
-   const buffer=await decoded.get(id)
-   if(current!==pack||mute||!volume)return false
-   const source=ctx.createBufferSource(),gain=ctx.createGain()
-   if(playing)playing.disconnect()
-   playing=gain;gain.gain.value=volume/100
-   source.buffer=buffer;source.connect(gain);gain.connect(ctx.destination);source.start()
+   const now=performance.now()
+   if(['focus','navigate'].includes(event)&&now-last<110)return false
+   last=now
+   const current=pack,cycle=pack[id],n=index.get(id)??0,bytes=cycle[n]
+   index.set(id,(n+1)%cycle.length)
+   if(!decoded.has(bytes)){
+    if(decoded.size>=10)decoded.delete(decoded.keys().next().value)
+    decoded.set(bytes,decode(bytes))
+   }
+   const buffer=await decoded.get(bytes)
+   if(pack!==current||muted()||performance.now()-now>200)return false
+   if(voices.length>=2)voices.shift().source.stop()
+   const source=ctx.createBufferSource(),node=ctx.createGain(),level=gain[id]
+   voices.push({source,node,level})
+   source.onended=()=>{
+    const pos=voices.findIndex(v=>v.source===source)
+    if(pos>=0)voices.splice(pos,1)
+    node.disconnect()
+   }
+   node.gain.value=level*prefs.ui.volume/100
+   source.buffer=buffer;source.connect(node);node.connect(ctx.destination);source.start()
    return true
   }catch{return false}
  }
- return {ready,unlock,settings,replace,play,state:()=>({volume,mute,count:Object.keys(pack).length})}
+ return {ready,unlock,play,set,settings:bus=>({...prefs[bus]}),
+  status:()=>Object.keys(pack).length?'Ready · local UI pack':'No local pack',
+  install:async file=>requireOK(file&&await replace(file)),clear:async()=>requireOK(await replace(null))}
 }

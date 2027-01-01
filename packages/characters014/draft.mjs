@@ -1,4 +1,4 @@
-import {detail,spellInfo,feedChoices} from './inventory.mjs'
+import {itemView,spellView,feedChoices} from './inventory.mjs'
 import {pool} from '../characters013/service.mjs'
 export function healthMeter(current,capacity){
  const result={current:known(current),capacity:known(capacity)}
@@ -55,7 +55,7 @@ async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
  preLoadDC:s.preLoadDC===null?na:known(s.preLoadDC),dodge:s.dodge===null?na:known(s.dodge),dt:s.dt===null?na:known(s.dt),clumsy:known(s.clumsy),
  features:race.features.map(i=>row(x.species,line(i))),traits:x.traits.map(i=>row(c.traits[i].name,c.traits[i].lines.map(line).filter(t=>!a.suppressBenefits.includes(i)||!/^Benefits?:/.test(t)).join(' '))),
  perks:[row(b.name,line(b.perk)),...(x.specialty&&x.background!==R.delta.stableBred.background?[row('Specialty',line(x.specialty))]:[])],effects,
- spells:base.spells.map(i=>({...row(c.spells[i].displayName,c.spells[i].cost),info:spellInfo(c,i)})),obligations,caps:known(plan.wallet)}
+ spells:base.spells.map(i=>({label:c.spells[i].displayName,...spellView(c,i)})),obligations,caps:known(plan.wallet)}
 }
 export async function draftView(R,d,book,commit=false){
  const {c}=R,{name,sex,age,picks}=d.choices
@@ -79,8 +79,8 @@ export async function draftView(R,d,book,commit=false){
   if(result.length<min)problem(node,slot,'Choose '+title+'.')
   slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled,reason,value,maximum})=>({key,label,help:'',enabled,
    ...(maximum?{maximum}:{}),
-   ...(field==='buy'?{detail:detail(c,value),unitPrice:c.pools.children[value]?pending:known(lineQuote(c,{id:value,count:1}).unit)}:{}),
-   ...(field==='spells'?{detail:spellInfo(c,value)}:{}),reason:enabled?null:reason??'Unavailable for this build'}))})
+   ...(field==='buy'?{...itemView(c,value),unitPrice:c.pools.children[value]?pending:known(lineQuote(c,{id:value,count:1}).unit)}:{}),
+   ...(field==='spells'?spellView(c,value):{}),reason:enabled?null:reason??'Unavailable for this build'}))})
   return result
  }
  const oneOptional=(...args)=>ask(...args,0,1)[0]?.value

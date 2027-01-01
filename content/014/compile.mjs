@@ -25,7 +25,7 @@ export async function compileRelease(load=read){
   if(file.endsWith('.json'))inputs[file.split('-')[1]??file]=JSON.parse(data)
  }
  const contract=await digest(Buffer.from(load('../../core014/creator.d.ts')))
- check(contract==='410d4ea38d70fbb77f1768f1e7c71b0e7d1a427c936d790084574faeb92e5c86')
+ check(contract==='428aa4a18920668343e50fae74a0fc4ed60efbab3f9b6c07853c3849518a09de')
  hashes['015-creator.d.ts']=contract
  const {Catalog:c,Graph:g,Mountainhoof:site}=inputs
  const debtor=c.backgrounds[457]

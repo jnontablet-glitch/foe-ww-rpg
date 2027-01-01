@@ -1,3 +1,14 @@
+// Sound is a local presentation effect. No event carries actor, campaign or request data.
+export function cue(kind,category,receipt){
+ try{Promise.resolve(globalThis.wwAudio?.play(kind,category,receipt)).catch(()=>{})}catch{}
+}
+for(const type of ['pointerdown','keydown'])document.addEventListener(type,e=>{
+ if(e.isTrusted)try{Promise.resolve(globalThis.wwAudio?.unlock()).catch(()=>{})}catch{}
+},{capture:true})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Tab'&&!e.repeat)cue('focus')
+})
+export const display=x=>String(x).replace(/^>\s*/,'').replace(/\s+/g,' ').trim()
 // Public projections only. Never attach request objects or opaque handles to elements.
 export function el(tag,cls,...children){
  const n=document.createElement(tag)
@@ -16,7 +27,7 @@ export const detail=(label,...content)=>el('details','',el('summary','',label),.
 export const cap=s=>s.charAt(0).toUpperCase()+s.slice(1)
 export const amount=a=>a.denominator===1?String(a.numerator):a.numerator+'/'+a.denominator
 export const val=(p,f=String)=>p.state==='known'?f(p.value):cap(p.state)
-const meter=m=>m.current.state===m.capacity.state&&m.current.state!=='known'?val(m.current):val(m.current)+' / '+val(m.capacity)
+export const meter=m=>m.current.state===m.capacity.state&&m.current.state!=='known'?val(m.current):val(m.current)+' / '+val(m.capacity)
 const optional=(k,p,f=String)=>p.state!=='inapplicable'&&row(k,val(p,f))
 const stats=items=>box('stats',items.map(([k,v])=>box('',el('small','',k),el('b','',v))))
 export const rates=s=>s.rates.map(r=>cap(r.mode)+' '+val(r.feet)+' ft').join(' · ')
@@ -58,31 +69,43 @@ export function budgets(d){
  const z=d.settlement
  return box('card',tag('Balances'),learningBalance(d),d.budgets.filter(b=>b.key!=='learning').map(b=>detail(b.label+' · '+val(b.remaining,amount)+' '+b.unit+' left',
   row('Available',val(b.available,amount)),row('Used',val(b.used,amount)))),
- d.cartQuotes.length>0&&box('cart-lines',tag('Purchase lines'),d.cartQuotes.map(q=>quote(q.label,q.quote))),
+ d.cartQuotes.length>0&&box('cart-lines',tag('Purchase lines'),d.cartQuotes.map(q=>quote(display(q.label),q.quote))),
  z.state==='known'?[row('Exact cart · caps',amount(z.value.exactCaps)),row('Charged',z.value.charged),
  row('Allowance used',z.value.allowanceUsed),row('Personal spend',z.value.personalUsed),row('Expires unused',z.value.expired)]:row('Cart',val(z)))
 }
+function grouped(records,render){
+ const groups=new Map()
+ for(const r of records){
+  const k=r.school||r.category||r.group||''
+  if(!groups.has(k))groups.set(k,[])
+  groups.get(k).push(r)
+ }
+ return Array.from(groups,([name,items])=>[name&&tag(name),render(items)])
+}
 export function inventory(s){
- const linked=i=>{const item=s.items.find(t=>t.ordinal===i);return item?'#'+i+' '+item.label:'Unknown'}
+ const linked=i=>{const item=s.items.find(t=>t.ordinal===i);return item?'#'+i+' '+display(item.label):'Unknown'}
  return box('',availability(s.equipmentSlots),row('Personal caps',val(s.caps)),s.load.state==='known'?load(s.load.value):row('Load',val(s.load)),
  s.ammo.length>0&&tag('Ammunition'),
- s.ammo.map(a=>box('card',el('b','',a.label),row('Loaded',a.loaded),row('Loose',a.loose),row('Total',a.total))),
- s.feeds.map(f=>row(cap(f.kind)+' · '+f.label,meter(f.rounds))),
+ s.ammo.map(a=>box('card',el('b','',display(a.label)),row('Loaded',a.loaded),row('Loose',a.loose),row('Total',a.total))),
+ s.feeds.map(f=>row(cap(f.kind)+' · '+display(f.label),meter(f.rounds))),
  tag('Possessions · '+s.items.length),
- s.items.map(i=>detail('#'+i.ordinal+'  '+i.label+' ×'+i.quantity+' · '+i.origin,
+ grouped(s.items,items=>items.map(i=>detail('#'+i.ordinal+'  '+display(i.label)+' ×'+i.quantity+' · '+i.origin,i.detail&&text(i.detail),
  row('Unit',i.unit),row('Equipped',val(i.equipped,b=>b?'Yes':'No')),row('Condition',meter(i.condition)),
  row('Bulk',val(i.bulk)),row('Rarity',val(i.rarity)),i.handling.length>0&&row('Handling',i.handling.join(' / ')),
  i.projectileQuote.state!=='inapplicable'&&quote('Projectile price',i.projectileQuote,true),
  optional('Container',i.container,linked),optional('Feed',i.feed),optional('Installed',i.installed,linked),
- optional('Power cell',i.powerCell,linked),optional('Rounds',i.rounds,meter),optional('Charges',i.shots,meter))))
+ optional('Power cell',i.powerCell,linked),optional('Rounds',i.rounds,meter),optional('Charges',i.shots,meter)))))
 }
 function load(l){
  return box('card',row('Carried',l.chargedBulk+' Bulk'),row('Soft / hard limit',l.soft+' / '+l.hard),
  row('Pack Hauler included',l.packHauler),row('Gross · Light',l.grossLight),row('Packed · Light',l.packedLight),row('Excluded · Light',l.ignoredLight))
 }
 export function sheet(s){
- const rows=rs=>rs.map(r=>box('card',el('b','',r.label),text(r.detail.replace(/\bLore(?=, deferred)/g,'Lore*'))))
- return box('sheet',sub(s.name),text([s.sex,s.age,val(s.species),val(s.background)].join(' · ')),
+ const rows=rs=>rs.map(r=>box('card',el('b','',display(r.label)),text(r.detail.replace(/\bLore(?=, deferred)/g,'Lore*'))))
+ const tabs=box('sheet-tabs'),body=box('sheet-page')
+ const root=box('sheet',sub(s.name),text([s.sex,s.age,val(s.species),val(s.background)].join(' · ')),tabs,body)
+ const pages={
+ 'General Info':()=>[
  stats([['HP',meter(s.hp)],['SP',val(s.sp,meter)],['Dodge DC',val(s.dodge)],['DT',val(s.dt)],['Actions',val(s.actions)],['Caps',val(s.caps)]]),
  s.rates.map(r=>row(cap(r.mode),val(r.feet)+' ft')),
  s.load.state==='known'&&row('Bulk · soft / hard',val(s.load,l=>l.chargedBulk+' · '+l.soft+' / '+l.hard)),
@@ -91,6 +114,22 @@ export function sheet(s){
  row('Natural casting',val(s.naturalCasting,String)),row('Dodge before load',val(s.preLoadDC)),s.rates.map(r=>[row(cap(r.mode)+' before load',val(r.preLoadFeet)),optional('Restriction',r.restriction)]),rows(s.defenses)),
  detail('SPECIAL',s.scores.map(r=>box('card',row(r.ability,val(r.raw)),row('Base modifier',val(r.baseMod)),row('Effective modifier',val(r.effectiveMod))))),
  detail('Skills',s.skills.map(k=>box('card',el('b','',k.label),row(val(k.tier),val(k.points)+' points'),row('Baseline',val(k.baseline)),k.effects.map(e=>row(e.label,e.detail))))),
- ['features','traits','perks','spells','effects','obligations'].map(k=>detail(cap(k)+' · '+s[k].length,k==='spells'&&learning(s),rows(s[k]))),
- detail('Equipment & ammunition',inventory(s)),s.incomplete.length>0&&text(s.incomplete.join(' ')))
+ ['features','traits','perks','effects'].map(k=>detail(cap(k)+' · '+s[k].length,rows(s[k]))),
+ s.incomplete.length>0&&text(s.incomplete.join(' '))],
+ Inventory:()=>[inventory(s)],
+ Magic:()=>[row('SP',val(s.sp,meter)),learning(s),s.spells.length?grouped(s.spells,rows):text('No known spells.')],
+ Journal:()=>[s.obligations.length?rows(s.obligations):text('No recorded obligations.')]
+ }
+ function open(page){
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===page))
+  body.replaceChildren(...pages[page]().flat(Infinity).filter(Boolean))
+  body.scrollTop=0
+ }
+ for(const page of Object.keys(pages)){
+  const b=el('button','',page);b.type='button'
+  b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true'){open(page);cue('page')}}
+  tabs.append(b)
+ }
+ open('General Info')
+ return root
 }

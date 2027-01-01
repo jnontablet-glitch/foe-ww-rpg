@@ -1,0 +1,30 @@
+"""Real stock and feed controls through save and reopen."""
+from pathlib import Path
+exec(Path('tests/player015/ui.py').read_text().split('\nopen_page()')[0])
+open_page()
+try:
+ create();stage(8)
+ def buy(name,n):
+  p.get_by_label('Find stock').fill(name)
+  lot=p.locator('.lots').last.locator('button').first
+  lot.focus()
+  assert name in p.locator('.item-info').inner_text()
+  lot.click();p.get_by_label('Quantity',exact=True).fill(str(n));click('Confirm quantity')
+ buy('GP9 9mm Pistol',1)
+ buy('GP9 Magazine · 10 rounds',1)
+ buy('9mm · HP',8)
+ def slot(label):
+  return p.locator('fieldset').filter(has_text=label).first
+ option=slot('Load GP9').get_by_role('button').first
+ option.click();q=p.get_by_label('Quantity',exact=True)
+ assert q.get_attribute('max')=='8'
+ q.fill('8');click('Confirm quantity')
+ slot('Install in GP9').get_by_role('button').filter(has_text='GP9 Magazine').first.click();ready()
+ stage(9);confirm();click('Save to encyclopedia');click('Select as main');click('Confirm start')
+ click('Home');p.reload();click('Continue campaign →');click('Sheet');click('Inventory')
+ shot('magazine')
+ text=p.locator('body').text_content()
+ assert 'GP9 Magazine' in text and '9mm · HP' in text and not errors
+ print('PASS buy GP9, spare, HP, quantity maximum, fill, install, save, start and reload')
+finally:
+ b.close();a.stop();server.shutdown()

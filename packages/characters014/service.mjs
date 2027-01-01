@@ -1,4 +1,4 @@
-import {detail} from './inventory.mjs'
+import {itemView} from './inventory.mjs'
 // Private calculation boundary. Never install this as an RPC dispatcher.
 import {canon,digest,check,handle} from '../../core013/codec.mjs'
 import {evaluateBuild} from './rules.mjs'
@@ -98,7 +98,7 @@ export async function projectAuthorized(R,x,calculation,audience){
   const applicable=r.condition!=null
   let projectileQuote=na
   if(r.rounds&&r.variant)projectileQuote=known(lineQuote(c,{id:r.variant,count:r.capacity}))
-  items.push({detail:detail(c,r.id),projectileQuote,ordinal:index.get(r.serial),label:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
+  items.push({...itemView(c,r.id),projectileQuote,ordinal:index.get(r.serial),label:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
    equipped:r.equipped===undefined?unknown:known(r.equipped),condition:applicable?meter(r.condition,gear.durability):{current:na,capacity:na},
    feed:r.rounds!=null?known(variant):na,container:r.container?known(index.get(r.container)):na,installed:r.projectile?known(index.get(r.projectile)):na,
    powerCell:r.cell?known(index.get(r.cell)):na,handling,rounds,shots:r.shots?known(meter(r.shots,r.capacity)):na,

@@ -49,14 +49,14 @@ export type Request={version:'ww15.creator.1',command:Command}
 export type Public<T>={state:'known',value:T}|{state:'unknown'|'inapplicable'|'pending'}
 export type ItemDetail={category:string,unit:string,lot:Int,description:string,compatible:readonly string[],rarity?:Int,capacity?:Int}
 export type SpellDetail={category:string,skill:string,action:Int|'reaction',frequency:string|null,cost:string,description:string}
-export type Option={detail?:ItemDetail|SpellDetail|null,unitPrice?:Public<ExactPrice>,maximum?:Int,key:Key,label:string,help:string,enabled:boolean,reason:string|null}
+export type Option={info?:ItemDetail|SpellDetail|null,detail?:string,category?:string,school?:string,soundCategory?:string|null,unitPrice?:Public<ExactPrice>,maximum?:Int,key:Key,label:string,help:string,enabled:boolean,reason:string|null}
 export type Slot={node:Node,field:Field,slot:Key,title:string,min:Int,max:Int,quantityMin:Int,quantityMax:Int,options:readonly Option[]}
 export type Problem={node:Node,slot:Key|null,code:'required'|'ineligible'|'budget'|'conflict'|'unsupported'|'decision'|'invalidated',decision:Decision|null,message:string}
 export type Amount={numerator:Int,denominator:Int}
 export type Settlement={exactHundredths:Int|null,exactCaps:Amount,charged:Int,allowanceUsed:Int,personalUsed:Int,expired:Int}
 export type Budget={key:Key,label:string,unit:string,available:Public<Amount>,used:Public<Amount>,remaining:Public<Amount>}
 export type Meter={current:Public<Int>,capacity:Public<Int>}
-export type Row={info?:SpellDetail,label:string,detail:string}
+export type Row={info?:SpellDetail,school?:string,label:string,detail:string}
 export type SkillRow={label:string,points:Public<Int>,tier:Public<Tier>,baseline:Public<Int>,effects:readonly Row[]}
 export type FeedView={kind:'magazine'|'belt'|'internal',label:string,rounds:Meter}
 export type EquipmentSlots={wing:boolean,armor:boolean,mounts:Int}
@@ -64,7 +64,7 @@ export type ExactPrice={caps:Amount,exactHundredths:Int|null}
 export type LineQuote={basis:'projectile'|'lot',quantity:Int,unit:ExactPrice,total:ExactPrice}
 export type CartQuote={option:Key,label:string,quote:Public<LineQuote>}
 export type LearningQuote={option:Key,label:string,cost:Public<Int>}
-export type GearRow={detail:ItemDetail|null,projectileQuote:Public<LineQuote>,ordinal:Int,label:string,quantity:Int,unit:string,equipped:Public<boolean>,condition:Meter,feed:Public<string>,container:Public<Int>,installed:Public<Int>,powerCell:Public<Int>,handling:readonly string[],rounds:Public<Meter>,shots:Public<Meter>,bulk:Public<string>,rarity:Public<Int>,origin:'kit'|'purchase'|'grant'|'other'}
+export type GearRow={info:ItemDetail|null,category:string,soundCategory:string|null,detail:string,projectileQuote:Public<LineQuote>,ordinal:Int,label:string,quantity:Int,unit:string,equipped:Public<boolean>,condition:Meter,feed:Public<string>,container:Public<Int>,installed:Public<Int>,powerCell:Public<Int>,handling:readonly string[],rounds:Public<Meter>,shots:Public<Meter>,bulk:Public<string>,rarity:Public<Int>,origin:'kit'|'purchase'|'grant'|'other'}
 export type Sheet={
  equipmentSlots:Public<EquipmentSlots>,learningQuotes:readonly LearningQuote[],
  name:string,sex:Identity['sex'],species:Public<string>,body:Public<string>,age:Int,size:Public<string>,background:Public<string>,
