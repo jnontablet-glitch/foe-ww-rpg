@@ -14,8 +14,10 @@ def replace(p,a,b):
 def build(key):
  with TemporaryDirectory(dir=origin.parent) as temp:
   tree=Path(temp)
-  for name in ['core014','player014','packages/characters014','packages/characters013','content/014','docs/014-a']:
+  for name in ['core012c','docs/012-c','core014','player014','packages/characters014','packages/characters013','content/014','docs/014-a']:
    shutil.copytree(origin/name,tree/name)
+  (tree/'sandbox012/dist').mkdir(parents=True)
+  shutil.copyfile(origin/'sandbox012/dist/locale.json',tree/'sandbox012/dist/locale.json')
   (tree/'core013').mkdir()
   shutil.copyfile(origin/'core013/codec.mjs',tree/'core013/codec.mjs')
   (tree/'node_modules').symlink_to(origin/'node_modules',target_is_directory=True)

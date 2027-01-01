@@ -1,3 +1,5 @@
+import {masks} from '../../core014/exploration.mjs'
+import {localeHash} from '../../core012c/world.mjs'
 import {readFileSync} from 'node:fs'
 import {digest,canon,check} from '../../core013/codec.mjs'
 const read=p=>readFileSync(new URL(p,import.meta.url))
@@ -90,7 +92,10 @@ export async function compileRelease(load=read){
   }
   withdrawal[id]={paragraph,raw,actions,movement,other,line}
  }
- const files=['compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters013/service.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
+ const reference=read('../../sandbox012/dist/locale.json')
+ check(await digest(reference)===localeHash)
+ site.mask=masks(JSON.parse(reference))
+ const files=['../../core014/exploration.mjs','../../core012c/reducer.mjs','../../core012c/world.mjs','../../core012c/codec.mjs','../../docs/012-c/profile.json','../../sandbox012/dist/locale.json','compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters013/service.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
  const compiler=await digest(canon(await Promise.all(files.map(p=>digest(read(p))))))
  const id=await digest(canon({hashes,compiler,policy}))
  return seal({withdrawal,delta,id,compiler,hashes,c,site,policy,nodes:[...nodes]})
