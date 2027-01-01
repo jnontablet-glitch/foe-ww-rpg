@@ -69,14 +69,6 @@ dialog::backdrop{background:#020b08ce}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.45rem;margin-bottom:1rem}
 .stats div{padding:.65rem;border-top:2px solid #81b96c;background:var(--panel)}
 .stats b{display:block}
-.map{display:grid;gap:1px;max-width:100%;margin:1rem auto;align-content:center;justify-content:center}
-.map button{padding:0;min-height:0;aspect-ratio:1;border:0;border-radius:2px;font-size:clamp(.9rem,2vw,1.5rem);line-height:1;background:#132a21;color:#a1c7ac}
-.map .wall{background:#325141}
-.map .memory{color:#849589;background:#1c2322}
-.map .target{color:var(--lime);box-shadow:inset 0 0 0 1px #87ac5d}
-.map .self{background:var(--lime);color:var(--ink)}
-.map .observed{background:var(--amber);color:var(--ink)}
-.map button:focus{z-index:1}
 @media(max-width:1000px){
  .layout,.layout.editor{grid-template-columns:1fr}
  .layout>*:not(.current){display:none}
@@ -116,12 +108,85 @@ footer>.compact,footer>.row:has(.compact):not(:has(.compact+button:not(.compact)
  section,aside,nav{padding:.6rem}
  footer{padding:.2rem}
 }
-.map .route{background:var(--lime);color:var(--ink);font-weight:bold}
-.map .door{background:var(--amber);color:var(--ink);z-index:2;clip-path:inset(0 23%)}
-.map .memory{opacity:.55}
-.map button:disabled:not(.memory){opacity:1}
-.map button.target{box-shadow:none;background:#193b2c}
-.map button.target:is(:hover,:focus-visible){background:var(--lime);color:var(--ink)}
 .layout:has(.map) section{padding:.7rem}
 .layout:has(.map) p{margin:.35rem 0}
 .layout:has(.map) .map{margin:.7rem auto}
+
+/* Mountainhoof field. Keep the camera independent of the document scroll. */
+.field{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;min-height:0;position:relative;overflow:hidden;padding:0 clamp(6px,1.5vw,22px);background:#071610}
+.location,.instruments,.field-tools,.field-log{display:flex;align-items:center;gap:.42rem}
+.location{justify-content:space-between;padding:.65rem 0;font-size:.9rem}
+.location b{color:var(--text)}
+.field-hud{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel)}
+.field-hud>div{padding:.35rem .8rem}
+.field-hud>div+div{border-left:1px solid var(--line)}
+.field-hud small,.field-hud b{display:block}
+.field-hud b{font-size:.95rem}
+.instruments{padding:.32rem 0}
+.instruments span{margin-right:auto;color:var(--muted);font-size:.86rem}
+.instruments button,.field-tools button,.field-menu button{padding:.3rem .72rem;min-height:36px;font-size:.88rem}
+.instruments button:first-of-type,.instruments button:nth-of-type(2){width:38px;padding:0;font-size:1.2rem}
+.map{position:relative;isolation:isolate;touch-action:none;user-select:none;overflow:hidden;background:radial-gradient(ellipse,#0d241b,#05120e 78%);border:1px solid #436853;cursor:grab}
+.map:focus-visible{outline-offset:-3px}
+.map:active{cursor:grabbing}
+.terrain{position:absolute;top:0;left:0;pointer-events:none}
+.terrain button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:var(--tile);max-width:none;height:var(--tile);padding:0;min-height:0;border:1px solid var(--ink);border-radius:2px;background:#133324;color:#a4cfab;font-size:calc(var(--tile)*.56);line-height:1}
+.terrain .wall{background:#335643;color:#c9e4c4}
+.terrain .memory{background:#101f19;color:#8ba89d;border:1px dashed #435c50}
+.terrain .self,.terrain .self:hover:enabled{background:var(--lime);color:var(--ink);box-shadow:0 0 18px #bbff6438}
+.terrain .observed{background:var(--amber);color:var(--ink)}
+.terrain .route{color:#f1ffd7;background:#365b3c}
+.terrain button.cursor,.terrain button:hover:enabled{outline:2px solid #edffcc;outline-offset:-3px}
+.terrain .door{z-index:2;height:calc(var(--tile)*.6);background:#573b1f;color:#ffe3b2}
+.terrain .door.vertical{height:var(--tile);width:calc(var(--tile)*.6)}
+.terrain .door.memory{background:#282820;color:#afa491}
+.field-menu{position:absolute;width:17.5rem;max-width:calc(100% - 10px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#0c2019;border:1px solid #84ba84;box-shadow:0 6px 22px #0009;padding:.52rem;cursor:auto;font-size:.9rem}
+.field-menu .between{flex-wrap:nowrap}
+.field-menu .between button{flex:none;min-width:34px;padding:0 .42rem}
+.field-menu p{margin:.25rem 0 .5rem}
+.field-menu>button{width:100%;margin-top:.2rem}
+.field-panel{position:absolute;z-index:4;right:0;top:0;bottom:0;width:min(28rem,100%);padding:1rem;box-shadow:-6px 0 25px #0008}
+.field-panel>.row{margin-bottom:.8rem}
+.field-panel>button{display:block;width:100%;margin:.35rem 0}
+.readout,.elapsed,.field-log{font-size:.84rem;line-height:1.35;overflow:auto;white-space:nowrap}
+.readout{color:var(--lime);padding:.34rem .3rem;background:var(--panel)}
+.elapsed{margin:.2rem .3rem}
+.field-log{border-top:1px solid var(--line);padding:.45rem .3rem}
+.field-log>*{flex:none}
+.field-tools{justify-content:flex-start;flex-wrap:nowrap}
+.field-tools small{margin-left:auto;white-space:nowrap}
+@media(max-width:650px),(max-height:510px){
+ .field-tools{display:flex;padding:.26rem .4rem;gap:.24rem;justify-content:space-between}
+ .field-tools button,.instruments button{padding:.2rem .38rem;font-size:.84rem;min-height:34px}
+ .location{font-size:.8rem;padding:.32rem 0;flex-wrap:wrap;gap:.1rem}
+ .location .tag{font-size:.78rem}
+ .field-hud{grid-template-columns:1fr 1fr 1.3fr}
+ .field-hud>div{padding:.22rem .35rem}
+ .field-hud>div:last-child{display:none}
+ .field-hud b,.field-hud small,.elapsed,.readout,.field-log{font-size:.78rem}
+ .instruments{gap:.25rem;padding:.22rem 0;justify-content:space-between}
+ .instruments span{font-size:.76rem}
+ .field-tools small{font-size:.73rem;margin-left:0}
+ .field-log{padding:.2rem}
+}
+@media(max-width:470px){
+ .location{display:grid}
+ .instruments span{max-width:5rem}
+ .field-tools button{padding:.16rem .3rem}
+}
+@media(max-height:440px){
+ body:has(.field) header{display:none}
+ body:has(.field){grid-template-rows:1fr}
+ .field-hud>div{display:flex;gap:.5rem;align-items:center}
+ .field-menu{padding:.28rem}
+ .field-menu p{font-size:.8rem}
+ .field-log .tag{font-size:.74rem}
+}
+
+@media(max-width:500px){
+ .field-menu{padding:.36rem;font-size:.85rem}
+ .field-menu p{margin:.22rem 0}
+ .field-menu .between{padding:0;border:0}
+ .field-menu .between button{min-height:32px}
+ .field-menu>button{min-height:38px}
+}

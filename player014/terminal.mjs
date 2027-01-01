@@ -19,6 +19,7 @@ function switchPane(n){
  pane().focus()
 }
 function shell(label,content,side,actions=[],rail=null){
+ fieldObserver?.disconnect();fieldObserver=null
  escape=null;moveKey=null;mode.textContent=label
  const body=el('section','current',content),secondary=el('aside','',side)
  const layout=box('layout'+(rail?' editor':''),rail,body,secondary)
@@ -46,7 +47,7 @@ function ask(name,body,confirm,fn){
 modal.onclose=()=>{if(focusReturn?.isConnected)focusReturn.focus()}
 document.addEventListener('keydown',e=>{
  if(modal.open||busy)return
- if(e.key==='F6'){
+ if(e.key==='F6'&&main.querySelector('.layout')){
   e.preventDefault()
   const regions=[...main.querySelectorAll('.layout>*,footer')].filter(n=>n.clientWidth)
   const i=regions.findIndex(n=>n.contains(document.activeElement))
@@ -405,52 +406,181 @@ async function act(choice){
  catch(e){if(!['stale','conflict','unavailable'].includes(e.code))throw e}
  return refresh()
 }
-// The worker supplies the entire path, eligibility and cost. Only an Act handle can commit it.
-function field(actor=null,preview=null){
+// Camera and cursor are local. Terrain, routes, costs and interactions come from View.
+let fieldObserver,fieldZoom=36
+const xy=cell=>cell.slice(1).split('.').map(Number)
+const direction=(a,b)=>{
+ const [x,y]=xy(a),[u,w]=xy(b)
+ return x<u?'→':x>u?'←':y<w?'↓':'↑'
+}
+function field(){
  const v=frame,self=v.actors.find(a=>a.inspection.audience==='self')
- const xy=c=>c.slice(1).split('.').map(Number)
- const coords=v.terrain.map(t=>xy(t.cell))
- const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1])
- const x0=Math.min(...xs),y0=Math.min(...ys),cols=Math.max(...xs)-x0+1,rows=Math.max(...ys)-y0+1
- const map=box('map')
- map.style.gridTemplateColumns='repeat('+cols+',minmax(0,min(2.7rem,'+(48/rows)+'dvh)))'
- const show=a=>{field(a);switchPane(1)}
- const moves=[],routes=new Map(v.choices.filter(c=>c.path).map(c=>[c.label,c]))
+ const routes=new Map(v.choices.filter(c=>c.path).map(c=>[c.label,c]))
  const talk=v.choices.find(c=>c.kind==='Talk'),open=v.choices.find(c=>c.kind==='Open')
- const plan=c=>{field(null,c);main.querySelector('.confirm-walk').focus({preventScroll:true})}
+ const tiles=new Map(),positions=new Map(),occupants=new Map(v.actors.map(a=>[a.cell,a]))
+ const origin=xy(self.cell),map=box('map'),layer=box('terrain'),popup=box('field-menu')
+ const caption=el('div','readout'),route=el('b','','Select ground'),log=el('div','field-log')
  const distance=c=>'Walk '+c.feet+' ft'
- const dir=([x,y],[u,w])=>x<u?'East':x>u?'West':y<w?'South':'North'
- const directions={East:'→',West:'←',North:'↑',South:'↓'}
- for(const t of v.terrain){
-  const [x,y]=xy(t.cell),occupant=v.actors.find(a=>a.cell===t.cell)
-  const step=routes.get(t.cell),i=preview?.path.indexOf(t.cell)??-1
-  const cls=occupant?.inspection.audience??(i>0?'route':step?'target':!t.visible?'memory':t.glyph==='#'?'wall':'')
-  const glyph=occupant?(occupant===self?'@':occupant.name[0]):i>0?(i===preview.path.length-1?'*':directions[dir([x,y],xy(preview.path[i+1]))]):t.glyph
-  const tile=button(glyph,()=>occupant?show(occupant):plan(step),cls,!occupant&&!step)
-  tile.style.gridColumn=x-x0+1;tile.style.gridRow=y-y0+1
-  const label=occupant?occupant.name:step?distance(step)+' · +'+step.seconds+' s':(t.visible?'Visible ':'Last observed ')+t.glyph
-  tile.setAttribute('aria-label',label+' at '+x+', '+y);tile.title=tile.getAttribute('aria-label')
-  map.append(tile)
-  if(step?.path.length===2)moves.push({label:dir(xy(self.cell),[x,y]),step})
-  if(v.door?.near===t.cell){
-   const d=v.door
-   const edge=button(d.open?'/':'+',()=>act(open),'door'+(d.visible?'':' memory'),!open)
-   edge.setAttribute('aria-label',open?'Open door':(d.visible?'':'Remembered ')+(d.open?'Open threshold':'Closed threshold'))
-   edge.style.gridColumn=tile.style.gridColumn;edge.style.gridRow=tile.style.gridRow
-   edge.style.transform='translate('+50*d.dx+'%,'+50*d.dy+'%)'
-   map.append(edge)
+ const hero=self.inspection.sheet
+ let cursor=self.cell,cam=origin,zoom=fieldZoom,drag,preview,overlay,anchor
+ map.tabIndex=0
+ map.setAttribute('role','group')
+ map.setAttribute('aria-label','Settlement map. Arrows target, Enter selects, R centers.')
+ caption.setAttribute('role','status')
+ popup.hidden=true
+ popup.setAttribute('role','dialog')
+ map.append(layer,popup)
+ const commit=c=>{if(frame===v&&map.isConnected&&v.choices.includes(c))return act(c)}
+ const control=(label,name,fn)=>{
+  const b=button(label,fn);b.title=name;b.setAttribute('aria-label',name);return b
+ }
+ function describe(cell){
+  const t=tiles.get(cell)
+  return t.title
+ }
+ function screen([x,y]){
+  return [map.clientWidth/2+(x-cam[0])*zoom,map.clientHeight/2+(y-cam[1])*zoom]
+ }
+ function placeMenu(){
+  const [x,y]=screen(anchor),[hx,hy]=screen(origin),w=map.clientWidth,h=map.clientHeight
+  popup.style.maxHeight=Math.max(40,h-10)+'px'
+  const a=popup.offsetWidth,b=popup.offsetHeight,r=zoom/2+5
+  // Prefer clear space beside the target. Protect both endpoints on compact screens.
+  const candidates=[[x+r,y-b/2],[x-a-r,y-b/2],[x-a/2,y+r],[x-a/2,y-b-r],[x-a/2,h-b-5],[x-a/2,5],[5,5],[w-a-5,h-b-5],[5,h-b-5],[w-a-5,5]]
+  let best=Infinity
+  for(let [l,t] of candidates){
+   l=Math.max(5,Math.min(w-a-5,l));t=Math.max(5,Math.min(h-b-5,t))
+   const covers=([u,z])=>u>l-r+2&&u<l+a+r-2&&z>t-r+2&&z<t+b+r-2
+   const score=100*Number(covers([x,y]))+80*Number(covers([hx,hy]))+
+    (preview?.path??[]).filter(k=>covers(screen(xy(k)))).length+
+    v.actors.filter(a=>covers(screen(xy(a.cell)))).length
+   if(score<best){best=score;popup.style.left=l+'px';popup.style.top=t+'px'}
   }
  }
- const inspectSelf=()=>show(self),data=self.inspection.sheet
- const action=c=>primary(c.label,()=>act(c))
- const back=()=>{field();main.querySelector('.self').focus()}
- const approach=a=>a.approach&&routes.has(a.approach)&&button('Preview approach',()=>plan(routes.get(a.approach)))
- const panel=actor?[tag(actor===self?'Current character':'Observed'),button('Back to map',back),
-  actor.inspection.audience==='self'?sheet(actor.inspection.sheet):[sub(actor.name),text(actor.description),approach(actor),talk&&action(talk)]]:
- [tag('In view'),...v.actors.slice(1).map(a=>box('card',button(a.name,()=>show(a)),approach(a),talk&&text('After action · '+clock(talk.forecast)))),
-  tag('Movement'),text('Select ground to preview a route. Arrow keys step one cell.'),
-  ...moves.map(({label,step})=>button('Walk '+label,()=>plan(step))),
- detail('Recover a branch',text('Create a separate campaign at a previous action count. This tab switches to the new branch.'),
+ function paint(){
+  layer.style.setProperty('--tile',zoom+'px')
+  const [left,top]=screen([0,0])
+  layer.style.transform='translate('+left+'px,'+top+'px)'
+  if(!popup.hidden)placeMenu()
+ }
+ function point(cell,reveal=false){
+  tiles.get(cursor)?.classList.remove('cursor')
+  cursor=cell
+  tiles.get(cell).classList.add('cursor')
+  caption.textContent=describe(cell)
+  const [x,y]=screen(xy(cell))
+  if(reveal||x<zoom||y<zoom||x>map.clientWidth-zoom||y>map.clientHeight-zoom)cam=xy(cell)
+  paint()
+ }
+ function reset(){
+  overlay?.remove();overlay=null
+  popup.hidden=true;popup.replaceChildren();popup.removeAttribute('aria-label')
+  for(const b of tiles.values()){
+   b.classList.remove('route')
+   b.textContent=b.dataset.glyph
+  }
+  preview=null;route.textContent='Select ground'
+  caption.textContent=describe(cursor)
+ }
+ function dismiss(){
+  reset();map.focus({preventScroll:true})
+ }
+ function panel(label,...nodes){
+  reset()
+  const close=button('Back to map',dismiss,'primary')
+  overlay=el('aside','field-panel',bar(close,tag(label)),nodes)
+  overlay.setAttribute('aria-label',label)
+  host.append(overlay);close.focus({preventScroll:true})
+ }
+ function showSheet(){panel('Current character',sheet(hero))}
+ function showMenu(pos,title,info,...actions){
+  anchor=pos
+  const close=control('×','Dismiss',dismiss)
+  popup.setAttribute('aria-label',title)
+  popup.replaceChildren(box('between',el('b','',title),preview?actions[1]:close),text(info),...(preview?[actions[0]]:actions.filter(Boolean)))
+  popup.hidden=false;popup.scrollTop=0;paint()
+  ;(actions.find(Boolean)||close).focus({preventScroll:true})
+ }
+ function plan(c){
+  reset();point(c.label)
+  preview=c
+  c.path.forEach((key,i)=>{
+   const b=tiles.get(key)
+   if(!i||!b)return
+   b.classList.add('route')
+   b.textContent=i===c.path.length-1?'*':direction(key,c.path[i+1])
+  })
+  route.textContent=c.feet+' ft · +'+c.seconds+' s'
+  caption.textContent='Route to '+xy(c.label).join(', ')+' · '+route.textContent
+  showMenu(xy(c.label),'Walk preview','After walk · '+c.forecast.carry.join('/')+' round carried',
+   button(distance(c),()=>commit(c),'primary confirm-walk'),button('Cancel',dismiss))
+ }
+ function choose(cell,center=false){
+  reset();point(cell,center)
+  const a=occupants.get(cell),c=routes.get(cell),pos=xy(cell)
+  if(a===self)return showMenu(pos,self.name,'You are here.',primary('Status',showSheet))
+  if(a){
+   const approach=routes.get(a.approach)
+   const info=a.description+' '+(!a.inReach?'Out of reach.':talk?'Talk · +'+v.talkSeconds+' s. After action · '+clock(talk.forecast):'No questions available.')
+   return showMenu(pos,a.name,info,approach&&primary('Preview approach',()=>plan(approach)),
+    a.inReach&&talk&&primary(talk.label,()=>commit(talk)))
+  }
+  if(c)return plan(c)
+  showMenu(pos,'Ground',describe(cell)+' · No route available.')
+ }
+ function doorMenu(){
+  reset();point(v.door.near)
+  showMenu(edgePos,'Threshold',v.door.open?'Open. Select ground beyond the door.':open?'Closed. Opening leaves you here.':'Closed. Open unavailable here.',
+   open&&primary('Open door',()=>commit(open)))
+ }
+ function pin(b,[x,y]){
+  b.style.left='calc(var(--tile) * '+x+')';b.style.top='calc(var(--tile) * '+y+')'
+  layer.append(b)
+ }
+ for(const t of v.terrain){
+  const pos=xy(t.cell),a=occupants.get(t.cell),c=routes.get(t.cell)
+  const label=(a?a.name:!t.visible?'Remembered '+t.glyph:c?distance(c)+' · +'+c.seconds+' s':'Visible '+t.glyph)+' at '+pos.join(', ')
+  const glyph=a?(a===self?'@':a.name[0]):t.glyph
+  const b=control(glyph,label,()=>choose(t.cell))
+  b.className=a?.inspection.audience??(!t.visible?'memory':t.glyph==='#'?'wall':'target')
+  b.dataset.glyph=glyph;b.tabIndex=-1
+  b.disabled=!t.visible
+  tiles.set(t.cell,b);positions.set(pos.join(),t.cell)
+  pin(b,pos)
+ }
+ let edgePos
+ if(v.door){
+  const d=v.door,[x,y]=xy(d.near)
+  edgePos=[x+d.dx/2,y+d.dy/2]
+  const edge=control(d.open?'/':'+',(d.visible?'':'Remembered ')+(d.open?'Open threshold':'Closed threshold'),doorMenu)
+  edge.className='door'+(d.visible?'':' memory')+(d.dx?' vertical':'')
+  edge.disabled=!d.visible;pin(edge,edgePos)
+ }
+ function scale(step,x=map.clientWidth/2,y=map.clientHeight/2){
+  const next=Math.max(24,Math.min(56,zoom+step))
+  cam=[cam[0]+(x-map.clientWidth/2)*(1/zoom-1/next),cam[1]+(y-map.clientHeight/2)*(1/zoom-1/next)]
+  fieldZoom=zoom=next;paint()
+ }
+ function center(){dismiss();point(self.cell,true)}
+ map.onwheel=e=>{
+  if(busy||e.ctrlKey||popup.contains(e.target))return
+  e.preventDefault()
+  const r=map.getBoundingClientRect()
+  scale(-Math.sign(e.deltaY)*4,e.clientX-r.left,e.clientY-r.top)
+ }
+ map.onpointerdown=e=>{
+  if(!busy&&e.isPrimary&&!e.button&&!popup.contains(e.target))drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:cam}
+ }
+ map.onpointermove=e=>{
+  if(!drag||busy||drag.id!==e.pointerId||!e.buttons)return
+  const dx=drag.x-e.clientX,dy=drag.y-e.clientY
+  if(!drag.moved&&Math.hypot(dx,dy)<6)return
+  if(!drag.moved){drag.moved=true;map.setPointerCapture(e.pointerId);dismiss()}
+  cam=[drag.start[0]+dx/zoom,drag.start[1]+dy/zoom];paint()
+ }
+ map.onpointercancel=map.onpointerup=()=>{drag=null}
+ map.onclick=e=>{if(e.target===map||e.target===layer)dismiss()}
+ const recover=detail('Recover a branch',text('Create a separate campaign at a previous action count. This tab switches to the new branch.'),
  button('Choose action count',()=>{
   const count=el('input');count.type='number';count.min=0;count.max=v.revision;count.value=v.revision;count.required=true
   ask('Branch this campaign?',el('label','','Through action · 0 to '+v.revision,count),'Create branch',async()=>{
@@ -458,19 +588,52 @@ function field(actor=null,preview=null){
    const r=await call('Recover',{session,through:count.valueAsNumber,requestId:uid()},false,'play')
    return enter(r.session)
   })
- }))]
- const confirm=preview&&button(distance(preview),()=>act(preview),'primary confirm-walk')
- const context=preview?bar(confirm,text('+'+preview.seconds+' s · carry '+preview.forecast.carry.join('/')),button('Cancel',back)):
-  bar(!actor&&talk&&action(talk),!actor&&talk&&text('+'+v.talkSeconds+' s'),open&&action(open))
- shell('Field',[tag(v.place+' · '+v.clock.yearAEW+' AEW · Day '+v.day+' · '+v.time),
-  text(rates(data)+' · '+clock(v.clock)),context,map,
-  text('@ '+self.name+' · '+v.cellFeet+' ft / cell · dim tiles remembered'),v.answer&&box('card',tag('Reply'),v.answer)],panel,
-  [bar(button('Sheet',inspectSelf),button('Refresh',refresh),button('Home',home)),el('small','','Action '+v.revision)])
- escape=actor||preview?back:home
- if(!actor&&!preview)moveKey=e=>{
-  const name={ArrowLeft:'West',ArrowRight:'East',ArrowDown:'South',ArrowUp:'North'}[e.key]
-  const move=moves.find(m=>m.label===name)
-  if(move&&!e.repeat){e.preventDefault();run(()=>act(move.step))}
+ }))
+ const targets=()=>panel('In view',...v.actors.map(a=>button(a.name,()=>choose(a.cell,true))),
+  v.door?.visible&&button('Threshold',doorMenu))
+ const keys=()=>panel('Field keys',text('Tap a tile or choose a target. Arrows move the cursor. Enter or Space selects. Escape dismisses. Tab reaches doors and controls. R centers. Drag to pan. Use + / − or the wheel to zoom.'),
+  text('@ You · # Solid · + Closed door · / Open door · * Destination. Dashed tiles are remembered. Blank space is unknown.'))
+ const notebook=()=>panel('Notebook',sub(v.place),text(v.answer||'No replies recorded.'))
+ const campaign=()=>panel('Campaign',sub(self.name),text(rates(hero)+' · '+clock(v.clock)),recover,button('Refresh',refresh))
+ const stat=(label,value)=>box('',el('small','',label),typeof value==='string'?el('b','',value):value)
+ const hud=box('field-hud',stat('Speed',hero.rates[0].feet.value+' ft / '+v.roundSeconds+' s'),
+  stat('Progress',v.clock.carry.join('/')+' round'),stat('Route',route),stat('In view',String(v.actors.length-1)+' nearby'))
+ const toolbar=box('instruments',el('span','', 'N ↑ · '+v.cellFeet+' ft / cell'),
+  control('−','Zoom out',()=>scale(-4)),control('+','Zoom in',()=>scale(4)),button('Center',center),button('Targets',targets),button('Keys',keys))
+ const time=v.clock.yearAEW+' AEW · Day '+v.day+' · '+v.time
+ const host=el('section','field current',box('location',tag(v.place),el('b','',time)),hud,toolbar,map,caption,
+  el('p','elapsed',rates(hero)+' · '+clock(v.clock)))
+ host.setAttribute('aria-label','Field')
+ log.append(tag('Field log'),el('span','',v.answer||'@ '+self.name+' · Select ground or a person.'))
+ const footer=el('footer','field-tools',button('Sheet',showSheet),button('Notebook '+Number(!!v.answer),notebook),
+  button('Campaign',campaign),button('Home',home),el('small','','Action '+v.revision))
+ fieldObserver?.disconnect()
+ mode.textContent='Field'
+ main.replaceChildren(host,footer)
+ host.append(log)
+ fieldObserver=new ResizeObserver(paint);fieldObserver.observe(map)
+ point(cursor);map.focus({preventScroll:true})
+ escape=dismiss
+ moveKey=e=>{
+  if(overlay||e.defaultPrevented)return
+  if(!popup.hidden){
+   if(e.repeat&&['Enter',' '].includes(e.key)){e.preventDefault();return}
+   if(['Tab','ArrowUp','ArrowDown'].includes(e.key)){
+    e.preventDefault()
+    const buttons=[...popup.querySelectorAll('button')]
+    buttons[(buttons.indexOf(document.activeElement)+(e.shiftKey||e.key==='ArrowUp'?-1:1)+buttons.length)%buttons.length].focus()
+   }
+   return
+  }
+  if(e.key.toLowerCase()==='r')return center()
+  if(['+','=','-'].includes(e.key)){e.preventDefault();return scale(e.key==='-'?-4:4)}
+  if(e.target!==map)return
+  if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)run(()=>choose(cursor));return}
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key]
+  if(!d)return
+  e.preventDefault()
+  const next=positions.get(xy(cursor).map((n,i)=>n+d[i]).join())
+  if(next)point(next)
  }
 }
 run(boot)

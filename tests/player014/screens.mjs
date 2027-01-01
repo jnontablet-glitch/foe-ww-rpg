@@ -114,7 +114,9 @@ async function test(k,x,variant='',extra=null){
  finally{await p.close()}
 }
 async function move(p,key){
- await p.keyboard.press('Arrow'+key);await ready(p)
+ await p.locator('.map').focus()
+ await p.keyboard.press('Arrow'+key);await p.keyboard.press('Enter');await ready(p)
+ await p.locator('.confirm-walk').click();await ready(p)
 }
 async function start(p,save=false){
  await click(p,'Complete');await click(p,'Confirm completion')
@@ -170,6 +172,7 @@ async function exercise(k,p,r,body){
   await openDetail(side,'Equipment & ammunition')
   assert.equal(await side.locator('.slots strong').first().textContent(),wing)
   fs.writeFileSync(out+'/'+k+'-self.ax.txt',await side.ariaSnapshot())
+  await p.keyboard.press('Escape');await ready(p)
   await p.locator('.map .observed').click();await ready(p)
   assert.equal(await p.locator('.slots,.sheet,.learning,.quote').count(),0)
  }
@@ -333,7 +336,15 @@ async function exercise(k,p,r,body){
  }
  if(k==='doctor'){
   await start(p)
-  for(let i=0;i<3;i++)await move(p,'Left')
+  // Pair with the actual 012-C 15 ft / Speed 25 control in tests/014-b2/c.sh.
+  await snap(p,'mountainhoof')
+  await p.locator('.map button[title$=" at 9, 5"]').click();await ready(p)
+  await find('15 ft · +0 s');await find('3/5 round carried')
+  await snap(p,'mountainhoof-preview')
+  await click(p,'Walk 15 ft')
+  await find('Ground 25 ft · 0 s · carry 3/5 round')
+  await snap(p,'mountainhoof-arrival')
+  await p.locator('.map .observed').click();await ready(p)
   await click(p,'Who runs this crossing?')
   for(let i=0;i<2;i++)await move(p,'Right')
   await find('606 s · carry 0/1')
@@ -399,6 +410,7 @@ async function exercise(k,p,r,body){
    await click(p,'Home');await click(p,'Encyclopedia');await click(p,'Select as main');await click(p,'Confirm start')
   }
   for(let n=0;n<3;n++)await move(p,'Left')
+  await p.locator('.map .observed').click();await ready(p)
   await click(p,'Who runs this crossing?');await find('Trade Commission')
   await click(p,'Home');await p.reload();await click(p,'Continue campaign →')
   await move(p,'Right');await move(p,'Right')
@@ -406,6 +418,7 @@ async function exercise(k,p,r,body){
   assert.ok(r.clock.includes(({veteran:'600 s · carry 5/6',chem:'606 s · carry 2/3',enchanter:'606 s · carry 2/3',flightLoad:'630 s · carry 0/1',haul9:'600 s · carry 5/6',haul14:'606 s · carry 1/4'})[k]),r.clock)
   await click(p,'Sheet')
   assert.ok((await p.locator('aside').innerText()).includes('Leadership'))
+  await p.keyboard.press('Escape');await ready(p)
   await p.locator('.map .observed').click();await ready(p)
   assert.equal(await p.locator('.sheet').count(),0)
   await snap(p,'observed-'+k)
@@ -432,7 +445,8 @@ async function variants(){
    }
    if(['base','talk','cadence'].includes(variant)){
     await start(p);for(let i=0;i<3;i++)await move(p,'Left')
-    const after=await p.locator('aside .card').first().innerText()
+    await p.locator('.map .observed').click();await ready(p)
+    const after=await p.locator('.field-menu').innerText()
     const expected=(variant==='talk'?610:600)+' s · carry 1/2 round · interval '+(variant==='cadence'?0:1)
     assert.ok(after.includes(expected),after)
     await snap(p,variant+'-forecast')
