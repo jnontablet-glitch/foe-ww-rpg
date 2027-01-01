@@ -1,5 +1,5 @@
 import {connect} from './transport.mjs'
-import {el,box,tag,text,title,sub,row,warning,detail,cap,val,amount,price,learning,learningBalance,budgets,inventory,sheet,rates} from './views.mjs'
+import {cue,display,el,box,tag,text,title,sub,row,meter,warning,detail,cap,val,amount,price,learning,learningBalance,budgets,inventory,sheet,rates} from './views.mjs'
 
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
 const mode=document.querySelector('#mode'),signal=document.querySelector('#signal')
@@ -18,16 +18,22 @@ function switchPane(n){
  main.querySelectorAll('.layout>*').forEach((x,i)=>x.classList.toggle('current',i===n))
  pane().focus()
 }
+function sheetDialog(d){
+ const close=button('Close',()=>modal.close())
+ focusReturn=document.activeElement
+ modal.replaceChildren(bar(sub('Character sheet'),close),sheet(d.sheet),budgets(d),issuesList(d))
+ modal.showModal()
+}
 function shell(label,content,side,actions=[],rail=null){
  fieldObserver?.disconnect();fieldObserver=null
  escape=null;moveKey=null;mode.textContent=label
  const body=el('section','current',content),secondary=el('aside','',side)
- const layout=box('layout'+(rail?' editor':''),rail,body,secondary)
+ const layout=box('layout'+(rail?' editor':''),rail,body,!rail&&secondary)
  for(const [i,node] of [...layout.children].entries()){
   node.tabIndex=0
   node.setAttribute('aria-label',node===body?label:node===rail?'Stages':'Details')
  }
- const tabs=box('row',rail&&button('Steps',()=>switchPane(0),'compact'),button(label==='Field'?'Map':'Main',()=>switchPane(rail?1:0),'compact'),button('Details',()=>switchPane(rail?2:1),'compact'))
+ const tabs=box('row',rail&&button('Steps',()=>switchPane(0),'compact'),button(label==='Field'?'Map':'Main',()=>switchPane(rail?1:0),'compact'),!rail&&button('Details',()=>switchPane(1),'compact'))
  main.replaceChildren(layout,el('footer','',tabs,...actions))
  body.focus({preventScroll:true})
 }
@@ -41,10 +47,11 @@ const bar=(...items)=>box('row',...items)
 function ask(name,body,confirm,fn){
  focusReturn=document.activeElement
  const h=sub(name);h.id='question'
- modal.replaceChildren(h,body,bar(button('Go back',()=>modal.close()),primary(confirm,()=>{modal.close();return fn()})))
+ modal.replaceChildren(h,body,bar(button('Go back',()=>{cue('cancel');modal.close()}),primary(confirm,()=>{modal.close();return fn()})))
  modal.showModal()
 }
-modal.onclose=()=>{if(focusReturn?.isConnected)focusReturn.focus()}
+modal.oncancel=()=>cue("cancel")
+modal.onclose=()=>{if(focusReturn?.isConnected)focusReturn.focus();if(!modal.open)modal.replaceChildren()}
 document.addEventListener('keydown',e=>{
  if(modal.open||busy)return
  if(e.key==='F6'&&main.querySelector('.layout')){
@@ -67,6 +74,7 @@ async function run(fn){
  catch(err){
   modal.close()
   const message={invalid:'Check your entries. The worker declined this change.',stale:'This view is out of date. Refresh before trying again.',conflict:'This tab or revision is already in use.',capacity:'Storage capacity reached. Resume an existing record.',blockedStart:'This character cannot start here.',limit:'The request exceeds a supported limit.',version:'Incompatible version. Reopen the accepted build.',unavailable:'This selection or session is unavailable.'}[err?.code]||'Connection or storage interrupted. Retry recovery before continuing.'
+  cue('notice')
   frame=null;change=null
   const retry=()=>client?recover():boot()
   shell('Interrupted',[title('Action paused'),warning(message),primary('Retry recovery',retry)],text('No automatic replacement, publication or campaign start.'),[button('Reload tab',()=>location.reload())])
@@ -76,7 +84,10 @@ async function run(fn){
 function unwrap(r){if(!r.ok)throw {code:r.error};return r.result}
 async function call(op,args={},write=false,channel='creator'){
  const r=await client.send({op,...args,...(write?{requestId:uid()}:{})},channel)
- return unwrap(r)
+ const result=unwrap(r)
+ if(['Complete','Start','DecideSave','Archive','Restore'].includes(op))cue('confirm')
+ if(['Reroll','Randomize'].includes(op))cue('select')
+ return result
 }
 const write=(op,args)=>call(op,args,true)
 async function boot(){client=await connect();await recover()}
@@ -102,7 +113,7 @@ async function home(){
  draft=change=frame=null
  const last=sessionStorage.getItem(sessionKey)
  shell('Field terminal',[tag('FIELD TERMINAL   /   LOCAL RECORDS'),title('Wasteland West'),
- box('stack',last&&primary('Continue campaign  →',()=>enter(last)),button('Create character  →',()=>identity(),last?'':'primary'),button('New campaign',()=>shelf()),button('Encyclopedia',()=>shelf(false)))],
+ box('stack',last&&primary('Continue campaign  →',()=>enter(last)),button('Create character  →',()=>identity(),last?'':'primary'),button('New campaign',()=>shelf()),button('Encyclopedia',()=>shelf(false)),button('Sound',soundSettings))],
  [tag('WORKSPACE'),sub('Drafts'),!c.drafts.length&&text('No unfinished characters. Create a character to begin.'),
  c.drafts.map((d,i)=>box('card',sub(d.name),text('Draft '+(i+1)+' · revision '+d.rev),button('Resume draft '+(i+1),async()=>edit(await call('Resume',{draft:d.draft}),0)))),
  c.pending.length>0&&warning('Some choices are awaiting review.'),detail('Keyboard controls',text('Tab moves between controls. Enter activates the focused button. F6 cycles panels. Escape backs out one layer.'))],
@@ -145,9 +156,11 @@ function identityFields(form,name,sex,age){
  }
 }
 
+let listState=new Map()
 const current=()=>change?.after??draft
 const labelOf=(v,p)=>v.slots.find(s=>s.slot===p.slot)?.options.find(o=>o.key===p.option)?.label
 function edit(d,index=stage){
+ if(draft?.draft!==d.draft)listState.clear()
  draft=d;change=point=null;stage=index
  if(d.status==='deadOnArrival'){
   shell('Draft closed',[title(d.name),warning('Dead on arrival. Restart with a fresh draft or discard this one.')],text('This draft cannot be completed.'),[bar(button('Discard draft',cancelDraft),primary('Restart',()=>identity(true)))])
@@ -158,34 +171,54 @@ function edit(d,index=stage){
 function cancelDraft(){
  ask('Discard '+draft.name+'?',text('This permanently retires the selected draft.'),'Discard draft',async()=>{await write('Cancel',stamp(draft));return home()})
 }
-async function propose(edit,focus){
- const body=main.querySelector('section'),top=body.scrollTop
- change=await call('Propose',{...stamp(draft),edit})
- point=edit.kind==='point'
- draft=change.before
- renderEditor()
+async function propose(intent,focus,event='select',category){
+ const section=main.querySelector('section'),top=section.scrollTop
+ const old=document.activeElement
+ const key=old?.getAttribute('aria-label')
+ const action=old?.closest('fieldset')?.id
+ const offset=old?.closest('.options')?.scrollTop
+ const proposal=await call('Propose',{...stamp(draft),edit:intent})
+ draft=proposal.before
+ change=proposal
+ point=intent.kind==='point'
+ if(!proposal.canApply){
+  renderEditor()
+  const issue=proposal.after.issues.find(i=>['budget','conflict','ineligible'].includes(i.code))
+  if(issue)jump(issue)
+  else if(focus)focusSlot(focus)
+  cue('notice');return
+ }
+ // Exactly one approved revision. Only a returned replacement earns feedback.
+ const omitted=(intent.choices||draft.choices).picks.filter(p=>!proposal.after.choices.picks.some(q=>q.slot===p.slot&&q.option===p.option))
+ const removed=omitted.map(p=>labelOf(draft,p)).filter(Boolean).map(display)
+ const d=await write('Replace',{...stamp(draft),proposal:proposal.proposal})
+ edit(d)
+ cue(event,category)
  const next=main.querySelector('section')
- next.scrollTop=top
- const conflict=change.after.issues.find(i=>['conflict','budget'].includes(i.code)&&i.slot)
- if(conflict)jump(conflict)
- else if(focus)focusSlot(focus)
- if(change.canApply&&!conflict)main.querySelector('.apply').focus({preventScroll:true})
+ if(removed.length)next.prepend(warning('Dependent choices cleared · '+removed.join(', ')))
+ next.scrollTop=removed.length?0:top
+ if(action&&offset!=null){
+  const list=document.getElementById(action)?.querySelector('.options')
+  if(list)list.scrollTop=offset
+ }
+ const restore=key&&Array.from(next.querySelectorAll('button')).find(b=>b.getAttribute('aria-label')===key&&!b.disabled)
+ if(restore)restore.focus({preventScroll:true})
+ else if(focus){
+  const i=d.slots?.findIndex(s=>s.slot===focus)
+  const f=document.getElementById('choice'+i)
+  if(f)f.focus({preventScroll:true})
+ }
 }
 async function discard(){
  await call('Discard',{...stamp(draft),proposal:change.proposal})
- edit(draft)
-}
-async function apply(){
- const key=change.after.issues[0]
- const top=main.querySelector('section').scrollTop
- const d=await write('Replace',{...stamp(draft),proposal:change.proposal})
- edit(d)
- main.querySelector('section').scrollTop=top
- if(d.slots&&key&&stageOf(key.node)===stage)focusSlot(key.slot)
+ edit(draft);cue('cancel')
 }
 function focusSlot(slot){
  const i=current().slots.findIndex(s=>s.slot===slot)
  const field=document.getElementById('choice'+i)
+ if(!field&&current().slots[i]?.field==='buy'){
+  listState.set('source',slot);renderEditor();document.getElementById('choice'+i)?.focus()
+ }
  if(field){field.focus();field.scrollIntoView({block:'nearest'})}
 }
 function jump(issue){
@@ -195,6 +228,7 @@ function jump(issue){
 }
 async function go(n){
  if(n===8&&!change)draft=await call('Preview',stamp(draft))
+ if(n!==stage)cue('page')
  stage=n;renderEditor()
 }
 function renderEditor(){
@@ -203,49 +237,58 @@ function renderEditor(){
   if(i===stage)b.setAttribute('aria-current','step')
   return b
  }))
- const panel=[tag('STEP '+(stage+1)+' / '+stages.length+'    •    '+(change?'PROPOSED':'DRAFT')),title(stages[stage])]
+ const panel=[box('stagehead',title(stages[stage]),tag(change?'Not saved':'Step '+(stage+1)+' / '+stages.length))]
  const slots=d.slots.filter(s=>stageOf(s.node)===stage)
  const issues=d.issues.filter(i=>stageOf(i.node)===stage)
  if(change){
   const losses=draft.choices.picks.filter(p=>!d.choices.picks.some(q=>q.slot===p.slot&&q.option===p.option)).map(p=>labelOf(draft,p)??'Unavailable choice')
-  panel.push(warning([change.canApply?'Review changes, then Apply or Discard.':'Resolve the conflict or discard this proposal.',
-   losses.length>0&&box('','Removed: '+losses.join(', ')),point&&text('Apply or discard this point step before another edit.'),
+  panel.push(warning(['Correct the highlighted choices or discard the change.',
+   losses.length>0&&box('','Removed: '+losses.join(', ')),point&&text('Discard this step to continue.'),
    d.issues.filter(i=>i.code!=='required'&&stageOf(i.node)!==stage).map(i=>button(i.message,()=>jump(i))) ]))
  }
- panel.push(issues.filter(i=>!slots.some(s=>s.slot===i.slot)).map(i=>warning(i.message)))
+ panel.push(issues.filter(i=>!slots.some(s=>s.slot===i.slot&&s.field!=='buy')).map(i=>warning(i.message)))
  if(stage===0){
   const form=el('form'),name=el('input'),sex=el('select'),age=el('input')
   name.value=d.choices.name;sex.append(new Option('Male','Male'),new Option('Female','Female'));sex.value=d.choices.sex;age.type='number';age.value=d.choices.age
   const fields=identityFields(form,name,sex,age)
-  form.append(button('Review identity',()=>{const info=fields();if(info)return propose({kind:'choices',choices:{...d.choices,...info}}).catch(e=>{if(e.code!=='invalid')throw e;form.querySelector('[role=alert]').textContent='The worker declined these identity details.';name.focus()})},'',!!point))
+  form.onchange=()=>run(async()=>{
+   const info=fields()
+   if(!info||point||Object.keys(info).every(k=>info[k]===d.choices[k]))return
+   try{await propose({kind:'choices',choices:{...d.choices,...info}})}
+   catch(e){
+    if(e.code!=='invalid')throw e
+    form.querySelector('[role=alert]').textContent='The worker declined these identity details.'
+    name.focus();cue('notice')
+   }
+  })
+  form.onsubmit=e=>{e.preventDefault();form.onchange()}
   panel.push(form)
  }
  if(stage===6)panel.push(learningBalance(d),learning(d.sheet))
  if(stage===2)panel.push(scores(d))
- if(stage===7||stage===8)panel.push(budgets(d))
+ if(stage===8)panel.push(detail('Costs and balances',budgets(d)))
  if(stage===8){
-  panel.push(d.ready&&!change?tag('Ready for completion'):warning(change?'Apply or discard changes before final review.':'Review outstanding choices.'),issuesList(d),sheet(d.sheet))
+  panel.push(d.ready&&!change?tag('Ready for completion'):warning(change?'Resolve changes before final review.':'Review outstanding choices.'),issuesList(d),sheet(d.sheet))
  }else{
   if(!slots.length&&![0,2].includes(stage))panel.push(text('No choices available here yet. Check the current sheet and outstanding steps.'))
-  panel.push(slots.map(s=>choices(d,s)))
-  if(stage===7)panel.push(inventory(d.sheet))
-  if(stage===6)panel.push(d.sheet.spells.map(r=>box('card',el('b','',r.label),text(r.detail))))
+  if(stage===7&&slots.some(s=>s.field==='buy')){
+   panel.push(exchange(d,slots.filter(s=>s.field==='buy')))
+   panel.push(slots.filter(s=>s.field!=='buy').map(s=>choices(d,s)))
+  }else panel.push(slots.map(s=>choices(d,s)))
+  if(stage===7)panel.push(detail('Equipment & ammunition',inventory(d.sheet)))
+  if(stage===6)panel.push(d.sheet.spells.map(r=>box('card',el('b','',display(r.label)),text(r.detail))))
  }
- const side=[tag(change?'PROPOSED SHEET':'CHARACTER PREVIEW'),sheet(d.sheet)]
- if(change)side.unshift(detail('Before this change',sheet(change.before.sheet),budgets(change.before)),
-  detail('Sections checked',stages.filter((_,i)=>change.changed.some(n=>stageOf(n)===i)).join(' · ')))
- side.push(budgets(d),issuesList(d))
  const leave=()=>home()
- if(!change)side.push(bar(button('Restart',()=>identity(true)),button('Discard draft',cancelDraft)))
+ const tools=bar(button('Sheet',()=>sheetDialog(d)),button('Leave',leave))
+ if(!change)rail.append(button('Restart',()=>identity(true)),button('Discard draft',cancelDraft))
  const next=()=>issues.length?jump(issues[0]):go(stage+1)
  const back=()=>stage?go(stage-1):leave()
  const status=stage===2?d.scores.remaining+(d.scores.method==='buy'?' points':' rerolls'):d.issues.length+' open'
  const address=d.budgets.map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
- if(address.length&&[4,6,7].includes(stage))panel.splice(2,0,text(address.join(' · ')))
- const actions=change?bar(primary('Apply',apply,!change.canApply),button('Discard',discard),button('Changes',()=>switchPane(2))):
- bar(stage===8?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',async()=>promptSave(await write('Complete',{...stamp(draft),review:d.review}))),!d.ready):primary(issues.length?'Fix choice':'Next →',next),button('Back',back),button('Leave',leave))
- if(change)actions.firstChild.classList.add('apply')
- shell(stages[stage],panel,side,[button(status,()=>d.issues.length?jump(d.issues[0]):go(8)),actions],rail)
+ if(address.length&&[4,6,7].includes(stage))panel.splice(1,0,box('balances',address.map(x=>el('span','',x))))
+ const actions=change?bar(button('Discard',discard),button('Fix choice',()=>jump(d.issues[0]),'',!d.issues.length)):
+ bar(button('Back',back),stage===8?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',async()=>promptSave(await write('Complete',{...stamp(draft),review:d.review}))),!d.ready):primary(issues.length?'Fix choice':'Next →',next))
+ shell(stages[stage],panel,null,[tools,actions],rail)
  escape=change?discard:back
  signal.textContent=(change?'Proposal · ':'')+status
  signal.setAttribute('aria-label',[signal.textContent,...address].join(', '))
@@ -256,8 +299,8 @@ function issuesList(d){
 function scores(d){
  const sc=d.scores,roll=sc.method==='roll'
  const at=(v,i)=>val(v,a=>a[i])
- return box('',tag(sc.remaining+(roll?' shared rerolls remaining':' points remaining')),
- text(roll?'Rerolling immediately replaces the chosen roll, even if lower.':'Choose a step and review its effect. Unavailable steps are disabled.'),
+ return box('scores',tag(sc.remaining+(roll?' shared rerolls remaining':' points remaining')),
+ text(roll?'Rerolling immediately replaces the chosen roll, even if lower.':'Changes save immediately.'),
  abilities.map((a,i)=>{
   const s=d.sheet.scores.find(r=>r.ability===a)
   const step=delta=>{
@@ -291,33 +334,145 @@ function choices(d,s){
  const list=s.options.map(o=>{
   const p=picks.find(x=>x.option===o.key)
   const disabled=!!point||(!p&&(!o.enabled||(s.max!==1&&picks.length>=s.max)))
-  const label=String(o.label).replace(/^>\s*/,'').replace(/\s+/g,' ')
+  const label=display(o.label)
   const toggle=button((p?'✓ ':'')+label,()=>set(o,p?0:s.quantityMin),'',disabled)
   toggle.setAttribute('aria-pressed',String(!!p))
   const item=box('',toggle)
   if(o.reason){toggle.setAttribute('aria-describedby',id+'reason'+s.options.indexOf(o))}
-  if(s.quantityMax>s.quantityMin){
-   const n=el('input');n.type='number';n.min=s.quantityMin;n.max=s.quantityMax;n.value=p?.quantity??s.quantityMin;n.disabled=disabled
-   n.setAttribute('aria-label',label+' quantity')
-   item.append(bar(n,button(p?'Update':'Add',()=>{if(n.reportValidity()&&n.value)return set(o,n.valueAsNumber)},'',disabled)))
-  }
-  if(p&&s.field==='buy'&&s.slot==='purchase'){
-   const line=d.cartQuotes.find(q=>q.option===o.key)
-   if(line)item.append(row('Line total',val(line.quote,v=>price(v.total))))
+  if(s.field==='spells'||o.school){
+   if(o.school||o.category)item.append(el('small','',o.school||o.category))
+   if(o.detail)item.append(text(o.detail))
   }
   if(o.help)item.append(text(o.help))
   if(o.reason){const why=warning(o.reason);why.id=toggle.getAttribute('aria-describedby');item.append(why)}
-  return {item,label,p}
+  return {item,label,p,group:o.school||o.category||o.group||''}
  })
  if(list.length>12){
   const search=el('input');search.type='search';search.placeholder='Filter '+s.title;search.setAttribute('aria-label',search.placeholder)
-  search.oninput=()=>list.forEach(x=>x.item.hidden=!x.label.toLowerCase().includes(search.value.toLowerCase()))
+  const groups=el('select')
+  groups.setAttribute('aria-label','Group '+s.title)
+  groups.append(new Option('All groups',''))
+  for(const g of new Set(list.map(x=>x.group).filter(Boolean)))groups.append(new Option(g,g))
+  search.oninput=groups.onchange=()=>list.forEach(x=>x.item.hidden=(groups.value&&groups.value!==x.group)||!x.label.toLowerCase().includes(search.value.toLowerCase()))
+  if(groups.options.length>1)field.append(groups)
   field.append(search)
  }
  if(!list.length)field.append(text('No available options.'))
- items.append(...list.sort((a,b)=>Number(!!b.p)-Number(!!a.p)).map(x=>x.item))
+ list.sort((a,b)=>Number(!!b.p)-Number(!!a.p)||a.group.localeCompare(b.group))
+ if(s.field==='spells'&&list.length)items.append(tag('Selected first · available spells'))
+ items.append(...list.map(x=>x.item))
  field.append(items)
  return field
+}
+
+// Optional client service owned by 02. Missing audio never blocks an action.
+function soundSettings(){
+ const service=globalThis.wwAudio
+ const audio=['status','settings','set','install','clear','play'].every(k=>typeof service?.[k]==='function')?service:null
+ const message=text(audio?.status?.()||'No local sound pack. Silent mode.')
+ message.setAttribute('role','status')
+ const controls=['ui','gameplay'].map(bus=>{
+  const prefs=audio?.settings?.(bus)
+  const volume=el('input');volume.type='range';volume.min=0;volume.max=100;volume.value=prefs?.volume??35
+  const mute=el('input');mute.type='checkbox';mute.checked=prefs?.muted??true
+  volume.disabled=mute.disabled=!audio
+  const level=el('output','',volume.value+'%')
+  mute.onchange=volume.oninput=()=>{
+   level.value=volume.value+'%'
+   audio.set(bus,{volume:volume.valueAsNumber,muted:mute.checked})
+  }
+  return box('card',el('label','',bus==='ui'?'Interface':'Gameplay',volume,level),el('label','mute',mute,'Mute'))
+ })
+ const input=el('input');input.type='file';input.accept='.zip,application/zip';input.disabled=!audio
+ input.onchange=async()=>{
+  if(!input.files.length)return
+  input.disabled=true;message.textContent='Checking local pack…'
+  try{await audio.install(input.files[0]);message.textContent=audio.status()}
+  catch{message.textContent='Unable to use this pack. Check the ZIP and try again.'}
+  finally{input.disabled=false;input.value=''}
+ }
+ focusReturn=document.activeElement
+ modal.replaceChildren(sub('Sound'),message,...controls,el('label','','Local sound pack · ZIP',input),
+  text('Stored in this browser, separately from campaigns.'),
+  bar(button('Test sound',()=>cue('confirm'),'',!audio),button('Remove pack',async()=>{try{await audio.clear();message.textContent=audio.status()}catch{message.textContent='Could not remove the local pack.'}},'',!audio),
+  primary('Done',()=>modal.close())))
+ modal.showModal()
+}
+function exchange(d,sources){
+ const selected=sources.find(s=>s.slot===listState.get('source'))||sources[0]
+ const s=selected
+ const state=listState.get(s.slot)||{search:'',group:'',scroll:0}
+ listState.set(s.slot,state)
+ const held=d.choices.picks.filter(p=>p.slot===s.slot)
+ const labels=new Map(s.options.map(o=>[o.key,o]))
+ const search=el('input');search.type='search';search.placeholder='Find stock';search.value=state.search;search.setAttribute('aria-label','Find stock')
+ const groups=el('select');groups.setAttribute('aria-label','Item category')
+ groups.append(new Option('All stock',''))
+ for(const g of new Set(s.options.map(o=>o.category||o.group).filter(Boolean)))groups.append(new Option(g,g))
+ if(state.group)groups.value=state.group
+ if(groups.selectedIndex<0)groups.selectedIndex=0
+ const info=box('item-info'),stock=box('lots'),owned=box('lots')
+ const head=box('source-bar',sources.map(src=>button(cap(src.title),()=>{
+  listState.set('source',src.slot);renderEditor();cue('page')
+ },src===s?'active':'')))
+ function inspect(o,count,origin){
+  const bill=s.slot==='purchase'&&d.cartQuotes.find(x=>x.option===o.key)
+  const detail=[origin,o.category,o.unit,o.priceLabel,o.help,o.detail,o.reason].filter(Boolean)
+  if(origin&&o.bulk)detail.push('Bulk '+val(o.bulk),'Rarity '+val(o.rarity),'Condition '+meter(o.condition))
+  info.replaceChildren(el('b','',display(o.label)),...detail.map(text),
+   ...(count!=null?[row('Quantity',count)]:[]),
+   ...(bill?[row('Line total',val(bill.quote,v=>price(v.total)))]:[]))
+ }
+ function choose(o,p){
+  if(!o.enabled&&!p)return
+  const amount=el('input')
+  amount.type='number';amount.inputMode='numeric';amount.min=s.quantityMin;amount.max=s.quantityMax
+  amount.value=p?.quantity??s.quantityMin;amount.required=true
+  const update=q=>{
+   if(!modal.open||current()!==d||!main.contains(stock))return
+   const picks=d.choices.picks.filter(x=>x.slot!==s.slot||x.option!==o.key)
+   if(q)picks.push({field:s.field,slot:s.slot,option:o.key,quantity:q})
+   modal.close()
+   if(q===p?.quantity)return
+   return propose({kind:'choices',choices:{...d.choices,picks}},s.slot,
+    !p?'item.acquire':q<p.quantity?'item.remove':'item.acquire',o.soundCategory)
+  }
+  const accept=primary('Confirm quantity',()=>{if(amount.reportValidity())return update(amount.valueAsNumber)})
+  const form=el('form','',sub(display(o.label)),text(cap(s.title)),
+   el('label','','Quantity',amount),bar(accept,p&&button('Remove',()=>update(0)),button('Cancel',()=>{modal.close();cue('cancel')})))
+  form.onsubmit=e=>{e.preventDefault();accept.click()}
+  focusReturn=document.activeElement;modal.replaceChildren(form);modal.showModal();amount.focus();amount.select()
+ }
+ function entry(o,p,origin){
+  const b=button([el('span','',display(o.label)),p&&el('b','','×'+p.quantity)],()=>{
+   inspect(o,p?.quantity,origin)
+   if(!origin)choose(o,p||held.find(x=>x.option===o.key))
+  },'lot')
+  if(origin)b.append(el('small','',origin))
+  if(!origin&&!o.enabled&&!p&&!held.some(x=>x.option===o.key))b.setAttribute('aria-disabled','true')
+  b.onfocus=b.onpointerenter=()=>inspect(o,p?.quantity,origin)
+  return b
+ }
+ // Keep editable picks distinct from issued lots. Never pair them by a display name.
+ for(const p of held){const o=labels.get(p.option);if(o)owned.append(entry(o,p))}
+ const lots=d.sheet.items.filter(i=>i.origin!==(s.slot==='purchase'?'purchase':'grant'))
+ for(const i of lots)owned.append(entry(i,i,i.origin))
+ if(!owned.childElementCount)owned.append(text('No items yet.'))
+ function filter(){
+  state.search=search.value;state.group=groups.value
+  const rows=s.options.filter(o=>(!state.group||(o.category||o.group)===state.group)&&display(o.label).toLowerCase().includes(state.search.trim().toLowerCase()))
+  stock.replaceChildren(...rows.map(o=>entry(o,null)))
+  if(!rows.length){stock.append(text('No matches.'));info.replaceChildren()}
+  else inspect(rows[0])
+ }
+ search.oninput=groups.onchange=filter
+ stock.onscroll=()=>{state.scroll=stock.scrollTop}
+ filter()
+ requestAnimationFrame(()=>{stock.scrollTop=state.scroll})
+ const area=box('exchange',head,box('stock-search',search,groups.options.length>1&&groups),
+  box('trays',box('',tag('Player inventory'),owned),box('',tag(s.title),stock)),info)
+ area.tabIndex=-1;area.id='choice'+d.slots.indexOf(s)
+ return area
 }
 
 function abandon(completion){
@@ -402,12 +557,12 @@ async function refresh(){
 async function act(choice){
  const command={session,revision:frame.revision,handle:choice.handle}
  moveKey=null
- try{await call('Act',command,true,'play')}
+ try{await call('Act',command,true,'play');announceAnswer=choice.kind==='Talk';cue('confirm')}
  catch(e){if(!['stale','conflict','unavailable'].includes(e.code))throw e}
  return refresh()
 }
 // Camera and cursor are local. Terrain, routes, costs and interactions come from View.
-let fieldObserver,fieldZoom=36
+let fieldObserver,fieldZoom=36,announceAnswer=false
 const xy=cell=>cell.slice(1).split('.').map(Number)
 const direction=(a,b)=>{
  const [x,y]=xy(a),[u,w]=xy(b)
@@ -419,7 +574,7 @@ function field(){
  const talk=v.choices.find(c=>c.kind==='Talk'),open=v.choices.find(c=>c.kind==='Open')
  const tiles=new Map(),positions=new Map(),occupants=new Map(v.actors.map(a=>[a.cell,a]))
  const origin=xy(self.cell),map=box('map'),layer=box('terrain'),popup=box('field-menu')
- const caption=el('div','readout'),route=el('b','','Select ground'),log=el('div','field-log')
+ const caption=el('div','readout'),route=el('b','','Select ground')
  const distance=c=>'Walk '+c.feet+' ft'
  const hero=self.inspection.sheet
  let cursor=self.cell,cam=origin,zoom=fieldZoom,drag,preview,overlay,anchor
@@ -483,6 +638,7 @@ function field(){
   caption.textContent=describe(cursor)
  }
  function dismiss(){
+  if(!popup.hidden||overlay)cue('cancel')
   reset();map.focus({preventScroll:true})
  }
  function panel(label,...nodes){
@@ -498,7 +654,7 @@ function field(){
   const close=control('×','Dismiss',dismiss)
   popup.setAttribute('aria-label',title)
   popup.replaceChildren(box('between',el('b','',title),preview?actions[1]:close),text(info),...(preview?[actions[0]]:actions.filter(Boolean)))
-  popup.hidden=false;popup.scrollTop=0;paint()
+  popup.hidden=false;popup.scrollTop=0;paint();cue('navigate')
   ;(actions.find(Boolean)||close).focus({preventScroll:true})
  }
  function plan(c){
@@ -512,7 +668,7 @@ function field(){
   })
   route.textContent=c.feet+' ft · +'+c.seconds+' s'
   caption.textContent='Route to '+xy(c.label).join(', ')+' · '+route.textContent
-  showMenu(xy(c.label),'Walk preview','After walk · '+c.forecast.carry.join('/')+' round carried',
+  showMenu(xy(c.label),'Walk preview','+'+c.seconds+' s · After walk · '+c.forecast.carry.join('/')+' round carried',
    button(distance(c),()=>commit(c),'primary confirm-walk'),button('Cancel',dismiss))
  }
  function choose(cell,center=false){
@@ -594,23 +750,20 @@ function field(){
  const keys=()=>panel('Field keys',text('Tap a tile or choose a target. Arrows move the cursor. Enter or Space selects. Escape dismisses. Tab reaches doors and controls. R centers. Drag to pan. Use + / − or the wheel to zoom.'),
   text('@ You · # Solid · + Closed door · / Open door · * Destination. Dashed tiles are remembered. Blank space is unknown.'))
  const notebook=()=>panel('Notebook',sub(v.place),text(v.answer||'No replies recorded.'))
- const campaign=()=>panel('Campaign',sub(self.name),text(rates(hero)+' · '+clock(v.clock)),recover,button('Refresh',refresh))
- const stat=(label,value)=>box('',el('small','',label),typeof value==='string'?el('b','',value):value)
- const hud=box('field-hud',stat('Speed',hero.rates[0].feet.value+' ft / '+v.roundSeconds+' s'),
-  stat('Progress',v.clock.carry.join('/')+' round'),stat('Route',route),stat('In view',String(v.actors.length-1)+' nearby'))
- const toolbar=box('instruments',el('span','', 'N ↑ · '+v.cellFeet+' ft / cell'),
-  control('−','Zoom out',()=>scale(-4)),control('+','Zoom in',()=>scale(4)),button('Center',center),button('Targets',targets),button('Keys',keys))
+ const campaign=()=>panel('Campaign',sub(self.name),text(v.place),text(rates(hero)+' · '+clock(v.clock)),text('Action '+v.revision),recover,button('Refresh',refresh),button('Sound',soundSettings))
+ const toolbar=box('instruments',control('−','Zoom out',()=>scale(-4)),control('+','Zoom in',()=>scale(4)),button('Center',center),button('Targets',targets),button('Keys',keys))
  const time=v.clock.yearAEW+' AEW · Day '+v.day+' · '+v.time
- const host=el('section','field current',box('location',tag(v.place),el('b','',time)),hud,toolbar,map,caption,
-  el('p','elapsed',rates(hero)+' · '+clock(v.clock)))
- host.setAttribute('aria-label','Field')
- log.append(tag('Field log'),el('span','',v.answer||'@ '+self.name+' · Select ground or a person.'))
- const footer=el('footer','field-tools',button('Sheet',showSheet),button('Notebook '+Number(!!v.answer),notebook),
-  button('Campaign',campaign),button('Home',home),el('small','','Action '+v.revision))
+ const host=el('section','field current',map,toolbar,caption)
+ host.setAttribute('aria-label',v.place)
+ const footer=el('footer','field-tools',el('time','',time),button('Sheet',showSheet),button('Notebook '+Number(!!v.answer),notebook),button('Campaign',campaign),button('Home',home))
  fieldObserver?.disconnect()
  mode.textContent='Field'
  main.replaceChildren(host,footer)
- host.append(log)
+ if(v.answer&&announceAnswer){
+  const reply=box('reply',text(v.answer),button('Close',()=>reply.remove()))
+  reply.setAttribute('role','status');host.append(reply)
+ }
+ announceAnswer=false
  fieldObserver=new ResizeObserver(paint);fieldObserver.observe(map)
  point(cursor);map.focus({preventScroll:true})
  escape=dismiss
@@ -633,7 +786,7 @@ function field(){
   if(!d)return
   e.preventDefault()
   const next=positions.get(xy(cursor).map((n,i)=>n+d[i]).join())
-  if(next)point(next)
+  if(next){point(next);cue('focus')}
  }
 }
 run(boot)
