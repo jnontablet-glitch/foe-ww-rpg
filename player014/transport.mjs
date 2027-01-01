@@ -1,5 +1,5 @@
 import {canon,token,parse,check,Mi} from '../core013/codec.mjs'
-const key='ww14.creator.3.intent'
+const key='ww15.creator.1.intent'
 // Keep same-document double connects separate from competing tabs.
 let active=false
 export async function connect(){
@@ -24,7 +24,7 @@ async function acquire(){
  persist()
  let release,worker,busy=false
  await new Promise((ok,no)=>{
-  navigator.locks.request('ww14.tab.'+saved.tab,{ifAvailable:true},lock=>{
+  navigator.locks.request('ww15.tab.'+saved.tab,{ifAvailable:true},lock=>{
    if(!lock)detach()
    return new Promise(done=>{release=done;ok()})
   }).catch(no)
@@ -36,7 +36,7 @@ async function acquire(){
  }catch(e){release();throw e}
  async function send(command,channel='creator'){
   if(busy)throw Error('pending')
-  const raw=canon(channel==='creator'?{version:'ww14.creator.3',command}:command)
+  const raw=canon(channel==='creator'?{version:'ww15.creator.1',command}:command)
   if(saved.pending&&(saved.pending.raw!==raw||saved.pending.channel!==channel))throw Error('pending')
   busy=true
   try{
@@ -54,7 +54,7 @@ async function acquire(){
     worker.postMessage({raw,channel,tab:saved.tab},[port2])
    })
    const body=parse(reply,2*Mi)
-   check(canon(body)===reply&&body.version===(channel==='creator'?'ww14.creator.3':'ww14.play.1')&&(!body.ok||body.op===command.op))
+   check(canon(body)===reply&&body.version===(channel==='creator'?'ww15.creator.1':'ww15.play.1')&&(!body.ok||body.op===command.op))
    if(command.requestId&&body.error!=='storage'){
     if(body.ok){
      if(command.op==='Complete')saved.source={complete:raw}
@@ -81,3 +81,5 @@ async function acquire(){
  }
  return {send,recover,close(){if(!release)return;worker.terminate();release();release=null;active=false}}
 }
+
+export {createAudio} from './sound.mjs'

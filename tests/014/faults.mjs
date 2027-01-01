@@ -13,7 +13,7 @@ const init=async p=>{
   window.client=await (await import('./transport.mjs')).connect()
   window.readDB=async(name,key,value)=>{
    const get=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})
-   const db=await get(indexedDB.open('ww14-creator-v3'))
+   const db=await get(indexedDB.open('ww15-creator-v1'))
    try{
     if(name){
      const s=db.transaction(name,value?'readwrite':'readonly').objectStore(name)
@@ -117,8 +117,8 @@ try{
   const pair=await page.evaluate(async raws=>Promise.all(raws.map(raw=>new Promise(resolve=>{
    const {port1,port2}=new MessageChannel()
    port1.onmessage=e=>resolve(JSON.parse(e.data))
-   worker.postMessage({channel:'creator',tab:JSON.parse(sessionStorage.getItem('ww14.creator.3.intent')).tab,raw},[port2])
-  }))),[a,b].map(command=>canon({version:'ww14.creator.3',command})))
+   worker.postMessage({channel:'creator',tab:JSON.parse(sessionStorage.getItem('ww15.creator.1.intent')).tab,raw},[port2])
+  }))),[a,b].map(command=>canon({version:'ww15.creator.1',command})))
   assert.equal(pair.filter(v=>v.ok).length,1,JSON.stringify(pair.map(v=>v.error)))
   assert.ok(['conflict','stale','unavailable'].includes(pair[1].error))
   return pair[0].result
@@ -142,7 +142,7 @@ try{
  verify('Genesis',root.genesis)
  assert.throws(()=>verify('Genesis',{...root.genesis,secret:1}))
  assert.throws(()=>verify('Inspection',{audience:'observed',sheet:root.genesis.starter}))
- assert.throws(()=>verify('Response',{version:'ww14.creator.3',ok:true,op:'Start',result:{session,revision:1}}))
+ assert.throws(()=>verify('Response',{version:'ww15.creator.1',ok:true,op:'Start',result:{session,revision:1}}))
  assert.equal(root.genesis.withdrawal.draw.index,intent.index)
  assert.equal(await db('sessions'),2)
  assert.equal((await send(finish)).error,'unavailable')
@@ -222,7 +222,7 @@ try{
  const live=await ok(await make())
  const second=await ctx.newPage()
  await second.goto(url)
- const key='ww14.creator.3.intent'
+ const key='ww15.creator.1.intent'
  const savedTab=await page.evaluate(k=>sessionStorage.getItem(k),key)
  assert.ok(!savedTab.includes('sheet'))
  assert.equal(await second.evaluate(async([k,v])=>{

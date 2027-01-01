@@ -7,6 +7,12 @@ import {bindDomain} from '../../packages/characters014/definition.mjs'
 import {validateLedger} from '../../packages/characters014/gear.mjs'
 const r=await compileRelease()
 const fixtures=JSON.parse(read('docs/014-a/public-equipment.json'))
+// The same physical quantities now carry discrete SKU labels.
+for(const row of [...fixtures.dual.items,...fixtures.dual.feeds,...fixtures.dual.ammo]){
+ if(row.label==='magazine')row.label='Light PPG-R 2mm HVP Magazine · 20 rounds'
+ if(row.label==='2mm HVP')row.label='2mm HVP · Normal'
+ if(row.feed?.value==='2mm HVP')row.feed.value='2mm HVP · Normal'
+}
 const pick=(field,slot,option)=>({field,slot,option,quantity:1})
 const {deepEqual:eq}=assert
 const sorted=arr=>arr.toSorted((a,b)=>a.label.localeCompare(b.label))

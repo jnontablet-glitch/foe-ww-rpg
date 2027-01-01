@@ -1,3 +1,4 @@
+import {joinCatalog} from '../015/catalog.mjs'
 import {masks} from '../../core014/exploration.mjs'
 import {localeHash} from '../../core012c/world.mjs'
 import {readFileSync} from 'node:fs'
@@ -24,8 +25,8 @@ export async function compileRelease(load=read){
   if(file.endsWith('.json'))inputs[file.split('-')[1]??file]=JSON.parse(data)
  }
  const contract=await digest(Buffer.from(load('../../core014/creator.d.ts')))
- check(contract==='d52de4d53891db9386083ed649487807dd9609062bf83060668453b2b97016d7')
- hashes['B2-creator.d.ts']=contract
+ check(contract==='410d4ea38d70fbb77f1768f1e7c71b0e7d1a427c936d790084574faeb92e5c86')
+ hashes['015-creator.d.ts']=contract
  const {Catalog:c,Graph:g,Mountainhoof:site}=inputs
  const debtor=c.backgrounds[457]
  check(Number.isSafeInteger(debtor.goods.maxCaps)&&debtor.goods.maxCaps>=0&&debtor.goodsLimitCaps===debtor.goods.maxCaps)
@@ -95,7 +96,8 @@ export async function compileRelease(load=read){
  const reference=read('../../sandbox012/dist/locale.json')
  check(await digest(reference)===localeHash)
  site.mask=masks(JSON.parse(reference))
- const files=['../../core014/exploration.mjs','../../core012c/reducer.mjs','../../core012c/world.mjs','../../core012c/codec.mjs','../../docs/012-c/profile.json','../../sandbox012/dist/locale.json','compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters013/service.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
+ await joinCatalog(c,load('../015/catalog.json'),hashes)
+ const files=['../015/catalog.mjs','../../packages/characters014/inventory.mjs','../../core014/exploration.mjs','../../core012c/reducer.mjs','../../core012c/world.mjs','../../core012c/codec.mjs','../../docs/012-c/profile.json','../../sandbox012/dist/locale.json','compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters013/service.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
  const compiler=await digest(canon(await Promise.all(files.map(p=>digest(read(p))))))
  const id=await digest(canon({hashes,compiler,policy}))
  return seal({withdrawal,delta,id,compiler,hashes,c,site,policy,nodes:[...nodes]})

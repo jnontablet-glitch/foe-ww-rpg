@@ -1,6 +1,6 @@
 import {parse,canon,keys,handle,check,limit} from '../core013/codec.mjs'
 import {integer,normalizeIdentity} from '../packages/characters014/rules.mjs'
-export const version='ww14.creator.3'
+export const version='ww15.creator.1'
 const stamp=['draft','rev'],write=['requestId'],library=[...write,'libraryRev'],target=['entry','edition']
 export const shapes={
  Catalog:[],Begin:[...write,'identity','method'],Resume:['draft'],Propose:[...stamp,'edit'],Discard:[...stamp,'proposal'],

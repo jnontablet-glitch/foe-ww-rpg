@@ -1,12 +1,12 @@
-# Wasteland West · WWTRPG-014-B2
+# Wasteland West · WWTRPG-015-A
 
-The root deployment build opens the character creator and local campaign menu. Start a campaign to explore Mountainhoof. This branch is an integrated review candidate. Production manages acceptance and official releases separately.
+The root deployment build opens the character creator and local campaign menu. Start a campaign to explore Mountainhoof. This technical preview uses the accepted terminal with 015 controls pending the Stage A visual integration. Production manages acceptance and official releases separately.
 
 ## Cloudflare Pages
 
 | Setting | Value |
 |---|---|
-| Git branch for this build | `task/014-b2-exploration` |
+| Git branch for this build | `task/015-a-tech` |
 | Framework preset | None |
 | Root directory | Leave blank for repository root |
 | Build command | `npm run build` |
@@ -30,8 +30,25 @@ npm run preview
 
 Open the loopback URL printed by preview. Use a new browser profile or a dedicated origin for testing. Saves belong to their browser origin and release. A new preview URL can have different local records. Keep older builds available for their own saves.
 
-The deployment test verifies the player against the TECH v0.3 worker and UI v0.3 asset pins, serves the output at / and opens character creation in Chromium. Set CHROME_BIN to override the bundled Linux browser. Update the test pins only after reviewing a new player checkpoint. The full field test is tests/player014/field.py. It needs Python Playwright and accepts the built directory, an evidence directory and a Chromium executable.
+The deployment test verifies the player against the 015 technical asset pins and deployment manifest, serves the output at / and opens character creation in Chromium. Set CHROME_BIN to override the bundled Linux browser. Update the test pins only after reviewing a new player checkpoint. The full field test is tests/player014/field.py. It needs Python Playwright and accepts the built directory, an evidence directory and a Chromium executable.
 
 ## Historical examples
 
 The repository-level Vite HTML entries belong to the [006 Rail Depot demonstration](docs/006-README.md). Use `npm run build:006`, `npm run test:006` and `npm run preview:006` for that isolated output in `dist/legacy-006`. Neither the historical editor nor the demo is part of the Pages build.
+
+## Stage A
+
+Read [the client contract](player014/CONSUMER.md) for creator commands, item loading and optional local sound. The parent [014-B2 checkpoint](https://github.com/jnontablet-glitch/foe-ww-rpg/tree/2eea8ebea74b1fb2254315061966e7746791440e) retains its own reader. No automatic conversion takes place. For same-origin recovery, serve the older build on the origin where it wrote the data. The new release uses a separate database.
+
+After the Pages build run the following checks from the root.
+
+```sh
+node tests/015/inventory.mjs
+node tests/015/browser.mjs dist/browser /tmp/ww15-review
+node tests/014/core.mjs
+node tests/014/physical.mjs
+node tests/014/issuance.mjs
+node tests/014-b2/projections.mjs dist/browser /tmp/ww15-projections
+```
+
+The browser runner accepts an optional local path as its last argument to exercise an eight-cue pack. Never copy local sound packs into a checkout or deployment.

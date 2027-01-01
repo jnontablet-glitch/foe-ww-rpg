@@ -7,7 +7,7 @@ const data=JSON.parse(read(new URL('WWTRPG-014-A-RULES-Vectors-v0.3.3.json',impo
 function inputOf(x,r=R){
  const evidence=x.method==='buy'?{method:x.method,steps:x.evidence.steps.map(([ability,delta])=>({ability,delta}))}:
  {method:x.method,initial:x.evidence.initial,replacements:x.evidence.rerolls.map(([ability,faces])=>({ability,faces}))}
- const {draws,cart,...rest}=x;return {...rest,evidence,release:r.id,rev:1,purchase:Object.entries(cart).map(([key,count])=>({key,id:+key,count}))}
+ const {draws,cart,...rest}=x;return {...rest,evidence,release:r.id,rev:1,purchase:Object.entries(cart).map(([key,count])=>({key:'i'+key,id:R.c.inventory.stock['i'+key]??+key,count}))}
 }
 function build(x,r=R){return evaluateBuild(r,inputOf(x,r))}
 let failures=0
@@ -25,7 +25,7 @@ import {planEquipment,issueEquipment,validateLedger,summarize,settleBasket} from
 for(const [id,{input,expected}] of Object.entries(data.positive)){
  try{
  const actor=build(input),g=expected.gear
- const x={...input,rev:1,purchase:Object.entries(input.cart).map(([key,count])=>({key,id:+key,count}))}
+ const x={...input,rev:1,purchase:Object.entries(input.cart).map(([key,count])=>({key:'i'+key,id:R.c.inventory.stock['i'+key]??+key,count}))}
  let i=0
  const plan=await planEquipment(R,x,actor,(_,pool)=>pool[input.draws[i++]])
  assert.equal(i,input.draws.length)
@@ -87,16 +87,16 @@ for(const id of R.c.pools.caravanKeys){
 const darts=[1429,1431,1433,1435]
 for(const a of darts)for(const b of darts){
  const {rows,result}=await scenario([1606,a,1606,b])
- assert.deepEqual(rows.filter(r=>r.id===1606).map(r=>[r.variant,r.rounds,r.count]),[[a,5,1],[b,5,1]])
- assert.equal(new Map(result.balances).get(a).loaded,a===b?10:5)
+ assert.deepEqual(rows.filter(r=>r.id===1606).map(r=>[r.variant,r.rounds,r.count]),[['i'+a,5,1],['i'+b,5,1]])
+ assert.equal(new Map(result.balances).get('i'+a).loaded,a===b?10:5)
 }
-const paid=await scenario([1176,1176],[{key:'dart',id:1429,count:1}])
+const paid=await scenario([1176,1176],[{key:'i1429',id:'i1429',count:1}])
 assert.equal(paid.rows.at(-1).origin,'purchase')
-assert.equal(paid.rows.at(-1).id,1429)
+assert.equal(paid.rows.at(-1).id,'i1429')
 assert.equal(paid.rows.filter(r=>r.id===1176).length,2)
 const hvp=await scenario([1871,1871])
 assert.equal(new Map(hvp.result.groups).get('3.5MW ZL TaliCell'),2)
-assert.deepEqual(hvp.result.balances,[['2mm HVP',{loose:0,loaded:40,total:40}]])
+assert.deepEqual(hvp.result.balances,[['a1122.v2mm_hvp',{loose:0,loaded:40,total:40}]])
 const devices=hvp.rows.filter(r=>r.id===1871)
 for(const field of ['cell','projectile']){
  const bad=structuredClone(hvp.rows)
@@ -111,8 +111,8 @@ assert.equal(book.draws.length,2)
 book.draws[0].index=9
 await assert.rejects(receipt(R,book,'a',darts,false))
 assert.equal(settleBasket(R,[{id:1429,count:2}],0).charged,3)
-assert.equal(settleBasket(R,[{id:'ammo:9mm',variant:1106,count:1},{id:'ammo:10mm',variant:1106,count:1}],0).charged,51)
-const q=settleBasket(R,[{id:'ammo:12 Gauge',variant:1113,count:1}],0)
+assert.equal(settleBasket(R,[{id:'a1117.v9mm.v1106.fire',count:1},{id:'a1119.v10mm.v1106.fire',count:1}],0).charged,51)
+const q=settleBasket(R,[{id:'a1119.v12_gauge.v1113.fire',count:1}],0)
 assert.deepEqual(q.exactCaps,{numerator:15,denominator:8})
 assert.equal(q.exactHundredths,null)
 assert.throws(()=>build({...data.positive.stable.input,specialty:361}))
@@ -148,7 +148,7 @@ assert.equal(await digest(read('tests/014/'+fixture)),pins[fixture])
 for(const target of Object.keys(R.hashes)){
  await assert.rejects(compileRelease(p=>{
   const bytes=read('content/014/'+p)
-  if(p===target||target.endsWith('d.ts')&&p.endsWith('d.ts'))bytes[0]^=1
+  if(target==='015.catalog'&&p==='../015/catalog.json'||p===target||target.endsWith('d.ts')&&p.endsWith('d.ts'))bytes[0]^=1
   return bytes
  }))
 }
@@ -166,7 +166,7 @@ await experiment('price',r=>r.c.items[2695].capsPerPrintedLot++,r=>settleBasket(
 await experiment('threshold',r=>r.c.tiers[1][2]=6,r=>build(data.positive.citizen.input,r).leadership)
 await experiment('raw',r=>r.c.traits[526].raw.END--,r=>build({...driver,traits:[526]},r).hp)
 await experiment('load',r=>r.policy.haulerDivisor++,r=>deriveLoad(r,{strength:16,donkey:false,perk:482,hoarder:false,grossLight:120,packedLight:0,worn:true,preLoadSpeeds:[30],preLoadDC:13}).load.soft)
-await experiment('feed',r=>r.c.ammo.feedRules[1871].capacity++,r=>issueEquipment(r,{...hvp.plan,release:r.id}).filter(a=>a.kind==='magazine').map(a=>a.capacity))
+await experiment('feed',r=>{r.c.ammo.feedRules[1871].capacity++;r.c.inventory.magazines['mag.w1871.n20'].capacity++},r=>issueEquipment(r,{...hvp.plan,release:r.id}).filter(a=>a.kind==='magazine').map(a=>a.capacity))
 await experiment('cadence',r=>r.policy.cadence++,r=>advanceClock(r,r.site.clock,'Talk').lastDue)
 await experiment('duration',r=>r.c.formulas.start.talkSeconds++,r=>advanceClock(r,r.site.clock,'Talk').elapsedSeconds)
 console.log(JSON.stringify({release:R.id,compiler:R.compiler,pins:R.hashes,experiments,privateTrace:again.calls}))
@@ -292,8 +292,8 @@ const mounted=issueEquipment(R,three).filter(r=>r.id===1871)
 assert.throws(()=>issueEquipment(R,{...three,mounts:mounted.map(r=>r.slot)}))
 for(const id of [1871,1877,1883]){
  const f=c.ammo.feedRules[id]
- const {result,rows}=await scenario([id,1176],[{id:'ammo:'+f.ammo,key:'spare',count:1}])
- const shots=new Map(result.balances).get(f.ammo)
+ const {result,rows}=await scenario([id,1176],[{id:c.inventory.allow[f.ammo][0],key:c.inventory.allow[f.ammo][0],count:1}])
+ const shots=new Map(result.balances).get(c.inventory.allow[f.ammo][0])
  eq(shots,{loaded:f.loaded,loose:1,total:f.loaded+1})
  eq(Math.ceil(shots.total/f.perLight),id===1871?2:1)
  eq(rows.filter(r=>r.kind==='cell').length,1)
@@ -309,7 +309,7 @@ for(const principal of [1500,4000]){
  for(const goods of [{1265:3,1293:1},{1429:1},{1265:0}])await assert.rejects(quote(goods))
 }
 const synthetic=structuredClone(R)
-synthetic.c.pools.ammoExpanded.find(a=>a.name==='9mm').hundredthsOfCap=1
+synthetic.c.inventory.ammo['a1117.v9mm'].caps=[1,100]
 const frac=settleBasket(synthetic,[{id:1265,count:3},{id:'ammo:9mm',count:1}],0)
 eq([frac.exactHundredths,frac.charged],[7501,76])
 console.log('PASS debt endpoints 0/75/80, zero and ineligible goods, synthetic fractional settlement')

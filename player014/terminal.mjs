@@ -1,4 +1,4 @@
-import {connect} from './transport.mjs'
+import {connect,createAudio} from './transport.mjs'
 import {el,box,tag,text,title,sub,row,warning,detail,cap,val,amount,price,learning,learningBalance,budgets,inventory,sheet,rates} from './views.mjs'
 
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
@@ -10,10 +10,37 @@ const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
 const stamp=d=>({draft:d.draft,rev:d.rev})
 const target=e=>({entry:e.entry,edition:e.edition})
 const uid=()=>crypto.randomUUID().replaceAll('-','')
-const sessionKey='ww14.presentation.current'
+const sessionKey='ww15.presentation.current'
 let client,busy=false,escape,libraryRev,unpublished=false,stage=0,draft,change,point,frame,session
 let focusReturn,moveKey
 const pane=()=>main.querySelector('.current')
+const sound=createAudio()
+for(const event of ['pointerdown','keydown'])window.addEventListener(event,e=>{
+ if(!e.isTrusted)return
+ sound.unlock()
+ if(event==='keydown'&&!e.repeat&&e.key==='Tab')sound.play('focus')
+},true)
+modal.oncancel=()=>sound.play('cancel')
+async function audioSettings(){
+ await sound.ready
+ const current=sound.state()
+ const mute=el('input'),volume=el('input'),file=el('input'),status=text(current.count+' local cues')
+ mute.type='checkbox';mute.checked=current.mute
+ volume.type='range';volume.min=0;volume.max=100;volume.value=current.volume
+ volume.oninput=mute.onchange=()=>sound.settings(volume.value,mute.checked)
+ file.type='file';file.accept='.zip'
+ async function replace(input){
+  status.textContent='Checking…'
+  status.textContent=await sound.replace(input)?sound.state().count+' local cues':'Cannot use this pack. Previous settings retained.'
+ }
+ file.onchange=()=>{if(file.files.length)run(()=>replace(file.files[0]))}
+ const h=sub('Interface sounds');h.id='question'
+ modal.replaceChildren(h,text('Optional ZIP of WAV cues. Stored only in this browser.'),
+  el('label','','Import sound pack',file),status,el('label','','Mute',mute),
+  el('label','','UI volume',volume),bar(button('Test cue',()=>sound.play('confirm')),
+  button('Remove pack',()=>replace(null)),button('Close',()=>modal.close())))
+ modal.showModal()
+}
 function switchPane(n){
  main.querySelectorAll('.layout>*').forEach((x,i)=>x.classList.toggle('current',i===n))
  pane().focus()
@@ -41,7 +68,7 @@ const bar=(...items)=>box('row',...items)
 function ask(name,body,confirm,fn){
  focusReturn=document.activeElement
  const h=sub(name);h.id='question'
- modal.replaceChildren(h,body,bar(button('Go back',()=>modal.close()),primary(confirm,()=>{modal.close();return fn()})))
+ modal.replaceChildren(h,body,bar(button('Go back',()=>{modal.close();sound.play('cancel')}),primary(confirm,()=>{modal.close();return fn()})))
  modal.showModal()
 }
 modal.onclose=()=>{if(focusReturn?.isConnected)focusReturn.focus()}
@@ -102,7 +129,7 @@ async function home(){
  draft=change=frame=null
  const last=sessionStorage.getItem(sessionKey)
  shell('Field terminal',[tag('FIELD TERMINAL   /   LOCAL RECORDS'),title('Wasteland West'),
- box('stack',last&&primary('Continue campaign  →',()=>enter(last)),button('Create character  →',()=>identity(),last?'':'primary'),button('New campaign',()=>shelf()),button('Encyclopedia',()=>shelf(false)))],
+ box('stack',last&&primary('Continue campaign  →',()=>enter(last)),button('Create character  →',()=>identity(),last?'':'primary'),button('New campaign',()=>shelf()),button('Encyclopedia',()=>shelf(false)),button('Interface sounds',audioSettings))],
  [tag('WORKSPACE'),sub('Drafts'),!c.drafts.length&&text('No unfinished characters. Create a character to begin.'),
  c.drafts.map((d,i)=>box('card',sub(d.name),text('Draft '+(i+1)+' · revision '+d.rev),button('Resume draft '+(i+1),async()=>edit(await call('Resume',{draft:d.draft}),0)))),
  c.pending.length>0&&warning('Some choices are awaiting review.'),detail('Keyboard controls',text('Tab moves between controls. Enter activates the focused button. F6 cycles panels. Escape backs out one layer.'))],
@@ -163,6 +190,7 @@ async function propose(edit,focus){
  change=await call('Propose',{...stamp(draft),edit})
  point=edit.kind==='point'
  draft=change.before
+ if(change.canApply&&!change.after.removed.length)return apply()
  renderEditor()
  const next=main.querySelector('section')
  next.scrollTop=top
@@ -178,7 +206,14 @@ async function discard(){
 async function apply(){
  const key=change.after.issues[0]
  const top=main.querySelector('section').scrollTop
- const d=await write('Replace',{...stamp(draft),proposal:change.proposal})
+ const requestId=uid()
+ const d=await call('Replace',{...stamp(draft),proposal:change.proposal,requestId})
+ if(d.choices){
+  const diff=(a,b)=>a.choices.picks.find(p=>p.field==='buy'&&p.quantity>(b.choices.picks.find(q=>q.slot===p.slot&&q.option===p.option)?.quantity??0))
+  const add=diff(d,draft),remove=diff(draft,d),item=add??remove
+  const changed=item&&d.slots.find(s=>s.slot===item.slot)?.options.find(o=>o.key===item.option)
+  sound.play(add?'add':remove?'remove':'confirm',requestId,changed?.detail?.category==='Ammunition'?'ammo':undefined)
+ }
  edit(d)
  main.querySelector('section').scrollTop=top
  if(d.slots&&key&&stageOf(key.node)===stage)focusSlot(key.slot)
@@ -195,6 +230,7 @@ function jump(issue){
 }
 async function go(n){
  if(n===8&&!change)draft=await call('Preview',stamp(draft))
+ if(n!==stage)sound.play('page')
  stage=n;renderEditor()
 }
 function renderEditor(){
@@ -292,15 +328,23 @@ function choices(d,s){
   const p=picks.find(x=>x.option===o.key)
   const disabled=!!point||(!p&&(!o.enabled||(s.max!==1&&picks.length>=s.max)))
   const label=String(o.label).replace(/^>\s*/,'').replace(/\s+/g,' ')
-  const toggle=button((p?'✓ ':'')+label,()=>set(o,p?0:s.quantityMin),'',disabled)
+  function quantity(){
+   const n=el('input');n.type='number';n.required=true;n.step=1
+   n.min=s.quantityMin;n.max=o.maximum??s.quantityMax;n.value=p?.quantity??s.quantityMin
+   n.setAttribute('aria-label','Quantity')
+   const h=sub(label);h.id='question'
+   const actions=bar(button('Cancel',()=>{modal.close();sound.play('cancel')}),
+    p&&button('Remove',()=>{modal.close();return set(o,0)}),
+    primary('Confirm quantity',()=>{if(n.reportValidity()){modal.close();return set(o,n.valueAsNumber)}}))
+   modal.replaceChildren(h,o.detail?text(o.detail.description):text(s.title),
+    text(o.unitPrice?.state==='known'?price(o.unitPrice.value)+' per '+o.detail.lot+' '+o.detail.unit:''),
+    el('label','','Quantity',n),actions)
+   modal.showModal();n.select()
+  }
+  const toggle=button((p?'✓ ':'')+label,s.quantityMax>1?quantity:()=>set(o,p?0:s.quantityMin),'',disabled)
   toggle.setAttribute('aria-pressed',String(!!p))
   const item=box('',toggle)
-  if(o.reason){toggle.setAttribute('aria-describedby',id+'reason'+s.options.indexOf(o))}
-  if(s.quantityMax>s.quantityMin){
-   const n=el('input');n.type='number';n.min=s.quantityMin;n.max=s.quantityMax;n.value=p?.quantity??s.quantityMin;n.disabled=disabled
-   n.setAttribute('aria-label',label+' quantity')
-   item.append(bar(n,button(p?'Update':'Add',()=>{if(n.reportValidity()&&n.value)return set(o,n.valueAsNumber)},'',disabled)))
-  }
+  if(o.reason)toggle.setAttribute('aria-describedby',id+'reason'+s.options.indexOf(o))
   if(p&&s.field==='buy'&&s.slot==='purchase'){
    const line=d.cartQuotes.find(q=>q.option===o.key)
    if(line)item.append(row('Line total',val(line.quote,v=>price(v.total))))

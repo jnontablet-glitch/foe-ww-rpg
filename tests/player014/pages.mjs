@@ -12,8 +12,8 @@ const build=JSON.parse(readFileSync(root+'/build.json'))
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
 assert.equal(build.commit,sha)
 assert.deepEqual(readdirSync(root).sort(),['_headers','build.json','entry.mjs','index.html','range.svg','terminal.css','terminal.mjs','transport.mjs','views.mjs'])
-// 02 v0.3 worker and 04 v0.3 UI. Only the HTML shell gets a build stamp.
-const pins=readFileSync('tests/player014/pages.sha256','utf8').trim().split('\n')
+// 015-A technical player. The release stamp is injected into the HTML.
+const pins=readFileSync('tests/015/pages.sha256','utf8').trim().split('\n')
 for(const line of pins){
  const [expected,name]=line.split('  ')
  const file=name==='index.html'?'player014/index.html':root+'/'+name
@@ -51,7 +51,7 @@ try{
  await page.getByRole('button',{name:'Begin character'}).waitFor({timeout:5000})
  assert.ok(page.workers().some(w=>w.url()===url+'entry.mjs'))
  assert.deepEqual(errors,[])
- console.log('PASS root, approved asset pins, module MIME, build stamp, worker and creation',sha)
+ console.log('PASS root, review asset pins, module MIME, build stamp, worker and creation',sha)
 }finally{
  await browser?.close()
  await server.close()

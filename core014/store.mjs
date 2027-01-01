@@ -6,7 +6,7 @@ const names={drafts:2*Mi,evidence:2*Mi,entries:2*Mi,completions:2*Mi,receipts:2*
 const cap=(name,key)=>name==='sessions'&&key[1]==='journal'?256*1024:names[name]??192*1024
 const size=(key,value)=>bytes(canon(key)).length+bytes(value).length
 const open=()=>new Promise((resolve,reject)=>{
- const req=indexedDB.open('ww14-creator-v3',1)
+ const req=indexedDB.open('ww15-creator-v1',1)
  req.onupgradeneeded=()=>{for(const name of stores)req.result.createObjectStore(name)}
  req.onerror=req.onblocked=()=>reject(Error('storage'))
  req.onsuccess=()=>{req.result.onversionchange=()=>req.result.close();resolve(req.result)}

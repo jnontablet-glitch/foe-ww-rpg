@@ -34,7 +34,7 @@ def click(n):
 def stage(n):
  p.locator('nav button').nth(n-1).click();ready()
 def pick(n,i=0):
- p.get_by_role('button',name=n,exact=True).nth(i).click();ready();click('Apply')
+ p.get_by_role('button',name=n,exact=True).nth(i).click();ready()
 def fill(name='Willow',age=24,method='buy'):
  p.locator('input').first.fill(name)
  p.locator('select').first.select_option('Female')

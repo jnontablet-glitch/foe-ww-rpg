@@ -1,3 +1,4 @@
+import {arrange,roundKey} from './inventory.mjs'
 import {check,canon,keys,digest} from '../../core013/codec.mjs'
 import {integer,gcd,deriveLoad,deriveActor,loadDodge} from './rules.mjs'
 
@@ -5,40 +6,16 @@ function amount(n,d=1){
  const f=gcd(n,d)
  return {numerator:integer(n/f),denominator:integer(d/f,1)}
 }
-function ammo(c,id){
- return c.pools.ammoExpanded.find(a=>'ammo:'+a.name===id)
-}
-export function variantGroup(c,a){
- return c.ammo.cellUnitsPerLight[a.family]?'energy':a.family.includes('Gauge')||a.family.includes('ShotShell')?'shotgun':'gun'
-}
-export function variantRarity(c,a,variant){
- if(!variant)return a.rarity
- const rule=c.ammo.elemental[variant],line=c.ammo.variantEvidence[variant]
- const match=/Rarity ([+-]\d+) \((min|max) (\d+)\)/.exec(line)
- if(rule)return Math.min(rule.rarityMax,a.rarity+rule.rarityAdd)
- if(!match)return a.rarity
- return Math[match[2]==='min'?'max':'min'](+match[3],a.rarity+Number(match[1]))
-}
+function ammo(c,id){return c.inventory.ammo[roundKey(c,id)]}
 function quote(c,{id,rarity,program,variant}){
- const a=ammo(c,id),child=c.pools.children[id]
- if(a){
-  if(variant===undefined)return amount(a.hundredthsOfCap,100)
-  const group=variantGroup(c,a)
-  check(c.ammo.variants[group].includes(variant))
-  const rule=c.ammo.elemental[variant]
-  const percent=c.ammo.variantEvidence[variant].match(/Cost ([+-]\d+)%/)
-  const [n,d]=rule?.multiplyPrice??[100+Number(percent?.[1]??0),100]
-  return amount((a.hundredthsOfCap+100*(rule?.addCapsPerRound??0))*n,100*d)
- }
+ check(variant===undefined)
+ const child=c.pools.children[id],entry=ammo(c,id)??c.inventory.magazines[id]
+ if(entry)return amount(...entry.caps)
  check(!variant&&c.items[id]&&!c.food.consumeImmediately.includes(id))
  if(child?.unitCapsPerR)return amount(integer(rarity,...child.rarity)*child.unitCapsPerR)
  if(child?.capsPerSP){
   check(c.magic.naturalPriced.includes(program))
   return amount(child.capsPerSP*integer(c.spells[program].sp))
- }
- if(c.ammo.variants.dart.includes(id)){
-  const [,caps,fraction='']=c.ammo.variantEvidence[id].match(/Cost: (\d+)(?:\.(\d+))? Caps/)
-  return amount(Number(caps+fraction),10**fraction.length)
  }
  return amount(integer(c.items[id].capsPerPrintedLot))
 }
@@ -159,17 +136,17 @@ export async function planEquipment(R,x,actor,draw){
  if(j===457)check(grantBudget(R,x.goods??{}).remaining>=0)
  for(const line of x.purchase){
   const {id,count,key,...params}=line
-  check(typeof key==='string'&&key.length<=64&&P.caravanKeys.includes(id))
+  check(typeof key==='string'&&key.length<=64&&Object.hasOwn(c.inventory.stock,key)&&c.inventory.stock[key]===id)
   const allowed=[]
   if(P.children[id]?.rarity)allowed.push('rarity')
   if(P.children[id]?.capsPerSP)allowed.push('program')
   if(c.ammo.feedRules[id]?.dartRefs)allowed.push('dart')
-  if(ammo(c,id)&&params.variant!==undefined)allowed.push('variant')
+
   keys(params,allowed)
   add('cart.'+key,id,count,params,'purchase')
  }
  const settlement=settleBasket(R,lines.filter(l=>l.origin==='purchase'),b.caps)
- return {release:R.id,rev:x.rev,species:x.species,packing:x.packing??null,mounts:x.mounts??null,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
+ return {orders:x.orders??[],release:R.id,rev:x.rev,species:x.species,packing:x.packing??null,mounts:x.mounts??null,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
 }
 function isIndividual(item,feed,id){
  return !!(feed||item.skill||item.armorSkill||item.durability||id===1286)
@@ -210,8 +187,13 @@ export function issueEquipment(R,plan){
  for(const l of plan.lines){
   const {id,slot,count}=l,f=c.ammo.feedRules[id],a=ammo(c,id),it=c.items[id]
   integer(count,1,8192)
-  if(a||c.ammo.variants.dart.includes(id)){
-   emit(l,slot,id,'loose',count,{family:a?.family??c.ammo.feedRules[1606].ammo,variant:l.variant??id,rarity:a?variantRarity(c,a,l.variant):it.rarity})
+  if(c.inventory.magazines[id]){
+   const {capacity,family}=c.inventory.magazines[id]
+   for(let n=0;n<count;n++)emit(l,slot+'.'+n,id,'magazine',1,{capacity,family,rounds:0,variant:null})
+   continue
+  }
+  if(a){
+   emit(l,slot,id,'loose',count,{family:a?.family??c.ammo.feedRules[1606].ammo,variant:roundKey(c,id),rarity:a.rarity})
    continue
   }
   check(it&&!c.food.consumeImmediately.includes(id))
@@ -270,9 +252,14 @@ export function issueEquipment(R,plan){
  }
  check(!manual?.size&&!custom?.size&&mounted<=c.handling.ponyMountSlots)
  check(rows.length<=8192)
- return rows
+ verifyIssue(R,plan,rows)
+ return arrange(c,rows,plan.orders)
 }
 export function validateLedger(R,plan,rows){
+ check(canon(rows.toSorted((a,b)=>a.serial-b.serial))===canon(issueEquipment(R,plan)))
+ return true
+}
+function verifyIssue(R,plan,rows){
  const {c}=R,j=plan.background
  check(plan.release===R.id&&rows.length<=8192)
  const paid=plan.lines.filter(l=>l.origin==='purchase')
@@ -306,10 +293,18 @@ export function validateLedger(R,plan,rows){
    grants[id]=count
   }
   const a=ammo(c,id),f=c.ammo.feedRules[id],item=c.items[id]
-  if(a||c.ammo.variants.dart.includes(id)){
+  if(c.inventory.magazines[id]){
+   const m=c.inventory.magazines[id]
+   for(let n=0;n<count;n++){
+    const shell=take(slot+'.'+n,origin,id,'magazine',1)
+    check(shell.capacity===m.capacity&&shell.family===m.family&&shell.rounds===0)
+   }
+   continue
+  }
+  if(a){
    const lot=take(slot,origin,id,'loose',count)
-   check(lot.family===(a?.family??c.ammo.feedRules[1606].ammo)&&lot.variant===(line.variant??id))
-   check(lot.rarity===(a?variantRarity(c,a,line.variant):item.rarity))
+   check(lot.family===(a?.family??c.ammo.feedRules[1606].ammo)&&lot.variant===roundKey(c,id))
+   check(lot.rarity===a.rarity)
    if(item)roots.push([lot,line,count])
    continue
   }
@@ -392,9 +387,10 @@ export function summarize(R,x,actor,plan,rows,withdrawal=null){
   const n=r.rounds??r.count
   groups.set(r.family,(groups.get(r.family)??0)+n)
   if(c.ammo.cellUnitsPerLight[r.family])continue
-  const balanceKey=typeof r.id==='string'&&r.id.startsWith('ammo:')?r.family+(typeof r.variant==='number'?' '+c.ammo.variantEvidence[r.variant].split(' - ')[0]:''):r.variant
-  const b=balances.get(balanceKey)??{loaded:0,loose:0,total:0}
-  b[r.rounds?'loaded':'loose']+=n;b.total+=n;balances.set(balanceKey,b)
+  for(const [key,count] of Object.entries(r.contents??{[r.variant]:n})){
+   const b=balances.get(key)??{loaded:0,loose:0,total:0}
+   b[r.contents?'loaded':'loose']+=count;b.total+=count;balances.set(key,b)
+  }
  }
  for(const [name,n] of groups){
   const per=name===c.ammo.feedRules[1606].ammo?c.ammo.feedRules[1606].perLight:c.pools.ammoExpanded.find(a=>a.family===name)?.perLight

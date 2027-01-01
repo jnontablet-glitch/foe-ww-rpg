@@ -1,6 +1,6 @@
 import {url,browser,server,assert} from '../013/harness.mjs'
 const ctx=await browser.newContext(),p=await ctx.newPage()
-const key='ww14.creator.3.intent'
+const key='ww15.creator.1.intent'
 const read=(page)=>page.evaluate(k=>sessionStorage.getItem(k),key)
 const connect=page=>page.evaluate(async()=>{
  try{window.client=await (await import('./transport.mjs')).connect();return await client.recover()}

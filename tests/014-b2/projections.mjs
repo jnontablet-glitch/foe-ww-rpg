@@ -101,20 +101,20 @@ try{
    Object.assign(ex,{row,cell,ammo:sheet.ammo})
   }
   if(name==='rounds'){
-   const cart=async(labels,variant)=>{
+   const cart=async labels=>{
     const items=v.slots.find(s=>s.slot==='purchase').options
     const added=labels.flatMap(label=>{
-     const key=items.find(i=>i.label===label).key
-     return [{field:'buy',slot:'purchase',option:key,quantity:1},{field:'parameter',slot:key+'.variant',option:'v'+variant,quantity:1}]
+     const key=items.find(i=>i.label===label+' · Fire').key
+     return [{field:'buy',slot:'purchase',option:key,quantity:1}]
     })
     const result=await edit([...v.choices.picks,...added])
     assert.ok(result.canApply)
     return {cartQuotes:result.after.cartQuotes,settlement:result.after.settlement}
    }
-   ex.guns=await cart(['9mm','10mm'],1106)
-   ex.shotgun=await cart(['12 Gauge'],1113)
+   ex.guns=await cart(['9mm','10mm'])
+   ex.shotgun=await cart(['12 Gauge'])
    for(const [label,n,h] of [['9mm',101,2525],['10mm',103,2575]]){
-    const q=ex.guns.cartQuotes.find(row=>row.label===label).quote.value
+    const q=ex.guns.cartQuotes.find(row=>row.label===label+' · Fire').quote.value
     expect(q.unit,n,4,h);eq(q.unit,q.total)
    }
    eq(ex.guns.settlement.value.charged,51)

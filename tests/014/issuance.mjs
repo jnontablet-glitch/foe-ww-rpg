@@ -12,7 +12,7 @@ import {evaluateRevision} from '../../packages/characters014/service.mjs'
 const R=await compileRelease()
 const trial=structuredClone(R)
 trial.c.pools.debtorGoods.push(1429)
-trial.c.ammo.variantEvidence[1429]=trial.c.ammo.variantEvidence[1429].replace('1.50','0.01')
+trial.c.inventory.ammo.i1429.caps=[1,100]
 assert.equal(grantBudget(trial,{1265:3,1429:1}).remaining,-1)
 assert.equal(grantBudget(trial,{1265:2,1429:2500}).remaining,0)
 assert.equal(grantBudget(trial,{1429:2}).used,1)
@@ -57,9 +57,7 @@ try{
   return import(pathToFileURL(path))
  }
  const gear=await mutate('gear','origin:line.origin,...data',"origin:kind==='cell'?'purchase':line.origin,...data")
- const wrong=gear.issueEquipment(R,plan)
- assert.equal(wrong.filter(r=>r.kind==='cell'&&r.origin==='purchase').length,2)
- assert.throws(()=>gear.validateLedger(R,plan,wrong))
+ assert.throws(()=>gear.issueEquipment(R,plan))
  const mapper=await mutate('service','holder:owner}',"holder:[campaign,'other']}")
  const mapped=mapper.mapLedger(rows,campaign,holder)
  assert.throws(()=>mapper.checkMapping(rows,mapped,campaign,holder))

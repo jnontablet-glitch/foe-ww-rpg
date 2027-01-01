@@ -14,7 +14,7 @@ def replace(p,a,b):
 def build(key):
  with TemporaryDirectory(dir=origin.parent) as temp:
   tree=Path(temp)
-  for name in ['core012c','docs/012-c','core014','player014','packages/characters014','packages/characters013','content/014','docs/014-a']:
+  for name in ['core012c','docs/012-c','core014','player014','packages/characters014','packages/characters013','content/014','content/015','docs/014-a']:
    shutil.copytree(origin/name,tree/name)
   (tree/'sandbox012/dist').mkdir(parents=True)
   shutil.copyfile(origin/'sandbox012/dist/locale.json',tree/'sandbox012/dist/locale.json')
@@ -39,7 +39,14 @@ def build(key):
   elif key=='price':c['items']['2695']['capsPerPrintedLot']+=1
   elif key=='threshold':c['tiers'][1][2]=4
   elif key=='raw':c['traits']['526']['raw']['END']=-4
-  elif key=='feed':c['ammo']['feedRules']['1445']['capacity']+=1
+  elif key=='feed':
+   c['ammo']['feedRules']['1445']['capacity']+=1
+   inventory=tree/'content/015/catalog.json'
+   old=sha(inventory)
+   sku=json.loads(inventory.read_text())
+   sku['magazines'][sku['feeds']['1445']['defaultMagazine']]['capacity']+=1
+   inventory.write_text(json.dumps(sku))
+   replace(inventory.with_suffix('.mjs'),old,sha(inventory))
   elif key=='talk':c['formulas']['start']['talkSeconds']+=10
   elif key=='cadence':replace(compiler,'cadence:600','cadence:620')
   elif key=='load':replace(compiler,'haulerDivisor:4','haulerDivisor:5')

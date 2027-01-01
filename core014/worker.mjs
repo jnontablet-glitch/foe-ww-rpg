@@ -26,7 +26,7 @@ async function retireCompletion(tx,key,list){
 }
 async function sweep(tab,release){
  const held=new Set((await navigator.locks.query()).held.map(x=>x.name))
- valid(held.has('ww14.tab.'+tab),'unavailable')
+ valid(held.has('ww15.tab.'+tab),'unavailable')
  await transact(async tx=>{
   const rows=await tx.get('metadata','leases')??[],now=Math.floor(Date.now()/1000)
   const profile=await tx.get('metadata','profile')
@@ -34,7 +34,7 @@ async function sweep(tab,release){
   check(rows.length<=64)
   let removed=0,dirty=false
   for(const row of [...rows]){
-   if(held.has('ww14.tab.'+row.tab)){
+   if(held.has('ww15.tab.'+row.tab)){
     if(row.until){row.until=0;dirty=true}
    }else if(!row.until){row.until=now+300;dirty=true}
    else if(row.until<=now&&removed<4){
@@ -229,7 +229,7 @@ async function respond(R,tx,c,tmp,tab,intent){
   const draft=await reserve(tx,'draft')
   const evidence=c.method==='roll'?{method:c.method,initial:R.c.order.map(()=>triple(R)),replacements:[]}:{method:c.method,steps:[]}
   meta.drafts.push({draft})
-  return writeDraft({schema:'ww14.draft.3',draft,rev:0,release:R.id,choices:{...c.identity,picks:[]}},
+  return writeDraft({schema:'ww15.draft.1',draft,rev:0,release:R.id,choices:{...c.identity,picks:[]}},
    {release:R.id,draft,evidence,draws:[]})
  }
  if(op==='Resume'){
@@ -362,7 +362,7 @@ export function install(R){
    }
    const out=play?await game(R,tx,c,state.frame):{result:await respond(R,tx,c,state,tab,intent)}
    if(play)state.frame=out.frame??null
-   const body={version:play?'ww14.play.1':version,op:c.op,ok:true,result:out.result}
+   const body={version:play?'ww15.play.1':version,op:c.op,ok:true,result:out.result}
    const result=encode(body)
    if(id){
     const draft=['Begin','Restart','Randomize','Reroll','Replace'].includes(c.op)?body.result.draft:null
@@ -389,11 +389,11 @@ export function install(R){
     check(handle(m.tab))
     if(tab===null)tab=m.tab
     valid(tab===m.tab,'unavailable')
-    port.postMessage(await navigator.locks.request('ww14-creator-v3.commit',()=>run(m)))
+    port.postMessage(await navigator.locks.request('ww15-creator-v1.commit',()=>run(m)))
    }catch(e){
     if(m?.channel==='play'&&e.message!=='storage')tmp.frame=null
     const error=['stale','conflict','limit','capacity','pending','unavailable','version','storage','blockedStart'].includes(e.message)?e.message:'invalid'
-    port.postMessage(canon({version:m?.channel==='play'?'ww14.play.1':version,ok:false,error}))
+    port.postMessage(canon({version:m?.channel==='play'?'ww15.play.1':version,ok:false,error}))
    }finally{port.close()}
   })
  }

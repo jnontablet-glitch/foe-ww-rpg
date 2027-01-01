@@ -10,7 +10,7 @@ function facts(source){
 }
 export async function pinsFor(R){
  const by=key=>Object.entries(R.hashes).find(([file])=>file.includes(key))[1]
- return {rules:R.id,sources:await hash(R.hashes),world:await hash([R.site,R.compiler]),locale:by('Mountainhoof'),profile:await hash(R.policy),policy:R.compiler,catalog:by('RULES-Catalog')}
+ return {rules:R.id,sources:await hash(R.hashes),world:await hash([R.site,R.compiler]),locale:by('Mountainhoof'),profile:await hash(R.policy),policy:R.compiler,catalog:R.hashes['015.catalog']}
 }
 export async function definition(R,d,calc,creation,recipe){
  const {name,age,sex,picks}=d.choices,{actor,plan,rows,summary:s}=calc,a=s.effective
@@ -43,7 +43,7 @@ export async function definition(R,d,calc,creation,recipe){
   issuance.push({serial,origin,slot})
   let supply=na
   if(r.kind==='device')supply=known({kind:'device',projectile:r.projectile,cell:r.cell})
-  else if(r.rounds)supply=known({kind:r.kind,ammo:await ref('ammo',r.variant),rounds:pool(r.rounds,r.capacity)})
+  else if(r.rounds!=null)supply=known({kind:r.kind,ammo:await ref('ammo',r.contents),rounds:pool(r.rounds,r.capacity)})
   else if(r.shots)supply=known({kind:'cell',shots:pool(r.shots,r.capacity)})
   else if(r.kind==='loose')supply=known({kind:'loose'})
   if(r.program)grants.push(await grant('program',r.program))
@@ -63,7 +63,7 @@ export async function definition(R,d,calc,creation,recipe){
   actions:known(a.actions),dodge:s.dodge==null?na:known(s.dodge),dt:s.dt==null?na:known(s.dt),perception:unknown,
   defenses:unknown,attacks:unknown,effects:list(effects),injuries:list([]),addictions:list(chem?[chem]:[]),exposures:list([]),caps:known(plan.wallet),dead:known(false)}
  const objectives=hooks.objective?[await ref('objective',hooks.objective)]:[]
- return {schema:'ww14.starter.3',kind:'unique',key:'local.c'+creation,version:1,previous:null,
+ return {schema:'ww15.starter.1',kind:'unique',key:'local.c'+creation,version:1,previous:null,
   origin:{kind:'player-created',scope:'local',creation:'pc.u'+creation,snapshot:source},name,source,pins,
   seed,items:list(equipment),issuance,identity:{name,age,sex},creditHalfUnits:actor.creditHalfUnits,
   hooks:{familyIntroduction:hooks.familyIntroduction,debt:hooks.debt?known(hooks.debt):na,mailTargets:[],objectives,withdrawalChem:chem},
@@ -91,7 +91,7 @@ export async function bindDomain(R,stored,campaign){
   return {...out,id:lookup(serial),owner:main,holder:known(main),location:na}
  })
  const actor=(id,definition,values,cell,inventoryCoverage)=>({id,definition,values,inventoryCoverage,placement:{locale:pins.locale,cell,footprint:1}})
- return {schema:'ww14.domain.3',release:R.id,campaign,pins,main,starter:stored.ref,
+ return {schema:'ww15.domain.1',release:R.id,campaign,pins,main,starter:stored.ref,
   ledger:[{slot:main[1],definition:stored.ref},{slot:mp[1],definition:residentRef}],
   bindings:[{alias:site.main.alias,id:main},{alias:site.resident.alias,id:mp}],
   actors:[actor(main,stored.ref,d.seed,site.grid.entry,facts(d.source).known('complete')),actor(mp,residentRef,values,site.resident.cell,unknown)],items,links:[]}
@@ -134,7 +134,7 @@ export async function verifySeedItems(starter,rows){
   else{
    check(a.kind===r.kind)
    if(a.kind==='device')check(a.projectile===r.projectile&&a.cell===r.cell)
-   if(r.rounds!=null)check(canon(a.ammo)===canon(await ref('ammo',r.variant))&&a.rounds.current.value===r.rounds&&a.rounds.capacity.value===r.capacity)
+   if(r.rounds!=null)check(canon(a.ammo)===canon(await ref('ammo',r.contents))&&a.rounds.current.value===r.rounds&&a.rounds.capacity.value===r.capacity)
    if(r.shots!=null)check(a.shots.current.value===r.shots&&a.shots.capacity.value===r.capacity)
   }
  }

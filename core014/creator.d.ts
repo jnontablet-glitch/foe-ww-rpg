@@ -1,4 +1,4 @@
-// WWTRPG-014-B2 integration contract v0.1. Imported 013 declarations remain unchanged.
+// WWTRPG-015-A integration contract v0.1. Imported 013 declarations remain unchanged.
 import type {Ability,Fact,Gear,Item,ItemId,Pool,Definition,Domain,Hash,Int,Key,Origin,Pins,Ref,Tier} from '../docs/013-a/character'
 export type Token=string // random 128-bit lowercase hex
 export type Decision='D1'|'D2'|'D3'|'D4'|'D5'|'D6'|'D7'|'D8'
@@ -45,16 +45,18 @@ export type Command=
  | {op:'Select',libraryRev:Int,source:Source}
  | {op:'Start',selection:Token}&LibraryWrite
  | {op:'Archive',archived:boolean}&Target&LibraryWrite
-export type Request={version:'ww14.creator.3',command:Command}
+export type Request={version:'ww15.creator.1',command:Command}
 export type Public<T>={state:'known',value:T}|{state:'unknown'|'inapplicable'|'pending'}
-export type Option={key:Key,label:string,help:string,enabled:boolean,reason:string|null}
+export type ItemDetail={category:string,unit:string,lot:Int,description:string,compatible:readonly string[],rarity?:Int,capacity?:Int}
+export type SpellDetail={category:string,skill:string,action:Int|'reaction',frequency:string|null,cost:string,description:string}
+export type Option={detail?:ItemDetail|SpellDetail|null,unitPrice?:Public<ExactPrice>,maximum?:Int,key:Key,label:string,help:string,enabled:boolean,reason:string|null}
 export type Slot={node:Node,field:Field,slot:Key,title:string,min:Int,max:Int,quantityMin:Int,quantityMax:Int,options:readonly Option[]}
 export type Problem={node:Node,slot:Key|null,code:'required'|'ineligible'|'budget'|'conflict'|'unsupported'|'decision'|'invalidated',decision:Decision|null,message:string}
 export type Amount={numerator:Int,denominator:Int}
 export type Settlement={exactHundredths:Int|null,exactCaps:Amount,charged:Int,allowanceUsed:Int,personalUsed:Int,expired:Int}
 export type Budget={key:Key,label:string,unit:string,available:Public<Amount>,used:Public<Amount>,remaining:Public<Amount>}
 export type Meter={current:Public<Int>,capacity:Public<Int>}
-export type Row={label:string,detail:string}
+export type Row={info?:SpellDetail,label:string,detail:string}
 export type SkillRow={label:string,points:Public<Int>,tier:Public<Tier>,baseline:Public<Int>,effects:readonly Row[]}
 export type FeedView={kind:'magazine'|'belt'|'internal',label:string,rounds:Meter}
 export type EquipmentSlots={wing:boolean,armor:boolean,mounts:Int}
@@ -62,7 +64,7 @@ export type ExactPrice={caps:Amount,exactHundredths:Int|null}
 export type LineQuote={basis:'projectile'|'lot',quantity:Int,unit:ExactPrice,total:ExactPrice}
 export type CartQuote={option:Key,label:string,quote:Public<LineQuote>}
 export type LearningQuote={option:Key,label:string,cost:Public<Int>}
-export type GearRow={projectileQuote:Public<LineQuote>,ordinal:Int,label:string,quantity:Int,unit:string,equipped:Public<boolean>,condition:Meter,feed:Public<string>,container:Public<Int>,installed:Public<Int>,powerCell:Public<Int>,handling:readonly string[],rounds:Public<Meter>,shots:Public<Meter>,bulk:Public<string>,rarity:Public<Int>,origin:'kit'|'purchase'|'grant'|'other'}
+export type GearRow={detail:ItemDetail|null,projectileQuote:Public<LineQuote>,ordinal:Int,label:string,quantity:Int,unit:string,equipped:Public<boolean>,condition:Meter,feed:Public<string>,container:Public<Int>,installed:Public<Int>,powerCell:Public<Int>,handling:readonly string[],rounds:Public<Meter>,shots:Public<Meter>,bulk:Public<string>,rarity:Public<Int>,origin:'kit'|'purchase'|'grant'|'other'}
 export type Sheet={
  equipmentSlots:Public<EquipmentSlots>,learningQuotes:readonly LearningQuote[],
  name:string,sex:Identity['sex'],species:Public<string>,body:Public<string>,age:Int,size:Public<string>,background:Public<string>,
@@ -93,17 +95,17 @@ export type Replies={
  Start:{session:Token,revision:0},Archive:{entry:Entry,libraryRev:Int}
 }
 export type Failure='invalid'|'version'|'blockedStart'|'unavailable'|'pending'|'stale'|'conflict'|'capacity'|'limit'|'storage'
-export type Response={version:'ww14.creator.3'}&(
+export type Response={version:'ww15.creator.1'}&(
  | {[K in keyof Replies]:{op:K,ok:true,result:Replies[K]}}[keyof Replies]
  | {ok:false,error:Failure})
 // Gameplay remains a separate channel. Only active controlled self can carry a sheet.
 export type Inspection={audience:'observed'}|{audience:'self',sheet:Sheet}
 // Worker-private only. No Command admits proof bytes, dice, totals or catalog rows.
-export type Release={schema:'ww14.release.3',pins:Pins,graph:Hash,authority:Hash,decisions:Hash,compiler:Hash,fixture:Hash}
+export type Release={schema:'ww15.release.1',pins:Pins,graph:Hash,authority:Hash,decisions:Hash,compiler:Hash,fixture:Hash}
 export type Draw={scope:Hash,set:Hash,count:Int,index:Int,choice:Key}
 export type Evidence={method:'roll',initial:Dice,replacements:readonly {ability:Ability,faces:Triple}[]}|{method:'buy',steps:readonly Step[]}
 export type ReceiptBook={release:Hash,draft:Token,evidence:Evidence,draws:readonly Draw[]}
-export type Recipe={schema:'ww14.recipe.3',release:Hash,creation:Token,choices:Choices,activeDraws:readonly Hash[]}
+export type Recipe={schema:'ww15.recipe.1',release:Hash,creation:Token,choices:Choices,activeDraws:readonly Hash[]}
 export type Proof={recipe:Recipe,receipt:Hash,trace:Hash}
 export type Hooks={familyIntroduction:boolean,debt:Fact<Int>,mailTargets:readonly Ref[],objectives:readonly Ref[],withdrawalChem:Ref|null}
 export type Halves=readonly [0|1,0|1,0|1,0|1,0|1,0|1,0|1]
@@ -115,12 +117,12 @@ export type Supply<I>=
 export type Equipment<I>=Omit<Gear<I>,'ammunition'>&{ammunition:Fact<Supply<I>>,mount:null|1|2}
 export type Issuance={serial:Int,origin:'kit'|'purchase'|'grant'|'other',slot:Key}
 export type Starter=Omit<Definition,'schema'|'kind'|'origin'|'version'|'previous'|'block'|'items'>&{
- schema:'ww14.starter.3',kind:'unique',origin:Extract<Origin,{kind:'player-created'}>,version:1,previous:null,
+ schema:'ww15.starter.1',kind:'unique',origin:Extract<Origin,{kind:'player-created'}>,version:1,previous:null,
  issuance:readonly Issuance[],items:Fact<{coverage:'complete',entries:readonly (Equipment<Int>&{serial:Int})[]}>,identity:Identity,creditHalfUnits:Halves,hooks:Hooks}
-export type Stored={schema:'ww14.entry.3',proof:Proof,book:ReceiptBook,definition:Starter,ref:Ref}
+export type Stored={schema:'ww15.entry.1',proof:Proof,book:ReceiptBook,definition:Starter,ref:Ref}
 export type SiteBinding={alias:'visitor'|'customs',id:Domain['main']}
-export type World=Omit<Domain,'schema'|'bindings'|'items'>&{schema:'ww14.domain.3',release:Hash,starter:Ref,items:readonly (Equipment<ItemId>&Pick<Item,'id'|'owner'|'holder'|'location'>)[],bindings:readonly SiteBinding[]}
-export type Genesis={schema:'ww14.genesis.3',session:Token,initial:World,starter:Stored,locale:Hash,mail:null|{region:2,pending:3,targets:readonly []},withdrawal:null|{draw:Draw,active:boolean}}
-export type Draft=Stamp&{schema:'ww14.draft.3',release:Hash,choices:Choices,book:ReceiptBook}
+export type World=Omit<Domain,'schema'|'bindings'|'items'>&{schema:'ww15.domain.1',release:Hash,starter:Ref,items:readonly (Equipment<ItemId>&Pick<Item,'id'|'owner'|'holder'|'location'>)[],bindings:readonly SiteBinding[]}
+export type Genesis={schema:'ww15.genesis.1',session:Token,initial:World,starter:Stored,locale:Hash,mail:null|{region:2,pending:3,targets:readonly []},withdrawal:null|{draw:Draw,active:boolean}}
+export type Draft=Stamp&{schema:'ww15.draft.1',release:Hash,choices:Choices,book:ReceiptBook}
 export type LocalWriteReceipt={op:Extract<Command,Write>['op'],requestId:Token,inputHash:Hash,resultHash:Hash,revision:Int}
 export type StarterTransfer=never

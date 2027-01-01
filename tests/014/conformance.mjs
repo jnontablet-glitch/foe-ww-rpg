@@ -15,6 +15,7 @@ function test(t,x,path){
  const wrong=path+" wrong type"
  if(t.isLiteral())return t.value===x?null:wrong
  if(t.flags&F.BooleanLiteral)return String(x)===t.intrinsicName&&typeof x==='boolean'?null:wrong
+ if(t.flags&F.Undefined)return x===undefined?null:wrong
  if(t.flags&F.Null)return x===null?null:wrong
  if(t.flags&F.Number)return Number.isInteger(x)&&Math.abs(x)<=2147483647?null:wrong
  if(t.flags&F.String)return typeof x==='string'?null:wrong

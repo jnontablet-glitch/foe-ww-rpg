@@ -18,11 +18,11 @@ export async function reserve(tx,kind){
 export async function freeze(R,d,book,creation){
  const result=await draftView(R,d,book)
  check(result.ready&&handle(creation))
- const recipe={schema:'ww14.recipe.3',release:R.id,creation,choices:result.view.choices,activeDraws:result.calc.active}
+ const recipe={schema:'ww15.recipe.1',release:R.id,creation,choices:result.view.choices,activeDraws:result.calc.active}
  const proof={recipe,receipt:await hash(book),trace:await hash(result.calc.calls)}
  const starter=await definition(R,d,result.calc,creation,recipe)
  await verifySeedItems(starter,result.calc.rows)
- const stored={schema:'ww14.entry.3',definition:starter,proof,book,ref:[starter.key,1,await hash(starter)]}
+ const stored={schema:'ww15.entry.1',definition:starter,proof,book,ref:[starter.key,1,await hash(starter)]}
  encode(stored)
  return {stored,...result}
 }
@@ -50,8 +50,8 @@ async function genesis(R,session,stored,calc,campaign,holder,withdrawal){
  verifyWorldItems(R,stored,campaign,initial)
  equal(initial.bindings,binding.bindings)
  const draw=withdrawal?{scope:await hash([R.id,campaign,holder,stored.ref,withdrawal.chem,'genesis']),set:await hash(['active','inactive']),count:2,index:withdrawal.index,choice:withdrawal.active?'active':'inactive'}:null
- const genesis={schema:'ww14.genesis.3',session,initial,starter:stored,locale:initial.pins.locale,mail:hooks.mail?{region:2,...hooks.mail}:null,withdrawal:draw?{draw,active:withdrawal.active}:null}
- return {schema:'ww14.save.3',release:R.id,session,genesis,binding}
+ const genesis={schema:'ww15.genesis.1',session,initial,starter:stored,locale:initial.pins.locale,mail:hooks.mail?{region:2,...hooks.mail}:null,withdrawal:draw?{draw,active:withdrawal.active}:null}
+ return {schema:'ww15.save.1',release:R.id,session,genesis,binding}
 }
 export async function start(R,tx,source,intent){
  const {session,campaign}=intent,holder=R.site.main.slot

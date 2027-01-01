@@ -1,3 +1,4 @@
+import {detail} from './inventory.mjs'
 // Private calculation boundary. Never install this as an RPC dispatcher.
 import {canon,digest,check,handle} from '../../core013/codec.mjs'
 import {evaluateBuild} from './rules.mjs'
@@ -66,6 +67,8 @@ export function checkMapping(rows,mapped,campaign,holder){
  })
 }
 function displayName(c,id){
+ const record=c.inventory.ammo[id]??c.inventory.magazines[id]
+ if(record)return record.label
  const item=c.items[id]
  if(item)return item.displayName??item.header.replace(/^>/,'').split(/\s+(?:[-—]\s+)?Cost:/)[0].trim()
  return c.pools.ammoExpanded.find(a=>'ammo:'+a.name===id)?.family??String(id)
@@ -80,28 +83,24 @@ export async function projectAuthorized(R,x,calculation,audience){
  const proof=await evaluateRevision(R,x,calculation.book)
  for(const part of ['actor','plan','rows','summary','active'])check(canon(proof[part])===canon(calculation[part]))
  const {rows,summary}=proof,c=R.c
- const index=new Map(rows.map((r,i)=>[r.serial,i+1]))
+ const index=new Map(rows.map(r=>[r.serial,r.serial]))
  const feeds=[],items=[]
  for(const r of rows){
-  const variant=displayName(c,r.variant??r.id)
-  const rounds=r.rounds?known(meter(r.rounds,r.capacity)):na
-  if(r.rounds)feeds.push({kind:r.kind,label:variant,rounds:rounds.value})
+  const variant=r.contents&&!r.variant?Object.entries(r.contents).map(([k,n])=>displayName(c,k)+' ×'+n).join(', ')||'Empty':displayName(c,r.variant??r.id)
+  const rounds=r.rounds!=null?known(meter(r.rounds,r.capacity)):na
+  if(r.rounds!=null)feeds.push({kind:r.kind,label:variant,rounds:rounds.value})
   const gear=c.items[r.id],grip=gear?.grip
   const handling=r.fit===false?[]:[...(c.handling[grip]??[])]
   if(r.mount)handling.push('Mount '+r.mount)
-  if(r.program)handling.push(c.spells[r.program].header)
+  if(r.program)handling.push(c.spells[r.program].displayName)
   if(r.broken)handling.push('Broken')
   if(r.fit!==false&&c.species[x.species].natural&&c.handling.telekineticHold.includes(grip))handling.push('telekinetic hold')
   const applicable=r.condition!=null
   let projectileQuote=na
-  if(r.rounds){
-   const id=typeof r.variant==='number'?r.variant:'ammo:'+r.family
-   const priced=typeof id==='number'?c.ammo.variants.dart.includes(id):c.pools.ammoExpanded.some(a=>'ammo:'+a.name===id)
-   projectileQuote=priced?known(lineQuote(c,{id,count:r.capacity})):unknown
-  }
-  items.push({projectileQuote,ordinal:index.get(r.serial),label:['belt','magazine'].includes(r.kind)?r.kind:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
+  if(r.rounds&&r.variant)projectileQuote=known(lineQuote(c,{id:r.variant,count:r.capacity}))
+  items.push({detail:detail(c,r.id),projectileQuote,ordinal:index.get(r.serial),label:displayName(c,r.id),quantity:r.count,unit:r.kind==='loose'?'unit':'item',
    equipped:r.equipped===undefined?unknown:known(r.equipped),condition:applicable?meter(r.condition,gear.durability):{current:na,capacity:na},
-   feed:r.rounds?known(variant):na,container:r.container?known(index.get(r.container)):na,installed:r.projectile?known(index.get(r.projectile)):na,
+   feed:r.rounds!=null?known(variant):na,container:r.container?known(index.get(r.container)):na,installed:r.projectile?known(index.get(r.projectile)):na,
    powerCell:r.cell?known(index.get(r.cell)):na,handling,rounds,shots:r.shots?known(meter(r.shots,r.capacity)):na,
    bulk:r.light!=null?known(r.light+' Light'):unknown,rarity:r.rarity!=null?known(r.rarity):unknown,origin:r.origin})
  }
