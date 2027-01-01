@@ -4,8 +4,9 @@ globalThis.wwAudio??=createAudio()
 
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
 const mode=document.querySelector('#mode'),signal=document.querySelector('#signal')
-const stages=['Identity','Species','SPECIAL','Background','Training','Traits','Spells','Equipment','Review']
-const nodes=[['identity'],['species'],['allocation','evidence'],['background'],['training'],['traits'],['spellbook'],['kit','cart','load','receipts'],['review','stats']]
+const stages=['Identity','Species','SPECIAL','Background','Training','Traits','Spells','Acquire Gear','Inventory Management','Review']
+const nodes=[['identity'],['species'],['allocation','evidence'],['background'],['training'],['traits'],['spellbook'],['kit','cart','receipts'],['load'],['review','stats']]
+const reviewStage=stages.length-1
 const stageOf=n=>nodes.findIndex(group=>group.includes(n))
 const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
 const stamp=d=>({draft:d.draft,rev:d.rev})
@@ -174,6 +175,7 @@ function cancelDraft(){
 }
 async function propose(intent,focus,event='select',category){
  const section=main.querySelector('section'),top=section.scrollTop
+ const scrolls=['.packing','.contents'].map(selector=>[selector,section.querySelector(selector)?.scrollTop])
  const old=document.activeElement
  const key=old?.getAttribute('aria-label')
  const action=old?.closest('fieldset')?.id
@@ -199,6 +201,10 @@ async function propose(intent,focus,event='select',category){
  const next=main.querySelector('section')
  if(removed.length)next.prepend(warning('Dependent choices cleared · '+removed.join(', ')))
  next.scrollTop=removed.length?0:top
+ for(const [selector,y] of scrolls){
+  const pane=next.querySelector(selector)
+  if(pane&&y!=null)pane.scrollTop=y
+ }
  if(action&&offset!=null){
   const list=document.getElementById(action)?.querySelector('.options')
   if(list)list.scrollTop=offset
@@ -208,7 +214,10 @@ async function propose(intent,focus,event='select',category){
  else if(focus){
   const i=d.slots?.findIndex(s=>s.slot===focus)
   const f=document.getElementById('choice'+i)
-  if(f)f.focus({preventScroll:true})
+  if(f){
+   f.focus({preventScroll:true})
+   if(f.closest('.packing'))f.scrollIntoView({block:'nearest'})
+  }
  }
 }
 async function discard(){
@@ -229,7 +238,7 @@ function jump(issue){
  focusSlot(issue.slot)
 }
 async function go(n){
- if(n===8&&!change)draft=await call('Preview',stamp(draft))
+ if(n===reviewStage&&!change)draft=await call('Preview',stamp(draft))
  if(n!==stage)cue('page')
  stage=n;renderEditor()
 }
@@ -239,7 +248,9 @@ function renderEditor(){
   if(i===stage)b.setAttribute('aria-current','step')
   return b
  }))
- const panel=[box('stagehead',title(stages[stage]),tag(change?'Not saved':'Step '+(stage+1)+' / '+stages.length))]
+ const progress=tag(change?'Not saved':'Step '+(stage+1)+' / '+stages.length)
+ progress.setAttribute('role','status')
+ const panel=[box('stagehead',title(stages[stage]),progress)]
  const slots=d.slots.filter(s=>stageOf(s.node)===stage)
  const issues=d.issues.filter(i=>stageOf(i.node)===stage)
  if(change){
@@ -268,16 +279,20 @@ function renderEditor(){
  }
  if(stage===6)panel.push(learningBalance(d),learning(d.sheet))
  if(stage===2)panel.push(scores(d))
- if(stage===8)panel.push(detail('Costs and balances',budgets(d)))
- if(stage===8){
+ if(stage===reviewStage)panel.push(detail('Costs and balances',budgets(d)))
+ if(stage===reviewStage){
   panel.push(d.ready&&!change?tag('Ready for completion'):warning(change?'Resolve changes before final review.':'Review outstanding choices.'),issuesList(d),sheet(d.sheet))
  }else{
   if(!slots.length&&![0,2].includes(stage))panel.push(text('No choices available here yet. Check the current sheet and outstanding steps.'))
   if(stage===7&&slots.some(s=>s.field==='buy')){
    panel.push(exchange(d,slots.filter(s=>s.field==='buy')))
    panel.push(slots.filter(s=>s.field!=='buy').map(s=>choices(d,s)))
+  }else if(stage===8){
+   const controls=slots.map(s=>choices(d,s))
+   panel.push(box('management',
+    box('packing',controls),
+    box('contents',tag('Equipment & ammunition'),inventory(d.sheet))))
   }else panel.push(slots.map(s=>choices(d,s)))
-  if(stage===7)panel.push(detail('Equipment & ammunition',inventory(d.sheet)))
   if(stage===6)panel.push(d.sheet.spells.map(r=>box('card',el('b','',display(r.label)),text(r.detail))))
  }
  const leave=()=>home()
@@ -286,14 +301,15 @@ function renderEditor(){
  const next=()=>issues.length?jump(issues[0]):go(stage+1)
  const back=()=>stage?go(stage-1):leave()
  const status=stage===2?d.scores.remaining+(d.scores.method==='buy'?' points':' rerolls'):d.issues.length+' open'
- const address=d.budgets.map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
+ const address=d.budgets.filter(b=>stage!==7||b.unit==='caps').map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
  if(address.length&&[4,6,7].includes(stage))panel.splice(1,0,box('balances',address.map(x=>el('span','',x))))
  const actions=change?bar(button('Discard',discard),button('Fix choice',()=>jump(d.issues[0]),'',!d.issues.length)):
- bar(button('Back',back),stage===8?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',async()=>promptSave(await write('Complete',{...stamp(draft),review:d.review}))),!d.ready):primary(issues.length?'Fix choice':'Next →',next))
+ bar(button('Back',back),stage===reviewStage?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',async()=>promptSave(await write('Complete',{...stamp(draft),review:d.review}))),!d.ready):primary(issues.length?'Fix choice':'Next →',next))
  shell(stages[stage],panel,null,[tools,actions],rail)
+ rail.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
  escape=change?discard:back
  signal.textContent=(change?'Proposal · ':'')+status
- signal.setAttribute('aria-label',[signal.textContent,...address].join(', '))
+ progress.setAttribute('aria-label',[progress.textContent,status,...address].join(', '))
 }
 function issuesList(d){
  return d.issues.length?box('stack',tag('Outstanding choices'),d.issues.map(i=>button(stages[stageOf(i.node)]+' · '+i.message,()=>jump(i)))):null
@@ -430,7 +446,10 @@ function exchange(d,sources){
  if(state.group)groups.value=state.group
  if(groups.selectedIndex<0)groups.selectedIndex=0
  const info=box('item-info'),stock=box('lots'),owned=box('lots')
- const head=box('source-bar',sources.map(src=>button(cap(src.title),()=>{
+ info.tabIndex=0
+ info.setAttribute('role','region')
+ info.setAttribute('aria-label','Item details')
+ const head=sources.length>1&&box('source-bar',sources.map(src=>button(cap(src.title),()=>{
   listState.set('source',src.slot);renderEditor();cue('page')
  },src===s?'active':'')))
  function inspect(o,count,origin){
@@ -439,7 +458,8 @@ function exchange(d,sources){
   const cost=o.unitPrice?.state==='known'?price(o.unitPrice.value):o.priceLabel
   const detail=[origin,o.category,unit,cost,o.help,o.detail,o.reason].filter(Boolean)
   if(origin&&o.bulk)detail.push('Bulk '+val(o.bulk),'Rarity '+val(o.rarity),'Condition '+meter(o.condition))
-  info.replaceChildren(el('b','',display(o.label)),...detail.map(text),
+  info.scrollTop=0
+  info.replaceChildren(el('b','',display(o.label)),box('specs',detail.map(text)),
    ...(count!=null?[row('Quantity',count)]:[]),
    ...(bill?[row('Line total',val(bill.quote,v=>price(v.total)))]:[]))
  }

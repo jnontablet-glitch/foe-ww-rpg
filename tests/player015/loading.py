@@ -13,6 +13,9 @@ try:
  buy('GP9 9mm Pistol',1)
  buy('GP9 Magazine · 10 rounds',1)
  buy('9mm · HP',8)
+ assert not p.locator('fieldset').count()
+ click('Next →')
+ assert btn('Automatic').is_visible()
  def slot(label):
   return p.locator('fieldset').filter(has_text=label).first
  option=slot('Load GP9').get_by_role('button').first
@@ -20,7 +23,7 @@ try:
  assert q.get_attribute('max')=='8'
  q.fill('8');click('Confirm quantity')
  slot('Install in GP9').get_by_role('button').filter(has_text='GP9 Magazine').first.click();ready()
- stage(9);confirm();click('Save to encyclopedia');click('Select as main');click('Confirm start')
+ stage(10);confirm();click('Save to encyclopedia');click('Select as main');click('Confirm start')
  click('Home');p.reload();click('Continue campaign →');click('Sheet');click('Inventory')
  shot('magazine')
  text=p.locator('body').text_content()

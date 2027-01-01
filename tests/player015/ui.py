@@ -2,6 +2,11 @@
 from pathlib import Path
 import sys
 exec(Path('tests/player014/interaction.py').read_text().split('def modes():')[0])
+# The shared 014 setup ends at step nine. Review now follows inventory.
+setup_character=create
+def create():
+ setup_character()
+ if p.get_by_role('heading',name='Inventory Management').count():stage(10)
 def pick(n,i=0):
  p.get_by_role('button',name=n,exact=True).nth(i).click();ready()
  assert not btn('Apply').count()
@@ -48,7 +53,7 @@ try:
  for name in ['Inventory','Magic','Journal','General Info']:
   click(name);shot('sheet-'+name.split()[0])
  click('Close')
- stage(9);confirm();click('Continue without saving');click('Select as main');click('Confirm start')
+ stage(10);confirm();click('Continue without saving');click('Select as main');click('Confirm start')
  p.evaluate("""()=>{window.gaps=0;new MutationObserver(()=>{if(!document.querySelector('.map .self'))gaps++}).observe(document.querySelector('main'),{childList:true,subtree:true})}""")
  for w,h in [(1366,768),(1024,600),(768,1024),(360,640),(320,568),(683,384)]:
   width(w,h);snap('field-'+str(w))
