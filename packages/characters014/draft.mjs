@@ -77,7 +77,7 @@ export async function draftView(R,d,book,commit=false){
   }
   check(result.length<=max)
   if(result.length<min)problem(node,slot,'Choose '+title+'.')
-  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled,reason,value,maximum})=>({key,label,help:'',enabled,
+  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled,reason,value,maximum})=>({key,label,help:field==='traits'?c.traits[value].lines.map(i=>c.sourceLines[i].trim()).join('\n'):'',enabled,
    ...(maximum?{maximum}:{}),
    ...(field==='buy'?{...itemView(c,value),unitPrice:c.pools.children[value]?pending:known(lineQuote(c,{id:value,count:1}).unit)}:{}),
    ...(field==='spells'?spellView(c,value):{}),reason:enabled?null:reason??'Unavailable for this build'}))})

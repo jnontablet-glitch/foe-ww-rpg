@@ -58,8 +58,8 @@ try:
  for name in ['Inventory','Magic','Journal','General Info']:
   click(name);shot('sheet-'+name.split()[0])
  click('Close')
- stage(10);confirm();click('Continue without saving');click('Select as main');click('Confirm start')
- p.evaluate("""()=>{window.gaps=0;new MutationObserver(()=>{if(!document.querySelector('.map .self'))gaps++}).observe(document.querySelector('main'),{childList:true,subtree:true})}""")
+ stage(9);confirm();click('Continue without saving');click('Select as main');click('Confirm start')
+ p.evaluate("""()=>{window.gaps=0;new MutationObserver(()=>{if(!document.querySelector('.map canvas'))gaps++}).observe(document.querySelector('main'),{childList:true,subtree:true})}""")
  for w,h in [(1366,768),(1024,600),(768,1024),(360,640),(320,568),(683,384)]:
   width(w,h);snap('field-'+str(w))
   assert p.locator('.map').bounding_box()['height']>.78*h
@@ -68,7 +68,7 @@ try:
   click('Targets');click('NLR military police officer');click('Preview approach');snap('preview-'+str(w));click('Cancel');click('Center')
  width(320,568)
  click('Targets');click('NLR military police officer');click('Preview approach');click('Walk 15 ft')
- p.locator('.observed').tap();ready();click('Who runs this crossing?');shot('reply')
+ p.locator('.map').tap(position={'x':124,'y':p.locator('.map').bounding_box()['height']/2});ready();click('Who runs this crossing?');shot('reply')
  assert 'Trade Commission' in p.locator('.reply').inner_text()
  click('Notebook 1');assert 'Trade Commission' in p.locator('aside').inner_text()
  click('Back to map');click('Sheet');click('Inventory');snap('self')

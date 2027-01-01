@@ -1,5 +1,5 @@
 import {connect,createAudio} from './transport.mjs'
-import {cue,display,el,box,tag,text,title,sub,row,meter,warning,detail,cap,val,amount,price,learning,learningBalance,budgets,inventory,sheet,rates} from './views.mjs'
+import {fieldInk,cue,display,el,box,tag,text,title,sub,row,meter,warning,detail,cap,val,amount,price,learning,learningBalance,budgets,inventory,sheet,rates} from './views.mjs'
 globalThis.wwAudio??=createAudio()
 
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
@@ -85,9 +85,10 @@ async function run(fn){
 }
 function unwrap(r){if(!r.ok)throw {code:r.error};return r.result}
 async function call(op,args={},write=false,channel='creator'){
- const r=await client.send({op,...args,...(write?{requestId:uid()}:{})},channel)
+ const command={op,...args,...(write?{requestId:uid()}:{})}
+ const r=await client.send(command,channel)
  const result=unwrap(r)
- if(['Complete','Start','DecideSave','Archive','Restore'].includes(op))cue('confirm')
+ if(['Complete','Start','DecideSave','Archive','Restore','Act'].includes(op))cue('confirm',undefined,command.requestId)
  if(['Reroll','Randomize'].includes(op))cue('select')
  return result
 }
@@ -243,12 +244,19 @@ async function go(n){
  stage=n;renderEditor()
 }
 function renderEditor(){
- const d=current(),rail=el('nav','',tag('Character'),stages.map((n,i)=>{
-  const b=button(String(i+1).padStart(2,'0')+' '+n+(d.issues.some(x=>stageOf(x.node)===i)?' •':''),()=>go(i),stage===i?'active':'')
+ const d=current()
+ // Keep saved manual orders and required corrections accessible. An untouched
+ // automatic load needs no intermediate step or replacement transaction.
+ const manage=d.issues.some(i=>i.node==='load')||d.slots.some(s=>s.node==='load'&&
+  (s.min>0||d.choices.picks.some(p=>p.slot===s.slot)))
+ if(stage===8&&!manage)stage=7
+ const rail=el('nav','',tag('Character'),stages.map((n,i)=>{
+  if(i===8&&!manage)return null
+  const b=button(String(i===reviewStage&&!manage?i:i+1).padStart(2,'0')+' '+n+(d.issues.some(x=>stageOf(x.node)===i)?' •':''),()=>go(i),stage===i?'active':'')
   if(i===stage)b.setAttribute('aria-current','step')
   return b
  }))
- const progress=tag(change?'Not saved':'Step '+(stage+1)+' / '+stages.length)
+ const progress=tag(change?'Not saved':'Step '+(stage===reviewStage&&!manage?stage:stage+1)+' / '+(manage?stages.length:stages.length-1))
  progress.setAttribute('role','status')
  const panel=[box('stagehead',title(stages[stage]),progress)]
  const slots=d.slots.filter(s=>stageOf(s.node)===stage)
@@ -284,7 +292,11 @@ function renderEditor(){
   panel.push(d.ready&&!change?tag('Ready for completion'):warning(change?'Resolve changes before final review.':'Review outstanding choices.'),issuesList(d),sheet(d.sheet))
  }else{
   if(!slots.length&&![0,2].includes(stage))panel.push(text('No choices available here yet. Check the current sheet and outstanding steps.'))
-  if(stage===7&&slots.some(s=>s.field==='buy')){
+  if(stage===5&&slots.some(s=>s.field==='traits')){
+   const traits=slots.find(s=>s.field==='traits')
+   panel.push(d.issues.filter(i=>i.slot===traits.slot).map(i=>warning(i.message)))
+   panel.push(slots.filter(s=>s!==traits).map(s=>choices(d,s)),choices(d,traits))
+  }else if(stage===7&&slots.some(s=>s.field==='buy')){
    panel.push(exchange(d,slots.filter(s=>s.field==='buy')))
    panel.push(slots.filter(s=>s.field!=='buy').map(s=>choices(d,s)))
   }else if(stage===8){
@@ -298,8 +310,8 @@ function renderEditor(){
  const leave=()=>home()
  const tools=bar(button('Sheet',()=>sheetDialog(d)),button('Leave',leave))
  if(!change)rail.append(button('Restart',()=>identity(true)),button('Discard draft',cancelDraft))
- const next=()=>issues.length?jump(issues[0]):go(stage+1)
- const back=()=>stage?go(stage-1):leave()
+ const next=()=>issues.length?jump(issues[0]):go(stage===7&&!manage?reviewStage:stage+1)
+ const back=()=>stage?go(stage===reviewStage&&!manage?7:stage-1):leave()
  const status=stage===2?d.scores.remaining+(d.scores.method==='buy'?' points':' rerolls'):d.issues.length+' open'
  const address=d.budgets.filter(b=>stage!==7||b.unit==='caps').map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
  if(address.length&&[4,6,7].includes(stage))panel.splice(1,0,box('balances',address.map(x=>el('span','',x))))
@@ -331,6 +343,68 @@ function scores(d){
    row('After background',at(d.afterBackground,i)),s&&row('Final / effective modifier',val(s.raw)+' / '+val(s.effectiveMod)))
  }))
 }
+function traitBrowser(d,s,picks,set,id){
+ const state=listState.get('traitBrowser')||{search:'',scroll:0}
+ listState.set('traitBrowser',state)
+ const selected=new Set(picks.map(p=>p.option))
+ const search=el('input')
+ search.type='search';search.placeholder='Find trait';search.value=state.search
+ search.setAttribute('aria-label',search.placeholder)
+ const list=box('trait-list'),copy=box('trait-copy'),decision=box('trait-decision')
+ const panel=box('trait-panel',copy,decision)
+ copy.tabIndex=0
+ const wrap=box('trait-browser',box('trait-index',
+  tag(picks.length+' selected · '+s.min+'–'+s.max),search,list),panel)
+ wrap.id=id;wrap.tabIndex=-1
+ const rows=[]
+ function inspect(entry){
+  if(!entry)return
+  const {o,b}=entry,has=selected.has(o.key)
+  if(b.getAttribute('aria-current')==='true')return
+  for(const r of rows)r.b.removeAttribute('aria-current')
+  b.setAttribute('aria-current','true')
+  state.key=o.key
+  const locked=!has&&selected.size>=s.max
+  const reason=o.reason||(locked?'Remove a selected trait to make room.':'')
+  copy.replaceChildren(tag(has?'Selected':'Preview'),sub(display(o.label)),
+   ...[o.help||o.detail||'No description available.'].flatMap(t=>t.split('\n').filter(Boolean).map(text)))
+  copy.scrollTop=0
+  const action=button(has?'Remove trait':'Select trait',()=>set(o,has?0:s.quantityMin),
+   has?'':'primary',!!point||(!has&&(!o.enabled||locked)))
+  decision.replaceChildren(...(reason?[text(reason)]:[]),action)
+ }
+ for(const o of s.options){
+  const b=el('button','', (selected.has(o.key)?'✓ ':'')+display(o.label))
+  b.type='button';b.setAttribute('aria-pressed',String(selected.has(o.key)))
+  const entry={o,b};rows.push(entry)
+  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!e.buttons)inspect(entry)}
+  b.onfocus=b.onclick=()=>inspect(entry)
+  b.onkeydown=e=>{
+   if(e.key==='ArrowRight'){
+    e.preventDefault();decision.querySelector('button:enabled')?.focus();return
+   }
+   if(!['ArrowDown','ArrowUp'].includes(e.key))return
+   e.preventDefault()
+   const visible=rows.filter(r=>!r.b.hidden)
+   visible[visible.indexOf(entry)+(e.key==='ArrowDown'?1:-1)]?.b.focus()
+  }
+  list.append(b)
+ }
+ const empty=text('No matching traits.');list.append(empty)
+ function filter(){
+  state.search=search.value
+  const query=search.value.trim().toLowerCase()
+  for(const {o,b} of rows)b.hidden=!display(o.label).toLowerCase().includes(query)
+  const first=rows.find(r=>!r.b.hidden)
+  panel.hidden=!first;empty.hidden=!!first
+  inspect(rows.find(r=>!r.b.hidden&&r.o.key===state.key)||first)
+ }
+ search.oninput=filter;filter()
+ list.onscroll=()=>{state.scroll=list.scrollTop}
+ requestAnimationFrame(()=>{list.scrollTop=state.scroll})
+ return wrap
+}
+
 function choices(d,s){
  const picks=d.choices.picks.filter(p=>p.slot===s.slot)
  const id='choice'+d.slots.indexOf(s)
@@ -349,6 +423,7 @@ function choices(d,s){
   if(q)next.push({field:s.field,slot:s.slot,option:o.key,quantity:q})
   return propose({kind:'choices',choices:{...d.choices,picks:next}},s.slot)
  }
+ if(s.field==='traits')return traitBrowser(d,s,picks,set,id)
  const list=s.options.map(o=>{
   const p=picks.find(x=>x.option===o.key)
   const disabled=!!point||(!p&&(!o.enabled||(s.max!==1&&picks.length>=s.max)))
@@ -597,7 +672,7 @@ async function refresh(){
 async function act(choice){
  const command={session,revision:frame.revision,handle:choice.handle}
  moveKey=null
- try{await call('Act',command,true,'play');announceAnswer=choice.kind==='Talk';cue('confirm')}
+ try{await call('Act',command,true,'play');announceAnswer=choice.kind==='Talk'}
  catch(e){if(!['stale','conflict','unavailable'].includes(e.code))throw e}
  return refresh()
 }
@@ -613,7 +688,7 @@ function field(){
  const routes=new Map(v.choices.filter(c=>c.path).map(c=>[c.label,c]))
  const talk=v.choices.find(c=>c.kind==='Talk'),open=v.choices.find(c=>c.kind==='Open')
  const tiles=new Map(),positions=new Map(),occupants=new Map(v.actors.map(a=>[a.cell,a]))
- const origin=xy(self.cell),map=box('map'),layer=box('terrain'),popup=box('field-menu')
+ const origin=xy(self.cell),map=box('map'),layer=el('canvas','terrain'),popup=box('field-menu')
  const caption=el('div','readout'),route=el('b','','Select ground')
  const distance=c=>'Walk '+c.feet+' ft'
  const hero=self.inspection.sheet
@@ -631,7 +706,8 @@ function field(){
  }
  function describe(cell){
   const t=tiles.get(cell)
-  return t.title
+  const a=occupants.get(cell),c=routes.get(cell)
+  return (a?a.name:!t.visible?'Remembered '+t.glyph:c?distance(c)+' · +'+c.seconds+' s':'Visible '+t.glyph)+' at '+xy(cell).join(', ')
  }
  function screen([x,y]){
   return [map.clientWidth/2+(x-cam[0])*zoom,map.clientHeight/2+(y-cam[1])*zoom]
@@ -652,18 +728,47 @@ function field(){
    if(score<best){best=score;popup.style.left=l+'px';popup.style.top=t+'px'}
   }
  }
+ // 04 interaction adapter for the current single-floor View. 02 can replace
+ // the index and camera without changing fieldInk or the action handlers.
+ const ctx=layer.getContext('2d'),path=new Map()
+ for(const t of v.terrain){
+  tiles.set(t.cell,t)
+  positions.set(xy(t.cell).join(),t.cell)
+ }
+ const door=v.door
+ const edgePos=door&&xy(door.near).map((n,i)=>n+(i?door.dy:door.dx)/2)
+ let hover=null,request=0
  function paint(){
-  layer.style.setProperty('--tile',zoom+'px')
-  const [left,top]=screen([0,0])
-  layer.style.transform='translate('+left+'px,'+top+'px)'
-  windowMemory()
+  if(request)return
+  request=requestAnimationFrame(draw)
+ }
+ function draw(){
+  request=0
+  if(!map.isConnected)return
+  const w=map.clientWidth,h=map.clientHeight,dpr=Math.min(devicePixelRatio,2)
+  const width=Math.round(w*dpr),height=Math.round(h*dpr)
+  if(layer.width!==width||layer.height!==height){layer.width=width;layer.height=height}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h)
+  const ink=fieldInk(ctx,zoom)
+  const dx=w/(2*zoom)+.5,dy=h/(2*zoom)+.5
+  for(let y=Math.ceil(cam[1]-dy);y<=cam[1]+dy;y++){
+   for(let x=Math.ceil(cam[0]-dx);x<=cam[0]+dx;x++){
+    const cell=positions.get(x+','+y)
+    if(!cell)continue
+    const u=w/2+(x-cam[0])*zoom,z=h/2+(y-cam[1])*zoom
+    const a=occupants.get(cell),mark=path.get(cell)
+    ink.ground(u,z,tiles.get(cell),a||mark)
+    if(mark)ink.route(u,z,mark)
+    if(a)ink.actor(u,z,a===self?'@':a.name[0],a===self)
+   }
+  }
+  if(door)ink.door(...screen(edgePos),door)
+  ink.cursor(...screen(xy(cursor)))
+  if(hover)ink.hover(...screen(hover===door?edgePos:xy(hover)))
   if(!popup.hidden)placeMenu()
  }
  function point(cell,reveal=false){
-  tiles.get(cursor)?.classList.remove('cursor')
-  cursor=cell
-  if(!tiles.has(cell))mount(memory.get(cell),xy(cell))
-  tiles.get(cell).classList.add('cursor')
+  cursor=cell;hover=null
   caption.textContent=describe(cell)
   const [x,y]=screen(xy(cell))
   if(reveal||x<zoom||y<zoom||x>map.clientWidth-zoom||y>map.clientHeight-zoom)cam=xy(cell)
@@ -672,10 +777,7 @@ function field(){
  function reset(){
   overlay?.remove();overlay=null
   popup.hidden=true;popup.replaceChildren();popup.removeAttribute('aria-label')
-  for(const b of tiles.values()){
-   b.classList.remove('route')
-   b.textContent=b.dataset.glyph
-  }
+  path.clear();hover=null;paint()
   preview=null;route.textContent='Select ground'
   caption.textContent=describe(cursor)
  }
@@ -703,10 +805,7 @@ function field(){
   reset();point(c.label)
   preview=c
   c.path.forEach((key,i)=>{
-   const b=tiles.get(key)
-   if(!i||!b)return
-   b.classList.add('route')
-   b.textContent=i===c.path.length-1?'*':direction(key,c.path[i+1])
+   if(i)path.set(key,i===c.path.length-1?'*':direction(key,c.path[i+1]))
   })
   route.textContent=c.feet+' ft · +'+c.seconds+' s'
   caption.textContent='Route to '+xy(c.label).join(', ')+' · '+route.textContent
@@ -731,52 +830,6 @@ function field(){
   showMenu(edgePos,'Threshold',v.door.open?'Open. Select ground beyond the door.':open?'Closed. Opening leaves you here.':'Closed. Open unavailable here.',
    open&&primary('Open door',()=>commit(open)))
  }
- function pin(b,[x,y]){
-  b.style.left='calc(var(--tile) * '+x+')';b.style.top='calc(var(--tile) * '+y+')'
-  layer.append(b)
- }
- // Keep the complete navigation index and all visible routes. Only
- // offscreen remembered ground can be absent from the DOM.
- const memory=new Map()
- for(const t of v.terrain){
-  const pos=xy(t.cell)
-  positions.set(pos.join(),t.cell)
-  if(t.visible||v.terrain.length<=512)mount(t,pos)
-  else memory.set(t.cell,t)
- }
- function windowMemory(){
-  if(!memory.size)return
-  const dx=map.clientWidth/(2*zoom)+1,dy=map.clientHeight/(2*zoom)+1
-  const [x,y]=cam
-  for(const [cell,b] of tiles){
-   if(cell===cursor||!memory.has(cell))continue
-   const [u,z]=xy(cell)
-   if(Math.abs(u-x)>dx||Math.abs(z-y)>dy){b.remove();tiles.delete(cell)}
-  }
-  for(let u=Math.ceil(x-dx);u<=x+dx;u++)for(let z=Math.ceil(y-dy);z<=y+dy;z++){
-   const cell=positions.get(u+','+z)
-   if(memory.has(cell)&&!tiles.has(cell))mount(memory.get(cell),[u,z])
-  }
- }
- function mount(t,pos){
-  const a=occupants.get(t.cell),c=routes.get(t.cell)
-  const label=(a?a.name:!t.visible?'Remembered '+t.glyph:c?distance(c)+' · +'+c.seconds+' s':'Visible '+t.glyph)+' at '+pos.join(', ')
-  const glyph=a?(a===self?'@':a.name[0]):t.glyph
-  const b=control(glyph,label,()=>choose(t.cell))
-  b.className=a?.inspection.audience??(!t.visible?'memory':t.glyph==='#'?'wall':'target')
-  b.dataset.glyph=glyph;b.tabIndex=-1
-  b.disabled=!t.visible
-  tiles.set(t.cell,b)
-  pin(b,pos)
- }
- let edgePos
- if(v.door){
-  const d=v.door,[x,y]=xy(d.near)
-  edgePos=[x+d.dx/2,y+d.dy/2]
-  const edge=control(d.open?'/':'+',(d.visible?'':'Remembered ')+(d.open?'Open threshold':'Closed threshold'),doorMenu)
-  edge.className='door'+(d.visible?'':' memory')+(d.dx?' vertical':'')
-  edge.disabled=!d.visible;pin(edge,edgePos)
- }
  function scale(step,x=map.clientWidth/2,y=map.clientHeight/2){
   const next=Math.max(24,Math.min(56,zoom+step))
   cam=[cam[0]+(x-map.clientWidth/2)*(1/zoom-1/next),cam[1]+(y-map.clientHeight/2)*(1/zoom-1/next)]
@@ -784,23 +837,52 @@ function field(){
  }
  function center(){dismiss();point(self.cell,true)}
  map.onwheel=e=>{
-  if(busy||e.ctrlKey||popup.contains(e.target))return
+  if(busy||drag||e.ctrlKey||popup.contains(e.target))return
   e.preventDefault()
   const r=map.getBoundingClientRect()
   scale(-Math.sign(e.deltaY)*4,e.clientX-r.left,e.clientY-r.top)
  }
- map.onpointerdown=e=>{
-  if(!busy&&e.isPrimary&&!e.button&&!popup.contains(e.target))drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:cam}
+ function hit(e){
+  const r=map.getBoundingClientRect()
+  const x=cam[0]+(e.clientX-r.left-r.width/2)/zoom
+  const y=cam[1]+(e.clientY-r.top-r.height/2)/zoom
+  if(door?.visible&&Math.abs(x-edgePos[0])<(door.dx ? .30 : .5)&&Math.abs(y-edgePos[1])<(door.dy ? .30 : .5))return door
+  const cell=positions.get(Math.round(x)+','+Math.round(y))
+  return tiles.get(cell)?.visible?cell:null
  }
- map.onpointermove=e=>{
-  if(!drag||busy||drag.id!==e.pointerId||!e.buttons)return
+ map.onpointerdown=e=>{
+  if(busy||e.button||popup.contains(e.target))return
+  if(!e.isPrimary){if(drag)drag.cancel=true;return}
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:cam,target:hit(e)}
+  map.setPointerCapture(e.pointerId)
+ }
+ function pan(e){
   const dx=drag.x-e.clientX,dy=drag.y-e.clientY
   if(!drag.moved&&Math.hypot(dx,dy)<6)return
-  if(!drag.moved){drag.moved=true;map.setPointerCapture(e.pointerId);dismiss()}
-  cam=[drag.start[0]+dx/zoom,drag.start[1]+dy/zoom];paint()
+  if(!drag.moved){drag.moved=true;reset();map.focus({preventScroll:true})}
+  cam=[drag.start[0]+dx/zoom,drag.start[1]+dy/zoom]
+  paint()
  }
- map.onpointercancel=map.onpointerup=()=>{drag=null}
- map.onclick=e=>{if(e.target===map||e.target===layer)dismiss()}
+ map.onpointermove=e=>{
+  if(busy)return
+  if(drag){
+   if(!drag.cancel&&drag.id===e.pointerId&&e.buttons)pan(e)
+   return
+  }
+  const next=e.pointerType==='mouse'&&popup.hidden&&!e.buttons?hit(e):null
+  if(next!==hover){hover=next;paint()}
+ }
+ map.onpointerleave=()=>{if(hover){hover=null;paint()}}
+ map.onlostpointercapture=map.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null}
+ map.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return
+  const tap=drag
+  if(!busy&&!tap.cancel)pan(e)
+  drag=null
+  if(busy||tap.cancel||tap.moved||tap.target!==hit(e))return
+  map.focus({preventScroll:true})
+  run(()=>tap.target===null?dismiss():tap.target===door?doorMenu():choose(tap.target))
+ }
  const recover=detail('Recover a branch',text('Create a separate campaign at a previous action count. This tab switches to the new branch.'),
  button('Choose action count',()=>{
   const count=el('input');count.type='number';count.min=0;count.max=v.revision;count.value=v.revision;count.required=true
@@ -812,8 +894,8 @@ function field(){
  }))
  const targets=()=>panel('In view',...v.actors.map(a=>button(a.name,()=>choose(a.cell,true))),
   v.door?.visible&&button('Threshold',doorMenu))
- const keys=()=>panel('Field keys',text('Tap a tile or choose a target. Arrows move the cursor. Enter or Space selects. Escape dismisses. Tab reaches doors and controls. R centers. Drag to pan. Use + / − or the wheel to zoom.'),
-  text('@ You · # Solid · + Closed door · / Open door · * Destination. Dashed tiles are remembered. Blank space is unknown.'))
+ const keys=()=>panel('Field keys',text('Tap a tile or choose a target. Arrows move the cursor. Enter or Space selects. Escape dismisses. Shift + arrows pan. Targets lists actors and visible doors. R centers. Drag to pan. Use + / − or the wheel to zoom.'),
+  text('@ You · # Solid · + Closed door · / Open door · * Destination. Dim glyphs are remembered. Aqua corners show hover. Lime corners mark the cursor. Blank space is unknown.'))
  const notebook=()=>panel('Notebook',sub(v.place),text(v.answer||'No replies recorded.'))
  const campaign=()=>panel('Campaign',sub(self.name),text(v.place),text(rates(hero)+' · '+clock(v.clock)),text('Action '+v.revision),recover,button('Refresh',refresh),button('Sound',soundSettings))
  const toolbar=box('instruments',control('−','Zoom out',()=>scale(-4)),control('+','Zoom in',()=>scale(4)),button('Center',center),button('Targets',targets),button('Keys',keys))
@@ -835,7 +917,7 @@ function field(){
  }
  announceAnswer=false
  fieldObserver=new ResizeObserver(paint);fieldObserver.observe(map)
- point(cursor);map.focus({preventScroll:true})
+ point(cursor);cancelAnimationFrame(request);draw();map.focus({preventScroll:true})
  escape=dismiss
  moveKey=e=>{
   if(overlay||e.defaultPrevented)return
@@ -855,8 +937,12 @@ function field(){
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key]
   if(!d)return
   e.preventDefault()
+  if(e.shiftKey){
+   cam=[cam[0]+d[0],cam[1]+d[1]]
+   hover=null;paint();return
+  }
   const next=positions.get(xy(cursor).map((n,i)=>n+d[i]).join())
-  if(next){point(next);cue('focus')}
+  if(next)point(next)
  }
 }
 run(boot)

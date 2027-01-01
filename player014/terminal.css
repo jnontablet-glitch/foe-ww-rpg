@@ -129,17 +129,7 @@ footer>.compact,footer>.row:has(.compact):not(:has(.compact+button:not(.compact)
 .map{position:relative;isolation:isolate;touch-action:none;user-select:none;overflow:hidden;background:radial-gradient(ellipse,#0d241b,#05120e 78%);border:1px solid #436853;cursor:grab}
 .map:focus-visible{outline-offset:-3px}
 .map:active{cursor:grabbing}
-.terrain{position:absolute;top:0;left:0;pointer-events:none}
-.terrain button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:var(--tile);max-width:none;height:var(--tile);padding:0;min-height:0;border:1px solid var(--ink);border-radius:2px;background:#133324;color:#a4cfab;font-size:calc(var(--tile)*.56);line-height:1}
-.terrain .wall{background:#335643;color:#c9e4c4}
-.terrain .memory{background:#101f19;color:#8ba89d;border:1px dashed #435c50}
-.terrain .self,.terrain .self:hover:enabled{background:var(--lime);color:var(--ink);box-shadow:0 0 18px #bbff6438}
-.terrain .observed{background:var(--amber);color:var(--ink)}
-.terrain .route{color:#f1ffd7;background:#365b3c}
-.terrain button.cursor,.terrain button:hover:enabled{outline:2px solid #edffcc;outline-offset:-3px}
-.terrain .door{z-index:2;height:calc(var(--tile)*.6);background:#573b1f;color:#ffe3b2}
-.terrain .door.vertical{height:var(--tile);width:calc(var(--tile)*.6)}
-.terrain .door.memory{background:#282820;color:#afa491}
+.terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .field-menu{position:absolute;width:17.5rem;max-width:calc(100% - 10px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#0c2019;border:1px solid #84ba84;box-shadow:0 6px 22px #0009;padding:.52rem;cursor:auto;font-size:.9rem}
 .field-menu .between{flex-wrap:nowrap}
 .field-menu .between button{flex:none;min-width:34px;padding:0 .42rem}
@@ -336,4 +326,25 @@ body:has(.editor,section[aria-label="Identity"]) header{display:none}
  .management>div{overflow:visible}
  .editor .stagehead h1{font-size:1rem}
  .editor .balances{font-size:.74rem;gap:.1rem .4rem}
+}
+
+/* Trait rows only inspect. The separate decision stays reachable while reading. */
+.editor section.current:has(.trait-browser){display:flex;flex-direction:column}
+.editor section:has(.trait-browser)>*{flex:none}
+.editor section>.trait-browser{flex:1 0 190px;min-height:0}
+.trait-browser{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.6rem}
+.trait-index,.trait-panel{display:flex;flex-direction:column;min-height:0;gap:.4rem}
+.trait-list,.trait-copy{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-color:#57816d transparent}
+.trait-list button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.trait-list button[aria-pressed=true]{color:var(--lime)}
+.trait-list button[aria-current=true]{background:#224631;box-shadow:inset 3px 0 var(--lime);color:#efffe8}
+.trait-panel{background:#0c2119;border:1px solid var(--line);padding:.6rem}
+.trait-copy h2{margin:.35rem 0 .65rem;font-size:1.32rem}
+.trait-decision button{width:100%}
+.trait-decision p{font-size:.82rem;margin:.1rem}
+.trait-panel[hidden],.trait-list button[hidden]{display:none}
+@media(max-width:540px){
+ .trait-browser{grid-template-columns:1fr;grid-template-rows:42% minmax(0,1fr)}
+ .editor section>.trait-browser{flex-basis:360px}
+ .trait-copy h2{font-size:1.1rem}
 }

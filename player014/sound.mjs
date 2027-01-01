@@ -9,8 +9,8 @@ function eventKey(path){
  if(direct)return direct
  const words=stem.split(/[_ .-]/),action=words.at(-1)
  if(words.includes('menu')&&['focus','prevnext','ok','cancel'].includes(action))
-  return ({prevnext:'navigate',ok:'confirm'})[action]??action
- if(['select','tab','messagewindow'].includes(action))return {select:'select',tab:'page',messagewindow:'notice'}[action]
+  return ({prevnext:'navigate',ok:'select'})[action]??action
+ if(['select','tab','messagewindow'].includes(action))return {select:'confirm',tab:'page',messagewindow:'notice'}[action]
  if(!['up','down'].includes(action))return
  const category={generic:'',clothing:'.apparel',gunssmall:'.smallArms',gunsbig:'.heavyArms',melee:'.melee'}
  if(Object.hasOwn(category,words.at(-2)))return (action==='up'?'item.acquire':'item.remove')+category[words.at(-2)]

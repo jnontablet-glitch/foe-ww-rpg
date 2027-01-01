@@ -5,9 +5,27 @@ export function cue(kind,category,receipt){
 for(const type of ['pointerdown','keydown'])document.addEventListener(type,e=>{
  if(e.isTrusted)try{Promise.resolve(globalThis.wwAudio?.unlock()).catch(()=>{})}catch{}
 },{capture:true})
-document.addEventListener('keydown',e=>{
- if(e.key==='Tab'&&!e.repeat)cue('focus')
+// Only intentional changes of control get a focus click. Ignore synthetic
+// focus restoration, drag, touch compatibility events and stationary rerenders.
+let lastControl,keyboard=false
+function focusCue(target){
+ const control=target.closest('button:enabled,summary,input:enabled,select:enabled')
+ if(control===lastControl)return
+ lastControl=control
+ if(control&&!control.closest('.map canvas,.terrain'))cue('focus')
+}
+document.addEventListener('pointerdown',()=>{keyboard=false},true)
+document.addEventListener('pointermove',e=>{
+ if(!e.isTrusted||e.pointerType!=='mouse'||e.buttons||!(e.movementX||e.movementY))return
+ keyboard=false;focusCue(e.target)
 })
+document.addEventListener('keydown',e=>{
+ keyboard=e.isTrusted&&!e.repeat&&['Tab','ArrowUp','ArrowDown','ArrowRight'].includes(e.key)
+},true)
+document.addEventListener('focusin',e=>{
+ if(keyboard){keyboard=false;focusCue(e.target)}
+})
+document.addEventListener('keyup',()=>{keyboard=false},true)
 export const display=x=>String(x).replace(/^>\s*/,'').replace(/\s+/g,' ').trim()
 // Public projections only. Never attach request objects or opaque handles to elements.
 export function el(tag,cls,...children){
@@ -132,4 +150,47 @@ export function sheet(s){
  }
  open('General Info')
  return root
+}
+
+// 04 visual vocabulary. All positions and radii are in viewport CSS pixels.
+// The caller supplies known glyphs, observed actors and the authorized path.
+export function fieldInk(ctx,size){
+ const half=size/2
+ ctx.textAlign='center';ctx.textBaseline='middle'
+ const font='600 '+Math.round(size*.61)+'px monospace'
+ function print(glyph,x,y,color){
+  ctx.font=font;ctx.fillStyle=color
+  ctx.fillText(glyph,x,y+1)
+ }
+ function bracket(x,y,color,inset){
+  const r=half-inset
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath()
+  for(const i of [-1,1])for(const j of [-1,1]){
+   ctx.moveTo(x+i*r,y+j*r*.49);ctx.lineTo(x+i*r,y+j*r);ctx.lineTo(x+i*r*.49,y+j*r)
+  }
+  ctx.stroke()
+ }
+ return {
+  ground(x,y,t,covered){
+   ctx.fillStyle=t.visible?(t.glyph==='#'?'#214735':'#102d22'):'#0b1d17'
+   ctx.fillRect(Math.round(x-half),Math.round(y-half),size,size)
+   if(!covered)print(t.glyph,x,y,t.visible?'#aacfb5':'#688778')
+  },
+  actor(x,y,glyph,self){
+   ctx.fillStyle=self?'#dcff86':'#ffca78'
+   ctx.beginPath();ctx.arc(x,y,size*.42,0,2*Math.PI);ctx.fill()
+   print(glyph,x,y,'#081610')
+  },
+  door(x,y,d){
+   ctx.fillStyle='#16251a'
+   ctx.fillRect(x-size*.29,y-size*.32,size*.58,size*.64)
+   print(d.open?'/':'+',x,y,d.visible?'#ffd38c':'#927f67')
+  },
+  route(x,y,glyph){
+   ctx.fillStyle='#31563c';ctx.fillRect(Math.round(x-half),Math.round(y-half),size,size)
+   print(glyph,x,y,'#f2ffcd')
+  },
+  cursor(x,y){bracket(x,y,'#e4ff91',1)},
+  hover(x,y){bracket(x,y,'#91e4df',4)}
+ }
 }
