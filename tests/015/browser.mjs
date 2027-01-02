@@ -39,11 +39,13 @@ try{
  await p.locator('select').last().selectOption('buy')
  await click('Begin character')
  await click('Earth Pony');await click('Next →');await click('Next →');await click('NLR Citizen')
- await click('STR')
- await p.getByRole('button',{name:'CHA',exact:true}).nth(1).click()
- await click('Next →')
- for(let n=0;n<3;n++)await click('Leadership')
- await p.locator('nav button').nth(7).click()
+ await click('Background choices')
+ for(const [i,label] of ['STR','CHA','Leadership','Leadership','Leadership'].entries()){
+  await p.locator('dialog select').nth(i).selectOption({label})
+  await p.locator('main:not([aria-busy]) section').waitFor({state:'attached'})
+ }
+ await click('Confirm')
+ await p.locator('nav button').nth(6).click()
  const mag='GP9 Magazine · 10 rounds'
  const group=p.getByLabel('Item category')
  await group.selectOption({label:'Magazines'})

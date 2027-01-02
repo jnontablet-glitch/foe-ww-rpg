@@ -348,3 +348,50 @@ body:has(.editor,section[aria-label="Identity"]) header{display:none}
  .editor section>.trait-browser{flex-basis:360px}
  .trait-copy h2{font-size:1.1rem}
 }
+
+/* Shared creator inspection panes. Pressed is the saved choice, current the preview. */
+.trait-list button[aria-pressed=true]::after{content:"✓";float:right;color:var(--lime)}
+.trait-list button:focus-visible{outline-offset:-2px}
+.trait-panel .choice-status{color:var(--amber);font-size:.84rem}
+.choice-status:empty,.origin-notice:empty{display:none}
+.editor .trait-browser.scores{display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,1.1fr)}
+.editor .scores .trait-list .card{margin:0 0 .18rem;padding:.18rem .42rem}
+.scores .inspected{background:#193f31;box-shadow:inset 3px 0 var(--lime)}
+.editor .scores .trait-list button{width:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.3rem .46rem}
+.editor .scores .card>.row{flex-wrap:nowrap;gap:.4rem;justify-content:space-between}
+.editor .scores .card>.row>.row{flex:none;margin:0 0 0 auto}
+.editor .scores .trait-copy h2{font-size:1.32rem}
+.editor .scores .trait-copy .between{margin:.55rem 0;border-bottom:1px solid var(--line)}
+.editor .scores .trait-copy p{margin-top:.7rem}
+.editor .origin-open{font-size:.85rem}
+dialog:has(.origin-body){width:min(96vw,42rem);max-width:96vw;padding:.75rem}
+dialog[open]:has(.origin-body){display:flex;flex-direction:column;gap:.5rem;overflow:hidden}
+dialog:has(.origin-body) h2{font-size:1.2rem;margin:0}
+.origin-body{overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.45rem}
+.origin-body fieldset{padding:.4rem .5rem;margin:0;min-inline-size:0}
+.origin-body legend,.origin-body p,.origin-notice{font-size:.85rem}
+.origin-body select{width:100%;min-height:36px;padding:.28rem}
+.origin-body .warn{margin:.25rem 0;font-size:.8rem}
+.origin-body .option-line{display:flex;align-items:center;margin:.15rem 0}
+.origin-body .option-line input{width:5rem;min-height:32px}
+.origin-body .option-line input[type=checkbox]{width:1.3rem}
+.origin-notice{color:var(--amber)}
+dialog:has(.origin-body)>.row{justify-content:space-between}
+.summary-tables{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;gap:.65rem;margin:.6rem 0}
+.summary-table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+.summary-table caption{text-align:left;color:var(--lime);text-transform:uppercase;letter-spacing:.12em;padding:.45rem 0}
+.summary-table th,.summary-table td{text-align:right;padding:.29rem .26rem;border-bottom:1px solid var(--line);overflow-wrap:normal}
+.summary-table th:first-child{text-align:left;overflow-wrap:anywhere}
+.summary-table tbody th{font-weight:400}
+.summary-table thead{background:#183b2b;color:var(--lime)}
+.summary-table tbody tr:nth-child(even){background:#10291e}
+@container sheet (max-width:620px){.summary-tables{grid-template-columns:1fr}}
+.sheet{container:sheet / inline-size}
+@media(max-width:540px){
+ .editor .trait-browser.scores{grid-template-columns:1fr;grid-template-rows:55% minmax(0,1fr)}
+ .editor .stagehead{flex-wrap:wrap}
+ .editor .stagehead .tag{order:1}
+ .editor .stagehead .origin-open{order:2;padding:.25rem;width:100%}
+ .summary-table{font-size:.76rem}
+ .summary-table th,.summary-table td{padding:.24rem .16rem}
+}

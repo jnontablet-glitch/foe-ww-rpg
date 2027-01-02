@@ -8,7 +8,7 @@ try:
  old=subprocess.check_output(['git','show','e717c4d0fb2e41f7bcd33377d2dfd8326cb793b4:player014/terminal.mjs'])
  p.route('**/terminal.mjs',lambda route:route.fulfill(content_type='text/javascript',body=old))
  p.reload();ready()
- create();stage(8)
+ setup_character();stage(8)
  def buy(name,n):
   p.get_by_label('Find stock').fill(name)
   lot=p.locator('.lots').last.locator('button').first
@@ -33,12 +33,12 @@ try:
  p.get_by_label('Quantity',exact=True).fill('1');click('Confirm quantity')
  p.unroute('**/terminal.mjs');p.reload();ready()
  if btn('Resume draft 1').is_visible():click('Resume draft 1')
- stage(9)
+ stage(8)
  assert btn('✓ Choose contents').is_visible()
  assert 'Bandages' in slot('Saddlebags contents').inner_text()
  assert slot('Load GP9').locator('[aria-pressed=true]').count()
  shot('prior-orders')
- stage(10);confirm();click('Save to encyclopedia');click('Select as main');click('Confirm start')
+ stage(9);confirm();click('Save to encyclopedia');click('Select as main');click('Confirm start')
  click('Home');p.reload();click('Continue campaign →');click('Sheet');click('Inventory')
  shot('magazine')
  text=p.locator('body').text_content()

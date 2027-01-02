@@ -11,7 +11,7 @@ try:
   return send.call(this,data,ports)
  }
  }""")
- create();stage(8)
+ create();stage(7)
  revised=p.get_by_role("heading",name="Acquire Gear").count()>0
  sizes=[(1366,768),(1024,600),(960,540),(800,480),(740,360),(683,384),(568,320),(768,1024),(360,640),(320,568)]
  records=[]
@@ -35,9 +35,12 @@ try:
   for w,h in sizes:
    width(w,h);p.evaluate('ops.length=0')
    click('Next →')
+   assert btn('Automatic').is_visible()
+   assert not p.evaluate('ops')
+   click('Next →')
    assert btn('Complete').is_enabled()
    assert not btn('Automatic').count()
-   click('Back')
+   click('Back');click('Back')
    assert p.evaluate('ops')==['Preview'],p.evaluate('ops')
   print('PASS automatic load, legal review and no writes across ten viewports')
  assert not errors,errors

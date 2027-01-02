@@ -118,6 +118,12 @@ function load(l){
  return box('card',row('Carried',l.chargedBulk+' Bulk'),row('Soft / hard limit',l.soft+' / '+l.hard),
  row('Pack Hauler included',l.packHauler),row('Gross · Light',l.grossLight),row('Packed · Light',l.packedLight),row('Excluded · Light',l.ignoredLight))
 }
+function sheetTable(label,head,rows){
+ const cell=(name,value)=>el(name,'',value)
+ return el('table','summary-table',el('caption','',label),
+  el('thead','',el('tr','',head.map(x=>cell('th',x)))),
+  el('tbody','',rows.map(row=>el('tr','',row.map((x,i)=>cell(i?'td':'th',x))))))
+}
 export function sheet(s){
  const rows=rs=>rs.map(r=>box('card',el('b','',display(r.label)),text(r.detail.replace(/\bLore(?=, deferred)/g,'Lore*'))))
  const tabs=box('sheet-tabs'),body=box('sheet-page')
@@ -130,9 +136,11 @@ export function sheet(s){
  row('Clumsy',val(s.clumsy)),row('Leadership · incl. self',val(s.leadership)),
  detail('Vitals & defenses',row('Level',val(s.level)),row('Lifetime XP',val(s.xp)),row('Body',val(s.body)),row('Size',val(s.size)),
  row('Natural casting',val(s.naturalCasting,String)),row('Dodge before load',val(s.preLoadDC)),s.rates.map(r=>[row(cap(r.mode)+' before load',val(r.preLoadFeet)),optional('Restriction',r.restriction)]),rows(s.defenses)),
- detail('SPECIAL',s.scores.map(r=>box('card',row(r.ability,val(r.raw)),row('Base modifier',val(r.baseMod)),row('Effective modifier',val(r.effectiveMod))))),
- detail('Skills',s.skills.map(k=>box('card',el('b','',k.label),row(val(k.tier),val(k.points)+' points'),row('Baseline',val(k.baseline)),k.effects.map(e=>row(e.label,e.detail))))),
- ['features','traits','perks','effects'].map(k=>detail(cap(k)+' · '+s[k].length,rows(s[k]))),
+ box('summary-tables',
+  sheetTable('SPECIAL',['Ability','Base','Total mod'],s.scores.map(r=>[r.ability,val(r.raw),val(r.effectiveMod)])),
+  sheetTable('Skills',['Skill','Rank','Pts','Check'],s.skills.map(k=>[k.label,val(k.tier),val(k.points),
+   k.effects.find(e=>e.label==='Check')?.detail??val(k.baseline)]))),
+ ['traits','features','perks','effects'].map(k=>detail((k==='features'?'Feats & features':cap(k))+' · '+s[k].length,rows(s[k]))),
  s.incomplete.length>0&&text(s.incomplete.join(' '))],
  Inventory:()=>[inventory(s)],
  Magic:()=>[row('SP',val(s.sp,meter)),learning(s),s.spells.length?grouped(s.spells,rows):text('No known spells.')],

@@ -2,11 +2,16 @@
 from pathlib import Path
 import sys
 exec(Path('tests/player014/interaction.py').read_text().split('def modes():')[0])
-# The shared 014 setup ends at step nine. Review now follows inventory.
+# Preserve the old setup for the client-reopen regression.
 setup_character=create
+def fill_choices():
+ for index,label in enumerate(['STR','CHA','Leadership','Leadership','Leadership']):
+  p.locator('dialog select').nth(index).select_option(label=label);ready()
 def create():
- setup_character()
- if p.get_by_role('heading',name='Inventory Management').count():stage(10)
+ click('Create character →');fill()
+ pick('Earth Pony');click('Next →');click('Next →');pick('NLR Citizen')
+ click('Background choices');fill_choices();click('Confirm')
+ stage(9)
 def pick(n,i=0):
  p.get_by_role('button',name=n,exact=True).nth(i).click();ready()
  assert not btn('Apply').count()
@@ -35,7 +40,7 @@ try:
  assert not p.locator('aside').count()
  click('Add STR');assert '9 POINTS REMAINING' in p.locator('.scores').inner_text()
  click('Refund STR');assert '10 POINTS REMAINING' in p.locator('.scores').inner_text()
- stage(8)
+ stage(7)
  stock=p.locator('.lots').last
  bag=p.locator('.lots').first
  p.get_by_label('Find stock').fill('Travel Rations')

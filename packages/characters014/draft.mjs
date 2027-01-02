@@ -54,7 +54,7 @@ async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
  rates:s.speeds.map((n,i)=>({mode:i?'flight':'ground',preLoadFeet:known(a.preLoadSpeeds[i]),feet:known(n),restriction:na})),
  preLoadDC:s.preLoadDC===null?na:known(s.preLoadDC),dodge:s.dodge===null?na:known(s.dodge),dt:s.dt===null?na:known(s.dt),clumsy:known(s.clumsy),
  features:race.features.map(i=>row(x.species,line(i))),traits:x.traits.map(i=>row(c.traits[i].name,c.traits[i].lines.map(line).filter(t=>!a.suppressBenefits.includes(i)||!/^Benefits?:/.test(t)).join(' '))),
- perks:[row(b.name,line(b.perk)),...(x.specialty&&x.background!==R.delta.stableBred.background?[row('Specialty',line(x.specialty))]:[])],effects,
+ perks:b.chooseOne.length&&x.specialty==null?[]:[row(b.name,line(x.specialty??b.perk))],effects,
  spells:base.spells.map(i=>({label:c.spells[i].displayName,...spellView(c,i)})),obligations,caps:known(plan.wallet)}
 }
 export async function draftView(R,d,book,commit=false){
@@ -63,6 +63,24 @@ export async function draftView(R,d,book,commit=false){
  const cartQuotes=[],issues=[],slots=[],kept=[],budgets=[],nodes=new Map()
  const problem=(node,slot,message,code='required')=>issues.push({node,slot,message,code,decision:null})
  const make=(key,label,value,enabled=true)=>({key,label,value,enabled})
+ // Read-only presentation strings from the same catalog as the active draft.
+ function optionHelp(field,value){
+  const line=n=>c.sourceLines[n]?.trim()??''
+  if(field==='traits')return c.traits[value].lines.map(line).join('\n')
+  if(field==='species'){
+   const r=c.species[value]
+   return [r.size+' · '+r.hpEntry+' racial HP · '+r.speedsFt.join(' / ')+' ft',
+    'Bonuses · '+r.up.join(', '),'Penalties · '+r.down.join(', '),...r.features.map(line)].join('\n')
+  }
+  if(field==='background'){
+   const b=c.backgrounds[value]
+   const description=line(value+1).replace(/^.*?Description:\s*/,'')
+   return [description,b.chooseOne.length?'Perk choices · '+b.chooseOne.map(n=>line(n).split(':')[0]).join(' / '):line(b.perk),
+    b.gearAlternatives.length?'Equipment choice required':'',b.caps+' caps'].filter(Boolean).join('\n')
+  }
+  if(field==='specialty'||field===R.delta.binding.specialty.field)return line(value)
+  return ''
+ }
  function ask(node,field,slot,title,options,min=1,max=1,quantityMax=1){
   limit(slots.length<256&&options.length<=8192)
   check(!nodes.has(slot));nodes.set(slot,node)
@@ -77,7 +95,7 @@ export async function draftView(R,d,book,commit=false){
   }
   check(result.length<=max)
   if(result.length<min)problem(node,slot,'Choose '+title+'.')
-  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled,reason,value,maximum})=>({key,label,help:field==='traits'?c.traits[value].lines.map(i=>c.sourceLines[i].trim()).join('\n'):'',enabled,
+  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled,reason,value,maximum})=>({key,label,help:optionHelp(field,value),enabled,
    ...(maximum?{maximum}:{}),
    ...(field==='buy'?{...itemView(c,value),unitPrice:c.pools.children[value]?pending:known(lineQuote(c,{id:value,count:1}).unit)}:{}),
    ...(field==='spells'?spellView(c,value):{}),reason:enabled?null:reason??'Unavailable for this build'}))})
