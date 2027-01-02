@@ -84,7 +84,7 @@ try{
   const stamp={draft,rev},preview=()=>send('Preview',stamp)
   const v=await preview(),sheet=v.sheet,ex=examples[name]={species:sheet.species,equipmentSlots:sheet.equipmentSlots}
   assert.ok(v.ready)
-  eq(sheet.equipmentSlots.value.wing,['Pegasus','Griffon'].includes(x.species))
+  eq(sheet.equipmentSlots.value.wing,['Bat Pony','Pegasus','Griffon'].includes(x.species))
   const edit=async picks=>{
    const change=await send('Propose',{...stamp,edit:{kind:'choices',choices:{...v.choices,picks}}})
    await send('Discard',{...stamp,proposal:change.proposal})
