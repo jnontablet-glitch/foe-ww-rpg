@@ -11,7 +11,7 @@ try:
   return send.call(this,data,ports)
  }
  }""")
- create();stage(7)
+ create();stage(8)
  revised=p.get_by_role("heading",name="Acquire Gear").count()>0
  sizes=[(1366,768),(1024,600),(960,540),(800,480),(740,360),(683,384),(568,320),(768,1024),(360,640),(320,568)]
  records=[]

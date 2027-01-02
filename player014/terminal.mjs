@@ -4,10 +4,10 @@ globalThis.wwAudio??=createAudio()
 
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
 const mode=document.querySelector('#mode'),signal=document.querySelector('#signal')
-const stages=['Identity','Race','SPECIAL','Background','Traits','Spells','Acquire Gear','Inventory Management','Review']
-const nodes=[['identity'],['species'],['allocation','evidence'],['background','training','kit'],['traits'],['spellbook'],['cart','receipts'],['load'],['review','stats']]
+const stages=['Identity','Race','SPECIAL','Background','Traits','Skills','Spells','Acquire Gear','Inventory Management','Review']
+const nodes=[['identity'],['species'],['allocation','evidence'],['background','training','kit'],['traits'],['skills'],['spellbook'],['cart','receipts'],['load'],['review','stats']]
 const reviewStage=stages.length-1
-const stageOf=n=>nodes.findIndex(group=>group.includes(n))
+const stageOf=item=>nodes.findIndex(group=>group.includes(item.placement??item.node))
 const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
 const stamp=d=>({draft:d.draft,rev:d.rev})
 const target=e=>({entry:e.entry,edition:e.edition})
@@ -27,6 +27,7 @@ function sheetDialog(d){
  modal.showModal()
 }
 function shell(label,content,side,actions=[],rail=null){
+ musicContext(label==='Field terminal'?'title':'inactive')
  fieldObserver?.disconnect();fieldObserver=null
  escape=null;moveKey=null;mode.textContent=label
  const body=el('section','current',content),secondary=el('aside','',side)
@@ -69,9 +70,13 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('beforeunload',e=>{if(unpublished||change||busy){e.preventDefault();e.returnValue=true}})
 window.addEventListener('pagehide',()=>client?.close())
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+let finalizing=false
 async function run(fn){
  if(busy)return
  busy=true;signal.removeAttribute('aria-label');signal.textContent='Working…';main.setAttribute('aria-busy','true')
+ const active=document.activeElement
+ if(active?.matches('button'))active.classList.add('pending')
+ if(modal.open)modal.setAttribute('aria-busy','true')
  try{await fn();if(signal.textContent==='Working…')signal.textContent='●  Connected'}
  catch(err){
   modal.close()
@@ -79,9 +84,9 @@ async function run(fn){
   cue('notice')
   frame=null;change=null
   const retry=()=>client?recover():boot()
-  shell('Interrupted',[title('Action paused'),warning(message),primary('Retry recovery',retry)],text('No automatic replacement, publication or campaign start.'),[button('Reload tab',()=>location.reload())])
+  shell('Interrupted',[title(finalizing?'Completion unconfirmed':'Action paused'),finalizing&&text('Check recovery before trying again. Your character may already be complete.'),warning(message),primary('Retry recovery',retry)],text('No automatic replacement, publication or campaign start.'),[button('Reload tab',()=>location.reload())])
   signal.textContent='Paused'
- }finally{busy=false;main.removeAttribute('aria-busy')}
+ }finally{modal.removeAttribute('aria-busy');active?.classList.remove('pending');finalizing=false;busy=false;main.removeAttribute('aria-busy')}
 }
 function unwrap(r){if(!r.ok)throw {code:r.error};return r.result}
 async function call(op,args={},write=false,channel='creator'){
@@ -210,7 +215,7 @@ async function propose(intent,focus,event='select',category){
   const list=document.getElementById(action)?.querySelector('.options')
   if(list)list.scrollTop=offset
  }
- const restore=key&&Array.from(next.querySelectorAll('button')).find(b=>b.getAttribute('aria-label')===key&&!b.disabled)
+ const restore=key&&(Array.from(next.querySelectorAll('button')).find(b=>b.getAttribute('aria-label')===key&&!b.disabled)||next.querySelector('.spell-browser [aria-current=true]'))
  if(restore)restore.focus({preventScroll:true})
  else if(focus){
   const i=d.slots?.findIndex(s=>s.slot===focus)
@@ -234,7 +239,7 @@ function focusSlot(slot){
  if(field){field.focus();field.scrollIntoView({block:'nearest'})}
 }
 function jump(issue){
- stage=Math.max(0,stageOf(issue.node))
+ stage=Math.max(0,stageOf(issue))
  renderEditor()
  if(!change&&parentSlots(current(),stage).some(s=>s.slot===issue.slot))return parentDialog(current(),stage,issue.slot)
  focusSlot(issue.slot)
@@ -247,16 +252,18 @@ async function go(n){
 function renderEditor(){
  const d=current()
  const rail=el('nav','',tag('Character'),stages.map((n,i)=>{
-  const b=button(String(i+1).padStart(2,'0')+' '+n+(d.issues.some(x=>stageOf(x.node)===i)?' •':''),()=>go(i),stage===i?'active':'')
+  const b=button(String(i+1).padStart(2,'0')+' '+n+(d.issues.some(x=>stageOf(x)===i)?' •':''),()=>go(i),stage===i?'active':'')
   if(i===stage)b.setAttribute('aria-current','step')
   return b
  }))
  const progress=tag(change?'Not saved':'Step '+(stage+1)+' / '+stages.length)
  progress.setAttribute('role','status')
  const panel=[box('stagehead',title(stages[stage]),progress)]
- const slots=d.slots.filter(s=>stageOf(s.node)===stage)
- const issues=d.issues.filter(i=>stageOf(i.node)===stage)
+ // A point projection supersedes the older per-grant training slots.
+ const slots=d.slots.filter(s=>stageOf(s)===stage&&!(stage===5&&d.skillPool&&s.node==='training'))
+ const issues=d.issues.filter(i=>stageOf(i)===stage)
  const linked=parentSlots(d,stage)
+ if(stage===3&&!linked.length&&d.fixedSkills?.length)panel.push(text(d.fixedSkills.join(' · ')))
  if(linked.length){
   const pending=issues.filter(i=>i.slot&&linked.some(s=>s.slot===i.slot))
   const open=button(stage===3?'Background choices':'Gear choices',()=>parentDialog(d,stage),'primary',!!change)
@@ -268,7 +275,7 @@ function renderEditor(){
   const losses=draft.choices.picks.filter(p=>!d.choices.picks.some(q=>q.slot===p.slot&&q.option===p.option)).map(p=>labelOf(draft,p)??'Unavailable choice')
   panel.push(warning(['Correct the highlighted choices or discard the change.',
    losses.length>0&&box('','Removed: '+losses.join(', ')),point&&text('Discard this step to continue.'),
-   d.issues.filter(i=>i.code!=='required'&&stageOf(i.node)!==stage).map(i=>button(i.message,()=>jump(i))) ]))
+   d.issues.filter(i=>i.code!=='required'&&stageOf(i)!==stage).map(i=>button(i.message,()=>jump(i))) ]))
  }
  panel.push(issues.filter(i=>!linked.some(s=>s.slot===i.slot)&&!slots.some(s=>s.slot===i.slot&&s.field!=='buy')).map(i=>warning(i.message)))
  if(stage===0){
@@ -288,27 +295,30 @@ function renderEditor(){
   form.onsubmit=e=>{e.preventDefault();form.onchange()}
   panel.push(form)
  }
- if(stage===5)panel.push(learningBalance(d),learning(d.sheet))
+ if(stage===6)panel.push(issues.filter(i=>slots.some(s=>s.field==='spells'&&s.slot===i.slot)).map(i=>warning(i.message)),learningBalance(d),d.sheet.learningQuotes.length?detail('Learning costs',learning(d.sheet)):null)
+ if(stage===5&&d.skillPool)panel.push(skillPanel(d))
  if(stage===2)panel.push(scores(d))
  if(stage===reviewStage)panel.push(detail('Costs and balances',budgets(d)))
  if(stage===reviewStage){
   panel.push(d.ready&&!change?tag('Ready for completion'):warning(change?'Resolve changes before final review.':'Review outstanding choices.'),issuesList(d),sheet(d.sheet))
  }else{
-  if(!slots.length&&![0,2].includes(stage))panel.push(text('No choices available here yet. Check the current sheet and outstanding steps.'))
-  if(stage===4&&slots.some(s=>s.field==='traits')){
+  if(!slots.length&&![0,2].includes(stage)&&!(stage===5&&d.skillPool))panel.push(text('No choices available here yet. Check the current sheet and outstanding steps.'))
+  if(stage===5&&!d.skillPool&&slots.length){
+   panel.push(tag('Training choices · legacy draft'),slots.map(s=>choices(d,s)))
+  }else if(stage===4&&slots.some(s=>s.field==='traits')){
    const traits=slots.find(s=>s.field==='traits')
    panel.push(d.issues.filter(i=>i.slot===traits.slot).map(i=>warning(i.message)))
    panel.push(slots.filter(s=>s!==traits).map(s=>choices(d,s)),choices(d,traits))
-  }else if(stage===6&&slots.some(s=>s.field==='buy')){
+  }else if(stage===7&&slots.some(s=>s.field==='buy')){
    panel.push(exchange(d,slots.filter(s=>s.field==='buy')))
 
-  }else if(stage===7){
+  }else if(stage===8){
    const controls=slots.map(s=>choices(d,s))
    panel.push(box('management',
     box('packing',controls),
     box('contents',tag('Equipment & ammunition'),inventory(d.sheet))))
   }else panel.push(slots.filter(s=>!linked.includes(s)).map(s=>choices(d,s)))
-  if(stage===5)panel.push(d.sheet.spells.map(r=>box('card',el('b','',display(r.label)),text(r.detail))))
+  if(stage===6&&d.sheet.spells.length)panel.push(detail('Known spells',d.sheet.spells.map(r=>box('card',sub(display(r.label)),spellDetails(r)))))
  }
  const leave=()=>home()
  const tools=bar(button('Sheet',()=>sheetDialog(d)),button('Leave',leave))
@@ -316,23 +326,35 @@ function renderEditor(){
  const next=()=>issues.length?jump(issues[0]):go(stage+1)
  const back=()=>stage?go(stage-1):leave()
  const status=stage===2?d.scores.remaining+(d.scores.method==='buy'?' points':' rerolls'):d.issues.length+' open'
- const address=d.budgets.filter(b=>stage!==6||b.unit==='caps').map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
- if(address.length&&[5,6].includes(stage))panel.splice(1,0,box('balances',address.map(x=>el('span','',x))))
+ const address=d.budgets.filter(b=>stage!==7||b.unit==='caps').map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
+ if(address.length&&stage===7)panel.splice(1,0,box('balances',address.map(x=>el('span','',x))))
  const actions=change?bar(button('Discard',discard),button('Fix choice',()=>jump(d.issues[0]),'',!d.issues.length)):
- bar(button('Back',back),stage===reviewStage?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',async()=>promptSave(await write('Complete',{...stamp(draft),review:d.review}))),!d.ready):primary(issues.length?'Fix choice':'Next →',next))
- shell(stages[stage],panel,null,[tools,actions],rail)
+ bar(button('Back',back),stage===reviewStage?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',()=>finishDraft(d)),!d.ready):primary(issues.length?'Fix choice':'Next →',next))
+ const previous=main.querySelector('.editor section.current')
+ if(previous?.getAttribute('aria-label')===stages[stage]&&main.querySelector('nav').childElementCount===rail.childElementCount){
+  // Keep navigation, focus context and the scroll host mounted during edits.
+  const nav=main.querySelector('nav')
+  for(let i=0;i<stages.length;i++){
+   const label=rail.children[i+1].textContent
+   if(nav.children[i+1].textContent!==label)nav.children[i+1].textContent=label
+  }
+  previous.replaceChildren(...panel.flat(Infinity).filter(Boolean))
+  const footer=main.querySelector('footer')
+  footer.lastChild.replaceWith(actions)
+  footer.children[1].replaceWith(tools)
+ }else shell(stages[stage],panel,null,[tools,actions],rail)
  rail.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
  escape=change?discard:back
  signal.textContent=(change?'Proposal · ':'')+status
  progress.setAttribute('aria-label',[progress.textContent,status,...address].join(', '))
 }
 function issuesList(d){
- return d.issues.length?box('stack',tag('Outstanding choices'),d.issues.map(i=>button(stages[stageOf(i.node)]+' · '+i.message,()=>jump(i)))):null
+ return d.issues.length?box('stack',tag('Outstanding choices'),d.issues.map(i=>button(stages[stageOf(i)]+' · '+i.message,()=>jump(i)))):null
 }
 // Each preview replaces the worker's temporary proposal. Only Confirm writes.
 function parentSlots(d,step){
- return d.slots.filter(s=>stageOf(s.node)===step&&
-  (step===3?s.field!=='background':step===6&&s.field!=='buy'))
+ return d.slots.filter(s=>stageOf(s)===step&&
+  (step===3?s.field!=='background':step===7&&s.field!=='buy'))
 }
 function parentDialog(initial,step,target){
  if(change||modal.open)return
@@ -357,7 +379,7 @@ function parentDialog(initial,step,target){
  })
  async function update(slot,option,count){
   const scroll=body.scrollTop
-  body.inert=true
+  body.inert=true;notice.textContent='Checking…'
   const picks=view.choices.picks.filter(p=>p.slot!==slot.slot||(slot.max!==1&&p.option!==option))
   if(count)picks.push({field:slot.field,slot:slot.slot,option,quantity:count})
   proposal=await call('Propose',{...stamp(draft),edit:{kind:'choices',choices:{...view.choices,picks}}})
@@ -413,9 +435,9 @@ function parentDialog(initial,step,target){
  }
  function render(){
   const slots=parentSlots(view,step)
-  const errors=view.issues.filter(i=>stageOf(i.node)===step&&i.code!=='decision')
+  const errors=view.issues.filter(i=>stageOf(i)===step&&i.code!=='decision')
   const budget=view.budgets.filter(b=>b.key==='debtor.goods').map(b=>b.label+' · '+val(b.remaining,amount)+' '+b.unit+' left')
-  body.replaceChildren(...slots.map(field))
+  body.replaceChildren(...(step===3&&view.fixedSkills?.length?[box('card',tag('Granted training'),view.fixedSkills.map(text))]:[]),...slots.map(field))
   notice.textContent=[...budget,errors[0]?.message||'',
    proposal&&!proposal.canApply&&!errors.length?'Resolve conflicts before confirming.':''].filter(Boolean).join(' · ')
   ok.disabled=!!errors.length||!!(proposal&&!proposal.canApply)
@@ -536,6 +558,98 @@ function choiceBrowser(d,s,picks,set,id,random){
  return wrap
 }
 
+// A permitted direction supplies an edit from the worker. No rank math here.
+function skillPanel(d){
+ const pool=d.skillPool
+ const score=n=>n?.state?val(n):String(n??'Pending')
+ const list=box('skill-list')
+ list.onscroll=()=>listState.set('skills-scroll',list.scrollTop)
+ for(const r of pool.rows){
+  const step=(sign,edit)=>{
+   const b=button(sign,()=>propose(edit),'',!!point||!edit)
+   b.setAttribute('aria-label',(sign==='+'?'Increase ':'Decrease ')+display(r.label))
+   return b
+  }
+  list.append(box('skill-row',box('',el('b','',display(r.label)),el('small','',[r.rank,r.progression].filter(Boolean).join(' · ')),
+   r.constraint&&el('small','limit',r.constraint)),step('−',r.decrease),el('strong','',score(r.points)),step('+',r.increase)))
+ }
+ requestAnimationFrame(()=>{if(list.isConnected)list.scrollTop=listState.get('skills-scroll')||0})
+ return box('skill-panel',box('skill-total',...['available','spent','remaining'].map(k=>row(cap(k),score(pool[k])))),
+  pool.reason&&warning(pool.reason),list)
+}
+function spellDetails(o){
+ const i=o.info??{}
+ return box('spell-copy',...['category','skill','action','cost','frequency','range','requirements','effects'].filter(k=>i[k]!=null&&i[k]!=='')
+  .map(k=>row(k==='category'?'School':cap(k),Array.isArray(i[k])?i[k].join(' · '):String(i[k]))),
+  text(i.description||o.detail||o.help||'Description unavailable.'))
+}
+function spellPanel(d,s,id,picks,set){
+ const state=listState.get(s.slot)??{query:'',group:'',scroll:0}
+ listState.set(s.slot,state)
+ const search=el('input'),group=el('select'),list=box('trait-list'),copy=box('trait-copy'),actions=box('trait-decision')
+ copy.tabIndex=0
+ search.type='search';search.placeholder='Find spell';search.value=state.query
+ search.setAttribute('aria-label','Filter '+s.title)
+ group.setAttribute('aria-label','Group '+s.title)
+ const schools=new Map()
+ for(const o of s.options){
+  const name=o.school||o.info?.category||o.category||'Other'
+  if(!schools.has(name))schools.set(name,[])
+  schools.get(name).push(o)
+ }
+ group.append(new Option('All schools',''))
+ for(const name of schools.keys())group.append(new Option(name,name))
+ group.value=schools.has(state.group)?state.group:''
+ const wrap=box('trait-browser spell-browser',box('trait-index',bar(group,search),list),box('trait-panel',copy,actions))
+ wrap.id=id;wrap.tabIndex=-1
+ let active
+ function inspect(b,o){
+  if(active===b)return
+  active?.removeAttribute('aria-current');active=b;b.setAttribute('aria-current','true')
+  state.focus=o.key
+  const picked=picks.some(p=>p.option===o.key)
+  const blocked=point||!picked&&(!o.enabled||s.max!==1&&picks.length>=s.max)
+  copy.replaceChildren(sub(display(o.label)),spellDetails(o))
+  copy.scrollTop=0
+  const choose=primary(picked?'Remove spell':'Learn spell',()=>set(o,picked?0:s.quantityMin),!!blocked)
+  choose.setAttribute('aria-label',(picked?'Remove ':'Learn ')+display(o.label))
+  actions.replaceChildren(...(blocked?[text(o.reason||'Review your current selections.')]:[]),choose)
+ }
+ function filter(){
+  state.query=search.value;state.group=group.value
+  list.replaceChildren();active=null
+  const visible=[]
+  for(const [name,options] of schools){
+   if(group.value&&group.value!==name)continue
+   const hits=options.filter(o=>display(o.label).toLowerCase().includes(search.value.trim().toLowerCase()))
+   if(!hits.length)continue
+   list.append(tag(name))
+   for(const o of hits){
+    const b=button(display(o.label),()=>inspect(b,o))
+    b.setAttribute('aria-pressed',String(picks.some(p=>p.option===o.key)))
+    b.setAttribute('aria-label',display(o.label))
+    b.onfocus=()=>inspect(b,o)
+    b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!e.buttons&&!actions.contains(document.activeElement))inspect(b,o)}
+    b.onkeydown=e=>{
+     if(e.key==='ArrowRight'){e.preventDefault();copy.focus()}
+     if(['ArrowUp','ArrowDown'].includes(e.key)){
+      e.preventDefault();visible[visible.findIndex(x=>x.b===b)+(e.key==='ArrowDown'?1:-1)]?.b.focus()
+     }
+    }
+    visible.push({b,o});list.append(b)
+   }
+  }
+  const first=visible.find(x=>x.o.key===state.focus)||visible[0]
+  if(first)inspect(first.b,first.o)
+  else{copy.replaceChildren(text('No matching spells.'));actions.replaceChildren()}
+ }
+ search.oninput=group.onchange=()=>{state.focus=null;list.scrollTop=0;filter()}
+ list.onscroll=()=>{state.scroll=list.scrollTop}
+ filter()
+ requestAnimationFrame(()=>{if(list.isConnected)list.scrollTop=state.scroll})
+ return wrap
+}
+
 function choices(d,s){
  const picks=d.choices.picks.filter(p=>p.slot===s.slot)
  const id='choice'+d.slots.indexOf(s)
@@ -555,6 +669,7 @@ function choices(d,s){
   return propose({kind:'choices',choices:{...d.choices,picks:next}},s.slot)
  }
  if(['species','background','traits'].includes(s.field))return choiceBrowser(d,s,picks,set,id,field.querySelector('button'))
+ if(s.field==='spells')return spellPanel(d,s,id,picks,set)
  const list=s.options.map(o=>{
   const p=picks.find(x=>x.option===o.key)
   const disabled=!!point||(!p&&(!o.enabled||(s.max!==1&&picks.length>=s.max)))
@@ -578,7 +693,7 @@ function choices(d,s){
   toggle.setAttribute('aria-pressed',String(!!p))
   const item=box('',toggle)
   if(o.reason){toggle.setAttribute('aria-describedby',id+'reason'+s.options.indexOf(o))}
-  if(s.field==='spells'||o.school){
+  if(o.school){
    if(o.school||o.category)item.append(el('small','',o.school||o.category))
    if(o.detail)item.append(text(o.detail))
   }
@@ -598,45 +713,93 @@ function choices(d,s){
  }
  if(!list.length)field.append(text('No available options.'))
  list.sort((a,b)=>Number(!!b.p)-Number(!!a.p)||a.group.localeCompare(b.group))
- if(s.field==='spells'&&list.length)items.append(tag('Selected first · available spells'))
  items.append(...list.map(x=>x.item))
  field.append(items)
  return field
 }
 
-// Optional client service owned by 02. Missing audio never blocks an action.
-async function soundSettings(){
- await globalThis.wwAudio?.ready
- const service=globalThis.wwAudio
- const audio=['status','settings','set','install','clear','play'].every(k=>typeof service?.[k]==='function')?service:null
- const message=text(audio?.status?.()||'No local sound pack. Silent mode.')
- message.setAttribute('role','status')
- const controls=['ui','gameplay'].map(bus=>{
-  const prefs=audio?.settings?.(bus)
-  const volume=el('input');volume.type='range';volume.min=0;volume.max=100;volume.value=prefs?.volume??35
-  const mute=el('input');mute.type='checkbox';mute.checked=prefs?.muted??true
-  volume.disabled=mute.disabled=!audio
-  const level=el('output','',volume.value+'%')
+// Optional, independent presentation services. A rejected audio operation
+// never enters campaign recovery. The service owns scheduling and media.
+function quiet(fn,failed=()=>{}){
+ try{Promise.resolve(fn()).catch(failed)}catch{failed()}
+}
+let musicMode=''
+function musicContext(mode){
+ if(mode===musicMode)return
+ musicMode=mode
+ quiet(()=>globalThis.wwMusic?.context(mode))
+}
+for(const type of ['pointerdown','keydown'])document.addEventListener(type,e=>{
+ if(e.isTrusted)quiet(()=>globalThis.wwMusic?.unlock())
+},{capture:true})
+function soundSettings(){
+ const audio=globalThis.wwAudio,music=globalThis.wwMusic
+ const message=text('Loading audio…'),now=text(''),panel=box('soundroom')
+ message.setAttribute('role','status');now.setAttribute('role','status')
+ const fail=()=>{(testing?now:message).textContent='Audio unavailable. You can continue playing.'}
+ let testing=false,closed=false,unsubscribe,tracksLoaded=false
+ const controls=['ui','gameplay','music'].map(bus=>{
+  const name={ui:'Interface',gameplay:'Gameplay',music:'Music'}[bus]
+  const service=bus==='music'?music:audio
+  const volume=el('input'),mute=el('input'),level=el('output')
+  volume.type='range';volume.min=0;volume.max=100
+  volume.setAttribute('aria-label',name+' volume')
+  mute.type='checkbox';mute.setAttribute('aria-label','Mute '+name)
+  function sync(){
+   const prefs=service?.settings?.(bus)
+   volume.disabled=mute.disabled=!prefs||!service?.set
+   volume.value=prefs?.volume??0;mute.checked=prefs?.muted??true
+   level.value=prefs?volume.value+'%':'—'
+  }
+  volume.disabled=mute.disabled=true
+  quiet(sync,fail)
+  quiet(async()=>{await service?.ready;sync()},fail)
   mute.onchange=volume.oninput=()=>{
    level.value=volume.value+'%'
-   audio.set(bus,{volume:volume.valueAsNumber,muted:mute.checked})
+   quiet(()=>service.set(bus,{volume:volume.valueAsNumber,muted:mute.checked}),fail)
   }
-  return box('card',el('label','',bus==='ui'?'Interface':'Gameplay',volume,level),el('label','mute',mute,'Mute'))
+  return box('card',el('label','',name,volume,level),el('label','mute',mute,'Mute'))
  })
- const input=el('input');input.type='file';input.accept='.zip,application/zip';input.disabled=!audio
- input.onchange=async()=>{
-  if(!input.files.length)return
-  input.disabled=true;message.textContent='Checking local pack…'
-  try{await audio.install(input.files[0]);message.textContent=audio.status()}
-  catch{message.textContent='Unable to use this pack. Check the ZIP and try again.'}
-  finally{input.disabled=false;input.value=''}
+ function restore(){
+  if(!testing)return
+  testing=false
+  quiet(()=>music.restore(),fail)
+ }
+ function close(){
+  if(closed)return
+  closed=true;restore();quiet(()=>unsubscribe?.())
+ }
+ function refresh(){
+  if(closed)return
+  const status=audio?.status?.()
+  message.textContent=status&&status!=='No local pack'?status:'Interface sounds unavailable'
+  now.textContent=music?.status?.()||'Music unavailable'
+  if(testing&&!tracksLoaded&&music?.tracks?.().length)show()
+ }
+ function show(){
+  testing=true
+  const play=(action,id)=>()=>quiet(async()=>{await music.test(action,id);refresh()},fail)
+  const tracks=music?.tracks?.()??[]
+  tracksLoaded=!!tracks.length
+  panel.replaceChildren(tag('Developer Soundroom'),now,
+   ...tracks.map(t=>bar(box('',el('b','',t.title),el('small','',t.id+' · '+t.list)),
+    button('Play '+t.id,play('play',t.id),'',!music?.test))),
+   ...(tracks.length?[]:[text('Track list unavailable.')]),
+   box('sound-modes',...['Title','Neutral','Combat','Alternate neutral','Stop'].map((n,i)=>
+    button(n,play(['title','neutral','combat','alternate','stop'][i]),'',!music?.test))),
+   controls[2],bar(button('Back to sound',()=>{restore();settings()}),primary('Done',done)))
+ }
+ function done(){close();modal.close()}
+ function settings(){
+  panel.replaceChildren(sub('Sound'),message,now,...controls,
+   bar(button('Test sound',()=>cue('confirm'),'',!audio?.play),button('Soundroom',()=>quiet(show,fail)),primary('Done',done)))
  }
  focusReturn=document.activeElement
- modal.replaceChildren(sub('Sound'),message,...controls,el('label','','Local sound pack · ZIP',input),
-  text('Stored in this browser, separately from campaigns.'),
-  bar(button('Test sound',()=>cue('confirm'),'',!audio),button('Remove pack',async()=>{try{await audio.clear();message.textContent=audio.status()}catch{message.textContent='Could not remove the local pack.'}},'',!audio),
-  primary('Done',()=>modal.close())))
- modal.showModal()
+ settings();modal.replaceChildren(panel);modal.showModal()
+ modal.addEventListener('close',close,{once:true})
+ quiet(()=>{unsubscribe=music?.subscribe?.(()=>quiet(refresh,fail))},fail)
+ quiet(async()=>{await audio?.ready;refresh()},fail)
+ quiet(async()=>{await music?.ready;refresh()},fail)
 }
 function exchange(d,sources){
  const selected=sources.find(s=>s.slot===listState.get('source'))||sources[0]
@@ -725,6 +888,13 @@ function abandon(completion){
  ask('Abandon this character?',text('You will lose the unsaved copy.'),'Abandon copy',async()=>{
   await write('Release',{completion});unpublished=false;return home()
  })
+}
+async function finishDraft(d){
+ finalizing=true
+ const status=box('standby',tag('Please stand by'),title('Finalizing character…'),text('Checking your choices. Keep this tab open.'))
+ status.setAttribute('role','status')
+ shell('Finalizing',[status],text('Waiting for confirmation.'),[button('Finalizing…',()=>{},'',true)])
+ await promptSave(await write('Complete',{...stamp(draft),review:d.review}))
 }
 async function promptSave(result){
  unpublished=true;change=draft=null
@@ -817,10 +987,25 @@ const direction=(a,b)=>{
  const [x,y]=xy(a),[u,w]=xy(b)
  return x<u?'→':x>u?'←':y<w?'↓':'↑'
 }
+// Only the worker's in-range test interaction exposes these read-only answers.
+function npcDialog(npc,show){
+ const answer=box('npc-answer')
+ answer.setAttribute('role','status')
+ const respond=(...parts)=>{answer.replaceChildren(...parts);answer.scrollTop=0}
+ const list=values=>el('ul','',values.map(v=>el('li','',display(v))))
+ const menu=()=>show('NPC test',sub(display(npc.name)),box('questions',
+  button('What is your race?',()=>respond(text(display(npc.race)))),
+  button('What is your name?',()=>respond(text(display(npc.name)))),
+  button("What's in your pockets?",()=>respond(npc.inventory.length?list(npc.inventory):text('Empty'))),
+  button('Know any spells?',()=>respond(npc.spells.length?list(npc.spells):text('No spells'))),
+  button('Full sheet',()=>show('NPC test',button('Back to questions',menu),sheet(npc.sheet)))),answer)
+ menu()
+}
 function field(){
+ musicContext('area')
  const v=frame,self=v.actors.find(a=>a.inspection.audience==='self')
  const routes=new Map(v.choices.filter(c=>c.path).map(c=>[c.label,c]))
- const talk=v.choices.find(c=>c.kind==='Talk'),open=v.choices.find(c=>c.kind==='Open')
+ const open=v.choices.find(c=>c.kind==='Open')
  const occupants=new Map(v.actors.map(a=>[a.cell,a]))
  const origin=xy(self.cell),map=box('map'),layer=el('canvas','terrain'),popup=box('field-menu')
  const caption=el('div','readout'),route=el('b','','Select ground')
@@ -990,9 +1175,11 @@ function field(){
   if(a===self)return showMenu(pos,self.name,'You are here.',primary('Status',showSheet))
   if(a){
    const approach=routes.get(a.approach)
-   const info=a.description+' '+(!a.inReach?'Out of reach.':talk?'Talk · +'+v.talkSeconds+' s. After action · '+clock(talk.forecast):'No questions available.')
+   const npc=a.inReach&&a.testDialogue
+   const talk=v.choices.find(c=>c.kind==='Talk'&&(c.cell===a.cell||c.cell==null&&v.actors.length===2))
+   const info=a.description+' '+(!a.inReach?'Out of reach.':npc?'Test questions available.':talk?'Talk · +'+v.talkSeconds+' s. After action · '+clock(talk.forecast):'No questions available.')
    return showMenu(pos,a.name,info,approach&&primary('Preview approach',()=>plan(approach)),
-    a.inReach&&talk&&primary(talk.label,()=>commit(talk)))
+    npc?primary('Talk',()=>npcDialog(npc,panel)):a.inReach&&talk&&primary(talk.label,()=>commit(talk)))
   }
   if(c)return plan(c)
   showMenu(pos,'Ground',describe(cell)+' · No route available.')

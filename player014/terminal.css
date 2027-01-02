@@ -395,3 +395,43 @@ dialog:has(.origin-body)>.row{justify-content:space-between}
  .summary-table{font-size:.76rem}
  .summary-table th,.summary-table td{padding:.24rem .16rem}
 }
+
+/* Stage B correction. Busy colors acknowledge input without marking it selected. */
+button.pending{outline:2px dashed var(--amber);outline-offset:-3px;cursor:progress}
+main[aria-busy] .editor .stagehead .tag{font-size:0}
+main[aria-busy] .editor .stagehead .tag:after{content:'Checking…';font-size:.85rem;color:var(--amber)}
+.standby{margin:auto;padding:1rem;border-left:3px solid var(--lime);background:#10261e}
+.skill-panel,.skill-list{display:grid;gap:.35rem;min-height:0}
+.skill-list{overflow:auto;overscroll-behavior:contain}
+.skill-total,.skill-row{display:grid;align-items:center;gap:.4rem;background:#112b20;padding:.4rem}
+.skill-total{grid-template-columns:repeat(3,1fr);color:var(--lime);position:sticky;top:0;background:#173a2c}
+.skill-total .between{flex-wrap:wrap}
+.skill-row{grid-template-columns:minmax(0,1fr) 44px 3ch 44px}
+.skill-row strong{text-align:center}
+.skill-row small,.soundroom small{display:block}
+.skill-row .limit{color:var(--amber)}
+.editor section.current:has(.skill-panel){display:flex;flex-direction:column}
+.editor section>.skill-panel{flex:1 0 12rem;grid-template-rows:auto minmax(0,1fr)}
+.skill-panel:has(.warn){grid-template-rows:auto auto minmax(0,1fr)}
+.spell-browser .row>*{min-width:0;flex:1;padding:.25rem}
+.spell-browser .trait-list .tag{margin:.5rem 0 .2rem}
+.spell-browser .trait-list button[aria-pressed=true]:after{content:' ✓'}
+.spell-copy p{white-space:pre-line;margin-top:.5rem}
+.spell-copy strong{text-align:right}
+.editor section[aria-label="Spells"] .learning-balance{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.3rem}
+.editor .learning-balance .tag{margin:0}
+.soundroom{display:grid;gap:.45rem;overflow-wrap:anywhere}
+.soundroom .row{flex-wrap:wrap}
+.soundroom .row>div{flex:1}
+.soundroom p,.soundroom h2,.soundroom .tag{margin:0}
+.soundroom .card label:first-child{display:grid;grid-template-columns:6rem minmax(0,1fr) 4ch;align-items:center}
+.soundroom .card{margin:0}
+.sound-modes,.questions{display:flex;flex-wrap:wrap;gap:.3rem}
+.npc-answer{padding:.75rem;color:var(--lime);overflow:auto}
+.npc-answer ul{padding-left:1.3rem}
+@media(max-width:420px){
+ .skill-total{font-size:.78rem}
+ .soundroom .card label:first-child{grid-template-columns:1fr 4ch}
+ .soundroom input[type=range]{grid-row:2;grid-column:1 / -1}
+ .soundroom output{grid-column:2;grid-row:1}
+}

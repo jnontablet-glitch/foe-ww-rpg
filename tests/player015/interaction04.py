@@ -42,7 +42,7 @@ try:
  assert btn('Hoarder').get_attribute('aria-pressed')=='true'
  search.fill('');shot('selected')
  btn('Hoarder').press('Enter');ready();assert btn('Hoarder').get_attribute('aria-pressed')=='false'
- stage(7);click('Next →');assert btn('Automatic').is_visible();click('Next →')
+ stage(8);click('Next →');assert btn('Automatic').is_visible();click('Next →')
  assert btn('Complete').is_enabled()
  assert p.locator('nav button').filter(has_text='Inventory Management').count()
  p.evaluate('events.length=0')

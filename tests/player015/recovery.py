@@ -12,13 +12,13 @@ try:
  create();stage(1)
  p.locator('section input').first.fill('Willow West');p.keyboard.press('Tab');ready()
  assert p.locator('section input').first.input_value()=='Willow West'
- stage(7)
+ stage(8)
  quantity(0);click('Confirm quantity')
  assert p.locator('dialog').is_visible()
  click('Cancel')
  quantity(20);click('Confirm quantity')
  assert 'item.acquire' not in p.evaluate('events')
- shot('budget');click('Discard');stage(7)
+ shot('budget');click('Discard');stage(8)
  quantity(2)
  other=p.context.new_page();other.goto(url)
  other.get_by_role('button',name='Resume draft 1').click()
@@ -29,7 +29,7 @@ try:
  assert 'item.acquire' not in p.evaluate('events')
  shot('stale');click('Retry recovery');other.close()
  if btn('Resume draft 1').is_visible():click('Resume draft 1')
- stage(7);quantity(2)
+ stage(8);quantity(2)
  p.evaluate("""()=>{
   const post=Worker.prototype.postMessage
   Worker.prototype.postMessage=function(data,ports){
@@ -43,7 +43,7 @@ try:
  assert 'item.acquire' not in p.evaluate('events')
  p.reload();ready()
  if btn('Resume draft 1').is_visible():click('Resume draft 1')
- stage(7)
+ stage(8)
  assert '×2' in p.locator('.lots').first.inner_text()
  assert 'item.acquire' not in p.evaluate('events')
  p.get_by_label('Find stock').fill('Travel Rations')

@@ -5,13 +5,16 @@ exec(Path('tests/player014/interaction.py').read_text().split('def modes():')[0]
 # Preserve the old setup for the client-reopen regression.
 setup_character=create
 def fill_choices():
- for index,label in enumerate(['STR','CHA','Leadership','Leadership','Leadership']):
+ for index,label in enumerate(['STR','CHA']):
   p.locator('dialog select').nth(index).select_option(label=label);ready()
 def create():
  click('Create character →');fill()
  pick('Earth Pony');click('Next →');click('Next →');pick('NLR Citizen')
  click('Background choices');fill_choices();click('Confirm')
- stage(9)
+ stage(6)
+ for i in range(3):
+  p.locator('section fieldset').nth(i).get_by_role('button',name='Leadership',exact=True).click();ready()
+ stage(10)
 def pick(n,i=0):
  p.get_by_role('button',name=n,exact=True).nth(i).click();ready()
  assert not btn('Apply').count()
@@ -28,7 +31,7 @@ def snap(n):
 open_page()
 p.evaluate("window.events=[];window.wwAudio={play:(name,category)=>events.push(name),unlock:()=>{}}")
 try:
- click('Sound');assert p.locator('dialog input:disabled').count()==5;click('Done')
+ click('Sound');assert not p.locator('dialog input[type=file]').count();click('Done')
  create()
  assert btn('Complete').is_enabled()
  stage(3)
@@ -40,7 +43,7 @@ try:
  assert not p.locator('aside').count()
  click('Add STR');assert '9 POINTS REMAINING' in p.locator('.scores').inner_text()
  click('Refund STR');assert '10 POINTS REMAINING' in p.locator('.scores').inner_text()
- stage(7)
+ stage(8)
  stock=p.locator('.lots').last
  bag=p.locator('.lots').first
  p.get_by_label('Find stock').fill('Travel Rations')
@@ -63,7 +66,7 @@ try:
  for name in ['Inventory','Magic','Journal','General Info']:
   click(name);shot('sheet-'+name.split()[0])
  click('Close')
- stage(9);confirm();click('Continue without saving');click('Select as main');click('Confirm start')
+ stage(10);confirm();click('Continue without saving');click('Select as main');click('Confirm start')
  p.evaluate("""()=>{window.gaps=0;new MutationObserver(()=>{if(!document.querySelector('.map canvas'))gaps++}).observe(document.querySelector('main'),{childList:true,subtree:true})}""")
  for w,h in [(1366,768),(1024,600),(768,1024),(360,640),(320,568),(683,384)]:
   width(w,h);snap('field-'+str(w))

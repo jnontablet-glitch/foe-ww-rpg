@@ -114,6 +114,7 @@ export async function draftView(R,d,book,commit=false){
  const b=c.backgrounds[background]
  let sheet=blank(d.choices),afterBackground=pending,settlement=pending,calc=null,dead=false
  if(species){sheet.species=known(species);sheet.equipmentSlots=known(equipmentSlots(c,species))}
+ const fixedSkills=[],freeSlots=new Set()
  const x={name,sex,age,release:R.id,rev:d.rev,evidence:book.evidence,species,background,free:[],branch:[],extra:[],specialty:null,gear:null,spells:[],options:{},purchase:[],traits:[],gift:[],penalties:[]}
  if(b){
   sheet.background=known(b.name)
@@ -126,14 +127,16 @@ export async function draftView(R,d,book,commit=false){
   const stage=!issues.length?backgroundStage(R,x,alloc):null
   if(stage)afterBackground=known(stage.afterBackground)
   for(const [i,t] of b.training.entries()){
-   if(t.oneOf.length===1&&!['any','education','upbringing'].includes(t.oneOf[0]))continue
+   if(t.oneOf.length===1&&!['any','education','upbringing'].includes(t.oneOf[0])){fixedSkills.push(t.rank+' · '+t.oneOf[0]);continue}
    const exclude=b.distinctTrainingSlots?.find(([,v])=>v===i)
    const list=t.oneOf.length>1?t.oneOf:skills
    const v=one('training','branch',group+'.branch'+i,t.rank+' skill '+(i+1),skill(list).map(o=>exclude&&x.branch[exclude[0]]===o.value?{...o,enabled:false,reason:'Upbringing must differ from education.'}:o))
+   if(list===skills)freeSlots.add(group+'.branch'+i)
    if(v)x.branch.push(v)
   }
   if(stage)for(let i=0;i<stage.slots;i++){
    const v=one('training','extra','extra.n'+i,'extra training '+(i+1),skill(skills))
+   freeSlots.add('extra.n'+i)
    if(v)x.extra.push(v)
   }
   if(stage)budgets.push(budget('training','Extra training','choices',stage.slots,x.extra.length))
@@ -254,7 +257,9 @@ export async function draftView(R,d,book,commit=false){
  sheet.incomplete=issues.map(i=>i.message)
  const permitted=['Propose','Randomize','Restart','Preview','Cancel']
  if(book.evidence.method==='roll'&&alloc.remaining)permitted.push('Reroll')
- const view={draft:d.draft,rev:d.rev,rules:R.id,permitted,choices,scores:alloc.scores,afterAllocation:species?known(alloc.afterAllocation):pending,
+ // v0.1 presentation bridge only. Retain training nodes and persisted order.
+ for(const item of [...slots,...issues])if(freeSlots.has(item.slot))item.placement='skills'
+ const view={fixedSkills,draft:d.draft,rev:d.rev,rules:R.id,permitted,choices,scores:alloc.scores,afterAllocation:species?known(alloc.afterAllocation):pending,
  afterBackground,slots,budgets,cartQuotes,settlement,issues,removed,sheet}
  return {view,dead,calc,x,book:calc?.book??book,ready:!!calc&&!issues.length&&!removed.length}
 }

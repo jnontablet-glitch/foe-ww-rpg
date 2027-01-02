@@ -7,30 +7,9 @@ try{
  const button=name=>p.getByRole('button',{name,exact:true}).first()
  const click=async name=>{await button(name).click();await p.locator('main:not([aria-busy]) section').waitFor({state:'attached'})}
  await click('Sound')
- const file=p.locator('dialog input[type=file]')
- await file.setInputFiles({name:'bad.zip',mimeType:'application/zip',buffer:Buffer.alloc(200)})
- await p.getByText(/Unable to use/).waitFor()
- if(process.argv[4]){
-  await file.setInputFiles(process.argv[4])
-  await p.getByText('Ready · local UI pack').waitFor()
-  await click('Test sound')
-  await p.locator('dialog input[type=checkbox]').first().check()
-  await p.locator('dialog input[type=range]').first().fill('23')
-  await p.reload()
-  await click('Sound')
-  assert.ok(await p.locator('dialog input[type=checkbox]').first().isChecked())
-  assert.equal(await p.locator('dialog input[type=range]').first().inputValue(),'23')
-  await p.getByText('Ready · local UI pack').waitFor()
-  await p.locator('dialog input[type=checkbox]').first().uncheck()
-  assert.deepEqual(await p.evaluate(async()=>{
-   const a=(await import('./transport.mjs')).createAudio()
-   await a.ready;a.unlock()
-   return [await a.play('item.acquire','apparel','test'),await a.play('item.acquire','apparel','test'),await a.play('absent')]
-  }),[true,false,false])
-  await click('Remove pack')
-  await p.getByText('No local pack').waitFor()
-  console.log('PASS local ZIP decode, volume/mute persistence, duplicate receipt, missing cue and removal')
- }
+ assert.equal(await p.locator('dialog input[type=file]').count(),0)
+ await click('Soundroom')
+ await click('Back to sound')
  await click('Done')
  await click('Create character →')
  await p.locator('input').first().fill('River')
@@ -40,12 +19,17 @@ try{
  await click('Begin character')
  await click('Earth Pony');await click('Next →');await click('Next →');await click('NLR Citizen')
  await click('Background choices')
- for(const [i,label] of ['STR','CHA','Leadership','Leadership','Leadership'].entries()){
+ for(const [i,label] of ['STR','CHA'].entries()){
   await p.locator('dialog select').nth(i).selectOption({label})
   await p.locator('main:not([aria-busy]) section').waitFor({state:'attached'})
  }
  await click('Confirm')
- await p.locator('nav button').nth(6).click()
+ await p.locator('nav button').nth(5).click()
+ for(let i=0;i<3;i++){
+  await p.locator('section fieldset').nth(i).getByRole('button',{name:'Leadership',exact:true}).click()
+  await p.locator('main:not([aria-busy]) section').waitFor({state:'attached'})
+ }
+ await p.locator('nav button').nth(7).click()
  const mag='GP9 Magazine · 10 rounds'
  const group=p.getByLabel('Item category')
  await group.selectOption({label:'Magazines'})

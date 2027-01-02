@@ -101,13 +101,14 @@ function grouped(records,render){
  return Array.from(groups,([name,items])=>[name&&tag(name),render(items)])
 }
 export function inventory(s){
+ const rows=s.inventoryRows??s.items
  const linked=i=>{const item=s.items.find(t=>t.ordinal===i);return item?'#'+i+' '+display(item.label):'Unknown'}
  return box('',availability(s.equipmentSlots),row('Personal caps',val(s.caps)),s.load.state==='known'?load(s.load.value):row('Load',val(s.load)),
  s.ammo.length>0&&tag('Ammunition'),
  s.ammo.map(a=>box('card',el('b','',display(a.label)),row('Loaded',a.loaded),row('Loose',a.loose),row('Total',a.total))),
  s.feeds.map(f=>row(cap(f.kind)+' · '+display(f.label),meter(f.rounds))),
- tag('Possessions · '+s.items.length),
- grouped(s.items,items=>items.map(i=>detail('#'+i.ordinal+'  '+display(i.label)+' ×'+i.quantity+' · '+i.origin,i.detail&&text(i.detail),
+ tag('Possessions · '+rows.length),
+ grouped(rows,items=>items.map(i=>detail((i.ordinal==null?'':'#'+i.ordinal+'  ')+display(i.label)+' ×'+i.quantity+' · '+i.origin,i.detail&&text(i.detail),
  row('Unit',i.unit),row('Equipped',val(i.equipped,b=>b?'Yes':'No')),row('Condition',meter(i.condition)),
  row('Bulk',val(i.bulk)),row('Rarity',val(i.rarity)),i.handling.length>0&&row('Handling',i.handling.join(' / ')),
  i.projectileQuote.state!=='inapplicable'&&quote('Projectile price',i.projectileQuote,true),

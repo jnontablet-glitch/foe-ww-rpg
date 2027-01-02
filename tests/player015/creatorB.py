@@ -61,9 +61,8 @@ try:
   choose('Practiced skill 1','Small Guns')
   choose('specialty','Bodyguard')
   choose('equipment')
-  extra=p.locator('dialog select[aria-label^="extra training"]')
-  for i in range(extra.count()):
-   extra.nth(i).select_option(index=i+1);ready()
+  assert not p.locator('dialog select[aria-label^="extra training"]').count()
+  assert 'Intimidation' in p.locator('dialog').inner_text()
   assert btn('Confirm').is_enabled()
   click('Confirm');assert count('Replace')==before+1
   click('Background choices')
@@ -71,7 +70,11 @@ try:
   choose('specialty','Combat Veteran')
   p.keyboard.press('Escape');ready()
   assert count('Replace')==before+1
-  stage(7)
+  stage(6)
+  assert p.get_by_role('heading',name='Skills').is_visible()
+  for i in range(p.locator('section fieldset').count()):
+   p.locator('section fieldset').nth(i).locator('button:enabled').nth(i).click();ready()
+  stage(8)
   assert not p.locator('fieldset').count()
   before=count('Replace')
   click('Next →');view();click('Next →')

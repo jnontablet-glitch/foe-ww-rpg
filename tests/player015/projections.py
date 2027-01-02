@@ -24,8 +24,8 @@ try:
  assert 'Unavailable' in info.inner_text()
  assert p.locator('.lots').last.locator('button').count()==1
  p.get_by_label('Group Known').select_option('Blue')
- assert p.locator('fieldset button:visible').count()==7
- assert 'Green' not in p.locator('fieldset .options').inner_text()
+ assert p.locator('.spell-browser .trait-list button:visible').count()==7
+ assert 'Green' not in p.locator('.spell-browser .trait-list').inner_text()
  assert not errors,errors
  print('PASS isolated 320px stock category, price label, description, marker, operator, reason and spell school filtering')
 finally:
