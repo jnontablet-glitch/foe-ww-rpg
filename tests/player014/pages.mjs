@@ -11,7 +11,7 @@ const root='dist/browser'
 const build=JSON.parse(readFileSync(root+'/build.json'))
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()
 assert.equal(build.commit,sha)
-assert.deepEqual(readdirSync(root).sort(),['_headers','build.json','entry.mjs','index.html','range.svg','terminal.css','terminal.mjs','transport.mjs','views.mjs'])
+assert.deepEqual(readdirSync(root).sort(),['_headers','build.json','entry.mjs','index.html','media','range.svg','terminal.css','terminal.mjs','transport.mjs','views.mjs'])
 // 015-A technical player. The release stamp is injected into the HTML.
 const pins=readFileSync('tests/015/pages.sha256','utf8').trim().split('\n')
 for(const line of pins){

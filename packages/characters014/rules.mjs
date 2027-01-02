@@ -135,8 +135,8 @@ export function backgroundStage({c,policy:p},x,a){
  for(const k of x.penalties)change(k,-p.step)
  const clamp=()=>units.forEach((u,j)=>units[j]=Math.max(1,u))
  clamp()
- const afterBackground=units.map(u=>whole(u,p)),slots=Math.max(0,modifier(afterBackground[c.order.indexOf('INT')]))
- return {units,afterBackground,slots}
+ const afterBackground=units.map(u=>whole(u,p))
+ return {units,afterBackground}
 }
 export function trainingPoints(c,x){
  const b=c.backgrounds[x.background]
@@ -147,17 +147,23 @@ export function trainingPoints(c,x){
   granted.push(name)
  }
  let i=0
- for(const {oneOf,rank} of b.training){
+ check(!Object.hasOwn(x,'extra')&&Array.isArray(x.investment))
+ const grants=c.inventory.trainingGrants[x.background]
+ for(const {oneOf,rank,kind} of grants){
+  if(kind==='free')continue
   let name=oneOf[0]
-  if(name==='other')name=b.training[0].oneOf.find(k=>k!==granted[0])
-  else if(oneOf.length>1||['any','education','upbringing'].includes(name)){
-   name=x.branch[i++];check(oneOf.length===1||oneOf.includes(name))
-  }
+  if(kind==='complement')name=grants[0].oneOf.find(k=>k!==granted[0])
+  if(kind==='restricted'){name=x.branch[i++];check(oneOf.includes(name))}
   grant(name,rank)
  }
  check(i===x.branch.length)
- for(const [u,v] of b.distinctTrainingSlots??[])check(granted[u]!==granted[v])
- for(const k of x.extra)grant(k,c.tiers[0][0])
+ unique(x.investment.map(p=>p.option))
+ for(const p of x.investment){
+  keys(p,['field','slot','option','quantity'])
+  const name=c.skillKeys[p.option]
+  check(p.field==='investment'&&p.slot==='skills'&&Object.hasOwn(c.skillKeys,p.option))
+  points[name]=(points[name]??0)+integer(p.quantity,1,110)
+ }
  return points
 }
 export function eligible(R,points){
@@ -190,19 +196,11 @@ export function evaluateBuild(R,x,report){
  if(x.background===296)unique(x.free)
  check(x.gift.length===(x.traits.includes(553)?2:0))
  check(x.free.length===b.boostSlots.filter(k=>k==='*').length)
- const {units,afterBackground,slots}=backgroundStage(R,x,a)
- const change=(k,n)=>{const idx=c.order.indexOf(k);check(idx>=0);units[idx]+=n}
- const clamp=()=>units.forEach((u,j)=>units[j]=Math.max(1,u))
- let i
- check(x.extra.length===slots&&(b.chooseOne.length?b.chooseOne.includes(x.specialty):x.specialty===null))
+ check(b.chooseOne.length?b.chooseOne.includes(x.specialty):x.specialty===null)
+ const {units,afterBackground,available:slots,spent}=skillBudget(R,x,a)
+ check(spent<=slots)
  const points=trainingPoints(c,x)
  const careful=checkSpecialty(R,x,points)
- for(const id of [...x.traits].sort((a,b)=>a-b)){
-  for(const [k,v] of Object.entries(c.traits[id].raw??{}))change(k,v)
-  if(id===553)for(const k of x.gift)change(k,p.step)
-  if(p.trait[id]?.strength)change('STR',p.trait[id].strength)
-  clamp()
- }
  const actor=deriveActor(R,race,units,points,x.traits,careful)
  const status=actor.hp>0?'evaluated':x.evidence.method==='roll'?'deadOnArrival':'invalidHP'
  return {release:R.id,rev:x.rev,...a,slots,afterBackground,...actor,status,
@@ -246,4 +244,22 @@ export function advanceClock({c,policy:p,site},clock,action,rate){
 export function resolvedPerk(background,choice){
  if(!background.chooseOne.length)return background.perk
  return background.chooseOne.includes(choice)?choice:null
+}
+
+export function skillBudget(R,x,a){
+ const {c,policy:p}=R
+ const {units,afterBackground}=backgroundStage(R,x,a)
+ const change=(k,n)=>{const idx=c.order.indexOf(k);check(idx>=0);units[idx]+=n}
+ const clamp=()=>units.forEach((u,j)=>units[j]=Math.max(1,u))
+ for(const id of [...x.traits].sort((a,b)=>a-b)){
+  for(const [k,v] of Object.entries(c.traits[id].raw??{}))change(k,v)
+  if(id===553)for(const k of x.gift)change(k,p.step)
+  if(p.trait[id]?.strength)change('STR',p.trait[id].strength)
+  clamp()
+ }
+
+ const free=sum(c.inventory.trainingGrants[x.background].filter(t=>t.kind==='free').map(t=>t.points))
+ const intellect=whole(units[c.order.indexOf('INT')],p)
+ const available=free+Math.max(0,modifier(intellect)-Number(x.traits.includes(553)))
+ return {units,afterBackground,available,spent:sum(x.investment.map(v=>integer(v.quantity,1,110)))}
 }

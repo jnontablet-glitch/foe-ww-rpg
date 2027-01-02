@@ -6,9 +6,9 @@ export function healthMeter(current,capacity){
  return result
 }
 import {canon,check,limit,digest} from '../../core013/codec.mjs'
-import {resolvedPerk,learningBudget,allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
+import {skillBudget,resolvedPerk,learningBudget,allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
 import {equipmentSlots,lineQuote,summarize,settleBasket,grantBudget} from './gear.mjs'
-import {evaluateRevision,projectAuthorized} from './service.mjs'
+import {evaluateRevision,projectEvaluated} from './service.mjs'
 const known=value=>({state:'known',value}),pending={state:'pending'},na={state:'inapplicable'}
 const meter=n=>({current:known(n),capacity:known(n)})
 const row=(label,detail)=>({label,detail})
@@ -32,7 +32,7 @@ function blank(x){
 async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
  const s=current,{actor:base,plan}=calc,c=R.c,b=c.backgrounds[x.background],race=c.species[x.species]
  const a=s.effective
- const gear=await projectAuthorized(R,x,calc,'creator')
+ const gear=projectEvaluated(R,x,calc)
  const line=i=>c.sourceLines[i].trim()
  const obligations=[],effects=[]
  for(const id of a.suppressBenefits)effects.push(row(c.traits[id].name,'Opposite benefit suppressed. Penalty retained.'))
@@ -56,6 +56,14 @@ async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
  features:race.features.map(i=>row(x.species,line(i))),traits:x.traits.map(i=>row(c.traits[i].name,c.traits[i].lines.map(line).filter(t=>!a.suppressBenefits.includes(i)||!/^Benefits?:/.test(t)).join(' '))),
  perks:resolvedPerk(b,x.specialty)==null?[]:[row(b.name,line(resolvedPerk(b,x.specialty)))],effects,
  spells:base.spells.map(i=>({label:c.spells[i].displayName,...spellView(c,i)})),obligations,caps:known(plan.wallet)}
+}
+// Read-only release data. The client loads one table instead of receiving it in every proposal and receipt.
+export function staticOptions(R){
+ const {c}=R
+ return {release:R.id,stock:Object.entries(c.inventory.stock).map(([key,value])=>({
+  key,label:(c.inventory.ammo[value]??c.inventory.magazines[value]??c.inventory.items[value]).label,
+  help:'',enabled:true,reason:null,...itemView(c,value),unitPrice:c.pools.children[value]?pending:known(lineQuote(c,{id:value,count:1}).unit)
+ })),spells:Object.fromEntries(Object.keys(c.spells).map(id=>['s'+id,spellView(c,id)]))}
 }
 export async function draftView(R,d,book,commit=false){
  const {c}=R,{name,sex,age,picks}=d.choices
@@ -95,10 +103,10 @@ export async function draftView(R,d,book,commit=false){
   }
   check(result.length<=max)
   if(result.length<min)problem(node,slot,'Choose '+title+'.')
-  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:options.map(({key,label,enabled,reason,value,maximum})=>({key,label,help:optionHelp(field,value),enabled,
+  slots.push({node,field,slot,title,min,max,quantityMin:1,quantityMax,options:slot==="purchase"?[]:options.map(({key,label,enabled,reason,value,maximum})=>({key,label,help:optionHelp(field,value),enabled,
    ...(maximum?{maximum}:{}),
    ...(field==='buy'?{...itemView(c,value),unitPrice:c.pools.children[value]?pending:known(lineQuote(c,{id:value,count:1}).unit)}:{}),
-   ...(field==='spells'?spellView(c,value):{}),reason:enabled?null:reason??'Unavailable for this build'}))})
+   reason:enabled?null:reason??'Unavailable for this build'}))})
   return result
  }
  const oneOptional=(...args)=>ask(...args,0,1)[0]?.value
@@ -114,8 +122,8 @@ export async function draftView(R,d,book,commit=false){
  const b=c.backgrounds[background]
  let sheet=blank(d.choices),afterBackground=pending,settlement=pending,calc=null,dead=false
  if(species){sheet.species=known(species);sheet.equipmentSlots=known(equipmentSlots(c,species))}
- const fixedSkills=[],freeSlots=new Set()
- const x={name,sex,age,release:R.id,rev:d.rev,evidence:book.evidence,species,background,free:[],branch:[],extra:[],specialty:null,gear:null,spells:[],options:{},purchase:[],traits:[],gift:[],penalties:[]}
+ const fixedSkills=[];let skillPool=null
+ const x={name,sex,age,release:R.id,rev:d.rev,evidence:book.evidence,species,background,free:[],branch:[],investment:[],specialty:null,gear:null,spells:[],options:{},purchase:[],traits:[],gift:[],penalties:[]}
  if(b){
   sheet.background=known(b.name)
   const group='b'+background
@@ -126,20 +134,30 @@ export async function draftView(R,d,book,commit=false){
   if(b.minusTwoChoices)x.penalties=ask('background','penalty',group+'.penalty','penalties',abilities,b.minusTwoChoices,b.minusTwoChoices).map(o=>o.value)
   const stage=!issues.length?backgroundStage(R,x,alloc):null
   if(stage)afterBackground=known(stage.afterBackground)
-  for(const [i,t] of b.training.entries()){
-   if(t.oneOf.length===1&&!['any','education','upbringing'].includes(t.oneOf[0])){fixedSkills.push(t.rank+' · '+t.oneOf[0]);continue}
-   const exclude=b.distinctTrainingSlots?.find(([,v])=>v===i)
-   const list=t.oneOf.length>1?t.oneOf:skills
-   const v=one('training','branch',group+'.branch'+i,t.rank+' skill '+(i+1),skill(list).map(o=>exclude&&x.branch[exclude[0]]===o.value?{...o,enabled:false,reason:'Upbringing must differ from education.'}:o))
-   if(list===skills)freeSlots.add(group+'.branch'+i)
+  for(const {slot:i,oneOf,rank,kind} of c.inventory.trainingGrants[background]){
+   if(kind==='fixed')fixedSkills.push(rank+' · '+oneOf[0])
+   if(kind==='complement'&&x.branch.length)fixedSkills.push(rank+' · '+b.training[0].oneOf.find(n=>n!==x.branch[0]))
+   if(kind!=='restricted')continue
+   const v=one('training','branch',group+'.branch'+i,rank+' skill '+(i+1),skill(oneOf))
    if(v)x.branch.push(v)
   }
-  if(stage)for(let i=0;i<stage.slots;i++){
-   const v=one('training','extra','extra.n'+i,'extra training '+(i+1),skill(skills))
-   freeSlots.add('extra.n'+i)
-   if(v)x.extra.push(v)
+  x.traits=ask('traits','traits','traits','traits',Object.entries(c.traits).map(([k,v])=>make(Object.keys(R.delta.binding.trait).find(key=>R.delta.binding.trait[key]===+k)??'t'+k,v.name,+k)),...c.formulas.startingTraits).map(o=>o.value)
+  if(x.traits.includes(553))x.gift=ask('traits','gifted','gifted','Gifted abilities',abilities,2,2).map(o=>o.value)
+  nodes.set('skills','skills')
+  x.investment=picks.filter(z=>z.field==='investment'&&z.slot==='skills'&&Object.hasOwn(c.skillKeys,z.option))
+  kept.push(...x.investment)
+  if(!issues.length){
+   const {available,spent}=skillBudget(R,x,alloc),remaining=available-spent
+   const totals=trainingPoints(c,x)
+   if(remaining<0)problem('skills','skills','Refund excess skill points.','budget')
+   const rows=Object.entries(c.skillKeys).map(([option,label])=>{
+    const own=x.investment.find(v=>v.option===option)?.quantity??0
+    const points=totals[label]??0,rank=c.tiers.findLast(t=>t[2]<=points)?.[0]??'Untrained',next=c.tiers.find(t=>t[2]>points)
+    const edit=delta=>({kind:'skill',option,delta})
+    return {label,points,rank,progression:next?next[0]+' at '+next[2]:'Maximum',constraint:points>own?(points-own)+' locked':'',increase:remaining>0&&next?edit(1):null,decrease:own?edit(-1):null}
+   })
+   skillPool={available,spent,remaining,rows,reason:remaining>0?remaining+' unspent points will be forfeited at completion.':''}
   }
-  if(stage)budgets.push(budget('training','Extra training','choices',stage.slots,x.extra.length))
   const {binding,stableBred}=R.delta
   if(background===stableBred.background){
    const spec=binding.specialty
@@ -147,15 +165,13 @@ export async function draftView(R,d,book,commit=false){
    if(x.specialty===stableBred.carefulTraining.selector){
     const p=stableBred.carefulTraining.parameter
     let valid=[]
-    try{valid=eligible(R,trainingPoints(c,x))}catch{problem('training',null,'Complete distinct education and upbringing choices.')}
-    if(!valid.length)problem('training',p.slot,'No eligible trained skills.','ineligible')
-    const k=one('training',p.field,p.slot,'trained skill',valid.map(([key,v])=>make(key,v,key)))
+    try{valid=eligible(R,trainingPoints(c,x))}catch{problem('skills',null,'Complete training choices.')}
+    if(!valid.length)problem('skills',p.slot,'No eligible trained skills.','ineligible')
+    const k=one('skills',p.field,p.slot,'trained skill',valid.map(([key,v])=>make(key,v,key)))
     if(k)x.careful=[{field:p.field,slot:p.slot,option:k,quantity:p.quantity}]
    }
   }else if(b.chooseOne.length)x.specialty=one('background','specialty',group+'.specialty','specialty',b.chooseOne.map(n=>make('f'+n,c.sourceLines[n].split(':')[0],n)))
-  if(x.specialty===432)x.drill=one('training','parameter','drill','weapon drills',skill(c.backgrounds[425].training[1].oneOf))
-  x.traits=ask('traits','traits','traits','traits',Object.entries(c.traits).map(([k,v])=>make(Object.keys(binding.trait).find(key=>binding.trait[key]===+k)??'t'+k,v.name,+k)),...c.formulas.startingTraits).map(o=>o.value)
-  if(x.traits.includes(553))x.gift=ask('traits','gifted','gifted','Gifted abilities',abilities,2,2).map(o=>o.value)
+  if(x.specialty===432)x.drill=one('skills','parameter','drill','weapon drills',skill(c.backgrounds[425].training[1].oneOf))
   if(b.gearAlternatives.length)x.gear=one('kit','weapon',group+'.gear','equipment',b.gearAlternatives.map(id=>make('w'+id,c.items[id]?.displayName??id,id)))
   if(background===457)x.goods=Object.fromEntries(ask('kit','buy','debtor','granted goods',c.pools.debtorGoods.map(id=>make('i'+id,c.items[id].displayName,id)),0,c.pools.debtorGoods.length,8192).map(o=>[o.value,o.quantity]))
   if(x.goods){
@@ -164,9 +180,9 @@ export async function draftView(R,d,book,commit=false){
    if(remaining<0)problem('kit','debtor','Granted goods exceed '+available+' caps.','budget')
   }
   const race=c.species[species]
-  if(race.natural&&[354,402].includes(background)){
+  if(race.natural&&(background===402||background===354&&skillPool?.rows.some(r=>['Sorcery','Spellcraft'].includes(r.label)&&r.points))){
    const ids=background===354?c.magic.basic:c.magic.naturalIds.filter(n=>!race.spellRefs.includes(n)&&n!==4151)
-   x.spells=ask('spellbook','spells',group+'.learn','spells',ids.map(n=>make('s'+n,c.spells[n].displayName,n)),0,background===354?1:ids.length).map(o=>o.value)
+   x.spells=ask('spellbook','spells',group+'.learn','spells',ids.map(n=>make('s'+n,c.spells[n].displayName,n)),background===354?1:0,background===354?1:ids.length).map(o=>o.value)
    for(const n of x.spells){
     const r=c.magic.variable[n]
     if(!r)continue
@@ -251,15 +267,12 @@ export async function draftView(R,d,book,commit=false){
   }
  }
  const removed=picks.filter(z=>!kept.includes(z))
- if(removed.some(z=>z.slot==='b354.branch1')&&x.background===354)problem('training','b354.branch1','Choose upbringing separately from education.','conflict')
  kept.sort((a,b)=>R.nodes.indexOf(nodes.get(a.slot))-R.nodes.indexOf(nodes.get(b.slot))||cmp(a.field,b.field)||cmp(a.slot,b.slot)||cmp(a.option,b.option))
  const choices={name,sex,age,picks:kept}
  sheet.incomplete=issues.map(i=>i.message)
  const permitted=['Propose','Randomize','Restart','Preview','Cancel']
  if(book.evidence.method==='roll'&&alloc.remaining)permitted.push('Reroll')
- // v0.1 presentation bridge only. Retain training nodes and persisted order.
- for(const item of [...slots,...issues])if(freeSlots.has(item.slot))item.placement='skills'
- const view={fixedSkills,draft:d.draft,rev:d.rev,rules:R.id,permitted,choices,scores:alloc.scores,afterAllocation:species?known(alloc.afterAllocation):pending,
+ const view={skillPool,fixedSkills,draft:d.draft,rev:d.rev,rules:R.id,permitted,choices,scores:alloc.scores,afterAllocation:species?known(alloc.afterAllocation):pending,
  afterBackground,slots,budgets,cartQuotes,settlement,issues,removed,sheet}
  return {view,dead,calc,x,book:calc?.book??book,ready:!!calc&&!issues.length&&!removed.length}
 }

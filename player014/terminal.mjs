@@ -12,7 +12,7 @@ const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
 const stamp=d=>({draft:d.draft,rev:d.rev})
 const target=e=>({entry:e.entry,edition:e.edition})
 const uid=()=>crypto.randomUUID().replaceAll('-','')
-const sessionKey='ww15.presentation.4.current'
+const sessionKey='ww15.presentation.5.current'
 let client,busy=false,escape,libraryRev,unpublished=false,stage=0,draft,change,point,frame,session
 let focusReturn,moveKey
 const pane=()=>main.querySelector('.current')
@@ -329,7 +329,7 @@ function renderEditor(){
  const address=d.budgets.filter(b=>stage!==7||b.unit==='caps').map(b=>b.label+' '+val(b.remaining,amount)+' '+b.unit+' left')
  if(address.length&&stage===7)panel.splice(1,0,box('balances',address.map(x=>el('span','',x))))
  const actions=change?bar(button('Discard',discard),button('Fix choice',()=>jump(d.issues[0]),'',!d.issues.length)):
- bar(button('Back',back),stage===reviewStage?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Lock these choices and proceed to the save decision.'),'Confirm completion',()=>finishDraft(d)),!d.ready):primary(issues.length?'Fix choice':'Next →',next))
+ bar(button('Back',back),stage===reviewStage?primary('Complete',()=>ask('Complete '+d.sheet.name+'?',text('Forfeit '+(d.skillPool?.remaining??0)+' unspent skill points and proceed to the save decision.'),'Confirm completion',()=>finishDraft(d)),!d.ready):primary(issues.length?'Fix choice':'Next →',next))
  const previous=main.querySelector('.editor section.current')
  if(previous?.getAttribute('aria-label')===stages[stage]&&main.querySelector('nav').childElementCount===rail.childElementCount){
   // Keep navigation, focus context and the scroll host mounted during edits.
@@ -579,9 +579,10 @@ function skillPanel(d){
 }
 function spellDetails(o){
  const i=o.info??{}
- return box('spell-copy',...['category','skill','action','cost','frequency','range','requirements','effects'].filter(k=>i[k]!=null&&i[k]!=='')
+ return box('spell-copy',...['category','skill','action','cost','frequency','range','effects'].filter(k=>i[k]!=null&&i[k]!=='')
   .map(k=>row(k==='category'?'School':cap(k),Array.isArray(i[k])?i[k].join(' · '):String(i[k]))),
-  text(i.description||o.detail||o.help||'Description unavailable.'))
+  i.requirements&&detail('Duration and casting rules',text(i.requirements)),
+  i.effects?detail('Full spell text',text(i.description)):text(i.description||o.detail||o.help||'Description unavailable.'))
 }
 function spellPanel(d,s,id,picks,set){
  const state=listState.get(s.slot)??{query:'',group:'',scroll:0}

@@ -51,10 +51,10 @@ try{
   await play('Act',{session,revision:v.revision,requestId:id(),handle})
   return view(session)
  }
- assert.equal((await call('Catalog')).nodes.length,18)
+ assert.equal((await call('Catalog')).nodes.length,19)
  const d=await begin()
  assert.equal(d.sheet.name,'River Stone')
- const picks=[pick('species','species','s220'),pick('background','background','b296'),pick('free','b296.free0','str'),pick('free','b296.free1','cha'),...[0,1,2].map(n=>pick('branch','b296.branch'+n,'skill.leadership'))]
+ const picks=[pick('species','species','s220'),pick('background','background','b296'),pick('free','b296.free0','str'),pick('free','b296.free1','cha'),{...pick('investment','skills','skill.leadership'),quantity:3}]
  const built=await edit(d,picks)
  const done=await complete(built)
  const saved=await save(done,0)
@@ -62,8 +62,9 @@ try{
  assert.notEqual(a,b)
  assert.deepEqual((await view(a)).actors[1].inspection,{audience:'observed'})
  for(const cell of ['c11.05','c10.05','c09.05'])await step(a,cell)
- const talked=await step(a,'Who runs this crossing?')
- assert.equal(talked.clock.elapsedSeconds,600)
+ const talked=await view(a)
+ assert.equal(talked.actors.find(x=>x.cell==='c08.05').testDialogue.race,'Bat Pony')
+ assert.equal(talked.clock.elapsedSeconds,0)
  assert.deepEqual(talked.clock.carry,['1','2'])
  assert.equal((await view(b)).answer,null)
  await boot()
@@ -71,7 +72,7 @@ try{
  await step(a,'c10.05')
  const back=await step(a,'c11.05')
  assert.deepEqual(back.clock.carry,['5','6'])
- console.log('PASS real worker lifecycle, two worlds, exact Talk and return across reload')
+ console.log('PASS real worker lifecycle, two worlds, read-only guard and return across reload')
  const prefix=await play('Recover',{session:a,through:3,requestId:id()})
  assert.equal((await view(prefix.session)).answer,null)
  assert.equal((await view(a)).answer,talked.answer)
@@ -83,21 +84,18 @@ try{
  console.log('PASS prefix branch and archive restore')
  const careful=pick('parameter','stable-bred.careful-training.skill','skill.leadership')
  const stable=[pick('species','species','s266'),pick('background','background','b354'),pick('free','b354.free1','int'),
-  ...['repair','sneak','repair'].map((k,i)=>pick('branch','b354.branch'+i,'skill.'+k)),pick('extra','extra.n0','skill.leadership'),
+  {...pick('investment','skills','skill.repair'),quantity:7},pick('investment','skills','skill.leadership'),
   pick('specialty','stable-bred','stable-bred.careful-training'),careful]
  let draft=await edit(await begin(),stable)
  const base=(await preview(draft))
  assert.ok(base.ready,JSON.stringify(base.issues))
- const branch=v=>v.slots.find(x=>x.slot==='b354.branch1').options
- const repair=branch(base).find(x=>x.key==='skill.repair')
- assert.equal(repair.enabled,false)
- assert.match(repair.reason,/differ from education/)
- assert.equal(branch(base).find(x=>x.key==='skill.sneak').enabled,true)
- assert.equal(base.slots.find(x=>x.slot==='b354.branch2').options.find(x=>x.key==='skill.repair').enabled,true)
- console.log('PASS conflicting upbringing disabled with reason, separate third grant enabled')
+ assert.equal(base.skillPool.spent,8)
+ assert.equal(base.skillPool.rows.find(x=>x.label==='Repair').rank,'Proficient')
+ assert.equal(base.slots.some(x=>x.slot.startsWith('b354.branch')),false)
+ console.log('PASS pooled Stable training and rank')
  const lead=s=>s.skills.find(t=>t.label==='Leadership')
  assert.equal(base.sheet.leadership.value,lead(base.sheet).baseline.value+2)
- const broken=await change(draft,stable.map(p=>p.field==='extra'?{...p,option:'skill.medicine'}:p))
+ const broken=await change(draft,stable.map(p=>p.field==='investment'&&p.option==='skill.leadership'?{...p,option:'skill.medicine'}:p))
  assert.deepEqual(broken.after.removed,[careful])
  assert.ok(broken.after.issues.some(p=>p.slot===careful.slot))
  await call('Discard',{...stamp(draft),proposal:broken.proposal})
@@ -195,7 +193,7 @@ try{
  const faultStart=await select(saved,4)
  const beforeAbort=await page.evaluate(async()=>{
   const get=q=>new Promise(ok=>q.onsuccess=()=>ok(q.result))
-  const db=await get(indexedDB.open('ww15-creator-v4'))
+  const db=await get(indexedDB.open('ww15-creator-v5'))
   const count=await get(db.transaction('sessions').objectStore('sessions').count())
   db.close();return count
  })
@@ -203,7 +201,7 @@ try{
  await call('Start',{requestId,selection:faultStart.selection,libraryRev:4},'storage')
  const pending=await page.evaluate(async id=>{
   const get=q=>new Promise(ok=>q.onsuccess=()=>ok(q.result))
-  const db=await get(indexedDB.open('ww15-creator-v4'))
+  const db=await get(indexedDB.open('ww15-creator-v5'))
   const count=await get(db.transaction('sessions').objectStore('sessions').count())
   const intent=JSON.parse(await get(db.transaction('intents').objectStore('intents').get(id)))
   db.close();return {count,session:intent.session}
@@ -217,7 +215,7 @@ try{
  console.log('PASS aborted genesis atomic rollback, private intent and original session recovery')
  const original=await page.evaluate(async session=>{
   const get=q=>new Promise(ok=>q.onsuccess=()=>ok(q.result))
-  const db=await get(indexedDB.open('ww15-creator-v4'))
+  const db=await get(indexedDB.open('ww15-creator-v5'))
   const store=()=>db.transaction('sessions','readwrite').objectStore('sessions')
   const k=[session,'head',0],raw=await get(store().get(k)),head=JSON.parse(raw)
   head.state.at='c03.03'
@@ -231,10 +229,10 @@ try{
  assert.equal((await view(b)).answer,null)
  console.log('PASS altered head refused, verified prefix recovered, sibling unaffected')
  const entered=await begin()
- const duplicateInput={...stamp(entered),edit:{kind:'choices',choices:{...entered.choices,picks:stable.map(o=>o.slot==='b354.branch1'?{...o,option:'skill.repair'}:o)}}}
+ const duplicateInput={...stamp(entered),edit:{kind:'choices',choices:{...entered.choices,picks:stable.map(o=>o.option==='skill.repair'?{...o,quantity:99}:o)}}}
  const denied=await call('Propose',duplicateInput)
  assert.equal(denied.canApply,false)
- assert.ok(denied.after.issues.some(i=>i.slot==='b354.branch1'))
+ assert.ok(denied.after.issues.some(i=>i.slot==='skills'))
  await call('Cancel',{...stamp(entered),requestId:id()})
  const chemPicks=[pick('species','species','s220'),pick('background','background','b366'),pick('branch','b366.branch0','skill.survival'),
  ...['per','agi','int','lck'].map(k=>pick('penalty','b366.penalty',k))]
@@ -246,7 +244,7 @@ try{
  assert.deepEqual(now.actors[0].inspection.sheet.hp,chem.sheet.hp)
  await boot()
  assert.deepEqual((await view(w)).actors,now.actors)
- console.log('PASS distinct upbringing, full health through Chem Addict start and reopen')
+ console.log('PASS excess points rejected, full health through Chem Addict start and reopen')
  const background=(n,s=220)=>[pick('species','species','s'+s),pick('background','background','b'+n)]
  const debt=[...background(457),pick('free','b457.free0','cha'),pick('penalty','b457.penalty','per'),pick('branch','b457.branch1','skill.sneak'),pick('specialty','b457.specialty','f465'),pick('buy','debtor','i1265'),pick('buy','purchase','i1265')]
  let borrower=await begin()
@@ -302,12 +300,12 @@ try{
   assert.equal(snap.sheet.load.value.chargedBulk,bulk)
   assert.deepEqual([snap.sheet.rates[0].feet.value,snap.sheet.dodge.value],bulk===9?[30,13]:[20,12])
   const run=await publishOnce(await complete(e))
-  for(const cell of ['c11.05','c10.05','c09.05','Who runs this crossing?'])await step(run,cell)
+  for(const cell of ['c11.05','c10.05','c09.05'])await step(run,cell)
   await boot()
   assert.deepEqual((await view(run)).actors[0].inspection.sheet,snap.sheet)
   await step(run,'c10.05')
   const {clock}=await step(run,'c11.05')
-  assert.equal(clock.elapsedSeconds+6*Number(clock.carry[0])/Number(clock.carry[1]),bulk===9?605:607.5)
+  assert.equal(clock.elapsedSeconds+6*Number(clock.carry[0])/Number(clock.carry[1]),bulk===9?5:7.5)
   console.log('PASS Earth Driver',bulk,clock)
  }
  await call('ReadStarter',{entry:saved.entry.entry,edition:1})

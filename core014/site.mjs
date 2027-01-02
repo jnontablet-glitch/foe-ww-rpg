@@ -25,12 +25,12 @@ export function place(R,calc,campaign,holder){
  check(grid.rows.length===grid.height&&grid.rows.every(s=>s.length===grid.width))
  const items=mapLedger(calc.rows,campaign,holder)
  checkMapping(calc.rows,items,campaign,holder)
- return {campaign,holder,items,bindings:[{alias:site.main.alias,id:[campaign,holder]},{alias:resident.alias,id:[campaign,resident.slot]}],
+ return {campaign,holder,items,bindings:[{alias:site.main.alias,id:[campaign,holder]},...(site.testActors??[resident]).map(r=>({alias:r.alias,id:[campaign,r.slot]}))],
   initial:remember(site,{at:grid.entry,clock:site.clock,memory:[],open:grid.door.open,answered:null})}
 }
 function canTalk(site,s){
  const w=geometry(site)
- return !s.answered&&reach(w,position(site,s),w.officer)
+ return !site.testActors&&!s.answered&&reach(w,position(site,s),w.officer)
 }
 function walk(R,clock,path,rate,visit){
  for(const cell of path.slice(1)){
@@ -90,7 +90,20 @@ export function frame(R,state,revision,session,calc,sheet,windowed=false){
  const door=state.door?{...state.door,visible:visible.edges.has(w.door)}:null
  if(door?.visible&&canOpen(w,s,w.door))option('Open',{op:'Open'},state.clock,{kind:'Open'})
  const actors=[{cell:state.at,name:sheet.name,inspection:{audience:'self',sheet}}]
- if(visible.cells.has(mp.cell)){
+ for(const npc of w.occupants??[]){
+  if(!visible.cells.has(npc.cell))continue
+  const inReach=reach(w,s,npc)
+  const actor={cell:npc.cell,name:npc.name,description:npc.guard?'Test customs guard.':'Test resident.',inspection:{audience:'observed'},inReach}
+  if(inReach){
+   const sheet=npc.sheet
+   actor.testDialogue={name:npc.name,race:sheet.species.value,sheet,inventory:sheet.inventoryRows.map(r=>r.label+' ×'+r.quantity),spells:sheet.spells.map(r=>r.label)}
+  }else{
+   try{const end=route(w,s,null,npc).at(-1);if(routes.has(end))actor.approach=end}
+   catch(e){if(e.message!=='unavailable')throw e}
+  }
+  actors.push(actor)
+ }
+ if(!w.occupants&&visible.cells.has(mp.cell)){
   const actor={cell:mp.cell,name:mp.name,description:mp.description,inspection:{audience:'observed'},inReach:reach(w,s,w.officer)}
   if(canTalk(site,state))option(mp.question,{op:'Talk'},advanceClock(R,state.clock,'Talk'),{kind:'Talk'})
   if(!actor.inReach){

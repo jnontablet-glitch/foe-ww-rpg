@@ -82,6 +82,10 @@ export async function projectAuthorized(R,x,calculation,audience){
  check(audience==='creator'&&x.release===R.id&&x.rev===calculation.actor.rev)
  const proof=await evaluateRevision(R,x,calculation.book)
  for(const part of ['actor','plan','rows','summary','active'])check(canon(proof[part])===canon(calculation[part]))
+ return projectEvaluated(R,x,proof)
+}
+// Only the evaluator's current in-memory result reaches this path. Imports use projectAuthorized.
+export function projectEvaluated(R,x,proof){
  const {rows,summary}=proof,c=R.c
  const index=new Map(rows.map(r=>[r.serial,r.serial]))
  const feeds=[],items=[]
@@ -104,5 +108,16 @@ export async function projectAuthorized(R,x,calculation,audience){
    powerCell:r.cell?known(index.get(r.cell)):na,handling,rounds,shots:r.shots?known(meter(r.shots,r.capacity)):na,
    bulk:r.light!=null?known(r.light+' Light'):unknown,rarity:r.rarity!=null?known(r.rarity):unknown,origin:r.origin})
  }
- return {items,feeds,ammo:summary.balances.map(([id,counts])=>({label:displayName(c,id),...counts})),load:known(summary.load)}
+ const groups=new Map(),inventoryRows=[]
+ for(const [i,r] of rows.entries()){
+  const item=items[i],gear=c.items[r.id]
+  if(!['item','loose'].includes(r.kind)||r.condition!=null||gear?.skill||gear?.armorSkill||r.equipped||r.program||r.mount||r.broken||r.shots!=null||r.rounds!=null||r.unique||r.treasure||gear?.unique||gear?.treasure||/treasure/i.test(item.category??'')){
+   inventoryRows.push(item);continue
+  }
+  const {ordinal,quantity,...rest}=item
+  const id=canon([r.kind,r.id,r.variant??null,r.container??null,rest])
+  if(groups.has(id))groups.get(id).quantity+=quantity
+  else{const group={...rest,quantity};groups.set(id,group);inventoryRows.push(group)}
+ }
+ return {inventoryRows,items,feeds,ammo:summary.balances.map(([id,counts])=>({label:displayName(c,id),...counts})),load:known(summary.load)}
 }

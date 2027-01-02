@@ -18,7 +18,7 @@ export async function reserve(tx,kind){
 export async function freeze(R,d,book,creation){
  const result=await draftView(R,d,book)
  check(result.ready&&handle(creation))
- const recipe={schema:'ww15.recipe.1',release:R.id,creation,choices:result.view.choices,activeDraws:result.calc.active}
+ const recipe={schema:'ww15.recipe.2',forfeited:result.view.skillPool.remaining,release:R.id,creation,choices:result.view.choices,activeDraws:result.calc.active}
  const proof={recipe,receipt:await hash(book),trace:await hash(result.calc.calls)}
  const starter=await definition(R,d,result.calc,creation,recipe)
  await verifySeedItems(starter,result.calc.rows)

@@ -1,5 +1,5 @@
 import {canon,token,parse,check,Mi} from '../core013/codec.mjs'
-const key='ww15.creator.4.intent'
+const key='ww15.creator.5.intent'
 // Keep same-document double connects separate from competing tabs.
 let active=false
 export async function connect(){
@@ -68,6 +68,16 @@ async function acquire(){
     saved.selection=command.source.kind==='session'?body.result.selection:null
     persist()
    }
+   if(body.ok&&channel==='creator'){
+    for(const v of [body.result,body.result.before,body.result.after]){
+     if(!v?.slots)continue
+     check(v.rules===releaseTable.release)
+     for(const slot of v.slots){
+      if(slot.slot==='purchase')slot.options=structuredClone(releaseTable.stock)
+      if(slot.field==='spells')for(const option of slot.options)Object.assign(option,structuredClone(releaseTable.spells[option.key]))
+     }
+    }
+   }
    return body
   }finally{busy=false}
  }
@@ -99,4 +109,6 @@ async function acquire(){
 
 export {applyPage} from '../core014/atlas.mjs'
 export {id as cellId} from '../core014/exploration.mjs'
+import {createMusic} from './media.mjs'
+globalThis.wwMusic??=createMusic(mediaBank)
 export {createAudio} from './sound.mjs'

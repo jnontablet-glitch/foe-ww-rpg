@@ -24,8 +24,10 @@ export function detail(c,id){
 export function spellInfo(c,id){
  const {action,frequency,evidenceRange:[start,end]}=c.inventory.spells[id]
  const s=c.spells[id]
+ const x=c.inventory.spellIndex[id],line=i=>c.spellEvidence[i]
  return {category:s.school,skill:s.skill,action,frequency:frequency??null,cost:s.cost,
-  description:Array.from({length:end-start},(_,i)=>c.spellEvidence[start+i]).filter(Boolean).join('\n')}
+  range:line(x.fields.Range),requirements:[line(x.fields.Duration),...Array.from({length:9},(_,i)=>line(2954+i))].join('\n'),effects:x.effects.map(line).join('\n'),
+  description:Array.from({length:x.through-start+1},(_,i)=>line(start+i)).join('\n')}
 }
 // Start every revision from checked issuance. Draft transfers express desired totals, never deltas.
 export function arrange(c,rows,orders=[]){

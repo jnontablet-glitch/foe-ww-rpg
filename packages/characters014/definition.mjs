@@ -78,6 +78,7 @@ export async function bindDomain(R,stored,campaign){
  const pool={current:unknown,capacity:unknown}
  const values={special,hp:pool,sp:pool}
  for(const k of Object.keys(d.seed))if(!Object.hasOwn(values,k))values[k]=unknown
+ function mapItems(d,main){
  const entries=d.items.value.entries
  const ids=new Map(entries.map(r=>[r.serial,[...main,r.serial]]))
  check(ids.size===entries.length)
@@ -89,7 +90,22 @@ export async function bindDomain(R,stored,campaign){
   if(supply?.kind==='device')for(const k of ['projectile','cell'])if(supply[k]!=null)supply[k]=lookup(supply[k])
   return {...out,id:lookup(serial),owner:main,holder:known(main),location:na}
  })
+ return items
+ }
+ const items=mapItems(d,main)
  const actor=(id,definition,values,cell,inventoryCoverage)=>({id,definition,values,inventoryCoverage,placement:{locale:pins.locale,cell,footprint:1}})
+ if(site.testActors){
+  const ledger=[{slot:main[1],definition:stored.ref}],bindings=[{alias:site.main.alias,id:main}]
+  const actors=[actor(main,stored.ref,d.seed,site.grid.entry,facts(d.source).known('complete'))]
+  for(const npc of site.testActors){
+   const id=[campaign,npc.slot]
+   ledger.push({slot:npc.slot,definition:npc.ref})
+   bindings.push({alias:npc.alias,id})
+   actors.push(actor(id,npc.ref,npc.values,npc.cell,known('complete')))
+   items.push(...mapItems(npc,id))
+  }
+  return {schema:'ww15.domain.2',release:R.id,campaign,pins,main,starter:stored.ref,ledger,bindings,actors,items,links:[]}
+ }
  return {schema:'ww15.domain.1',release:R.id,campaign,pins,main,starter:stored.ref,
   ledger:[{slot:main[1],definition:stored.ref},{slot:mp[1],definition:residentRef}],
   bindings:[{alias:site.main.alias,id:main},{alias:site.resident.alias,id:mp}],
@@ -101,7 +117,9 @@ export function verifyWorldItems(R,stored,campaign,world){
  const d=stored.definition,slot=R.site.main.slot
  check(world.campaign===campaign&&canon(world.main)===canon([campaign,slot])&&canon(world.starter)===canon(stored.ref))
  const {known,na}=facts({artifact:d.pins.locale,selector:'/resident'})
- reverseItems(d.items.value.entries,world.items,campaign,slot,({id,owner,holder,location,...item},serial)=>{
+ const sources=[[slot,d],...(R.site.testActors??[]).map(r=>[r.slot,r])]
+ check(world.items.length===sources.reduce((n,[,v])=>n+v.items.value.entries.length,0))
+ for(const [key,src] of sources)reverseItems(src.items.value.entries,world.items.filter(v=>v.owner[1]===key),campaign,key,({id,owner,holder,location,...item},serial)=>{
   check(canon(holder)===canon(known(owner))&&canon(location)===canon(na))
   if(item.container.state==='known')item.container.value=serial(item.container.value)
   const supply=item.ammunition.value

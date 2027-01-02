@@ -1,7 +1,7 @@
 import {check,digest} from '../../core013/codec.mjs'
 export async function joinCatalog(c,raw,hashes){
  const hash=await digest(raw)
- check(hash==='11a8b83b847e6a12e80fb7e716fb6d682be2676eca02f9123fa85ac27bb3dea3')
+ check(hash==='910bb98dacb65c51e9f32c5acfb836dfa019631e2ba09db84132916b7758d2ef')
  const d=JSON.parse(raw)
  hashes['015.catalog']=hash
  for(const [key,row] of Object.entries(d.items))c.items[key].displayName=row.label

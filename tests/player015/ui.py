@@ -13,7 +13,7 @@ def create():
  click('Background choices');fill_choices();click('Confirm')
  stage(6)
  for i in range(3):
-  p.locator('section fieldset').nth(i).get_by_role('button',name='Leadership',exact=True).click();ready()
+  click('Increase Leadership')
  stage(10)
 def pick(n,i=0):
  p.get_by_role('button',name=n,exact=True).nth(i).click();ready()
@@ -73,18 +73,19 @@ try:
   assert p.locator('.map').bounding_box()['height']>.78*h
   assert p.locator('.field-tools button,.instruments button').evaluate_all('bs=>bs.every(b=>b.getBoundingClientRect().right<=innerWidth && b.scrollWidth<=b.clientWidth+1)')
   assert p.locator('#build-id').is_visible()
-  click('Targets');click('NLR military police officer');click('Preview approach');snap('preview-'+str(w));click('Cancel');click('Center')
+  click('Targets');click('Lucky Bloom');click('Preview approach');snap('preview-'+str(w));click('Cancel');click('Center')
  width(320,568)
- click('Targets');click('NLR military police officer');click('Preview approach');click('Walk 15 ft')
- p.locator('.map').tap(position={'x':124,'y':p.locator('.map').bounding_box()['height']/2});ready();click('Who runs this crossing?');shot('reply')
- assert 'Trade Commission' in p.locator('.reply').inner_text()
- click('Notebook 1');assert 'Trade Commission' in p.locator('aside').inner_text()
+ click('Targets');click('Lucky Bloom');click('Preview approach');click('Walk 15 ft')
+ click('Targets');click('Lucky Bloom');click('Talk');click('What is your race?')
+ assert 'Bat Pony' in p.locator('.npc-answer').inner_text()
+ click('Know any spells?');assert 'No spells' in p.locator('.npc-answer').inner_text()
+ click('Full sheet');shot('guard')
  click('Back to map');click('Sheet');click('Inventory');snap('self')
  click('Back to map');assert p.evaluate('gaps')==0
- click('Home');p.reload();click('Continue campaign →');click('Notebook 1')
- assert 'Trade Commission' in p.locator('aside').inner_text()
+ click('Home');p.reload();click('Continue campaign →');click('Targets');click('Lucky Bloom');click('Talk');click('What is your name?')
+ assert 'Lucky Bloom' in p.locator('.npc-answer').inner_text()
  assert not errors,errors
- print('PASS live buy, quantity cancel/confirm/remove, sheet pages, six viewport sizes, Talk, notebook, reload, retained map')
+ print('PASS live buy, quantity cancel/confirm/remove, sheet pages, six viewport sizes, read-only guard, reload, retained map')
 except:
  print(errors,p.locator('body').inner_text()[:450],flush=True)
  p.screenshot(path=out/'failure.png')

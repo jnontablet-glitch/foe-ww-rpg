@@ -1,0 +1,290 @@
+{
+  "version": 2,
+  "uiSource": "31072df3df7c7b85d3daf785dc4b9ccb01ba09e3824356ddcc7d188165f22f9a",
+  "ui": {
+    "item.remove.apparel": [
+      {
+        "source": "items/clothing/down/ui_items_clothing_down_01.wav",
+        "path": "43927d28988d1f90d444d462c4423711a3d3375a67bc259afd3252e6c054dd7c.wav",
+        "hash": "43927d28988d1f90d444d462c4423711a3d3375a67bc259afd3252e6c054dd7c",
+        "size": 43908
+      },
+      {
+        "source": "items/clothing/down/ui_items_clothing_down_02.wav",
+        "path": "402640fc61486d0fba755a34f3a6e0779a41f9b108a923ff798c67a9b0d544c3.wav",
+        "hash": "402640fc61486d0fba755a34f3a6e0779a41f9b108a923ff798c67a9b0d544c3",
+        "size": 33912
+      },
+      {
+        "source": "items/clothing/down/ui_items_clothing_down_03.wav",
+        "path": "69fd714232d1dbbf2edf070f32127d1da387912c36d4e5c0cc93b5d30c091e6f.wav",
+        "hash": "69fd714232d1dbbf2edf070f32127d1da387912c36d4e5c0cc93b5d30c091e6f",
+        "size": 35626
+      }
+    ],
+    "item.acquire.apparel": [
+      {
+        "source": "items/clothing/up/ui_items_clothing_up_01.wav",
+        "path": "c60ef8bc47472b9add35076db7ee87fa1ce3c0e3f9ac542a6b754c83bc93b78e.wav",
+        "hash": "c60ef8bc47472b9add35076db7ee87fa1ce3c0e3f9ac542a6b754c83bc93b78e",
+        "size": 39098
+      },
+      {
+        "source": "items/clothing/up/ui_items_clothing_up_02.wav",
+        "path": "60e9be989b9c9c9a00b320aaf1b598e40915fa21043651be010c42a707958acc.wav",
+        "hash": "60e9be989b9c9c9a00b320aaf1b598e40915fa21043651be010c42a707958acc",
+        "size": 43398
+      },
+      {
+        "source": "items/clothing/up/ui_items_clothing_up_03.wav",
+        "path": "0ba4844d27823ab696f231c6b35b001b43021563057eafeda6ed61f134f79646.wav",
+        "hash": "0ba4844d27823ab696f231c6b35b001b43021563057eafeda6ed61f134f79646",
+        "size": 43056
+      }
+    ],
+    "item.acquire": [
+      {
+        "source": "items/generic/up/ui_items_generic_up_01.wav",
+        "path": "923ffc1c8a1e95c6ded9ca4cd6c4efe342ad16633402aad4f2156db42fa950c5.wav",
+        "hash": "923ffc1c8a1e95c6ded9ca4cd6c4efe342ad16633402aad4f2156db42fa950c5",
+        "size": 65944
+      },
+      {
+        "source": "items/generic/up/ui_items_generic_up_02.wav",
+        "path": "353b8650379adfd2d92c0fd3d5b68be121cb84cc93b7b784256f8cef76909b45.wav",
+        "hash": "353b8650379adfd2d92c0fd3d5b68be121cb84cc93b7b784256f8cef76909b45",
+        "size": 69236
+      },
+      {
+        "source": "items/generic/up/ui_items_generic_up_03.wav",
+        "path": "468ddf80d60064edb048debb743d2b931d5b266227292b2b01606726eac121dc.wav",
+        "hash": "468ddf80d60064edb048debb743d2b931d5b266227292b2b01606726eac121dc",
+        "size": 61266
+      },
+      {
+        "source": "items/generic/up/ui_items_generic_up_04.wav",
+        "path": "ceecd54e7ad51457bb6b13e4dce0775b866df30dcda8afc956b34409ec6c6749.wav",
+        "hash": "ceecd54e7ad51457bb6b13e4dce0775b866df30dcda8afc956b34409ec6c6749",
+        "size": 74512
+      }
+    ],
+    "item.remove": [
+      {
+        "source": "items/ui_items_generic_down.wav",
+        "path": "c586429fc38f900547d76f28eecb4984e4511e428b21890603f9051b10833e16.wav",
+        "hash": "c586429fc38f900547d76f28eecb4984e4511e428b21890603f9051b10833e16",
+        "size": 36822
+      }
+    ],
+    "item.remove.heavyArms": [
+      {
+        "source": "items/ui_items_gunsbig_down.wav",
+        "path": "069bf14592ae0740db4a1dd4af898337ef303360b653428998d21cdda9e322b5.wav",
+        "hash": "069bf14592ae0740db4a1dd4af898337ef303360b653428998d21cdda9e322b5",
+        "size": 34756
+      }
+    ],
+    "item.acquire.heavyArms": [
+      {
+        "source": "items/ui_items_gunsbig_up.wav",
+        "path": "df2815ec06509aad549d679b328b666fc585b9c5058a1a36053cdd5240390e77.wav",
+        "hash": "df2815ec06509aad549d679b328b666fc585b9c5058a1a36053cdd5240390e77",
+        "size": 36752
+      }
+    ],
+    "item.remove.smallArms": [
+      {
+        "source": "items/ui_items_gunssmall_down.wav",
+        "path": "a3d767bd3dd04a28946d58c66a5dcf5e93d6dcb5c96cff7b4b4c438f7cb3bbd6.wav",
+        "hash": "a3d767bd3dd04a28946d58c66a5dcf5e93d6dcb5c96cff7b4b4c438f7cb3bbd6",
+        "size": 28030
+      }
+    ],
+    "item.acquire.smallArms": [
+      {
+        "source": "items/ui_items_gunssmall_up.wav",
+        "path": "b830a603f0e00a5163995fd92b8a6892591deeeceb0c3c6896c08cf3378f3abc.wav",
+        "hash": "b830a603f0e00a5163995fd92b8a6892591deeeceb0c3c6896c08cf3378f3abc",
+        "size": 27576
+      }
+    ],
+    "item.remove.melee": [
+      {
+        "source": "items/ui_items_melee_down.wav",
+        "path": "8aed70cc9f9d4611caab02e03c309e5d28057617f1699b3d41eeaa04aa7980e3.wav",
+        "hash": "8aed70cc9f9d4611caab02e03c309e5d28057617f1699b3d41eeaa04aa7980e3",
+        "size": 28440
+      }
+    ],
+    "item.acquire.melee": [
+      {
+        "source": "items/ui_items_melee_up.wav",
+        "path": "7af5e16d561db0d789d9c7ed7e28c419fd182913725e0fbe22a4e7ab9c6b6309.wav",
+        "hash": "7af5e16d561db0d789d9c7ed7e28c419fd182913725e0fbe22a4e7ab9c6b6309",
+        "size": 22012
+      }
+    ],
+    "cancel": [
+      {
+        "source": "menu/ui_menu_cancel.wav",
+        "path": "19235d524287e4e0cb70756bde24f6bf4461d5a786a7f3722682dbfc9b1b849c.wav",
+        "hash": "19235d524287e4e0cb70756bde24f6bf4461d5a786a7f3722682dbfc9b1b849c",
+        "size": 6624
+      }
+    ],
+    "focus": [
+      {
+        "source": "menu/ui_menu_focus.wav",
+        "path": "c9724a8529bc6e6fdca98c6bc2c2f211af03fb8088f69cf43ae684767b929ac9.wav",
+        "hash": "c9724a8529bc6e6fdca98c6bc2c2f211af03fb8088f69cf43ae684767b929ac9",
+        "size": 3652
+      }
+    ],
+    "select": [
+      {
+        "source": "menu/ui_menu_ok.wav",
+        "path": "30ae52ea2f3d1198079b0e0cdd4669d820cd58b4610ff9fda084bead53571ef0.wav",
+        "hash": "30ae52ea2f3d1198079b0e0cdd4669d820cd58b4610ff9fda084bead53571ef0",
+        "size": 16112
+      }
+    ],
+    "navigate": [
+      {
+        "source": "menu/ui_menu_prevnext.wav",
+        "path": "3b61ea748387d847ce9468c30117c15a0a56e61ea96b2ac31fbd9087ea00d609.wav",
+        "hash": "3b61ea748387d847ce9468c30117c15a0a56e61ea96b2ac31fbd9087ea00d609",
+        "size": 6096
+      }
+    ],
+    "confirm": [
+      {
+        "source": "pipboy/ui_pipboy_select.wav",
+        "path": "38a73f4d6d2298f65704a2fcef11a03f8b3e02dc83cc006ea40dea494fe2e041.wav",
+        "hash": "38a73f4d6d2298f65704a2fcef11a03f8b3e02dc83cc006ea40dea494fe2e041",
+        "size": 10952
+      }
+    ],
+    "page": [
+      {
+        "source": "pipboy/ui_pipboy_tab.wav",
+        "path": "c181d2497e1615e7e410a5dd6365333ac82e3899649d988173a671aa135f91b4.wav",
+        "hash": "c181d2497e1615e7e410a5dd6365333ac82e3899649d988173a671aa135f91b4",
+        "size": 13278
+      }
+    ],
+    "notice": [
+      {
+        "source": "popup/ui_popup_messagewindow.wav",
+        "path": "da1c750cf134ed1ed282a046de8a42573709008040b08c39145f7ab7e52d1fd6.wav",
+        "hash": "da1c750cf134ed1ed282a046de8a42573709008040b08c39145f7ab7e52d1fd6",
+        "size": 29014
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "ww_cmbt01",
+      "title": "Become as Goddesses",
+      "list": "_cmbt",
+      "source": "8c0d59d2c2b8cac93af09b914f46c29eceb6243dc59940ecb20aa79f9a2c7c9a",
+      "original": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "encoded": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "path": "269e87db57277dca977bca8855146d56c37580389c9619d69c889568fa716f5b.ogg",
+      "hash": "269e87db57277dca977bca8855146d56c37580389c9619d69c889568fa716f5b",
+      "size": 2502007
+    },
+    {
+      "id": "ww_ex01",
+      "title": "Route 70",
+      "list": "_ex",
+      "source": "5c49309b9130f52adc0e20d71d0f3da8c2f536b0b1a5b6e011d8b968c1f16cb7",
+      "original": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "encoded": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "path": "2dd2fe326cb504f193f8ec7443cdafab9ce7b3d08edf3f204351f7558c79ee3a.ogg",
+      "hash": "2dd2fe326cb504f193f8ec7443cdafab9ce7b3d08edf3f204351f7558c79ee3a",
+      "size": 2608437
+    },
+    {
+      "id": "ww_ex02",
+      "title": "Lingering Traces",
+      "list": "_ex",
+      "source": "41c09c1a1e479baa51669fad29139418308c3868f06454ba4a3e5f36f85135be",
+      "original": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "encoded": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "path": "b9cc73064faefdeaa06946f81b3115bf983d6a41d3591dd19d86d6e00f046f7a.ogg",
+      "hash": "b9cc73064faefdeaa06946f81b3115bf983d6a41d3591dd19d86d6e00f046f7a",
+      "size": 2541689
+    },
+    {
+      "id": "ww_ex03",
+      "title": "Drifting West",
+      "list": "_ex",
+      "source": "412a1d18e870d532b99d39f7c69c0a4f9237131933a928ac414d94740b1a8ec9",
+      "original": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "encoded": {
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "channels": 2,
+        "duration": "180.000000"
+      },
+      "path": "52ae9552719092b6ab2d34e463aa462c95d5fc15038d38c2ee0adc8f63ce6aa7.ogg",
+      "hash": "52ae9552719092b6ab2d34e463aa462c95d5fc15038d38c2ee0adc8f63ce6aa7",
+      "size": 2427229
+    }
+  ],
+  "fadeMs": 2000,
+  "area": {
+    "mountainhoof": "_ex"
+  },
+  "lists": {
+    "_ex": [
+      "ww_ex01",
+      "ww_ex02",
+      "ww_ex03"
+    ],
+    "_cmbt": [
+      "ww_cmbt01"
+    ],
+    "_nlr": [],
+    "_stb": [],
+    "_trbl": [],
+    "_buf": [],
+    "_dng": [],
+    "_peg": []
+  }
+}

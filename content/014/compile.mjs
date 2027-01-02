@@ -25,7 +25,7 @@ export async function compileRelease(load=read){
   if(file.endsWith('.json'))inputs[file.split('-')[1]??file]=JSON.parse(data)
  }
  const contract=await digest(Buffer.from(load('../../core014/creator.d.ts')))
- check(contract==='428aa4a18920668343e50fae74a0fc4ed60efbab3f9b6c07853c3849518a09de')
+ check(contract==='30b95d30cab58037675c03b02137ec3c3880b0e751739ab7af9d4b98391cfce9')
  hashes['015-creator.d.ts']=contract
  const {Catalog:c,Graph:g,Mountainhoof:site}=inputs
  check(c.species['Bat Pony'].paragraph===248&&!c.handling.wing.includes('Bat Pony'))
@@ -100,8 +100,9 @@ export async function compileRelease(load=read){
  check(await digest(reference)===localeHash)
  site.mask=masks(JSON.parse(reference))
  await joinCatalog(c,load('../015/catalog.json'),hashes)
+ c.skillKeys=delta.binding.skillOptions
  const files=['../015/catalog.mjs','../../packages/characters014/inventory.mjs','../../core014/exploration.mjs','../../core012c/reducer.mjs','../../core012c/world.mjs','../../core012c/codec.mjs','../../docs/012-c/profile.json','../../sandbox012/dist/locale.json','compile.mjs','../../packages/characters014/definition.mjs',...['worker','site','atlas','session','store','codec','build'].map(k=>'../../core014/'+k+'.mjs'),'../../packages/characters014/draft.mjs','../../core013/codec.mjs','../../packages/characters013/service.mjs','../../packages/characters014/service.mjs','../../packages/characters014/rules.mjs','../../packages/characters014/gear.mjs']
  const compiler=await digest(canon(await Promise.all(files.map(p=>digest(read(p))))))
  const id=await digest(canon({hashes,compiler,policy}))
- return seal({withdrawal,delta,id,compiler,hashes,c,site,policy,nodes:[...nodes]})
+ return seal({withdrawal,delta,id,compiler,hashes,c,site,policy,nodes:[...nodes].flatMap(n=>n==='traits'?[n,'skills']:[n])})
 }

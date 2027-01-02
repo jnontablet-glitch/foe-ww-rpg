@@ -46,6 +46,8 @@ async function sweep(tab,release){
   if(dirty)await tx.put('metadata','leases',rows)
  },true)
 }
+// Views are advisory. Reuse only after the full durable draft and evidence have been checked.
+const previews=new WeakMap()
 async function respond(R,tx,c,tmp,tab,intent){
  const {op}=c
  const profile=await tx.get('metadata','profile')
@@ -65,12 +67,13 @@ async function respond(R,tx,c,tmp,tab,intent){
  }
  const {libraryRev}=meta
  if('libraryRev'in c)valid(c.libraryRev===libraryRev)
- const writeDraft=async(d,book)=>{
-  const result=await draftView(R,d,book,true)
+ const writeDraft=async(d,book,cached=null)=>{
+  const result=cached??await draftView(R,d,book,true)
   if(result.view.issues.some(i=>i.code==='budget'||i.code==='conflict')&&op==='Replace'&&!result.calc)fail('invalid')
   d.choices=result.view.choices
   d.dead=result.dead
   const stored={...d,bookHash:await hash(result.book)}
+  previews.set(R,{draft:d.draft,rev:d.rev,key:await hash(stored),view:result.view})
   await tx.put('drafts',d.draft,stored)
   await tx.put('evidence',d.draft,result.book)
   const info=meta.drafts.find(m=>m.draft===d.draft)
@@ -265,35 +268,46 @@ async function respond(R,tx,c,tmp,tab,intent){
   return stamp(d)
  }
  if(op==='Propose'){
-  const {view:before}=await draftView(R,d,book)
+  const previous=previews.get(R),seal=meta.drafts.find(z=>z.draft===d.draft).hash
+  const before=same(previous,d)&&previous.key===seal?previous.view:(await draftView(R,d,book)).view
   const next=structuredClone(d),evidence=structuredClone(book)
-  if(c.edit.kind==='choices')next.choices=c.edit.choices
+  if(c.edit.kind==='skill'){
+   const {option,delta}=c.edit
+   const list=next.choices.picks
+   const item=list.find(z=>z.field==='investment'&&z.option===option)
+   const quantity=(item?.quantity??0)+delta
+   valid(quantity>=0&&before.skillPool,'invalid')
+   if(item)list.splice(list.indexOf(item),1)
+   if(quantity)list.push({field:'investment',slot:'skills',option,quantity})
+  }else if(c.edit.kind==='choices')next.choices=c.edit.choices
   else{
    valid(book.evidence.method==='buy'&&before.sheet.species.state==='known','invalid')
    evidence.evidence.steps.push(c.edit.step)
   }
   next.rev++
-  const {view:after}=await draftView(R,next,evidence)
+  const evaluated=await draftView(R,next,evidence)
+  const after=evaluated.view
   const unresolved=[...new Set(after.issues.map(i=>i.node))]
   const invented=after.removed.some(p=>!before.choices.picks.some(q=>canon(p)===canon(q)))
   if(invented)after.issues.push({node:'review',slot:null,code:'ineligible',decision:null,message:'Remove unsupported choices.'})
   if(invented&&!unresolved.includes('review'))unresolved.push('review')
   const canApply=!invented&&!after.issues.some(i=>i.node==='allocation'||i.code==='budget'||i.code==='conflict')
   const proposal=token()
-  tmp.proposal={...stamp(d),id:proposal,next,evidence,canApply}
+  tmp.proposal={...stamp(d),id:proposal,next,evidence,canApply,seal,cached:after.issues.some(i=>i.code==='decision')?null:{view:after,dead:evaluated.dead,book:evaluated.book,calc:!!evaluated.calc}}
   tmp.review=null
   const changedSlots=[...before.slots,...after.slots].filter(s=>{
    const values=view=>view.choices.picks.filter(p=>p.slot===s.slot)
    return canon(values(before))!==canon(values(after))
   })
-  const first=c.edit.kind==='point'?'allocation':before.choices.name!==after.choices.name||before.choices.age!==after.choices.age||before.choices.sex!==after.choices.sex?'identity':R.nodes.find(n=>changedSlots.some(s=>s.node===n))
+  const first=c.edit.kind==='skill'?'skills':c.edit.kind==='point'?'allocation':before.choices.name!==after.choices.name||before.choices.age!==after.choices.age||before.choices.sex!==after.choices.sex?'identity':R.nodes.find(n=>changedSlots.some(s=>s.node===n))
   const changed=first?R.nodes.slice(R.nodes.indexOf(first),R.nodes.indexOf('complete')):[]
   return {proposal,before,after,changed,unresolved,canApply}
  }
  if(op==='Replace'){
   const p=tmp.proposal
   valid(same(p,d)&&p.id===c.proposal&&p.canApply)
-  return writeDraft(p.next,p.evidence)
+  valid(p.seal===meta.drafts.find(z=>z.draft===d.draft).hash)
+  return writeDraft(p.next,p.evidence,p.cached)
  }
  if(op==='Reroll'){
   valid(book.evidence.method==='roll'&&book.evidence.replacements.length<R.policy.rerolls,'unavailable')
@@ -412,7 +426,7 @@ export function install(R){
     }
     if(tab===null)tab=m.tab
     valid(tab===m.tab,'unavailable')
-    port.postMessage(await navigator.locks.request('ww15-creator-v4.commit',()=>run(m)))
+    port.postMessage(await navigator.locks.request('ww15-creator-v5.commit',()=>run(m)))
    }catch(e){
     if(m?.channel==='play'&&e.message!=='storage')tmp.frame=null
     const error=['stale','conflict','limit','capacity','pending','unavailable','version','storage','blockedStart'].includes(e.message)?e.message:'invalid'

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {compileRelease} from '../../content/014/compile.mjs'
 import {lineQuote,settleBasket,issueEquipment,validateLedger} from '../../packages/characters014/gear.mjs'
 import {mapLedger,checkMapping} from '../../packages/characters014/service.mjs'
-import {draftView} from '../../packages/characters014/draft.mjs'
+import {draftView,staticOptions} from '../../packages/characters014/draft.mjs'
 import {freeze} from '../../core014/session.mjs'
 import {verifyWorldItems,bindDomain,verifySeedItems} from '../../packages/characters014/definition.mjs'
 const R=await compileRelease(),c=R.c,d=c.inventory
@@ -20,7 +20,7 @@ const driver=JSON.parse(readFileSync('tests/014/WWTRPG-014-A-RULES-Vectors-v0.3.
 const draft='a'.repeat(32),campaign='b'.repeat(32),holder='map.visitor'
 const evidence={method:'roll',initial:driver.evidence.initial,replacements:[]}
 const pick=(field,slot,option,quantity=1)=>({field,slot,option,quantity})
-const base=[pick('species','species','s266'),pick('background','background','b477'),pick('extra','extra.n0','skill.repair')]
+const base=[pick('species','species','s266'),pick('background','background','b477'),pick('investment','skills','skill.repair')]
 const recipe=picks=>({draft,rev:1,release:R.id,choices:{name:'Case',sex:'Male',age:24,picks:[...base,...picks]}})
 async function run(id,picks=[]){
  const original=crypto.getRandomValues
@@ -35,7 +35,7 @@ const buy=(k,n)=>pick('buy','purchase',k,n)
 const simple=await run(1176,[buy('mag.w1445.n10',2),buy('i1268',2),buy('i1293',2)])
 eq(simple.calc.plan.settlement.charged,168)
 eq(simple.calc.rows.filter(r=>r.kind==='magazine').map(r=>r.rounds),[0,0])
-const stock=simple.view.slots.find(s=>s.slot==='purchase').options
+const stock=staticOptions(R).stock
 eq(stock.length,659)
 assert.ok(stock.every(o=>!o.label.includes('>')))
 eq(stock.find(o=>o.key==='i1293').info.lot,10)

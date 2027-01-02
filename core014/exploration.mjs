@@ -57,7 +57,8 @@ export function geometry(site){
  }
  const officer={...resident,topics:[resident.topic],approaches:resident.approaches.map(cell=>({cell,edge:G.get(cell).get(resident.cell).id}))}
  const door=G.get(d.ends[0]).get(d.ends[1])
- const w={C,G,E,door,officer,doors:new Map([[d.id,{...d,approaches:d.ends}]]),blocked:new Set([resident.cell]),
+ const occupants=site.testActors?.map(r=>({...r,topics:[],approaches:[...G.get(r.cell)].filter(([,edge])=>edge.interaction).map(([cell,e])=>({cell,edge:e.id}))}))
+ const w={C,G,E,door,officer,occupants,doors:new Map([[d.id,{...d,approaches:d.ends}]]),blocked:new Set(occupants?.map(o=>o.cell)??[resident.cell]),
   sight(at,opened){
    const key=at+opened.join()
    if(!views.has(key))views.set(key,observe(G,mask,at,opened))

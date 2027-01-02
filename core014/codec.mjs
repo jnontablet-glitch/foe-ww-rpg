@@ -9,7 +9,7 @@ export const shapes={
  DecideSave:[...write,'completion','save'],Release:[...write,'completion'],List:['archived','cursor'],ReadStarter:target,
  Select:['source','libraryRev'],Start:[...library,'selection'],Archive:[...target,...library,'archived']
 }
-const fields='species background free branch specialty extra traits gifted spells weapon penalty buy pack parameter'.split(' ')
+const fields='species background free branch specialty investment traits gifted spells weapon penalty buy pack parameter'.split(' ')
 function key(k){check(typeof k==='string'&&k.length<=64&&/^[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)*$/.test(k))}
 function identity(R,value,choices=false){
  keys(value,choices?['name','age','sex','picks']:['name','age','sex'])
@@ -52,7 +52,9 @@ export function decode(R,raw){
  }
  if('edit'in c){
   const e=c.edit
-  if(e.kind==='choices'){keys(e,['kind','choices']);identity(R,e.choices,true)}
+  if(e.kind==='skill'){
+   keys(e,['kind','option','delta']);check(Object.hasOwn(R.c.skillKeys,e.option)&&[1,-1].includes(e.delta))
+  }else if(e.kind==='choices'){keys(e,['kind','choices']);identity(R,e.choices,true)}
   else{
    keys(e,['kind','step']);keys(e.step,['ability','delta'])
    check(e.kind==='point'&&R.c.order.includes(e.step.ability)&&[-1,1].includes(e.step.delta))

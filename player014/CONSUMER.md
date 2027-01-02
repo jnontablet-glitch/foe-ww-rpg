@@ -1,6 +1,6 @@
-# 015-A client contract · v0.4
+# 015-B client contract · v0.2
 
-The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v4. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
+The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v5. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
 
 ## Draft changes
 
@@ -14,17 +14,15 @@ Open quantity on selection. Cancel closes locally. Confirm once with a positive 
 
 Load-stage pack slots named fill.* and install.* use worker-generated keys. Quantity means rounds from the selected loose lot. A changed quantity replaces the earlier transfer. Clearing the choice returns the rounds. An installation selection replaces the default magazine. The empty option removes it while preserving its contents. Clear an existing mount before assigning its shell elsewhere. Mounts, empty containers and loose balances are distinct. Use ordinal, installed and powerCell to follow references. A feed retains actual variant balances. No firing order, consumption, shop transfer or campaign reload mechanic is implied.
 
-## UI sound
+## Training and test characters
 
-The terminal creates a single wwAudio via the transport before boot. The client listens to trusted gestures. Call play(event, category, receipt) for successful item changes with an opaque request ID. Do not re-emit after recovery, rejection or rerender. A notice is distinct from a successful transaction. Keyboard focus and navigation are throttled at 110 ms. Install and reopen prime all mapped variants before ready resolves. Playback schedules up to two sources with no decoding or fetching. Each decoded bank is capped at 16 MiB of PCM, with one temporary replacement bank during validation. Gains use the hottest 20 ms RMS, capped at 2× and 0.44 peak per voice. The first trusted gesture resumes suspended output. No hover, game timer or network audio.
+Use the skillPool rows for legal edits. Send the projected skill step through Propose and Replace. Only discretionary points are refundable. Unspent points shown at review are forfeited on Complete. The transport fills static purchase and spell details from its release-bound table. Always use the built transport. The worker verifies and persists the underlying choices independently.
 
-Use status(), settings(bus), set(bus, {volume, muted}), install(file) and clear(). UI and gameplay have separate settings. Only the UI bus plays. The sound pack is a local ZIP with PCM WAVs. Name replacement files after an event. Supported stems are focus, navigate, confirm, select, cancel, page, notice, item.acquire and item.remove. Append .apparel, .smallArms, .heavyArms or .melee to an item event for specialized effects. Up to four variants can use suffixes like _01 and _02, in archive order. For example, item.acquire.apparel_01.wav. The importer also understands tagged menu and item audio. Missing events are silent and absent category overrides fall back to the corresponding generic item cue.
+Test actors occupy eight cells in this edition. Only visible, reachable actors include testDialogue. Questions and sheet navigation are read-only. Discard previous projections on movement. The v4 database and earlier readers stay with their pinned builds.
 
-Stored or deflated files, up to 32 MiB per archive, 512 entries, 512 KiB per selected cue, one or two channels, up to 48 kHz and four seconds. No archive comment. Only validated mapped cues enter the separate ww.client.cues.v1 database. The old pack survives failed replacement. No audio recordings accompany the public game.
+## Media
 
-
-A host may supply an authorized ZIP Blob to createAudio(blob) before loading the terminal and assign the service to globalThis.wwAudio. A saved local pack overrides that default. Explicit removal records a silent preference. The public Pages build has no bundled recordings. Existing local audio choices persist on the same origin. The v0.4 compiler changes the release ID, so gameplay uses separate v3 storage, lock and pending command keys. Return to the original build and origin for v0.2 and v0.3 saves. There is no automatic migration.
-
+The build copies content-addressed assets from the reviewed manifest. Interface cues decode once at startup. Music streams after a permitted gesture. Use wwAudio for ui and gameplay settings and wwMusic for music. The Soundroom test modes do not send gameplay requests. Future area and combat state can be supplied through observe({area, list, combat}). Unassigned lists stay silent.
 
 ## Bounded field observation
 

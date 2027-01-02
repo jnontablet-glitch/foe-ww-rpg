@@ -26,7 +26,7 @@ try{
  await click('Confirm')
  await p.locator('nav button').nth(5).click()
  for(let i=0;i<3;i++){
-  await p.locator('section fieldset').nth(i).getByRole('button',{name:'Leadership',exact:true}).click()
+  await button('Increase Leadership').click()
   await p.locator('main:not([aria-busy]) section').waitFor({state:'attached'})
  }
  await p.locator('nav button').nth(7).click()

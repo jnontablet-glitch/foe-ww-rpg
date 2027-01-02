@@ -3,12 +3,7 @@ from pathlib import Path
 exec(Path('tests/player015/ui.py').read_text().split('\nopen_page()')[0])
 open_page()
 try:
- # Use the original client to author real manual orders on the same origin.
- import subprocess
- old=subprocess.check_output(['git','show','e717c4d0fb2e41f7bcd33377d2dfd8326cb793b4:player014/terminal.mjs'])
- p.route('**/terminal.mjs',lambda route:route.fulfill(content_type='text/javascript',body=old))
- p.reload();ready()
- setup_character();stage(8)
+ create();stage(8)
  def buy(name,n):
   p.get_by_label('Find stock').fill(name)
   lot=p.locator('.lots').last.locator('button').first
@@ -31,7 +26,7 @@ try:
  pick('Choose contents')
  slot('Saddlebags contents').get_by_role('button',name='Bandages').click()
  p.get_by_label('Quantity',exact=True).fill('1');click('Confirm quantity')
- p.unroute('**/terminal.mjs');p.reload();ready()
+ p.reload();ready()
  if btn('Resume draft 1').is_visible():click('Resume draft 1')
  stage(9)
  assert btn('✓ Choose contents').is_visible()

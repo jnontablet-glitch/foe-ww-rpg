@@ -1,11 +1,11 @@
 // Pages publishes one isolated player. The historical Vite entry and editor are separate.
 import {execFileSync,spawnSync} from 'node:child_process'
-import {mkdirSync,mkdtempSync,readFileSync,writeFileSync,renameSync,rmSync,readdirSync} from 'node:fs'
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,renameSync,rmSync,readdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 
-const version='WWTRPG-015-B · v0.1'
+const version='WWTRPG-015-B · v0.2'
 const git=spawnSync('git',['rev-parse','--verify','HEAD'],{encoding:'utf8'})
 const head=git.status===0?git.stdout.trim():null
 const commit=process.env.CF_PAGES_COMMIT_SHA || head
@@ -30,6 +30,17 @@ try{
  const stamp='<small id="build-id">'+label+'</small>'
  const style='<style>#build-id{display:block;font:12px/1.4 monospace;letter-spacing:0;color:var(--muted);white-space:nowrap}@media(max-width:410px){header{flex-wrap:wrap;gap:.1rem}#signal{font-size:11px}}@media(max-height:390px){body:has(.hero){grid-template-rows:auto 1fr}body:has(.hero) header{display:flex;padding-block:2px}}</style>'
  writeFileSync(index,html.replace('</head>',style+'</head>').replace('</strong>',stamp+'</strong>'))
+ const media=JSON.parse(readFileSync('content/media/manifest.json'))
+ mkdirSync(join(site,'media'))
+ for(const entry of [...Object.values(media.ui).flat(),...media.tracks]){
+  const name='media/'+entry.path
+  assert.match(entry.path,/^[a-f0-9]{64}\.(wav|ogg)$/)
+  copyFileSync(join('content',name),join(site,name))
+  assert.equal(digest(name),entry.hash)
+  files.push(name)
+ }
+ copyFileSync('content/media/manifest.json',join(site,'media/manifest.json'))
+ files.push('media/manifest.json')
  const assets=Object.fromEntries(files.map(name=>[name,digest(name)]))
  writeFileSync(join(site,'build.json'),JSON.stringify({version,commit,release,data,worker,assets},null,2)+'\n')
  // Stable module URLs must revalidate when switching checkpoint.
