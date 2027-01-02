@@ -25,9 +25,11 @@ import {planEquipment,issueEquipment,validateLedger,summarize,settleBasket} from
 for(const [id,{input,expected}] of Object.entries(data.positive)){
  try{
  const actor=build(input),g=expected.gear
+ const background=R.c.backgrounds[input.background]
  const x={...input,rev:1,purchase:Object.entries(input.cart).map(([key,count])=>({key:'i'+key,id:R.c.inventory.stock['i'+key]??+key,count}))}
  let i=0
  const plan=await planEquipment(R,x,actor,(_,pool)=>pool[input.draws[i++]])
+ assert.equal(plan.perk,background.chooseOne.length?input.specialty:background.perk)
  assert.equal(i,input.draws.length)
  const rows=issueEquipment(R,plan),s=summarize(R,x,actor,plan,rows)
  for(const k of ['grossLight','chargedBulk','soft','hard'])assert.equal(s.load[k],g[k],k)
@@ -283,7 +285,7 @@ for(const [id,loaded,cap] of [[1679,30,120],[1684,20,200]]){
 }
 for(const species of ['Bat Pony','Pegasus','Griffon','Unicorn']){
  const test=issueEquipment(R,{...hvp.plan,species,lines:[...hvp.plan.lines,{origin:'kit',slot:'fit',id:2352,count:1}]})
- eq(test.find(r=>r.id===2352).fit,['Pegasus','Griffon'].includes(species))
+ eq(test.find(r=>r.id===2352).fit,['Bat Pony','Pegasus','Griffon'].includes(species))
  eq(test.filter(r=>r.mount).length,species==='Griffon'?0:2)
  assert.ok(test.find(r=>r.slot==='armor.0').fit)
 }

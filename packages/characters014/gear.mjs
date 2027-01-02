@@ -1,6 +1,6 @@
 import {arrange,roundKey} from './inventory.mjs'
 import {check,canon,keys,digest} from '../../core013/codec.mjs'
-import {integer,gcd,deriveLoad,deriveActor,loadDodge} from './rules.mjs'
+import {resolvedPerk,integer,gcd,deriveLoad,deriveActor,loadDodge} from './rules.mjs'
 
 function amount(n,d=1){
  const f=gcd(n,d)
@@ -70,7 +70,7 @@ export async function receipt(R,book,slot,options,commit,active=null){
  check(hits.length<=1)
  if(!hits.length){
   if(!commit)throw Error('pending')
-  const index=randomIndex(count)
+  const index=typeof commit==='function'?integer(commit(slot,options.slice(),scope),0,count-1):randomIndex(count)
   const d={scope,set,count,index,choice:await code(index)}
   book.draws.push(d);return options[index]
  }
@@ -146,7 +146,7 @@ export async function planEquipment(R,x,actor,draw){
   add('cart.'+key,id,count,params,'purchase')
  }
  const settlement=settleBasket(R,lines.filter(l=>l.origin==='purchase'),b.caps)
- return {orders:x.orders??[],release:R.id,rev:x.rev,species:x.species,packing:x.packing??null,mounts:x.mounts??null,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
+ return {perk:resolvedPerk(b,x.specialty),orders:x.orders??[],release:R.id,rev:x.rev,species:x.species,packing:x.packing??null,mounts:x.mounts??null,background:j,lines,hooks,settlement,wallet:b.caps-settlement.personalUsed}
 }
 function isIndividual(item,feed,id){
  return !!(feed||item.skill||item.armorSkill||item.durability||id===1286)
@@ -400,7 +400,7 @@ export function summarize(R,x,actor,plan,rows,withdrawal=null){
  const expr=/^AgiMod\s*([+−-]\d+)?$/.exec(armor.dodge)
  const derive=active=>deriveActor(R,c.species[x.species],actor.units,actor.points,x.traits,actor.careful,active,withdrawal)
  const pre=withdrawal?derive(false):actor
- const result=deriveLoad(R,{strength:pre.effectiveRaw[c.order.indexOf('STR')],donkey:x.species==='Donkey',perk:c.backgrounds[x.background].perk,hoarder:x.traits.includes(R.delta.hoarder.trait),grossLight,packedLight,worn:true,preLoadSpeeds:pre.preLoadSpeeds,preLoadDC:null})
+ const result=deriveLoad(R,{strength:pre.effectiveRaw[c.order.indexOf('STR')],donkey:x.species==='Donkey',perk:plan.perk,hoarder:x.traits.includes(R.delta.hoarder.trait),grossLight,packedLight,worn:true,preLoadSpeeds:pre.preLoadSpeeds,preLoadDC:null})
  const effective=result.active?derive(true):pre
  const preLoadDC=expr?p.dcBase+effective.mods.AGI+Number((expr[1]??'0').replace('−','-'))+effective.training[armor.armorSkill].proficiency+effective.dcDelta:null
  const dt=typeof armor.dt==='number'?Math.max(x.traits.includes(592)?0:-Infinity,armor.dt+effective.dtDelta):null

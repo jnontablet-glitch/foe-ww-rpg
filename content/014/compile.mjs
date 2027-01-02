@@ -28,6 +28,9 @@ export async function compileRelease(load=read){
  check(contract==='428aa4a18920668343e50fae74a0fc4ed60efbab3f9b6c07853c3849518a09de')
  hashes['015-creator.d.ts']=contract
  const {Catalog:c,Graph:g,Mountainhoof:site}=inputs
+ check(c.species['Bat Pony'].paragraph===248&&!c.handling.wing.includes('Bat Pony'))
+ c.handling.wing.push('Bat Pony')
+ // Anatomy source WWTRPG-015-B-RULES-Delta-v0.1 SHA256 'f43121a8ec7673b107bc4c8d3027fa47a974335539224bb8c3efc0b05e1b2a7a'
  const debtor=c.backgrounds[457]
  check(Number.isSafeInteger(debtor.goods.maxCaps)&&debtor.goods.maxCaps>=0&&debtor.goodsLimitCaps===debtor.goods.maxCaps)
  const deltaName='WWTRPG-014-B1-RULES-Addendum-v0.1.json'

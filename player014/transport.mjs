@@ -1,5 +1,5 @@
 import {canon,token,parse,check,Mi} from '../core013/codec.mjs'
-const key='ww15.creator.3.intent'
+const key='ww15.creator.4.intent'
 // Keep same-document double connects separate from competing tabs.
 let active=false
 export async function connect(){

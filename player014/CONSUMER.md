@@ -1,6 +1,6 @@
 # 015-A client contract · v0.4
 
-The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v3. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
+The active type declarations are in [creator.d.ts](../core014/creator.d.ts). Use connect() from the built transport and the existing creator and play channels. Creator uses ww15.creator.1 and play uses ww15.play.1. The browser database is ww15-creator-v4. The 014 reader and its declarations remain in the pinned parent. Keep all display output as text.
 
 ## Draft changes
 

@@ -13,7 +13,7 @@ export async function pinsFor(R){
  return {rules:R.id,sources:await hash(R.hashes),world:await hash([R.site,R.compiler]),locale:by('Mountainhoof'),profile:await hash(R.policy),policy:R.compiler,catalog:R.hashes['015.catalog']}
 }
 export async function definition(R,d,calc,creation,recipe){
- const {name,age,sex,picks}=d.choices,{actor,plan,rows,summary:s}=calc,a=s.effective
+ const {name,age,sex}=d.choices,{actor,plan,rows,summary:s}=calc,a=s.effective
  const pins=await pinsFor(R)
  const source={artifact:await hash(recipe),selector:'/choices'}
  const {known,list,unknown,na,pool}=facts(source)
@@ -26,9 +26,8 @@ export async function definition(R,d,calc,creation,recipe){
   return tuple
  }
  const grant=async(kind,id)=>({kind,ref:await ref(kind,id),rank:na,event:source,atLevel:known(R.c.formulas.identity.level),prerequisites:known(true),uses:unknown,reset:unknown})
- const b=R.c.backgrounds[plan.background],race=R.c.species[plan.species],special={},skills=[]
- const grants=[await grant('species',race.paragraph),await grant('background',plan.background),await grant('perk',b.perk)]
- for(const p of picks.filter(p=>p.field==='specialty'))grants.push(await grant('perk',p.option))
+ const race=R.c.species[plan.species],special={},skills=[]
+ const grants=[await grant('species',race.paragraph),await grant('background',plan.background),await grant('perk',plan.perk)]
  for(const trait of actor.retainPenalties)grants.push(await grant('trait',trait))
  for(const spell of actor.spells)grants.push(await grant('spell',spell))
  for(const [i,k] of R.c.order.entries())special[k]={raw:known(actor.raw[i]),printedMod:na}

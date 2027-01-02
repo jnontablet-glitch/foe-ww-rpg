@@ -6,7 +6,7 @@ export function healthMeter(current,capacity){
  return result
 }
 import {canon,check,limit,digest} from '../../core013/codec.mjs'
-import {learningBudget,allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
+import {resolvedPerk,learningBudget,allocate,backgroundStage,evaluateBuild,eligible,trainingPoints} from './rules.mjs'
 import {equipmentSlots,lineQuote,summarize,settleBasket,grantBudget} from './gear.mjs'
 import {evaluateRevision,projectAuthorized} from './service.mjs'
 const known=value=>({state:'known',value}),pending={state:'pending'},na={state:'inapplicable'}
@@ -54,7 +54,7 @@ async function project(R,x,calc,current=calc.summary,currentHP=calc.actor.hp){
  rates:s.speeds.map((n,i)=>({mode:i?'flight':'ground',preLoadFeet:known(a.preLoadSpeeds[i]),feet:known(n),restriction:na})),
  preLoadDC:s.preLoadDC===null?na:known(s.preLoadDC),dodge:s.dodge===null?na:known(s.dodge),dt:s.dt===null?na:known(s.dt),clumsy:known(s.clumsy),
  features:race.features.map(i=>row(x.species,line(i))),traits:x.traits.map(i=>row(c.traits[i].name,c.traits[i].lines.map(line).filter(t=>!a.suppressBenefits.includes(i)||!/^Benefits?:/.test(t)).join(' '))),
- perks:b.chooseOne.length&&x.specialty==null?[]:[row(b.name,line(x.specialty??b.perk))],effects,
+ perks:resolvedPerk(b,x.specialty)==null?[]:[row(b.name,line(resolvedPerk(b,x.specialty)))],effects,
  spells:base.spells.map(i=>({label:c.spells[i].displayName,...spellView(c,i)})),obligations,caps:known(plan.wallet)}
 }
 export async function draftView(R,d,book,commit=false){

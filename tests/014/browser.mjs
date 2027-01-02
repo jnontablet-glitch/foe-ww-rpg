@@ -195,7 +195,7 @@ try{
  const faultStart=await select(saved,4)
  const beforeAbort=await page.evaluate(async()=>{
   const get=q=>new Promise(ok=>q.onsuccess=()=>ok(q.result))
-  const db=await get(indexedDB.open('ww15-creator-v3'))
+  const db=await get(indexedDB.open('ww15-creator-v4'))
   const count=await get(db.transaction('sessions').objectStore('sessions').count())
   db.close();return count
  })
@@ -203,7 +203,7 @@ try{
  await call('Start',{requestId,selection:faultStart.selection,libraryRev:4},'storage')
  const pending=await page.evaluate(async id=>{
   const get=q=>new Promise(ok=>q.onsuccess=()=>ok(q.result))
-  const db=await get(indexedDB.open('ww15-creator-v3'))
+  const db=await get(indexedDB.open('ww15-creator-v4'))
   const count=await get(db.transaction('sessions').objectStore('sessions').count())
   const intent=JSON.parse(await get(db.transaction('intents').objectStore('intents').get(id)))
   db.close();return {count,session:intent.session}
@@ -217,7 +217,7 @@ try{
  console.log('PASS aborted genesis atomic rollback, private intent and original session recovery')
  const original=await page.evaluate(async session=>{
   const get=q=>new Promise(ok=>q.onsuccess=()=>ok(q.result))
-  const db=await get(indexedDB.open('ww15-creator-v3'))
+  const db=await get(indexedDB.open('ww15-creator-v4'))
   const store=()=>db.transaction('sessions','readwrite').objectStore('sessions')
   const k=[session,'head',0],raw=await get(store().get(k)),head=JSON.parse(raw)
   head.state.at='c03.03'

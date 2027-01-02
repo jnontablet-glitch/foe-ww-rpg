@@ -12,7 +12,7 @@ const abilities=['STR','PER','END','CHA','INT','AGI','LCK']
 const stamp=d=>({draft:d.draft,rev:d.rev})
 const target=e=>({entry:e.entry,edition:e.edition})
 const uid=()=>crypto.randomUUID().replaceAll('-','')
-const sessionKey='ww15.presentation.3.current'
+const sessionKey='ww15.presentation.4.current'
 let client,busy=false,escape,libraryRev,unpublished=false,stage=0,draft,change,point,frame,session
 let focusReturn,moveKey
 const pane=()=>main.querySelector('.current')

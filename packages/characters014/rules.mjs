@@ -241,3 +241,9 @@ export function advanceClock({c,policy:p,site},clock,action,rate){
  check(clock.lastDue===Math.floor(clock.elapsedSeconds/p.cadence))
  return {...clock,elapsedSeconds,lastDue,carry:[String(top/g),String(bottom/g)]}
 }
+
+// A choice heading is provenance only. An unfinished choice grants nothing.
+export function resolvedPerk(background,choice){
+ if(!background.chooseOne.length)return background.perk
+ return background.chooseOne.includes(choice)?choice:null
+}

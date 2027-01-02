@@ -412,7 +412,7 @@ export function install(R){
     }
     if(tab===null)tab=m.tab
     valid(tab===m.tab,'unavailable')
-    port.postMessage(await navigator.locks.request('ww15-creator-v3.commit',()=>run(m)))
+    port.postMessage(await navigator.locks.request('ww15-creator-v4.commit',()=>run(m)))
    }catch(e){
     if(m?.channel==='play'&&e.message!=='storage')tmp.frame=null
     const error=['stale','conflict','limit','capacity','pending','unavailable','version','storage','blockedStart'].includes(e.message)?e.message:'invalid'
